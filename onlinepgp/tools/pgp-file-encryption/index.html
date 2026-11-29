@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1118">
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP File Encryption – Encrypt &amp; Decrypt Files Online</title>
+    <title>PGP File Encryption: Encrypt &amp; Decrypt Files Online</title>
     <meta name="description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
     <link rel="canonical" href="https://onlinepgp.com/tools/pgp-file-encryption/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP File Encryption – Encrypt &amp; Decrypt Files Online">
+    <meta property="og:title" content="PGP File Encryption: Encrypt &amp; Decrypt Files Online">
     <meta property="og:description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
     <meta property="og:url" content="https://onlinepgp.com/tools/pgp-file-encryption/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP File Encryption – Encrypt &amp; Decrypt Files Online">
+    <meta name="twitter:title" content="PGP File Encryption: Encrypt &amp; Decrypt Files Online">
     <meta name="twitter:description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -40,7 +40,46 @@
     <script src="/asset/consent.js?v=20261129g" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129g" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP File Encryption", "url": "https://onlinepgp.com/tools/pgp-file-encryption/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are read into your browser's local memory and encrypted or decrypted client-side."}}, {"@type": "Question", "name": "What is the maximum file size?", "acceptedAnswer": {"@type": "Answer", "text": "Because processing happens in browser RAM, keep files under roughly 50\u2013100 MB for smooth performance."}}, {"@type": "Question", "name": "Can I decrypt files created with GnuPG?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, standard OpenPGP .pgp, .gpg, and .asc files are supported."}}, {"@type": "Question", "name": "Should I use a public key or a password?", "acceptedAnswer": {"@type": "Answer", "text": "Use a public key when sending to someone else; use a strong symmetric password for personal backups."}}]}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Are my files uploaded to a server?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Files are read into your browser's local memory and encrypted or decrypted client-side."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the maximum file size?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because processing happens in browser RAM, keep files under roughly 50 to 100 MB for smooth performance."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I decrypt files created with GnuPG?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, standard OpenPGP .pgp, .gpg, and .asc files are supported."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Should I use a public key or a password?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use a public key when sending to someone else; use a strong symmetric password for personal backups."
+            }
+        }
+    ]
+}
+    </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP File Encryption", "item": "https://onlinepgp.com/tools/pgp-file-encryption/"}]}</script>
 </head>
 <body>
@@ -100,16 +139,74 @@
         <article class="card">
             
             <h2>Client-Side PGP File Encryption</h2>
-            <p>While our <a href="/">homepage PGP tool</a> focuses on text messages, you often need to protect binary files—such as PDFs, tax documents, archives, or backups. This tool encrypts and decrypts files directly in your browser's memory using OpenPGP.js and triggers a local download.</p>
+            <p>While our <a href="/">homepage PGP tool</a> focuses on text messages, you often need to protect binary files, such as PDFs, tax documents, archives, or backups. This tool encrypts and decrypts files directly in your browser's memory using OpenPGP.js and triggers a local download.</p>
             <h2>How to Encrypt and Decrypt Step by Step</h2>
-            <ol>
-                <li><strong>To encrypt:</strong> Choose a file, paste the recipient's public key (or enter a strong symmetric password), and click <strong>ENCRYPT &amp; DOWNLOAD .PGP</strong>.</li>
-                <li><strong>To decrypt:</strong> Select a <code>.pgp</code>, <code>.gpg</code>, or <code>.asc</code> file, provide your private key and passphrase (or the symmetric password), and click <strong>DECRYPT &amp; DOWNLOAD FILE</strong>.</li>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Choose the file to encrypt</h3>
+                        <p>Select any file in the Encrypt a File section. The whole file is read into browser memory, so this works best under about 50 to 100 MB.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/><path d="m11 13 4.5-4.5 3 3L22 7l-3-3"/></svg></span>Add a public key or a password</h3>
+                        <p>Paste the recipient's public key, enter a strong symmetric password, or both. You need at least one of the two.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 21h14"/></svg></span>Encrypt and download</h3>
+                        <p>Click ENCRYPT &amp; DOWNLOAD .PGP. The encrypted file is saved locally as the original name plus a .pgp extension.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Decrypt when you need the original</h3>
+                        <p>Select a .pgp, .gpg, or .asc file. Provide your private key and its passphrase, or the symmetric password, then click DECRYPT &amp; DOWNLOAD FILE.</p>
+                    </div>
+                </li>
             </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Runs locally.</strong> Encryption and decryption run in your browser with OpenPGP.js. Files are never uploaded. For multi-gigabyte archives, use desktop GnuPG.</p>
+            </aside>
             <h2>Browser Memory &amp; Security Notes</h2>
-            <p>Because the entire file is read into browser memory, this tool works best for files under 50–100 MB. For multi-gigabyte archives, use desktop GnuPG. Also check <a href="/tools/hash-generator/">Hash &amp; Checksum Verifier</a> to verify file integrity, or <a href="/tools/password-generator/">Password Generator</a> for strong symmetric passwords. Read <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message</a> and <a href="/blog/is-online-pgp-safe/">Is Online PGP Safe?</a> for more.</p>
+            <p>Because the entire file is read into browser memory, this tool works best for files under 50 to 100 MB. For multi-gigabyte archives, use desktop GnuPG. Also check <a href="/tools/hash-generator/">Hash &amp; Checksum Verifier</a> to verify file integrity, or <a href="/tools/password-generator/">Password Generator</a> for strong symmetric passwords. Read <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message</a> and <a href="/blog/is-online-pgp-safe/">Is Online PGP Safe?</a> for more.</p>
         
-            <h2>Frequently Asked Questions</h2><h3>Are my files uploaded to a server?</h3><p>No. Files are read into your browser&#x27;s local memory and encrypted or decrypted client-side.</p><h3>What is the maximum file size?</h3><p>Because processing happens in browser RAM, keep files under roughly 50–100 MB for smooth performance.</p><h3>Can I decrypt files created with GnuPG?</h3><p>Yes, standard OpenPGP .pgp, .gpg, and .asc files are supported.</p><h3>Should I use a public key or a password?</h3><p>Use a public key when sending to someone else; use a strong symmetric password for personal backups.</p>
+                        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Are my files uploaded to a server?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. Files are read into your browser's local memory and encrypted or decrypted client-side.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the maximum file size?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Because processing happens in browser RAM, keep files under roughly 50 to 100 MB for smooth performance.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I decrypt files created with GnuPG?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes, standard OpenPGP .pgp, .gpg, and .asc files are supported.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Should I use a public key or a password?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Use a public key when sending to someone else; use a strong symmetric password for personal backups.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
         </article>
         <section>
             <h2>Related Tools</h2>
