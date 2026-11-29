@@ -19,7 +19,7 @@
 
   <p>
     <a href="https://onlinepgp.com">
-      <img src="docs/homepage-dark.webp" alt="OnlinePGP homepage in dark mode: generate PGP keys, encrypt, decrypt, sign, and verify in the browser" width="900">
+      <img src="docs/how-it-works.gif" alt="Animated demo of OnlinePGP: generate keys, encrypt, decrypt, sign, and verify, all in your browser" width="900">
     </a>
   </p>
 
