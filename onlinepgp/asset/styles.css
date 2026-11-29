@@ -20,6 +20,11 @@
     --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.35);
     --font-sans: 'Inter', 'Urbanist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color-scheme: dark;
+    --scrollbar-thumb: rgba(52, 211, 153, 0.7);
+    --scrollbar-thumb-hover: #6ee7b7;
+    --scrollbar-track: rgba(255, 255, 255, 0.06);
+    --dropzone-glow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 14px 32px rgba(16, 185, 129, 0.14);
 }
 
 @media (prefers-color-scheme: light) {
@@ -33,6 +38,11 @@
         --text-secondary: #475569;
         --text-muted: #64748b;
         --shadow-soft: 0 8px 28px rgba(15, 23, 42, 0.08);
+        color-scheme: light;
+        --scrollbar-thumb: rgba(15, 23, 42, 0.4);
+        --scrollbar-thumb-hover: rgba(16, 185, 129, 0.7);
+        --scrollbar-track: rgba(15, 23, 42, 0.08);
+        --dropzone-glow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 12px 28px rgba(16, 185, 129, 0.12);
     }
 }
 
@@ -263,6 +273,8 @@ textarea {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     resize: vertical;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 input:focus, textarea:focus {
@@ -1207,5 +1219,169 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     }
     .veille-feature h3 {
         font-size: 1.28rem;
+    }
+}
+
+
+/* Themed scrollbars (page, textareas, menus, panels).
+   Standard properties are limited to engines without ::-webkit-scrollbar
+   so Chromium keeps classic, styleable scrollbars instead of overlays. */
+@supports not selector(::-webkit-scrollbar) {
+    html, body, textarea, pre, select, * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+}
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+*::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+.tool-tabs {
+    scrollbar-width: none;
+}
+.tool-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* File dropzone cards */
+.file-dropzone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 1.15rem 1.2rem;
+    min-height: 100px;
+    background:
+        radial-gradient(circle at 1.5rem 50%, rgba(16, 185, 129, 0.12) 0%, transparent 58%),
+        var(--bg-input);
+    border: 1.5px dashed var(--border-accent);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-style 0.18s ease;
+}
+.file-dropzone:hover,
+.file-dropzone.is-dragover {
+    border-style: solid;
+    border-color: var(--accent);
+    box-shadow: var(--dropzone-glow);
+    background:
+        radial-gradient(circle at 1.5rem 50%, rgba(16, 185, 129, 0.2) 0%, transparent 60%),
+        rgba(16, 185, 129, 0.08);
+}
+.file-dropzone.is-dragover {
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.26), 0 16px 36px rgba(16, 185, 129, 0.18);
+}
+.file-dropzone:focus-within {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 3px;
+    border-style: solid;
+    border-color: var(--accent);
+}
+.file-dropzone.is-filled {
+    border-style: solid;
+    border-color: rgba(16, 185, 129, 0.55);
+}
+.file-dropzone > input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 0;
+    border: 0;
+    background: transparent;
+}
+.file-dropzone-ui {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    flex: 1;
+    pointer-events: none;
+}
+.file-dropzone-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--accent-bright);
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.2);
+}
+.file-dropzone-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+.file-dropzone.is-filled .file-dropzone-icon {
+    background: rgba(16, 185, 129, 0.24);
+}
+.file-dropzone-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+    flex: 1;
+}
+.file-dropzone-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+.file-dropzone.is-filled .file-dropzone-title {
+    color: var(--accent-bright);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.file-dropzone-meta {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+@media (max-width: 479px) {
+    .file-dropzone {
+        padding: 0.95rem 1rem;
+        min-height: 88px;
+        gap: 0.8rem;
+    }
+    .file-dropzone-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+    .file-dropzone-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+    .file-dropzone-title {
+        font-size: 0.92rem;
     }
 }

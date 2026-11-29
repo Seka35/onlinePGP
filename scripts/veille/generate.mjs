@@ -15,7 +15,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129e';
+const STYLE_ASSET_VERSION = '20261129f';
 const SCRIPT_ASSET_VERSION = '6.3.3-1';
 
 const TOOL_ICONS = {
@@ -624,6 +624,7 @@ function buildArticleHtml(dateStr, entries) {
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
     <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
+    <script src="/asset/file-dropzone.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script type="application/ld+json">
 ${jsonLd}
     </script>
