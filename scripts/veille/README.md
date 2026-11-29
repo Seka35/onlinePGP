@@ -28,7 +28,7 @@ Sans `LLM_API_KEY`, le script :
    - Copier `onlinepgp/veille-cyber/_template.html` vers `onlinepgp/veille-cyber/AAAA-MM-JJ/index.html`.
    - Remplacer tous les placeholders (`{{DATE}}`, `{{TITLE}}`, `{{META_DESCRIPTION}}`, `{{META_KEYWORDS}}`, `{{COVER_ALT}}`, et les blocs `<h2>` par faille).
    - Rédiger un texte **original en français** pour chaque faille (pas de copier-coller des sources) : CVE, CVSS, produits/versions touchés, statut d'exploitation, action recommandée, lien vers la source officielle.
-   - Conserver le bloc **L'avis de Tony (pentesteur)** avec le marqueur `<!-- AVIS_TONY -->` en haut de l'article.
+   - Rédiger dans un langage simple, familier et clair (expliquer le jargon au premier usage). Pas de bloc « avis de Tony ».
    - Adapter le CTA principal `.veille-cta` (attribut `data-tool`, titre, phrase, lien relatif sans `rel="nofollow"`) selon le sujet dominant du récap :
 
 | Sujet dominant du récap | `data-tool` | Lien relatif |
@@ -63,4 +63,4 @@ Sans `LLM_API_KEY`, le script :
 
 6. **Ouvrir une Pull Request vers `main`** :
    - Créer une branche `veille/AAAA-MM-JJ`, commiter les fichiers (`index.html` de la semaine, `cover.webp`, `veille-cyber/index.html`, `onlinepgp/index.html`, `sitemap.xml`), et ouvrir une **Pull Request vers `main`** (jamais de push direct sur `main`).
-   - Tony complète `<!-- AVIS_TONY -->` puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
+   - Tony relit puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
