@@ -50,8 +50,11 @@ Sans `LLM_API_KEY`, le script :
    - Insérer une nouvelle carte `<article class="blog-card">` **juste après** `<!-- VEILLE_CARDS_START -->` (ordre du plus récent au plus ancien), avec lien vers `/veille-cyber/AAAA-MM-JJ/` et miniature `cover.webp`.
    - Supprimer la carte placeholder initiale (« Premier récap hebdomadaire à venir ») si elle est encore présente.
 
-4. **Mettre à jour la carte d'accueil `onlinepgp/index.html`** :
-   - Remplacer le bloc entre `<!-- VEILLE_HOME_CARD_START -->` et `<!-- VEILLE_HOME_CARD_END -->` par la carte statique du dernier récap (`cover.webp`, date, titre, lien `/veille-cyber/AAAA-MM-JJ/`, bouton « Read this week's recap »), en conservant `id="latest-cyber-watch" hidden` (affiché automatiquement quand `ENABLE_VEILLE_NAV = true`).
+4. **Mettre à jour le bandeau d'accueil `onlinepgp/index.html`** :
+   - Remplacer le bloc entre `<!-- VEILLE_HOME_CARD_START -->` et `<!-- VEILLE_HOME_CARD_END -->` (placé au-dessus de la section « Learn PGP & Encryption Best Practices », hors de la grille `.blog-grid`) par le bandeau pleine largeur du dernier récap, classe `.veille-feature` :
+     - image `cover.webp` à gauche (lien vers `/veille-cyber/AAAA-MM-JJ/`, ratio 1200x630 conservé, pas de recadrage) ;
+     - à droite : libellé « Latest Cyber Watch • date », titre, résumé en 1 ou 2 lignes, bouton « Read this week's recap ».
+   - Conserver `id="latest-cyber-watch" hidden` (affiché automatiquement quand `ENABLE_VEILLE_NAV = true`). Ne pas remettre cette carte dans la grille des guides.
 
 5. **Mettre à jour `onlinepgp/sitemap.xml`** :
    - S'assurer que `https://onlinepgp.com/veille-cyber/` est présent.
