@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1118">
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP Key Viewer – Check Fingerprint &amp; Key Info Online</title>
+    <title>PGP Key Viewer: Check Fingerprint &amp; Key Info Online</title>
     <meta name="description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
     <link rel="canonical" href="https://onlinepgp.com/tools/pgp-key-viewer/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP Key Viewer – Check Fingerprint &amp; Key Info Online">
+    <meta property="og:title" content="PGP Key Viewer: Check Fingerprint &amp; Key Info Online">
     <meta property="og:description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
     <meta property="og:url" content="https://onlinepgp.com/tools/pgp-key-viewer/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP Key Viewer – Check Fingerprint &amp; Key Info Online">
+    <meta name="twitter:title" content="PGP Key Viewer: Check Fingerprint &amp; Key Info Online">
     <meta name="twitter:description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -40,7 +40,46 @@
     <script src="/asset/consent.js?v=20261129g" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129g" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Key Viewer", "url": "https://onlinepgp.com/tools/pgp-key-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool upload my PGP key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Key parsing runs 100% locally in your browser via OpenPGP.js."}}, {"@type": "Question", "name": "Why does it warn if I paste a private key?", "acceptedAnswer": {"@type": "Answer", "text": "Private keys must stay secret. While this page never uploads your key, you should avoid pasting private keys unnecessarily."}}, {"@type": "Question", "name": "What is the difference between a fingerprint and a Key ID?", "acceptedAnswer": {"@type": "Answer", "text": "A Key ID is a shorter suffix of the full fingerprint. Always verify the full fingerprint to prevent collision attacks."}}, {"@type": "Question", "name": "Can I inspect keys generated on OnlinePGP.com?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys."}}]}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Does this tool upload my PGP key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Key parsing runs 100% locally in your browser via OpenPGP.js."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does it warn if I paste a private key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Private keys must stay secret. While this page never uploads your key, you should avoid pasting private keys unnecessarily."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the difference between a fingerprint and a Key ID?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A Key ID is a shorter suffix of the full fingerprint. Always verify the full fingerprint to prevent collision attacks."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I inspect keys generated on OnlinePGP.com?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys."
+            }
+        }
+    ]
+}
+    </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP Key Viewer", "item": "https://onlinepgp.com/tools/pgp-key-viewer/"}]}</script>
 </head>
 <body>
@@ -92,19 +131,76 @@
         <article class="card">
             
             <h2>What the PGP Key Viewer Does</h2>
-            <p>Before trusting a contact's public key or encrypting sensitive data, you should verify what is actually inside the key block. Our client-side PGP Key Viewer parses any ASCII-armored OpenPGP key locally in your browser using OpenPGP.js—without uploading anything to a server.</p>
+            <p>Before trusting a contact's public key or encrypting sensitive data, you should verify what is actually inside the key block. Our client-side PGP Key Viewer parses any ASCII-armored OpenPGP key locally in your browser using OpenPGP.js, without uploading anything to a server.</p>
             <p>It extracts the full cryptographic fingerprint (formatted in readable 4-character groups), the long 64-bit Key ID, the public-key algorithm and bit length (such as RSA-2048, RSA-4096, or Ed25519/X25519), creation and expiration dates, attached User IDs (name and email), subkeys, and whether the key has been revoked.</p>
             <h2>How to Use It Step by Step</h2>
-            <ol>
-                <li>Copy an ASCII-armored public key block (or click <strong>IMPORT KEY FILE</strong> to load a <code>.txt</code> or <code>.asc</code> file).</li>
-                <li>Click <strong>INSPECT PGP KEY</strong>.</li>
-                <li>Compare the displayed fingerprint with your contact over a trusted out-of-band channel, such as a voice call or Signal.</li>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Paste or import the key</h3>
+                        <p>Paste an ASCII-armored public key block, or click IMPORT KEY FILE to load a .txt or .asc file.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Inspect the key</h3>
+                        <p>Click INSPECT PGP KEY to see the fingerprint, long Key ID, algorithm and size, dates, user IDs, subkeys, and revocation status.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/></svg></span>Compare the fingerprint out of band</h3>
+                        <p>Check the full fingerprint with your contact over a trusted channel, such as a voice call or Signal, before you encrypt to the key.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span>Watch for private keys</h3>
+                        <p>If you paste a private key by mistake, the viewer warns you immediately. Never share a private key, and avoid pasting one on an untrusted computer.</p>
+                    </div>
+                </li>
             </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Runs locally.</strong> Key parsing runs in your browser with OpenPGP.js. The key is never uploaded.</p>
+            </aside>
             <h2>Common Use Cases &amp; Security Notes</h2>
             <p>Use this tool to check keys you generated with our <a href="/">Online PGP Tool</a>, confirm whether a key you found on a keyserver is expired or revoked, or verify a developer's signing key before using <a href="/tools/verify-signature/">PGP Signature Verifier</a>. Never paste a private key on an untrusted computer; if you accidentally paste a private key here, the viewer will warn you immediately.</p>
             <p>Learn more in <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Share Your Public Key and Verify Fingerprints</a> and <a href="/blog/what-is-pgp/">What Is PGP and How Does It Work?</a>, or explore <a href="/tools/">all security tools</a>.</p>
         
-            <h2>Frequently Asked Questions</h2><h3>Does this tool upload my PGP key?</h3><p>No. Key parsing runs 100% locally in your browser via OpenPGP.js.</p><h3>Why does it warn if I paste a private key?</h3><p>Private keys must stay secret. While this page never uploads your key, you should avoid pasting private keys unnecessarily.</p><h3>What is the difference between a fingerprint and a Key ID?</h3><p>A Key ID is a shorter suffix of the full fingerprint. Always verify the full fingerprint to prevent collision attacks.</p><h3>Can I inspect keys generated on OnlinePGP.com?</h3><p>Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys.</p>
+                        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Does this tool upload my PGP key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. Key parsing runs 100% locally in your browser via OpenPGP.js.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does it warn if I paste a private key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Private keys must stay secret. While this page never uploads your key, you should avoid pasting private keys unnecessarily.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between a fingerprint and a Key ID?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>A Key ID is a shorter suffix of the full fingerprint. Always verify the full fingerprint to prevent collision attacks.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I inspect keys generated on OnlinePGP.com?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
         </article>
         <section>
             <h2>Related Tools</h2>

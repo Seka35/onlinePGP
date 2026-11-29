@@ -1386,9 +1386,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     }
 }
 
-/* Homepage FAQ accordion */
+/* FAQ accordion (homepage and tools) */
 .faq-section {
     margin-top: 2.5rem;
+}
+
+article.card > .faq-section,
+article.card .faq-section {
+    margin-top: 2.15rem;
 }
 
 .faq-list {
@@ -1436,21 +1441,27 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     content: "";
 }
 
-.faq-item summary::after {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 2px solid var(--accent-bright);
-    border-bottom: 2px solid var(--accent-bright);
-    transform: rotate(45deg);
-    transition: transform 0.15s ease;
+.faq-item .faq-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
     flex-shrink: 0;
-    margin-top: -0.15rem;
+    color: var(--accent-bright);
+    transform: rotate(0deg);
+    transform-origin: 50% 50%;
+    transition: transform 0.2s ease;
 }
 
-.faq-item[open] summary::after {
-    transform: rotate(-135deg);
-    margin-top: 0.2rem;
+.faq-item .faq-chevron svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    display: block;
+}
+
+.faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
 }
 
 .faq-item summary:focus-visible {
@@ -1476,5 +1487,143 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
 
     .faq-answer {
         padding: 0 1rem 0.95rem;
+    }
+}
+
+/* Tool how-to step cards */
+.howto-steps {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+@media (min-width: 720px) {
+    .howto-steps[data-cols="3"],
+    .howto-steps[data-cols="4"],
+    .howto-steps[data-cols="5"] {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1080px) {
+    .howto-steps[data-cols="3"] {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.howto-step {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.1rem;
+    min-height: 100%;
+}
+
+.howto-badge {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0;
+    color: #042f23;
+    background: var(--accent-gradient);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+}
+
+.howto-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.howto-title {
+    margin: 0.1rem 0 0.3rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.howto-icon {
+    display: inline-flex;
+    color: var(--accent-bright);
+    flex-shrink: 0;
+}
+
+.howto-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.howto-step p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.howto-tip {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-accent);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.howto-tip svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--accent-bright);
+    margin-top: 0.12rem;
+}
+
+.howto-tip p {
+    margin: 0;
+}
+
+.howto-tip strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+@media (prefers-color-scheme: light) {
+    .howto-badge {
+        color: #043226;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .howto-tip {
+        background: rgba(16, 185, 129, 0.12);
+    }
+}
+
+@media (max-width: 640px) {
+    .howto-step {
+        padding: 0.9rem 0.95rem;
+    }
+
+    .howto-title {
+        font-size: 0.98rem;
     }
 }
