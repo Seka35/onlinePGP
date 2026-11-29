@@ -347,7 +347,7 @@ async function rewriteWithLlm(items, dateStr, apiKey) {
     }));
 
     const systemPrompt =
-        'Tu es un analyste cybersécurité senior (pentesteur). Rédige un récap hebdomadaire en français, clair, factuel et original (zéro copier-coller des sources). ' +
+        'Rédige un récap hebdomadaire en français, clair, factuel, original (zéro copier-coller des sources), dans un langage simple et familier. Explique chaque faille en termes courants. ' +
         'Retourne uniquement un JSON valide de la forme {"intro": "...", "items": [{"title": "...", "cve": "...", "cvss": "...", "affectedProducts": "...", "exploitationStatus": "...", "recommendedAction": "...", "summary": "...", "officialUrl": "...", "isKev": true/false}]}.';
 
     const userPrompt = `Semaine du ${dateStr}. Voici les ${items.length} vulnérabilités/alertes sélectionnées :\n${JSON.stringify(promptPayload)}`;
@@ -518,7 +518,6 @@ ${jsonLd}
                 <details class="toc-box" open>
                     <summary>Sommaire (${entries.length})</summary>
                     <ul>
-                        <li><a href="#avis-tony">L'avis de Tony (pentesteur)</a></li>
                         ${tocLinks}
                     </ul>
                 </details>
@@ -527,11 +526,6 @@ ${jsonLd}
                 <h1>Veille cyber — Semaine du ${dateStr}</h1>
                 <div class="article-meta">Publié le <time datetime="${dateStr}">${dateStr}</time> &bull; ${entries.length} alertes sélectionnées</div>
 
-                <section class="recommended-box" id="avis-tony">
-                    <h2>L'avis de Tony (pentesteur)</h2>
-                    <!-- AVIS_TONY -->
-                    <p><em>À compléter avant le merge de la Pull Request.</em></p>
-                </section>
 ${sectionsHtml}
             </article>
         </div>
