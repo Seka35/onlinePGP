@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1118">
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP Signature Verifier – Verify .asc/.sig &amp; Signed Text</title>
+    <title>PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text</title>
     <meta name="description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
     <link rel="canonical" href="https://onlinepgp.com/tools/verify-signature/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP Signature Verifier – Verify .asc/.sig &amp; Signed Text">
+    <meta property="og:title" content="PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text">
     <meta property="og:description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
     <meta property="og:url" content="https://onlinepgp.com/tools/verify-signature/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP Signature Verifier – Verify .asc/.sig &amp; Signed Text">
+    <meta name="twitter:title" content="PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text">
     <meta name="twitter:description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129f">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129g">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -37,10 +37,49 @@
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
     <script src="/asset/tools/verify-signature.js?v=6.3.3" defer></script>
-    <script src="/asset/consent.js?v=20261129f" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129f" defer></script>
+    <script src="/asset/consent.js?v=20261129g" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129g" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Signature Verifier", "url": "https://onlinepgp.com/tools/verify-signature/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a detached signature?", "acceptedAnswer": {"@type": "Answer", "text": "A separate .asc or .sig file that signs a binary file without modifying the file itself."}}, {"@type": "Question", "name": "Does verifying a signature upload my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verification runs 100% locally in your browser using OpenPGP.js."}}, {"@type": "Question", "name": "What if the signature is valid but I don't recognize the key?", "acceptedAnswer": {"@type": "Answer", "text": "Always verify the signer's public key fingerprint out-of-band before trusting a valid signature."}}, {"@type": "Question", "name": "Can I also sign messages on this site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, use the Sign tab on the homepage Online PGP Tool."}}]}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is a detached signature?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A separate .asc or .sig file that signs a binary file without modifying the file itself."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does verifying a signature upload my file?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Verification runs 100% locally in your browser using OpenPGP.js."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What if the signature is valid but I don't recognize the key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Always verify the signer's public key fingerprint out-of-band before trusting a valid signature."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I also sign messages on this site?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, use the Sign tab on the homepage Online PGP Tool."
+            }
+        }
+    ]
+}
+    </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP Signature Verifier", "item": "https://onlinepgp.com/tools/verify-signature/"}]}</script>
 </head>
 <body>
@@ -96,14 +135,71 @@
             <h2>Why Verify PGP Signatures?</h2>
             <p>When you download software, security advisories, or important announcements, a valid PGP signature proves two things: the file or text came from the holder of the matching private key, and it has not been altered since it was signed.</p>
             <h2>How to Verify a File or Message</h2>
-            <ol>
-                <li>Paste the signer's public key (inspect its fingerprint first with <a href="/tools/pgp-key-viewer/">PGP Key Viewer</a>).</li>
-                <li>Either paste a clear-signed text message, or select the downloaded file and paste its detached <code>.asc</code>/<code>.sig</code> signature.</li>
-                <li>Click <strong>VERIFY SIGNATURE</strong> to see whether the signature is valid.</li>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/><path d="m11 13 4.5-4.5 3 3L22 7l-3-3"/></svg></span>Paste the signer's public key</h3>
+                        <p>Paste the ASCII-armored public key of the person who signed the file or message. Inspect its fingerprint first with the PGP Key Viewer.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Add the signed message or file</h3>
+                        <p>Either paste a clear-signed message (BEGIN PGP SIGNED MESSAGE), or select the original file and paste its detached .asc or .sig signature.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Verify the signature</h3>
+                        <p>Click VERIFY SIGNATURE. The tool reports whether the signature is valid for that public key, or that it is invalid.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/></svg></span>Trust the key, not only the result</h3>
+                        <p>A valid signature only proves the matching private key was used. Confirm the fingerprint out of band before you trust the signer.</p>
+                    </div>
+                </li>
             </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Runs locally.</strong> Verification runs in your browser with OpenPGP.js. Your file, message, and keys are never uploaded.</p>
+            </aside>
             <p>For creating signatures, use our <a href="/">Online PGP Tool</a>. Learn more in <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Verify Fingerprints</a> and <a href="/blog/what-is-pgp/">What Is PGP?</a>, or check <a href="/tools/hash-generator/">Hash &amp; Checksum Verifier</a>.</p>
         
-            <h2>Frequently Asked Questions</h2><h3>What is a detached signature?</h3><p>A separate .asc or .sig file that signs a binary file without modifying the file itself.</p><h3>Does verifying a signature upload my file?</h3><p>No. Verification runs 100% locally in your browser using OpenPGP.js.</p><h3>What if the signature is valid but I don&#x27;t recognize the key?</h3><p>Always verify the signer&#x27;s public key fingerprint out-of-band before trusting a valid signature.</p><h3>Can I also sign messages on this site?</h3><p>Yes, use the Sign tab on the homepage Online PGP Tool.</p>
+                        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is a detached signature?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>A separate .asc or .sig file that signs a binary file without modifying the file itself.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Does verifying a signature upload my file?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. Verification runs 100% locally in your browser using OpenPGP.js.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What if the signature is valid but I don't recognize the key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Always verify the signer's public key fingerprint out-of-band before trusting a valid signature.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I also sign messages on this site?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes, use the Sign tab on the homepage Online PGP Tool.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
         </article>
         <section>
             <h2>Related Tools</h2>
