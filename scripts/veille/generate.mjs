@@ -15,7 +15,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129h';
+const STYLE_ASSET_VERSION = '20261129i';
 const SCRIPT_ASSET_VERSION = '6.3.3-1';
 
 const TOOL_ICONS = {
@@ -596,6 +596,16 @@ function buildArticleHtml(dateStr, entries) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
     <title>${title} - OnlinePGP.com</title>
     <meta name="description" content="${escapeHtml(description)}">
