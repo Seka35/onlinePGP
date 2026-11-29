@@ -1881,3 +1881,115 @@ pre.gpg-cmd code {
     }
 }
 
+
+/* PGP QR Code Generator */
+.qr-modes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    background: var(--bg-input);
+    padding: 0.4rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 0.75rem;
+}
+.qr-mode-btn {
+    min-height: 44px;
+    margin: 0;
+    padding: 0.55rem 0.6rem;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.qr-mode-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); filter: none; }
+.qr-mode-btn.active { background: var(--accent-gradient); color: #06281e; font-weight: 700; }
+.qr-hint { font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 1rem; }
+.qr-hint code, .qr-check code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent-bright); }
+.qr-check { display: block; margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+.qr-check input { margin: 0 0.45rem 0 0; vertical-align: middle; }
+.qr-check[hidden], #qrFileRow[hidden] { display: none; }
+.qr-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 0.5rem; }
+.qr-option label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+.qr-tool select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 2.4rem 0.7rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-input);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+.qr-tool select:focus { outline: none; border-color: var(--accent); }
+.qr-tool select option { background: var(--bg-elevated); color: var(--text-primary); }
+.qr-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+.qr-actions button { margin-bottom: 0.5rem; }
+.qr-result {
+    display: grid;
+    grid-template-columns: minmax(200px, 300px) 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(13, 21, 30, 0.6));
+}
+.qr-result[hidden] { display: none; }
+.qr-preview {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 0.6rem;
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 12px 32px rgba(16, 185, 129, 0.18);
+}
+.qr-preview canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.qr-details { min-width: 0; }
+.qr-stats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; }
+.qr-stats span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+}
+.qr-stats strong { color: var(--accent-bright); }
+.qr-note { font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 0.6rem; word-break: break-word; }
+.qr-note:empty { display: none; }
+.qr-payload-label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.3rem; }
+.qr-payload {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.8rem;
+    margin: 0 0 0.8rem;
+    max-height: 140px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.qr-downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.qr-downloads button { margin: 0; font-size: 0.88rem; padding: 0.6rem 0.5rem; }
+.qr-privacy { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-secondary); margin: 1rem 0 0; }
+.qr-privacy svg { color: var(--accent-bright); flex-shrink: 0; }
+@media (max-width: 767px) {
+    .qr-modes { grid-template-columns: repeat(2, 1fr); }
+    .qr-options, .qr-actions { grid-template-columns: 1fr; }
+    .qr-actions button { margin-bottom: 0; }
+    .qr-result { grid-template-columns: 1fr; }
+    .qr-preview { max-width: 280px; margin: 0 auto; }
+}
