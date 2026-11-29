@@ -27,7 +27,7 @@
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129j">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129k">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -43,8 +43,8 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
-    <script src="/asset/consent.js?v=20261129j" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129j" defer></script>
+    <script src="/asset/consent.js?v=20261129k" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129k" defer></script>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -71,7 +71,7 @@
             "name": "How do I generate a PGP key pair?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key."
+                "text": "Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key. You can also publish that public key on keys.openpgp.org so others can find it by email."
             }
         },
         {
@@ -128,6 +128,30 @@
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I publish my public key on keys.openpgp.org?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Export only your public key from the tool at the top of this page, then upload the .asc file at https://keys.openpgp.org/upload. Open the verification email and click the confirmation link. After that, other people can find the key by your email address on the keyserver, or with gpg --keyserver hkps://keys.openpgp.org --search-keys you@example.com. Never upload your private key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why should I publish my public key on a keyserver?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It makes your key discoverable. Contacts can look it up with your email, encrypt messages to you, and verify signatures you create, without you having to send the key file each time. keys.openpgp.org only publishes an identity after you confirm the verification email, which keeps the directory cleaner than older keyservers."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What if my PGP key is compromised?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Stop using the key and upload a revocation certificate to the same keyserver so others know not to trust it. Create and store a revocation certificate in a safe place when you generate a new key, for example with GnuPG. Then generate a new key pair and share the new public key."
             }
         }
     ]
@@ -335,6 +359,71 @@
             </div>
         </section>
 
+        <section class="card" id="publish-key" aria-labelledby="publish-key-heading">
+            <h2 id="publish-key-heading">Publish your public key</h2>
+            <p>A public key is only useful if other people can find it and check that it belongs to you. Publishing it on <a href="https://keys.openpgp.org/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> lets contacts look it up with just your email address, then encrypt messages to you or verify your signatures. The keyserver publishes an identity only after you confirm the verification email, which keeps the directory cleaner than older keyservers.</p>
+            <ol class="howto-steps" data-cols="5">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>Generate your key pair</h3>
+                        <p>Use the Generate Keys tab at the top of this page. Enter your name, a valid email address, and a strong passphrase, then create the key pair locally in your browser.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Export the public key only</h3>
+                        <p>Download or copy only the public key, the ASCII-armored .asc block. Never upload, email, or paste your private key on a keyserver. Anyone who has the private key can read your messages and impersonate you.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>Open the upload page</h3>
+                        <p>Go to <a href="https://keys.openpgp.org/upload" target="_blank" rel="noopener noreferrer">keys.openpgp.org/upload</a> in your browser. That is the official verifying keyserver for this step.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></span>Upload the .asc file</h3>
+                        <p>Upload your public key file, or paste the public key block, and submit it. Double-check that the block starts with BEGIN PGP PUBLIC KEY BLOCK.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">5</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>Confirm the verification email</h3>
+                        <p>Open the message from the keyserver and click the confirmation link. Until you do that, your identity stays unpublished. After it is confirmed, other people can find your key by email at <a href="https://keys.openpgp.org/search" target="_blank" rel="noopener noreferrer">keys.openpgp.org/search</a>, or from GnuPG with:</p>
+                        <pre class="gpg-cmd"><code><span class="gpg-tok">gpg</span> <span class="gpg-tok">--keyserver</span> <span class="gpg-tok">hkps://keys.openpgp.org</span> <span class="gpg-tok">--search-keys</span> <span class="gpg-tok">you@example.com</span></code></pre>
+                    </div>
+                </li>
+            </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/></svg>
+                <p><strong>If a key is compromised, revoke it.</strong> Upload a revocation certificate to the same keyserver so others stop trusting that key. Create and store that certificate in a safe place when you generate a new key, for example with GnuPG. And remember: upload the public key only.</p>
+            </aside>
+            <p style="margin-top:1rem;">For more on sharing keys safely, read <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Share Your Public Key and Verify Fingerprints</a>.</p>
+        </section>
+
+        <aside class="card verify-key" id="verify-onlinepgp" aria-labelledby="verify-onlinepgp-heading">
+            <div class="verify-key-header">
+                <div class="verify-key-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                    <h2 id="verify-onlinepgp-heading">Verify OnlinePGP</h2>
+                    <p>Our official signing key is <strong>OnlinePGP &lt;contact@onlinepgp.com&gt;</strong>. Compare this full fingerprint before you trust a signature or a key that claims to be ours.</p>
+                </div>
+            </div>
+            <p class="verify-key-fp"><code>27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435</code></p>
+            <p class="verify-key-links">
+                <a href="https://keys.openpgp.org/search?q=contact%40onlinepgp.com" target="_blank" rel="noopener noreferrer">Find it on keys.openpgp.org</a>
+                <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">Download the public key on GitHub</a>
+            </p>
+        </aside>
+
         <section class="card">
             <h2>Security &amp; Privacy Transparency</h2>
             <p>All cryptographic operations (key generation, encryption, decryption, signing, and verification) run locally in your browser via OpenPGP.js. Your keys, passphrases, and messages are never transmitted to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. This website uses cookies and third-party services (Google Analytics and Google AdSense) for traffic analysis and advertising. Read our <a href="/privacy/">Privacy Policy</a> for full details.</p>
@@ -424,7 +513,7 @@
                 <details class="faq-item">
                     <summary>How do I generate a PGP key pair?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key.</p>
+                        <p>Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key. You can also publish that public key on <a href="https://keys.openpgp.org/upload" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> so others can find it by email.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -467,6 +556,25 @@
                     <summary>Can I use OnlinePGP offline?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
                         <p>Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I publish my public key on keys.openpgp.org?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Export only your public key from the tool at the top of this page, then upload the .asc file at <a href="https://keys.openpgp.org/upload" target="_blank" rel="noopener noreferrer">keys.openpgp.org/upload</a>. Open the verification email and click the confirmation link. After that, other people can find the key by your email address on the keyserver, or from GnuPG with the command below. Never upload your private key.</p>
+                        <pre class="gpg-cmd"><code><span class="gpg-tok">gpg</span> <span class="gpg-tok">--keyserver</span> <span class="gpg-tok">hkps://keys.openpgp.org</span> <span class="gpg-tok">--search-keys</span> <span class="gpg-tok">you@example.com</span></code></pre>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why should I publish my public key on a keyserver?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>It makes your key discoverable. Contacts can look it up with your email, encrypt messages to you, and verify signatures you create, without you having to send the key file each time. keys.openpgp.org only publishes an identity after you confirm the verification email, which keeps the directory cleaner than older keyservers.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What if my PGP key is compromised?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Stop using the key and upload a revocation certificate to the same keyserver so others know not to trust it. Create and store a revocation certificate in a safe place when you generate a new key, for example with GnuPG. Then generate a new key pair and share the new public key.</p>
                     </div>
                 </details>
             </div>
