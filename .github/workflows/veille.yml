@@ -1,0 +1,44 @@
+name: Veille cyber hebdomadaire
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate-veille:
+    name: Collecter la veille et ouvrir une PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compute week date (YYYY-MM-DD)
+        id: date
+        run: echo "week=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Collect and rank weekly veille
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: node scripts/veille/generate.mjs --date=${{ steps.date.outputs.week }}
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: veille/${{ steps.date.outputs.week }}
+          base: main
+          title: "Veille cyber — Collecte du ${{ steps.date.outputs.week }}"
+          commit-message: "chore(veille): collect weekly data ${{ steps.date.outputs.week }}"
+          body: |
+            ## Collecte veille cyber (${{ steps.date.outputs.week }})
+
+            - Si `LLM_API_KEY` est absent : fichier brut trié généré dans `scripts/veille/out/${{ steps.date.outputs.week }}.json` (prêt pour rédaction par un agent externe selon `scripts/veille/README.md`).
+            - Si `LLM_API_KEY` est configuré : page générée dans `onlinepgp/veille-cyber/${{ steps.date.outputs.week }}/index.html` + mise à jour de `index.html` et `sitemap.xml`.
+          delete-branch: true

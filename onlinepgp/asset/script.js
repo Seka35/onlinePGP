@@ -233,7 +233,25 @@ function importKey(elementId) {
     input.click();
 }
 
+// Feature flag: passer à true une fois Google AdSense validé pour afficher "Veille cyber" dans le menu
+const ENABLE_VEILLE_NAV = false;
+
 document.addEventListener('DOMContentLoaded', function () {
+    if (ENABLE_VEILLE_NAV) {
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks && !navLinks.querySelector('a[href="/veille-cyber/"]')) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '/veille-cyber/';
+            a.textContent = 'Veille cyber';
+            if (window.location.pathname.startsWith('/veille-cyber/')) {
+                a.setAttribute('aria-current', 'page');
+            }
+            li.appendChild(a);
+            navLinks.appendChild(li);
+        }
+    }
+
     const dd = document.querySelector('.nav-dropdown');
     if (!dd) return;
     const toggle = dd.querySelector('.nav-dropdown-toggle');
