@@ -15,7 +15,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129l';
+const STYLE_ASSET_VERSION = '20261129m';
 const SCRIPT_ASSET_VERSION = '6.3.3-1';
 
 const TOOL_ICONS = {
@@ -26,6 +26,7 @@ const TOOL_ICONS = {
     '/tools/hash-generator/': '/static/tools/thumbs/hash-generator.webp',
     '/tools/base64/': '/static/tools/thumbs/base64.webp',
     '/tools/verify-signature/': '/static/tools/thumbs/verify-signature.webp',
+    '/tools/pgp-qr-code/': '/static/tools/thumbs/pgp-qr-code.webp',
 };
 
 function toolIconImg(href, size = 32) {
@@ -659,6 +660,7 @@ ${jsonLd}
                             <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
                             <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
                             <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                            <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
                         </div>
                     </li>
                     <li><a href="/blog/">Blog</a></li>
