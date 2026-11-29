@@ -1585,70 +1585,21 @@ article.card .faq-section {
     }
 }
 
-/* Product Hunt launch badge (homepage hero) */
-.ph-launch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    max-width: 100%;
-    margin: 0 auto 1.15rem;
-    padding: 0.4rem 0.45rem 0.4rem 0.45rem;
-    border: 1px solid rgba(255, 97, 84, 0.35);
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(255, 97, 84, 0.12) 0%, rgba(17, 26, 36, 0.6) 70%);
-    color: var(--text-primary);
-    text-align: left;
-    text-decoration: none;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+/* Official Product Hunt badge (homepage hero) */
+.ph-badge {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
 }
 
-.ph-launch:hover {
-    text-decoration: none;
-    border-color: rgba(255, 97, 84, 0.7);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 28px rgba(255, 97, 84, 0.18);
-}
+.ph-badge a { display: inline-block; line-height: 0; border-radius: 10px; }
+.ph-badge img { display: block; width: 250px; max-width: 100%; height: auto; }
 
-.ph-launch:focus-visible,
+.ph-badge a:focus-visible,
 .support-cta a:focus-visible,
 .footer-support-link:focus-visible {
     outline: 2px solid var(--accent-bright);
     outline-offset: 3px;
-}
-
-.ph-launch-logo { display: inline-flex; flex-shrink: 0; }
-.ph-launch-logo svg { display: block; }
-
-.ph-launch-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-    min-width: 0;
-}
-
-.ph-launch-text strong { font-size: 0.92rem; font-weight: 700; }
-.ph-launch-text span { font-size: 0.78rem; color: var(--text-secondary); }
-
-.ph-launch-vote {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-shrink: 0;
-    padding: 0.42rem 0.8rem;
-    border-radius: 999px;
-    background: #ff6154;
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-}
-
-@media (max-width: 420px) {
-    .ph-launch { gap: 0.55rem; }
-    .ph-launch-text strong { font-size: 0.85rem; }
-    .ph-launch-text span { font-size: 0.72rem; }
-    .ph-launch-vote { padding: 0.4rem 0.65rem; }
 }
 
 /* Support block (Buy me a coffee) */
