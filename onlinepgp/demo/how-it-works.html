@@ -86,10 +86,10 @@ input::placeholder,textarea::placeholder{color:#5d6a77}
 </div>
 <script>
 const $=s=>document.querySelector(s), el=(k,i)=>document.getElementById(k+'-'+i);
-const PUB="-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: OpenPGP.js v4.10.10\nComment: https://openpgpjs.org\n\nxsBNBGsDtBYBCAC9KoB3oGvmVg0ChuR98jixIR6wWtBdBHDCGTN9DxFORFJe\ntmeIVo8P8W7BeaE2dXQY9jH2BKkZGXaeAFQQzxGLsMPYj2a3DCvktLJHpATk\nLfOQ1x/0G22jizqCrBhn4EMpKo6KveEDH0iAfbk33ePsMVGPea0vsCGob4DN\n=JPHR\n-----END PGP PUBLIC KEY BLOCK-----";
-const PRIV="-----BEGIN PGP PRIVATE KEY BLOCK-----\nVersion: OpenPGP.js v4.10.10\nComment: https://openpgpjs.org\n\nxcMFBGsDtBYBCAC9KoB3oGvmVg0ChuR98jixIR6wWtBdBHDCGTN9DxFORFJe\ntmeIVo8P8W7BeaE2dXQY9jH2BKkZGXaeAFQQzxGLsMPYj2a3DCvktLJHpATk\nLfOQ1x/0G22jizqCrBhn4EMpKo6KveEDH0iAfbk33ePsMVGPea0vsCGob4DN\n=5Scn\n-----END PGP PRIVATE KEY BLOCK-----";
-const CT="-----BEGIN PGP MESSAGE-----\nVersion: OpenPGP.js v4.10.10\nComment: https://openpgpjs.org\n\nwcBMA3WD4dyTMaMVAQgAotNt3zIxFTtLJcn0MVMZhlfhh7jfAD171w+qqANH\nd6Z6DPmaky4rMafuDaCwV0h3a22lVJppR92VhmQSiu0mNxMzYkNtovPvEgWp\n=6Cqg\n-----END PGP MESSAGE-----";
-const SIG="-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA256\n\nhello, how are you?\n-----BEGIN PGP SIGNATURE-----\nVersion: OpenPGP.js v4.10.10\n\nwsBzBAEBCAAGBQJrA7ScACEJEJJGg82lBLAfFiEEFe2ZPeEV7YGw7O1zkkaD\nzaUEsB9OIgf/XjtBzVGMb5CMtlAQbrUh1fyQRYvT+ns8/9vzd9GBA8HOwmOe\n=aVEb\n-----END PGP SIGNATURE-----";
+const PUB="-----BEGIN PGP PUBLIC KEY BLOCK-----\nVersion: OpenPGP.js v6.3.3\nComment: https://openpgpjs.org\n\nxsBNBGsDtBYBCAC9KoB3oGvmVg0ChuR98jixIR6wWtBdBHDCGTN9DxFORFJe\ntmeIVo8P8W7BeaE2dXQY9jH2BKkZGXaeAFQQzxGLsMPYj2a3DCvktLJHpATk\nLfOQ1x/0G22jizqCrBhn4EMpKo6KveEDH0iAfbk33ePsMVGPea0vsCGob4DN\n=JPHR\n-----END PGP PUBLIC KEY BLOCK-----";
+const PRIV="-----BEGIN PGP PRIVATE KEY BLOCK-----\nVersion: OpenPGP.js v6.3.3\nComment: https://openpgpjs.org\n\nxcMFBGsDtBYBCAC9KoB3oGvmVg0ChuR98jixIR6wWtBdBHDCGTN9DxFORFJe\ntmeIVo8P8W7BeaE2dXQY9jH2BKkZGXaeAFQQzxGLsMPYj2a3DCvktLJHpATk\nLfOQ1x/0G22jizqCrBhn4EMpKo6KveEDH0iAfbk33ePsMVGPea0vsCGob4DN\n=5Scn\n-----END PGP PRIVATE KEY BLOCK-----";
+const CT="-----BEGIN PGP MESSAGE-----\nVersion: OpenPGP.js v6.3.3\nComment: https://openpgpjs.org\n\nwcBMA3WD4dyTMaMVAQgAotNt3zIxFTtLJcn0MVMZhlfhh7jfAD171w+qqANH\nd6Z6DPmaky4rMafuDaCwV0h3a22lVJppR92VhmQSiu0mNxMzYkNtovPvEgWp\n=6Cqg\n-----END PGP MESSAGE-----";
+const SIG="-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA256\n\nhello, how are you?\n-----BEGIN PGP SIGNATURE-----\nVersion: OpenPGP.js v6.3.3\n\nwsBzBAEBCAAGBQJrA7ScACEJEJJGg82lBLAfFiEEFe2ZPeEV7YGw7O1zkkaD\nzaUEsB9OIgf/XjtBzVGMb5CMtlAQbrUh1fyQRYvT+ns8/9vzd9GBA8HOwmOe\n=aVEb\n-----END PGP SIGNATURE-----";
 const MSG="hello, this is my PGP message";
 // spec: i=input, p=password, t=textarea, b=button, r=result
 const P={
