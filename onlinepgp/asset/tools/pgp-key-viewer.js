@@ -12,11 +12,7 @@ async function inspectPgpKey() {
     }
 
     try {
-        const { keys, err } = await openpgp.key.readArmored(raw);
-        if (err && err.length && (!keys || !keys.length)) {
-            throw err[0];
-        }
-        const key = keys[0];
+        const key = await openpgp.readKey({ armoredKey: raw });
         if (!key) throw new Error('No valid OpenPGP key found.');
 
         if (key.isPrivate()) {
@@ -29,7 +25,7 @@ async function inspectPgpKey() {
 
         const fpHex = key.getFingerprint().toUpperCase();
         const fpFormatted = fpHex.match(/.{1,4}/g).join(' ');
-        const keyId = key.getKeyId().toHex().toUpperCase();
+        const keyId = key.getKeyID().toHex().toUpperCase();
         const algoInfo = key.keyPacket.getAlgorithmInfo();
         const algoStr = `${algoInfo.algorithm}${algoInfo.bits ? ' (' + algoInfo.bits + '-bit)' : algoInfo.curve ? ' (' + algoInfo.curve + ')' : ''}`;
         const created = key.getCreationTime() ? key.getCreationTime().toISOString().split('T')[0] : 'Unknown';
@@ -47,10 +43,10 @@ async function inspectPgpKey() {
             if (isRev) revoked = 'Yes (REVOKED)';
         } catch (_) {}
 
-        const userIds = key.getUserIds();
+        const userIds = key.getUserIDs();
         const subkeys = key.getSubkeys().map(sk => {
             const sa = sk.keyPacket.getAlgorithmInfo();
-            return `${sk.getKeyId().toHex().toUpperCase()} (${sa.algorithm}${sa.bits ? ' ' + sa.bits + '-bit' : ''})`;
+            return `${sk.getKeyID().toHex().toUpperCase()} (${sa.algorithm}${sa.bits ? ' ' + sa.bits + '-bit' : sa.curve ? ' ' + sa.curve : ''})`;
         });
 
         out.innerHTML = `

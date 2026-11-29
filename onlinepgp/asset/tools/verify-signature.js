@@ -14,29 +14,35 @@ async function verifyDetachedOrCleartext() {
     }
 
     try {
-        const { keys } = await openpgp.key.readArmored(pubText);
-        const pubKey = keys[0];
-        if (!pubKey) throw new Error('Invalid public key.');
+        const pubKey = await openpgp.readKey({ armoredKey: pubText });
         const fp = pubKey.getFingerprint().toUpperCase().match(/.{1,4}/g).join(' ');
 
         let verified;
         if (fileInput.files && fileInput.files[0] && sigInput) {
             const bytes = new Uint8Array(await fileInput.files[0].arrayBuffer());
-            const message = openpgp.message.fromBinary(bytes);
-            const signature = await openpgp.signature.readArmored(sigInput);
-            verified = await openpgp.verify({ message, signature, publicKeys: pubKey });
+            const message = await openpgp.createMessage({ binary: bytes });
+            const signature = await openpgp.readSignature({ armoredSignature: sigInput });
+            verified = await openpgp.verify({ message, signature, verificationKeys: pubKey });
         } else if (clearText) {
-            const message = await openpgp.cleartext.readArmored(clearText);
-            verified = await openpgp.verify({ message, publicKeys: pubKey });
+            const message = await openpgp.readCleartextMessage({ cleartextMessage: clearText });
+            verified = await openpgp.verify({ message, verificationKeys: pubKey });
         } else {
             status.className = 'tool-status warn';
             status.textContent = 'Provide either a clear-signed message OR a file + detached signature.';
             return;
         }
 
-        const sig = verified.signatures[0];
-        const valid = await sig.verified;
-        const keyId = sig.keyid ? sig.keyid.toHex().toUpperCase() : 'Unknown';
+        const sig = verified.signatures && verified.signatures[0];
+        const keyId = sig && sig.keyID ? sig.keyID.toHex().toUpperCase() : 'Unknown';
+        let valid = false;
+        if (sig) {
+            try {
+                await sig.verified;
+                valid = true;
+            } catch (_) {
+                valid = false;
+            }
+        }
         if (valid) {
             status.className = 'tool-status success';
             status.textContent = 'Signature is VALID.';

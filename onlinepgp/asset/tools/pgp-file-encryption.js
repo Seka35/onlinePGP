@@ -35,19 +35,19 @@ async function encryptFilePgp() {
         const file = fileInput.files[0];
         const buf = new Uint8Array(await file.arrayBuffer());
         const opts = {
-            message: openpgp.message.fromBinary(buf),
-            armor: false
+            message: await openpgp.createMessage({ binary: buf }),
+            format: 'binary',
+            config: { aeadProtect: false }
         };
         if (pubKeyText) {
-            const { keys } = await openpgp.key.readArmored(pubKeyText);
+            const keys = await openpgp.readKeys({ armoredKeys: pubKeyText });
             if (!keys || !keys.length) throw new Error('Invalid public key.');
-            opts.publicKeys = keys;
+            opts.encryptionKeys = keys;
         }
         if (password) {
             opts.passwords = [password];
         }
-        const { message } = await openpgp.encrypt(opts);
-        const encryptedBytes = message.packets.write();
+        const encryptedBytes = await openpgp.encrypt(opts);
         triggerDownload(encryptedBytes, file.name + '.pgp', 'application/pgp-encrypted');
         setFileStatus('encFileStatus', `Encrypted "${file.name}" locally. Download started.`, 'success');
     } catch (e) {
@@ -75,18 +75,22 @@ async function decryptFilePgp() {
         let message;
         const asText = new TextDecoder().decode(buf.slice(0, 64));
         if (asText.includes('-----BEGIN PGP MESSAGE-----')) {
-            message = await openpgp.message.readArmored(new TextDecoder().decode(buf));
+            message = await openpgp.readMessage({ armoredMessage: new TextDecoder().decode(buf) });
         } else {
-            message = await openpgp.message.read(buf);
+            message = await openpgp.readMessage({ binaryMessage: buf });
         }
 
         const opts = { message, format: 'binary' };
         if (privKeyText) {
-            const { keys } = await openpgp.key.readArmored(privKeyText);
-            const privKey = keys[0];
-            if (!privKey) throw new Error('Invalid private key.');
-            if (!privKey.isDecrypted()) await privKey.decrypt(passphrase);
-            opts.privateKeys = [privKey];
+            let privKey = await openpgp.readPrivateKey({ armoredKey: privKeyText });
+            if (!privKey.isDecrypted()) {
+                try {
+                    privKey = await openpgp.decryptKey({ privateKey: privKey, passphrase });
+                } catch (_) {
+                    throw new Error('Incorrect passphrase for private key.');
+                }
+            }
+            opts.decryptionKeys = privKey;
         } else {
             opts.passwords = [passphrase];
         }
