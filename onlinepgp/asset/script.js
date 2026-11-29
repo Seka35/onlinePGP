@@ -130,7 +130,7 @@ async function verifyMessage() {
         let valid = false;
         if (verified.signatures && verified.signatures.length > 0) {
             try {
-                await verified.signatures[0].verified;
+                await Promise.any(verified.signatures.map((s) => s.verified));
                 valid = true;
             } catch (_) {
                 valid = false;

@@ -32,12 +32,14 @@ async function verifyDetachedOrCleartext() {
             return;
         }
 
-        const sig = verified.signatures && verified.signatures[0];
-        const keyId = sig && sig.keyID ? sig.keyID.toHex().toUpperCase() : 'Unknown';
         let valid = false;
-        if (sig) {
+        let keyId = 'Unknown';
+        if (verified.signatures && verified.signatures.length > 0) {
             try {
-                await sig.verified;
+                await Promise.any(verified.signatures.map(async (s) => {
+                    await s.verified;
+                    if (s.keyID) keyId = s.keyID.toHex().toUpperCase();
+                }));
                 valid = true;
             } catch (_) {
                 valid = false;
