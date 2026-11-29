@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-11-29/cover.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129b">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129c">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -36,8 +36,8 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=6.3.3" defer></script>
-    <script src="/asset/consent.js?v=20261129b" defer></script>
+    <script src="/asset/script.js?v=6.3.3-1" defer></script>
+    <script src="/asset/consent.js?v=20261129c" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -130,10 +130,29 @@
 
                 <section id="drupal" class="cve-card">
                     <h2>Drupal: leftover installer access can still hand someone your site</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-136716</code>, <code>CVE-2026-132165</code></div>
-                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-136716</code>
+                                <code>CVE-2026-132165</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Drupal core 11.4.x before 11.4.14, 11.3.x before 11.3.23, 10.6.x before 10.6.23. Drupal 11.0 to 11.2 and 10.5 or older are end-of-life and get no fix.</p>
                     <p>Drupal just warned about a highly critical bug, and people are already using it against real sites. The first problem, nicknamed Fail2Install (<code>CVE-2026-132165</code>), was a hole in the installer: those setup pages you normally use only when you first create a site. Drupal shipped a fix for several of those holes, but some live sites were left in a half-finished install state. In that state, someone who can still reach the installer can take over the site. This new advisory, <code>CVE-2026-136716</code>, is about those leftovers.</p>
@@ -145,10 +164,41 @@
                 </section>
                 <section id="mitel" class="cve-card">
                     <h2>Mitel MiCollab: five bugs in the conferencing part, one scored a perfect 10</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-133323</code>, <code>CVE-2026-133303</code>, <code>CVE-2026-133311</code>, <code>CVE-2026-133275</code>, <code>CVE-2026-133324</code></div>
-                        <div><strong>CVSS:</strong> 10.0 (CVE-2026-133323), 9.0 (CVE-2026-133303); the other three score 5.3 to 5.9 (Mitel)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-133323</code>
+                                <code>CVE-2026-133303</code>
+                                <code>CVE-2026-133311</code>
+                                <code>CVE-2026-133275</code>
+                                <code>CVE-2026-133324</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 10.0, Critical" aria-label="CVSS 10.0, Critical">10.0</span>
+                                    <span class="cve-meta-source">(CVE-2026-133323)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.0, Critical" aria-label="CVSS 9.0, Critical">9.0</span>
+                                    <span class="cve-meta-source">(CVE-2026-133303)</span>
+                                </span>
+                                <span class="cve-meta-note">the other three score</span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-medium" title="CVSS 5.3 to 5.9, Medium" aria-label="CVSS 5.3 to 5.9, Medium">5.3 to 5.9</span>
+                                    <span class="cve-meta-source">(Mitel)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Mitel MiCollab 10.3 (10.3.0.18) and earlier, in the Audio, Web and Video Conferencing (AWV) component.</p>
                     <p>MiCollab is Mitel’s office phone and collaboration product. This week’s trouble sits in the conferencing piece, which Mitel calls AWV. Two of the five bugs are nasty on their own. <code>CVE-2026-133323</code> is a command injection: an attacker slips their own instructions into a field the server then runs, and Mitel rates it 10.0, the maximum. <code>CVE-2026-133303</code> is an XML injection, where crafted data tricks the server into treating attacker content as part of a document, and it scores 9.0. The other three are a way to skip the login, a file-upload flaw, and a leak of sensitive information, scoring 5.3 to 5.9. Mitel warns that using them together multiplies the damage. You do not need to be logged in to start.</p>
@@ -158,10 +208,42 @@
                 </section>
                 <section id="geoserver" class="cve-card">
                     <h2>GeoServer: two bugs already being used, and they stack into a full takeover</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-120705</code>, <code>CVE-2026-129243</code> (chain: <code>CVE-2026-129244</code>, <code>CVE-2026-129245</code>, <code>CVE-2026-129242</code>)</div>
-                        <div><strong>CVSS:</strong> 8.6 (CVE-2026-120705), 8.8 (CVE-2026-129243), 9.2 (CVE-2026-129245)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-120705</code>
+                                <code>CVE-2026-129243</code>
+                                <span class="cve-meta-note">(chain:</span>
+                                <code>CVE-2026-129244</code>
+                                <code>CVE-2026-129245</code>
+                                <code>CVE-2026-129242</code>
+                                <span class="cve-meta-note">)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.6, High" aria-label="CVSS 8.6, High">8.6</span>
+                                    <span class="cve-meta-source">(CVE-2026-120705)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.8, High" aria-label="CVSS 8.8, High">8.8</span>
+                                    <span class="cve-meta-source">(CVE-2026-129243)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.2, Critical" aria-label="CVSS 9.2, Critical">9.2</span>
+                                    <span class="cve-meta-source">(CVE-2026-129245)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> GeoServer before 2.27.7, 2.28.6 and 3.0.2.</p>
                     <p>GeoServer is the software a lot of teams use to publish maps and geographic data on the web. Two newly patched bugs in it are already being probed and used. Researchers say they can be stacked into unauthenticated remote code execution: a stranger, with no password, can run their own programs on your server.</p>
@@ -172,10 +254,29 @@
                 </section>
                 <section id="xen-orchestra" class="cve-card">
                     <h2>Xen Orchestra: an empty login token can let someone in as admin</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-133469</code> (Vates VSA-2026-062)</div>
-                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-133469</code>
+                                <span class="cve-meta-note">(Vates VSA-2026-062)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Xen Orchestra and the Xen Orchestra Appliance before 6.9.2 (stable) and 6.10.1 (latest).</p>
                     <p>Xen Orchestra is the web console people use to manage Xen and XCP-ng virtual machines, the control room for a bunch of servers. This bug looks almost silly, and the result is brutal: an attacker can log in as an administrator without a real password.</p>
@@ -186,10 +287,28 @@
                 </section>
                 <section id="juniper" class="cve-card">
                     <h2>Juniper Session Smart Conductor and Router: one crafted ID can run commands as root</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-103406</code></div>
-                        <div><strong>CVSS:</strong> 9.8 (Juniper SIRT, NVD)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-103406</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(Juniper SIRT, NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> HPE Juniper Session Smart Conductor and Session Smart Router (AutomatedProvisioner component). Check Juniper's bulletin for the exact affected and fixed releases.</p>
                     <p>This is a command injection, which means the device can be tricked into running instructions an attacker packed into a value it was supposed to treat as data. Here, a remote attacker sends a specially crafted salt minion ID, an identifier the provisioning system is supposed to trust, and the appliance runs that command as root, the all-powerful account. That is full control of the device.</p>
@@ -199,10 +318,31 @@
                 </section>
                 <section id="vcenter" class="cve-card">
                     <h2>VMware vCenter: another way to skip the login, days after a zero-day</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-123903</code> (new), <code>CVE-2026-123890</code> (earlier, exploited)</div>
-                        <div><strong>CVSS:</strong> 9.8 (both)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-123903</code>
+                                <span class="cve-meta-note">(new)</span>
+                                <code>CVE-2026-123890</code>
+                                <span class="cve-meta-note">(earlier, exploited)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(both)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> VMware vCenter and VMware Cloud Foundation / vSphere Foundation. Fixed in vCenter 8.0 U3m, VCF/VVF 9.1.2 and 9.0.2.0300, VCF 5.2.5. vCenter 7.0 needs a Broadcom support contact.</p>
                     <p>Broadcom shipped a batch of 23 fixes on Nov 24 for VMware ESX, vCenter, Workstation, Fusion, and Avi Load Balancer. Start with <code>CVE-2026-123903</code>, scored 9.8. It sits in the VMware Directory Service, known as vmdir, the piece that handles identity for vCenter. Someone who can simply reach vCenter on the network may skip authentication and get in. That is an auth bypass: the lock is on the door, but there is a way around it.</p>
@@ -212,10 +352,33 @@
                 </section>
                 <section id="traefik" class="cve-card">
                     <h2>Traefik: an odd-looking URL path can walk past the login check</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-137481</code> (GHSA-cp28-5662-543f)</div>
-                        <div><strong>CVSS:</strong> 9.3 (CVSS 3.1, NVD); 7.8 (CVSS 4.0, GitHub advisory)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-137481</code>
+                                <span class="cve-meta-note">(GHSA-cp28-5662-543f)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.3, Critical" aria-label="CVSS 9.3, Critical">9.3</span>
+                                    <span class="cve-meta-source">(CVSS 3.1, NVD)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 7.8, High" aria-label="CVSS 7.8, High">7.8</span>
+                                    <span class="cve-meta-source">(CVSS 4.0, GitHub advisory)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Traefik v2 up to 2.11.61 and v3 up to 3.7.17 (plus 3.8.0-rc.1). Fixed in 2.11.62, 3.7.18 and 3.8.0-rc.2. Traefik v3.0 to 3.6 are end-of-life and will not be patched.</p>
                     <p>Traefik is the reverse proxy a lot of people put in front of their apps: the doorman that decides which request goes where, and which ones need a login. <code>CVE-2026-137481</code> is an authorization bypass: a request can reach a protected page without passing the login (or other access-control) check.</p>
@@ -226,10 +389,28 @@
                 </section>
                 <section id="nfs2root" class="cve-card">
                     <h2>Linux NFS server: a 12-year-old bug can give a stranger root</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> <code>CVE-2026-99362</code></div>
-                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
-                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-99362</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Linux kernels from 3.16 up to before 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1, when the NFS server (nfsd, NFSv4.1 or 4.2) is running and TCP port 2049 is reachable.</p>
                     <p>The Linux kernel’s NFS server is the service that shares folders over the network, usually on TCP port 2049. It has a heap buffer overflow that is about 12 years old. In plain words: a remote client can make the server write past the end of a chunk of memory it allocated, and that confusion can be turned into root, the all-powerful account on a Linux box. OpenSec named it NFS2ROOT. ANSSI researcher Jérémy Jean found it.</p>
@@ -240,10 +421,31 @@
                 </section>
                 <section id="cacti" class="cve-card">
                     <h2>Cacti: an unpatched hole lets a guest run commands in four requests</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> No CVE assigned yet (PoC named <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>)</div>
-                        <div><strong>CVSS:</strong> Not scored</div>
-                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">No patch yet</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE assigned yet (PoC named</span>
+                                <code>4HTTP2SHELL</code>
+                                <span class="cve-meta-note">/</span>
+                                <code>4HTTP2ROOT</code>
+                                <span class="cve-meta-note">)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not scored</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-nopatch">No patch yet</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Cacti Core 1.2.31 (the latest release) when the guest account is enabled. The guest account has been disabled by default since 0.8.7.</p>
                     <p>Cacti is a popular open-source tool for graphing and monitoring networks. A researcher has shown a way, with no official CVE number yet, to go from a fresh web session, with no login, to running commands as the Cacti server user, in four HTTP requests. The proof of concept is called <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>. There is no vendor patch at the time we wrote this, and the report we used does not mention attacks in the wild.</p>
@@ -255,10 +457,27 @@
                 </section>
                 <section id="pcloud" class="cve-card">
                     <h2>pCloud Pass: attackers touched a password manager; vaults are reportedly still safe</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> No CVE (security incident)</div>
-                        <div><strong>CVSS:</strong> Not applicable</div>
-                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (security incident)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Incident</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> pCloud Pass users (pCloud cloud storage is said to be unaffected).</p>
                     <p>pCloud Pass, the company’s password manager, has confirmed it was hit by a cyber attack. A small number of user email addresses were exposed, and sign-in attempts were made. pCloud says the attack was contained, that vault data (passwords, notes, and the rest) is encrypted and only opens with the Master Password, and that no user data was compromised. It also says pCloud cloud storage is not affected.</p>
@@ -268,10 +487,27 @@
                 </section>
                 <section id="qdir" class="cve-card">
                     <h2>Q-Dir and DesktopOK: official downloads were quietly swapped for malware</h2>
-                                        <div class="cve-meta-grid">
-                        <div><strong>CVE:</strong> No CVE (software supply-chain attack)</div>
-                        <div><strong>CVSS:</strong> Not applicable</div>
-                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span></div>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (software supply-chain attack)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Incident</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Affected products / versions:</strong> Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0; DesktopOK 12.82.0.0 and 12.85.0.0 (Windows), as served from the SoftwareOK website.</p>
                     <p>AhnLab, a South Korean security company, found that the official SoftwareOK website was serving tampered installers for two free Windows utilities: Q-Dir (a file manager) and DesktopOK (a tool that saves and restores your desktop icon layout). The poisoned files showed up both when people downloaded from the site and when already-installed programs checked for updates.</p>
@@ -282,7 +518,40 @@
                 </section>
                 <section id="danfoss" class="cve-card">
                     <h2>Also on the exploited list: Danfoss AK-SM 800A refrigeration controllers</h2>
-                    <p>One more group from the exploited-bugs list, for anyone who runs supermarket or building refrigeration controllers. Three flaws in Danfoss AK-SM 800A series devices were added to CISA’s catalog on Nov 25: <code>CVE-2023-25915</code> (a remote attacker can run commands, scored 9.9), <code>CVE-2023-25914</code> (a path traversal that can read server files through the XML interface, 8.8), and <code>CVE-2025-41450</code> (weak authentication that can expose a report with internal IPs, usernames, and store names, 8.5), according to The Hacker News. Danfoss’s own advisories do not mention exploitation, so the CISA listing is the warning sign. Apply the Danfoss updates, or take the controllers off the internet if no mitigation is available. Details: <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01" target="_blank" rel="noopener noreferrer">Danfoss advisory DSA-2023-08-01</a> and <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01" target="_blank" rel="noopener noreferrer">DSA-2025-03-01</a>.</p>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2023-25915</code>
+                                <code>CVE-2023-25914</code>
+                                <code>CVE-2025-41450</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.9, Critical" aria-label="CVSS 9.9, Critical">9.9</span>
+                                    <span class="cve-meta-source">(CVE-2023-25915)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.8, High" aria-label="CVSS 8.8, High">8.8</span>
+                                    <span class="cve-meta-source">(CVE-2023-25914)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.5, High" aria-label="CVSS 8.5, High">8.5</span>
+                                    <span class="cve-meta-source">(CVE-2025-41450)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+<p>One more group from the exploited-bugs list, for anyone who runs supermarket or building refrigeration controllers. Three flaws in Danfoss AK-SM 800A series devices were added to CISA’s catalog on Nov 25: <code>CVE-2023-25915</code> (a remote attacker can run commands, scored 9.9), <code>CVE-2023-25914</code> (a path traversal that can read server files through the XML interface, 8.8), and <code>CVE-2025-41450</code> (weak authentication that can expose a report with internal IPs, usernames, and store names, 8.5), according to The Hacker News. Danfoss’s own advisories do not mention exploitation, so the CISA listing is the warning sign. Apply the Danfoss updates, or take the controllers off the internet if no mitigation is available. Details: <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01" target="_blank" rel="noopener noreferrer">Danfoss advisory DSA-2023-08-01</a> and <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01" target="_blank" rel="noopener noreferrer">DSA-2025-03-01</a>.</p>
                 </section>
                 <section id="method" class="cve-card">
                     <h2>How we put this list together</h2>
