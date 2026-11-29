@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1118">
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>Hash Generator &amp; Checksum Verifier – SHA-256, MD5 Online</title>
+    <title>Hash Generator &amp; Checksum Verifier: SHA-256, MD5 Online</title>
     <meta name="description" content="Compute SHA-1, SHA-256, SHA-384, SHA-512, and MD5 hashes for text or files locally in your browser and verify checksums.">
     <link rel="canonical" href="https://onlinepgp.com/tools/hash-generator/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hash Generator &amp; Checksum Verifier – SHA-256, MD5 Online">
+    <meta property="og:title" content="Hash Generator &amp; Checksum Verifier: SHA-256, MD5 Online">
     <meta property="og:description" content="Compute SHA-1, SHA-256, SHA-384, SHA-512, and MD5 hashes for text or files locally in your browser and verify checksums.">
     <meta property="og:url" content="https://onlinepgp.com/tools/hash-generator/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Hash Generator &amp; Checksum Verifier – SHA-256, MD5 Online">
+    <meta name="twitter:title" content="Hash Generator &amp; Checksum Verifier: SHA-256, MD5 Online">
     <meta name="twitter:description" content="Compute SHA-1, SHA-256, SHA-384, SHA-512, and MD5 hashes for text or files locally in your browser and verify checksums.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129f">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129g">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -37,10 +37,49 @@
     
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
     <script src="/asset/tools/hash-generator.js?v=20261129c" defer></script>
-    <script src="/asset/consent.js?v=20261129f" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129f" defer></script>
+    <script src="/asset/consent.js?v=20261129g" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129g" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hash Generator &amp; Checksum Verifier", "url": "https://onlinepgp.com/tools/hash-generator/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are files uploaded when hashing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are hashed locally in your browser using the Web Crypto API."}}, {"@type": "Question", "name": "Why is MD5 marked as insecure?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 is vulnerable to collision attacks and should only be used to check legacy checksums, not security."}}, {"@type": "Question", "name": "What is the SHA-256 hash of 'abc'?", "acceptedAnswer": {"@type": "Answer", "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad."}}, {"@type": "Question", "name": "Should I use checksums or PGP signatures?", "acceptedAnswer": {"@type": "Answer", "text": "PGP signatures prove both integrity and who signed the file; checksums only verify integrity."}}]}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Are files uploaded when hashing?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Files are hashed locally in your browser using the Web Crypto API."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why is MD5 marked as insecure?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "MD5 is vulnerable to collision attacks and should only be used to check legacy checksums, not security."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the SHA-256 hash of 'abc'?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Should I use checksums or PGP signatures?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PGP signatures prove both integrity and who signed the file; checksums only verify integrity."
+            }
+        }
+    ]
+}
+    </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Hash Generator &amp; Checksum Verifier", "item": "https://onlinepgp.com/tools/hash-generator/"}]}</script>
 </head>
 <body>
@@ -74,7 +113,7 @@
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/hash-generator.webp" alt="" width="72" height="72">
             <h1>Hash Generator &amp; Checksum Verifier</h1>
-            <p>Calculate SHA-256, SHA-512, SHA-384, SHA-1, and legacy MD5 hashes for text or files—plus instant checksum verification.</p>
+            <p>Calculate SHA-256, SHA-512, SHA-384, SHA-1, and legacy MD5 hashes for text or files, plus instant checksum verification.</p>
         </div>
     </section>
     <main class="container">
@@ -101,15 +140,72 @@
             <h2>What Is a Cryptographic Hash?</h2>
             <p>A cryptographic hash function converts any text or file into a fixed-length hexadecimal digest. Even a single-bit change in the input produces a completely different hash. SHA-256 and SHA-512 are standard for verifying software downloads, ISO images, and backups.</p>
             <h2>How to Verify a File Checksum</h2>
-            <ol>
-                <li>Select your downloaded file (or paste text) and click <strong>COMPUTE HASHES</strong>.</li>
-                <li>Paste the official checksum published by the software vendor into the verification box.</li>
-                <li>The tool immediately confirms whether the checksum matches.</li>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Add your text or file</h3>
+                        <p>Paste the text you want to hash, or choose a file. If a file is selected, the tool hashes that file and ignores the text box.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Compute the hashes</h3>
+                        <p>Click COMPUTE HASHES to generate SHA-256, SHA-512, SHA-384, SHA-1, and MD5 in your browser.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>Paste the official checksum</h3>
+                        <p>If you are verifying a download, paste the vendor checksum into the verification box. You can do this before or after computing.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/></svg></span>Read the match result</h3>
+                        <p>The tool compares the expected value against every computed digest and tells you which algorithm matches, or that none do.</p>
+                    </div>
+                </li>
             </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Runs locally.</strong> Hashing uses the Web Crypto API in your browser. Your text and files are never uploaded.</p>
+            </aside>
             <h2>Security Notes on MD5 and SHA-1</h2>
-            <p>MD5 and SHA-1 are cryptographically broken against collision attacks and should never be used for security signatures—only for legacy compatibility. For cryptographic authenticity, use SHA-256/SHA-512 or verify a PGP signature with our <a href="/tools/verify-signature/">PGP Signature Verifier</a>. You can also explore <a href="/tools/base64/">Base64 Encoder / Decoder</a>, <a href="/">Online PGP Tool</a>, and <a href="/blog/what-is-pgp/">What Is PGP?</a>.</p>
+            <p>MD5 and SHA-1 are cryptographically broken against collision attacks and should never be used for security signatures, only for legacy compatibility. For cryptographic authenticity, use SHA-256/SHA-512 or verify a PGP signature with our <a href="/tools/verify-signature/">PGP Signature Verifier</a>. You can also explore <a href="/tools/base64/">Base64 Encoder / Decoder</a>, <a href="/">Online PGP Tool</a>, and <a href="/blog/what-is-pgp/">What Is PGP?</a>.</p>
         
-            <h2>Frequently Asked Questions</h2><h3>Are files uploaded when hashing?</h3><p>No. Files are hashed locally in your browser using the Web Crypto API.</p><h3>Why is MD5 marked as insecure?</h3><p>MD5 is vulnerable to collision attacks and should only be used to check legacy checksums, not security.</p><h3>What is the SHA-256 hash of &#x27;abc&#x27;?</h3><p>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.</p><h3>Should I use checksums or PGP signatures?</h3><p>PGP signatures prove both integrity and who signed the file; checksums only verify integrity.</p>
+                        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Are files uploaded when hashing?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. Files are hashed locally in your browser using the Web Crypto API.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is MD5 marked as insecure?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>MD5 is vulnerable to collision attacks and should only be used to check legacy checksums, not security.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the SHA-256 hash of 'abc'?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Should I use checksums or PGP signatures?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>PGP signatures prove both integrity and who signed the file; checksums only verify integrity.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
         </article>
         <section>
             <h2>Related Tools</h2>

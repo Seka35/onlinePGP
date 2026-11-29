@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129f">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129g">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -33,8 +33,96 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
-    <script src="/asset/consent.js?v=20261129f" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129f" defer></script>
+    <script src="/asset/consent.js?v=20261129g" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129g" defer></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is PGP?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PGP, short for Pretty Good Privacy, is a public-key system for encrypting and signing messages so only the intended recipient can read them, and so others can check that a message really came from you. This site implements the OpenPGP standard in your browser with OpenPGP.js 6.3.3."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is OnlinePGP safe and private?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on GitHub. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the Privacy Policy."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I generate a PGP key pair?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the difference between a public key and a private key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your public key is safe to share. Other people use it to encrypt messages to you and to verify signatures you create. Your private key must stay secret. You use it, together with your passphrase, to decrypt messages and to sign text. Anyone who has your private key can read your messages and impersonate you."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I encrypt or decrypt a message with PGP?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "To encrypt, paste the recipient's public key and your message into the tool above, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message. Signing works the other way: you sign with your private key, and others verify with your public key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens if I lose my PGP passphrase?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is no recovery option. OnlinePGP never sees your passphrase or your keys, so we cannot reset them. If you lose the passphrase, you cannot unlock that private key, and you cannot decrypt messages that were encrypted to it. Back up your private key in a safe place and store the passphrase in a password manager when you generate a new key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is OnlinePGP free to use?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The tool is free to use in your browser, with no account and no paid plan. The site is supported by advertising, as described in the Privacy Policy."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does OnlinePGP work with GPG, Kleopatra, and Mailvelope?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. OnlinePGP generates standard OpenPGP keys and messages, so they are widely compatible with GnuPG (GPG), Kleopatra, Mailvelope, Mozilla Thunderbird, and Proton Mail, as long as the other program also speaks OpenPGP."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What kind of keys does OnlinePGP generate?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tool generates standard OpenPGP v4 2048-bit RSA key pairs, created locally with OpenPGP.js 6.3.3. These keys are widely compatible with GnuPG, Mozilla Thunderbird, and Proton Mail."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I use OnlinePGP offline?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device."
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -293,20 +381,70 @@
             </div>
         </section>
 
-        <section class="card" style="margin-top: 2.5rem;">
-            <h2>Frequently Asked Questions</h2>
-            <details>
-                <summary><strong>Are my keys or messages ever sent to a server?</strong></summary>
-                <p>No. All OpenPGP operations run locally in your browser using OpenPGP.js. Your keys, passphrases, and messages never leave your device.</p>
-            </details>
-            <details style="margin-top: 0.75rem;">
-                <summary><strong>What key type does OnlinePGP.com generate?</strong></summary>
-                <p>The tool generates standard OpenPGP v4 2048-bit RSA key pairs, which are widely compatible with GnuPG, Mozilla Thunderbird, and Proton Mail.</p>
-            </details>
-            <details style="margin-top: 0.75rem;">
-                <summary><strong>Can I use this tool offline?</strong></summary>
-                <p>Yes. Once the page and <code>/asset/openpgp.min.js</code> have loaded, all cryptographic functions work without an internet connection.</p>
-            </details>
+        <section class="card faq-section" id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is PGP?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>PGP, short for Pretty Good Privacy, is a public-key system for encrypting and signing messages so only the intended recipient can read them, and so others can check that a message really came from you. This site implements the OpenPGP standard in your browser with OpenPGP.js 6.3.3.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is OnlinePGP safe and private?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the <a href="/privacy/">Privacy Policy</a>.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I generate a PGP key pair?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Use the tool at the top of this page. Enter your name, a valid email address, and a strong passphrase, then choose Generate New PGP Keys Pair. The 2048-bit RSA key pair is created locally in your browser. Download and back up your private key, and share only your public key.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between a public key and a private key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Your public key is safe to share. Other people use it to encrypt messages to you and to verify signatures you create. Your private key must stay secret. You use it, together with your passphrase, to decrypt messages and to sign text. Anyone who has your private key can read your messages and impersonate you.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I encrypt or decrypt a message with PGP?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>To encrypt, paste the recipient's public key and your message into the tool above, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message. Signing works the other way: you sign with your private key, and others verify with your public key.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What happens if I lose my PGP passphrase?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>There is no recovery option. OnlinePGP never sees your passphrase or your keys, so we cannot reset them. If you lose the passphrase, you cannot unlock that private key, and you cannot decrypt messages that were encrypted to it. Back up your private key in a safe place and store the passphrase in a password manager when you generate a new key.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is OnlinePGP free to use?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. The tool is free to use in your browser, with no account and no paid plan. The site is supported by advertising, as described in the <a href="/privacy/">Privacy Policy</a>.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Does OnlinePGP work with GPG, Kleopatra, and Mailvelope?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. OnlinePGP generates standard OpenPGP keys and messages, so they are widely compatible with GnuPG (GPG), Kleopatra, Mailvelope, Mozilla Thunderbird, and Proton Mail, as long as the other program also speaks OpenPGP.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What kind of keys does OnlinePGP generate?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The tool generates standard OpenPGP v4 2048-bit RSA key pairs, created locally with OpenPGP.js 6.3.3. These keys are widely compatible with GnuPG, Mozilla Thunderbird, and Proton Mail.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use OnlinePGP offline?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device.</p>
+                    </div>
+                </details>
+            </div>
         </section>
     </main>
 
