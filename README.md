@@ -27,14 +27,7 @@
 
   <p><strong>Support us on Product Hunt</strong></p>
   <p>
-    <a href="https://www.producthunt.com/posts/onlinepgp">
-      <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1335316&amp;theme=dark" alt="OnlinePGP - Free PGP encryption that never leaves your browser | Product Hunt" width="250" height="54">
-    </a>
-  </p>
-  <p>
-    <a href="https://buymeacoffee.com/onlinepgp">
-      <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="200">
-    </a>
+    <a href="https://www.producthunt.com/posts/onlinepgp"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1335316&amp;theme=dark" alt="OnlinePGP - Free PGP encryption that never leaves your browser | Product Hunt" width="250" height="54" align="middle"></a>&nbsp;&nbsp;<a href="https://buymeacoffee.com/onlinepgp"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="54" align="middle"></a>
   </p>
 </div>
 
@@ -138,16 +131,8 @@ OnlinePGP is free, open source, and self-funded. If it saved you time, an upvote
 
 **Support us on Product Hunt** (leave an upvote if you find it useful):
 
-<p>
-  <a href="https://www.producthunt.com/posts/onlinepgp">
-    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1335316&amp;theme=dark" alt="OnlinePGP - Free PGP encryption that never leaves your browser | Product Hunt" width="250" height="54">
-  </a>
-</p>
-
-<p>
-  <a href="https://buymeacoffee.com/onlinepgp">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="200">
-  </a>
+<p align="center">
+  <a href="https://www.producthunt.com/posts/onlinepgp"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1335316&amp;theme=dark" alt="OnlinePGP - Free PGP encryption that never leaves your browser | Product Hunt" width="250" height="54" align="middle"></a>&nbsp;&nbsp;<a href="https://buymeacoffee.com/onlinepgp"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="54" align="middle"></a>
 </p>
 
 ## License
