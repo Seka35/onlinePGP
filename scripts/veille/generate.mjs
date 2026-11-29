@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Générateur hebdomadaire de veille cyber pour onlinepgp.com/veille-cyber/
+ * Weekly Security Watch generator for onlinepgp.com/veille-cyber/
  * Usage:
  *   node scripts/veille/generate.mjs [--dry-run] [--sample] [--date=YYYY-MM-DD]
  */
@@ -15,7 +15,8 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const ASSET_VERSION = '20261129b';
+const STYLE_ASSET_VERSION = '20261129c';
+const SCRIPT_ASSET_VERSION = '6.3.3-1';
 
 const SOURCES = {
     cisaKev: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
@@ -444,10 +445,85 @@ function tocBadgeHtml(entry) {
     return `<span class="toc-badge toc-badge-na" title="${hint}" aria-label="${hint}">${text}</span>`;
 }
 
+function cveChipsHtml(cve) {
+    const raw = String(cve || '').trim();
+    if (!raw || /^n\/?a$/i.test(raw)) {
+        return '<span class="cve-meta-note">N/A</span>';
+    }
+    return raw.split(/(CVE-\d{4}-\d+)/g).map((part) => {
+        if (!part) return '';
+        if (/^CVE-\d{4}-\d+$/.test(part)) return `<code>${escapeHtml(part)}</code>`;
+        return `<span class="cve-meta-note">${escapeHtml(part)}</span>`;
+    }).join('');
+}
+
+function cvssMetaHtml(entry) {
+    const raw = entry.cvss;
+    const rawText = raw === null || raw === undefined ? '' : String(raw).trim();
+    const score = parseHighestCvss(raw);
+    if (score !== null) {
+        const band = cvssBand(score);
+        const label = score.toFixed(1);
+        const sev = CVSS_BAND_LABEL[band];
+        const badge = `<span class="toc-badge toc-badge-${band}" title="CVSS ${label}, ${sev}" aria-label="CVSS ${label}, ${sev}">${label}</span>`;
+        const sourceMatch = rawText.match(/\(([^)]+)\)/);
+        const source = sourceMatch ? ` <span class="cve-meta-source">(${escapeHtml(sourceMatch[1])})</span>` : '';
+        return `<span class="cve-cvss-item">${badge}${source}</span>`;
+    }
+    const isZero = isLikelyZeroDay(entry);
+    let display = 'N/A';
+    if (isZero) display = '0-day';
+    else if (/not\s+scored/i.test(rawText)) display = 'Not scored';
+    else if (/not\s+applicable/i.test(rawText)) display = 'Not applicable';
+    else if (rawText && !/^n\/?a$/i.test(rawText)) display = rawText;
+    const hint = isZero ? 'No CVSS score, 0-day' : 'No CVSS score';
+    return `<span class="cve-cvss-item"><span class="toc-badge toc-badge-na" title="${hint}" aria-label="${hint}">${escapeHtml(display)}</span></span>`;
+}
+
+function statusClassFromText(text) {
+    const t = String(text || '').toLowerCase();
+    if (/activ(e|ely)\s+exploit|exploitation active|\bkev\b/.test(t)) return 'exploited';
+    if (/patch available|\bpatched\b/.test(t)) return 'patch';
+    if (/no patch/.test(t)) return 'nopatch';
+    return 'other';
+}
+
+function statusBadgeHtml(entry) {
+    let label;
+    if (entry.isKev) label = 'Actively exploited';
+    else if (entry.status) label = String(entry.status).trim();
+    else label = 'N/A';
+    const cls = statusClassFromText(entry.isKev ? 'Actively exploited' : label);
+    return `<span class="status-badge status-badge-${cls}">${escapeHtml(label)}</span>`;
+}
+
+function metaCardHtml(entry) {
+    return `<div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                ${cveChipsHtml(entry.cve)}
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                ${cvssMetaHtml(entry)}
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                ${statusBadgeHtml(entry)}
+                            </div>
+                        </div>
+                    </div>`;
+}
+
 function buildArticleHtml(dateStr, entries) {
     const pageUrl = `https://onlinepgp.com/veille-cyber/${dateStr}/`;
-    const title = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
-    const plainTitle = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
+    const title = `Security Watch for the week of ${dateStr}: critical CVEs and CISA KEV`;
+    const plainTitle = `Security Watch for the week of ${dateStr}: critical CVEs and CISA KEV`;
     const description = `Récapitulatif cybersécurité du ${dateStr} : ${entries.length} vulnérabilités critiques (CISA KEV, NVD CVSS >= 8.8, CERT-FR) et actions de remédiation.`;
 
     const tocLinks = entries
@@ -460,15 +536,10 @@ function buildArticleHtml(dateStr, entries) {
     const sectionsHtml = entries
         .map((e, i) => {
             const id = slugify(e.cve !== 'N/A' ? e.cve : e.title, i);
-            const badge = e.isKev ? 'Exploitation active (KEV)' : `CVSS ${escapeHtml(e.cvss)}`;
             return `
                 <section id="${id}" class="cve-card">
                     <h2>${escapeHtml(e.title)}</h2>
-                    <div class="cve-meta-grid">
-                        <div><strong>CVE :</strong> <code>${escapeHtml(e.cve)}</code></div>
-                        <div><strong>CVSS :</strong> ${escapeHtml(e.cvss)}</div>
-                        <div><strong>Statut :</strong> ${escapeHtml(badge)}</div>
-                    </div>
+                    ${metaCardHtml(e)}
                     <p><strong>Produits / versions touchés :</strong> ${escapeHtml(e.affectedProducts)}</p>
                     <p><strong>Statut d'exploitation :</strong> ${escapeHtml(e.exploitationStatus)}</p>
                     <p>${escapeHtml(e.summary)}</p>
@@ -518,7 +589,7 @@ function buildArticleHtml(dateStr, entries) {
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=${ASSET_VERSION}">
+    <link rel="stylesheet" href="/asset/styles.css?v=${STYLE_ASSET_VERSION}">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -531,8 +602,8 @@ function buildArticleHtml(dateStr, entries) {
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=${ASSET_VERSION}" defer></script>
-    <script src="/asset/consent.js?v=${ASSET_VERSION}" defer></script>
+    <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
+    <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script type="application/ld+json">
 ${jsonLd}
     </script>
@@ -565,7 +636,7 @@ ${jsonLd}
         </div>
     </header>
     <main class="container" style="margin-top: 2rem;">
-        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Veille cyber</a> &rsaquo; Semaine du ${dateStr}</div>
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Security Watch</a> &rsaquo; Week of ${dateStr}</div>
         <div class="article-layout">
             <aside>
                 <details class="toc-box veille-toc" open>
@@ -576,7 +647,7 @@ ${jsonLd}
                 </details>
             </aside>
             <article class="card article-content veille-article">
-                <h1>Veille cyber: semaine du ${dateStr}</h1>
+                <h1>Security Watch: week of ${dateStr}</h1>
                 <div class="article-meta">Publié le <time datetime="${dateStr}">${dateStr}</time> &bull; ${entries.length} alertes sélectionnées</div>
 
                 <aside class="veille-cta" aria-label="Recommended tool">
@@ -629,7 +700,7 @@ async function updateVeilleIndex(dateStr, entriesCount) {
                 <div class="blog-card-body">
                     <div>
                         <div class="blog-card-meta">${dateStr} &bull; ${entriesCount} alertes</div>
-                        <h2><a href="${cardUrl}">Veille cyber: semaine du ${dateStr}</a></h2>
+                        <h2><a href="${cardUrl}">Security Watch: week of ${dateStr}</a></h2>
                         <p>Sélection hebdomadaire des vulnérabilités critiques (CISA KEV, NVD CVSS &ge; 8.8, CERT-FR) et actions de remédiation.</p>
                     </div>
                     <a href="${cardUrl}" class="btn">Lire le récap</a>

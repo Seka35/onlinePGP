@@ -253,7 +253,7 @@ function importKey(elementId) {
     input.click();
 }
 
-// Feature flag: passer à true une fois Google AdSense validé pour afficher "Veille cyber" dans le menu
+// Feature flag: set to true to show "Security Watch" in the menu
 const ENABLE_VEILLE_NAV = true;
 
 function createVeilleSvg(size) {
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (isVeillePage) a.setAttribute('aria-current', 'page');
             a.appendChild(createVeilleSvg(16));
             const label = document.createElement('span');
-            label.textContent = 'Veille cyber';
+            label.textContent = 'Security Watch';
             a.appendChild(label);
             li.appendChild(a);
             navLinks.appendChild(li);
@@ -308,12 +308,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (mobileTabbar && !mobileTabbar.querySelector('a[href="/veille-cyber/"]')) {
             const a = document.createElement('a');
             a.href = '/veille-cyber/';
-            a.setAttribute('aria-label', 'Veille cyber');
+            a.setAttribute('aria-label', 'Security Watch');
             if (isVeillePage) a.setAttribute('aria-current', 'page');
             a.appendChild(createVeilleSvg(22));
             const sr = document.createElement('span');
             sr.className = 'sr-only';
-            sr.textContent = 'Veille cyber';
+            sr.textContent = 'Security Watch';
             a.appendChild(sr);
             mobileTabbar.appendChild(a);
         }
