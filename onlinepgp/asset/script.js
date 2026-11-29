@@ -234,7 +234,7 @@ function importKey(elementId) {
 }
 
 // Feature flag: passer à true une fois Google AdSense validé pour afficher "Veille cyber" dans le menu
-const ENABLE_VEILLE_NAV = false;
+const ENABLE_VEILLE_NAV = true;
 
 function createVeilleSvg(size) {
     const svgNS = 'http://www.w3.org/2000/svg';
