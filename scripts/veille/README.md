@@ -44,6 +44,7 @@ Sans `LLM_API_KEY`, le script :
 2. **Ajouter l'image de couverture** :
    - Placer une image `1200x630` au format WebP dans :
      `onlinepgp/veille-cyber/AAAA-MM-JJ/cover.webp`
+   - Toujours le même style : partir de `scripts/veille/cover-template.html` (fond sombre, titre « Weekly Vulnerability Roundup », date de la semaine, 3 stats, puces produits, sans logo). Remplir les champs `{{...}}`, faire la capture en 1200x630 avec Chrome headless (commande en tête du fichier), puis convertir en WebP.
 
 3. **Mettre à jour l'index `onlinepgp/veille-cyber/index.html`** :
    - Insérer une nouvelle carte `<article class="blog-card">` **juste après** `<!-- VEILLE_CARDS_START -->` (ordre du plus récent au plus ancien), avec lien vers `/veille-cyber/AAAA-MM-JJ/` et miniature `cover.webp`.
