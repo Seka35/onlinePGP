@@ -236,19 +236,66 @@ function importKey(elementId) {
 // Feature flag: passer à true une fois Google AdSense validé pour afficher "Veille cyber" dans le menu
 const ENABLE_VEILLE_NAV = false;
 
+function createVeilleSvg(size) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const shield = document.createElementNS(svgNS, 'path');
+    shield.setAttribute('d', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z');
+    const line = document.createElementNS(svgNS, 'path');
+    line.setAttribute('d', 'M12 8v4');
+    const dot = document.createElementNS(svgNS, 'circle');
+    dot.setAttribute('cx', '12');
+    dot.setAttribute('cy', '15.5');
+    dot.setAttribute('r', '0.6');
+    dot.setAttribute('fill', 'currentColor');
+
+    svg.appendChild(shield);
+    svg.appendChild(line);
+    svg.appendChild(dot);
+    return svg;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     if (ENABLE_VEILLE_NAV) {
+        const isVeillePage = window.location.pathname.startsWith('/veille-cyber/');
+
         const navLinks = document.querySelector('.nav-links');
         if (navLinks && !navLinks.querySelector('a[href="/veille-cyber/"]')) {
             const li = document.createElement('li');
             const a = document.createElement('a');
             a.href = '/veille-cyber/';
-            a.textContent = 'Veille cyber';
-            if (window.location.pathname.startsWith('/veille-cyber/')) {
-                a.setAttribute('aria-current', 'page');
-            }
+            a.className = 'nav-link-veille';
+            if (isVeillePage) a.setAttribute('aria-current', 'page');
+            a.appendChild(createVeilleSvg(16));
+            const label = document.createElement('span');
+            label.textContent = 'Veille cyber';
+            a.appendChild(label);
             li.appendChild(a);
             navLinks.appendChild(li);
+        }
+
+        const mobileTabbar = document.querySelector('.mobile-tabbar');
+        if (mobileTabbar && !mobileTabbar.querySelector('a[href="/veille-cyber/"]')) {
+            const a = document.createElement('a');
+            a.href = '/veille-cyber/';
+            a.setAttribute('aria-label', 'Veille cyber');
+            if (isVeillePage) a.setAttribute('aria-current', 'page');
+            a.appendChild(createVeilleSvg(22));
+            const sr = document.createElement('span');
+            sr.className = 'sr-only';
+            sr.textContent = 'Veille cyber';
+            a.appendChild(sr);
+            mobileTabbar.appendChild(a);
         }
     }
 

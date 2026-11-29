@@ -103,10 +103,10 @@
                     </ul>
                 </details>
             </aside>
-            <article class="card article-content">
+            <article class="card article-content veille-article">
                 <h1>{{TITLE}}</h1>
                 <div class="article-meta">Publié le <time datetime="{{DATE}}">{{DATE}}</time> &bull; Veille cybersécurité hebdomadaire</div>
-                <img class="article-hero-img" src="/veille-cyber/{{DATE}}/cover.webp" alt="{{COVER_ALT}}" width="1200" height="630" loading="lazy">
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/{{DATE}}/cover.webp" alt="{{COVER_ALT}}" width="1200" height="630">
 
                 <section class="recommended-box" id="avis-tony">
                     <h2>L'avis de Tony (pentesteur)</h2>
@@ -114,19 +114,19 @@
                     <p><em>À compléter avant le merge de la Pull Request.</em></p>
                 </section>
 
-                <!-- Répéter ce bloc <section> pour chaque faille (8 à 12 max) -->
-                <section id="faille-1" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <!-- Répéter ce bloc <section class="cve-card"> pour chaque faille (8 à 12 max) -->
+                <section id="faille-1" class="cve-card">
                     <h2>{{FAILLE_TITRE}}</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE :</strong> <code>{{CVE}}</code> &bull;
-                        <strong>CVSS :</strong> {{CVSS}} &bull;
-                        <strong>Statut :</strong> {{STATUT_BADGE}}
-                    </p>
+                    <div class="cve-meta-grid">
+                        <div><strong>CVE :</strong> <code>{{CVE}}</code></div>
+                        <div><strong>CVSS :</strong> {{CVSS}}</div>
+                        <div><strong>Statut :</strong> {{STATUT_BADGE}}</div>
+                    </div>
                     <p><strong>Produits / versions touchés :</strong> {{PRODUITS}}</p>
                     <p><strong>Statut d'exploitation :</strong> {{STATUT_EXPLOITATION}}</p>
                     <p>{{RESUME_ORIGINAL}}</p>
                     <p><strong>Action recommandée :</strong> {{ACTION_RECOMMANDEE}}</p>
-                    <p><a href="{{SOURCE_OFFICIELLE_URL}}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
+                    <p><a class="cve-source-link" href="{{SOURCE_OFFICIELLE_URL}}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
                 </section>
             </article>
         </div>

@@ -714,3 +714,98 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
         color: var(--accent-bright);
     }
 }
+
+/* Veille cyber: navigation icon & responsive layout */
+.nav-link-veille {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.veille-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+    .veille-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .veille-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.veille-cover-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius-lg);
+}
+
+.article-layout > * { min-width: 0; }
+
+.veille-article {
+    max-width: 720px;
+    width: 100%;
+    font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+}
+.veille-article a,
+.veille-article code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.veille-article .toc-box summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+.toc-box a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.2rem 0;
+}
+
+.cve-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    margin-top: 1.5rem;
+    min-width: 0;
+}
+.cve-card h2 {
+    margin-top: 0;
+    font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+    line-height: 1.35;
+}
+.cve-meta-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0;
+    margin: 0.5rem 0 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.95rem;
+}
+@media (min-width: 640px) {
+    .cve-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.cve-source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    html, body { overflow-x: clip; }
+    .breadcrumbs { overflow-wrap: anywhere; }
+}
