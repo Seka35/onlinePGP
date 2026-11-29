@@ -27,7 +27,7 @@
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129m">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129n">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -42,8 +42,8 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
-    <script src="/asset/consent.js?v=20261129m" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129m" defer></script>
+    <script src="/asset/consent.js?v=20261129n" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129n" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -82,66 +82,90 @@
     <main class="container">
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; Tools</div>
         <section class="card">
-            <p>OnlinePGP.com started with a single goal: making OpenPGP encryption accessible without installing command-line software. Today, the suite includes seven focused, zero-signup utilities for everyday privacy and developer workflows. Whether you need to inspect a public key's fingerprint before trusting it, encrypt a sensitive document, generate a high-entropy Diceware passphrase, or verify a software download's SHA-256 checksum, every operation executes client-side in your browser's memory.</p>
+            <p>OnlinePGP.com started with a single goal: making OpenPGP encryption accessible without installing command-line software. Today, the suite includes eight focused, zero-signup utilities for everyday privacy and developer workflows. Whether you need to inspect a public key's fingerprint before trusting it, encrypt a sensitive document, generate a high-entropy Diceware passphrase, or verify a software download's SHA-256 checksum, every operation executes client-side in your browser's memory.</p>
         </section>
-        <div class="steps-grid">
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/pgp-tool.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">PGP</span>
-                <h3>Online PGP Tool</h3>
-                <p>Generate 2048-bit RSA key pairs, encrypt, decrypt, sign, and verify text messages.</p>
-                <a href="/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">PGP</span>
-                <h3>PGP Key Viewer</h3>
-                <p>Inspect fingerprint, key ID, algorithm, dates, user IDs, subkeys, and revocation status.</p>
-                <a href="/tools/pgp-key-viewer/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">PGP</span>
-                <h3>PGP File Encryption</h3>
-                <p>Encrypt or decrypt files locally using a PGP key or symmetric passphrase.</p>
-                <a href="/tools/pgp-file-encryption/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/password-generator.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">Passwords</span>
-                <h3>Password &amp; Passphrase Generator</h3>
-                <p>Create cryptographic random passwords and passphrases with entropy meter.</p>
-                <a href="/tools/password-generator/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/hash-generator.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">Hashing</span>
-                <h3>Hash &amp; Checksum Verifier</h3>
-                <p>Compute SHA-1, SHA-256, SHA-384, SHA-512, and MD5 for text or files and verify checksums.</p>
-                <a href="/tools/hash-generator/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/base64.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">Encoding</span>
-                <h3>Base64 Encoder / Decoder</h3>
-                <p>UTF-8 safe Base64 encoding and decoding for text and files, with URL-safe mode.</p>
-                <a href="/tools/base64/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/verify-signature.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">PGP</span>
-                <h3>PGP Signature Verifier</h3>
-                <p>Verify detached (.asc/.sig) file signatures and clear-signed text messages.</p>
-                <a href="/tools/verify-signature/" class="btn">Open tool</a>
-            </article>
-            <article class="tool-card">
-                <div class="tool-icon-wrap"><img src="/static/tools/pgp-qr-code.webp" alt="" width="84" height="84" loading="lazy"></div>
-                <span class="category-chip">PGP</span>
-                <h3>PGP QR Code Generator</h3>
-                <p>Turn a fingerprint, public key or keys.openpgp.org link into a scannable QR code for cards and key signing.</p>
-                <a href="/tools/pgp-qr-code/" class="btn">Open tool</a>
-            </article>
-        </div>
+        <ul class="tools-list" aria-label="All tools">
+            <li>
+                <a class="tool-row" href="/">
+                    <span class="tool-row-icon"><img src="/static/tools/pgp-tool.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>Online PGP Tool</h3><span class="category-chip">PGP</span></div>
+                        <p>Generate 2048-bit RSA key pairs, encrypt, decrypt, sign, and verify text messages.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/pgp-key-viewer/">
+                    <span class="tool-row-icon"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>PGP Key Viewer</h3><span class="category-chip">PGP</span></div>
+                        <p>Inspect fingerprint, key ID, algorithm, dates, user IDs, subkeys, and revocation status.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/pgp-file-encryption/">
+                    <span class="tool-row-icon"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>PGP File Encryption</h3><span class="category-chip">PGP</span></div>
+                        <p>Encrypt or decrypt files locally using a PGP key or symmetric passphrase.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/password-generator/">
+                    <span class="tool-row-icon"><img src="/static/tools/password-generator.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>Password &amp; Passphrase Generator</h3><span class="category-chip">Passwords</span></div>
+                        <p>Create cryptographic random passwords and passphrases with entropy meter.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/hash-generator/">
+                    <span class="tool-row-icon"><img src="/static/tools/hash-generator.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>Hash &amp; Checksum Verifier</h3><span class="category-chip">Hashing</span></div>
+                        <p>Compute SHA-1, SHA-256, SHA-384, SHA-512, and MD5 for text or files and verify checksums.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/base64/">
+                    <span class="tool-row-icon"><img src="/static/tools/base64.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>Base64 Encoder / Decoder</h3><span class="category-chip">Encoding</span></div>
+                        <p>UTF-8 safe Base64 encoding and decoding for text and files, with URL-safe mode.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/verify-signature/">
+                    <span class="tool-row-icon"><img src="/static/tools/verify-signature.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>PGP Signature Verifier</h3><span class="category-chip">PGP</span></div>
+                        <p>Verify detached (.asc/.sig) file signatures and clear-signed text messages.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+            <li>
+                <a class="tool-row" href="/tools/pgp-qr-code/">
+                    <span class="tool-row-icon"><img src="/static/tools/pgp-qr-code.webp" alt="" width="88" height="88" loading="lazy"></span>
+                    <div class="tool-row-body">
+                        <div class="tool-row-head"><h3>PGP QR Code Generator</h3><span class="category-chip">PGP</span></div>
+                        <p>Turn a fingerprint, public key or keys.openpgp.org link into a scannable QR code for cards and key signing.</p>
+                    </div>
+                    <span class="tool-row-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                </a>
+            </li>
+        </ul>
         <aside class="support-cta" aria-labelledby="support-cta-title">
             <div class="support-cta-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg></div>
             <div class="support-cta-body">
