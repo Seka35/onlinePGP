@@ -1,0 +1,718 @@
+#!/usr/bin/env node
+/**
+ * Générateur hebdomadaire de veille cyber pour onlinepgp.com/veille-cyber/
+ * Usage:
+ *   node scripts/veille/generate.mjs [--dry-run] [--sample] [--date=YYYY-MM-DD]
+ */
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '../..');
+const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
+const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
+const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
+
+const SOURCES = {
+    cisaKev: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
+    nvd: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
+    rss: [
+        { name: 'The Hacker News', url: 'https://feeds.feedburner.com/TheHackersNews' },
+        { name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/feed/' },
+        { name: 'CERT-FR', url: 'https://www.cert.ssi.gouv.fr/feed/' },
+    ],
+};
+
+const WIDESPREAD_PRODUCTS = [
+    'windows', 'linux', 'kernel', 'chrome', 'chromium', 'edge', 'firefox',
+    'fortinet', 'fortigate', 'fortios', 'ivanti', 'cisco', 'wordpress',
+    'openssh', 'openssl', 'docker', 'kubernetes', 'exchange', 'microsoft',
+    'vmware', 'citrix', 'palo alto', 'pan-os', 'apache', 'nginx', 'php',
+    'python', 'sudo', 'glibc', 'android', 'ios', 'macos', 'safari', 'curl',
+];
+
+function parseArgs(argv) {
+    const args = {
+        dryRun: argv.includes('--dry-run'),
+        sample: argv.includes('--sample'),
+        date: new Date().toISOString().slice(0, 10),
+    };
+    for (const arg of argv) {
+        if (arg.startsWith('--date=')) {
+            const val = arg.slice('--date='.length).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(val)) args.date = val;
+        }
+    }
+    return args;
+}
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function stripTags(str) {
+    return String(str ?? '')
+        .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;/gi, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function extractCves(text) {
+    const matches = String(text ?? '').match(/CVE-\d{4}-\d{4,7}/gi) || [];
+    return [...new Set(matches.map((c) => c.toUpperCase()))];
+}
+
+function isWithinLastDays(dateStr, days, referenceDate) {
+    if (!dateStr) return false;
+    const parsed = new Date(dateStr);
+    if (Number.isNaN(parsed.getTime())) return false;
+    const diffMs = referenceDate.getTime() - parsed.getTime();
+    return diffMs >= -86400000 && diffMs <= days * 86400000;
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const res = await fetch(url, {
+            ...options,
+            signal: controller.signal,
+            headers: {
+                'User-Agent': 'OnlinePGP-VeilleBot/1.0 (+https://onlinepgp.com/veille-cyber/)',
+                ...(options.headers || {}),
+            },
+        });
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status} on ${url}`);
+        }
+        return res;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function fetchCisaKev(referenceDate) {
+    const res = await fetchWithTimeout(SOURCES.cisaKev);
+    const data = await res.json();
+    const vulns = Array.isArray(data?.vulnerabilities) ? data.vulnerabilities : [];
+    const items = [];
+    for (const v of vulns) {
+        if (!isWithinLastDays(v.dateAdded, 7, referenceDate)) continue;
+        items.push({
+            source: 'CISA KEV',
+            cve: v.cveID ? v.cveID.toUpperCase() : null,
+            title: `${v.vendorProject || ''} ${v.product || ''}: ${v.vulnerabilityName || v.cveID}`.trim(),
+            description: v.shortDescription || '',
+            product: `${v.vendorProject || ''} ${v.product || ''}`.trim(),
+            cvss: null,
+            isKev: true,
+            exploitationStatus: `Exploitation active confirmée (CISA KEV, ajoutée le ${v.dateAdded})`,
+            actionHint: v.requiredAction || 'Appliquer les correctifs éditeur sans délai.',
+            url: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.cveID || '')}`,
+            publishedAt: v.dateAdded,
+        });
+    }
+    return items;
+}
+
+async function fetchNvdCritical(referenceDate) {
+    const end = new Date(referenceDate);
+    const start = new Date(referenceDate.getTime() - 7 * 86400000);
+    const fmt = (d) => d.toISOString().replace(/\.\d{3}Z$/, '.000Z');
+    const url = `${SOURCES.nvd}?pubStartDate=${encodeURIComponent(fmt(start))}&pubEndDate=${encodeURIComponent(fmt(end))}&resultsPerPage=100`;
+    const res = await fetchWithTimeout(url, {}, 25000);
+    const data = await res.json();
+    const vulns = Array.isArray(data?.vulnerabilities) ? data.vulnerabilities : [];
+    const items = [];
+
+    for (const entry of vulns) {
+        const cve = entry?.cve;
+        if (!cve?.id) continue;
+        const metrics = cve.metrics || {};
+        const v31 = metrics.cvssMetricV31?.[0]?.cvssData?.baseScore;
+        const v30 = metrics.cvssMetricV30?.[0]?.cvssData?.baseScore;
+        const v40 = metrics.cvssMetricV40?.[0]?.cvssData?.baseScore;
+        const score = v40 ?? v31 ?? v30 ?? null;
+        if (score === null || score < 8.8) continue;
+
+        const descObj = (cve.descriptions || []).find((d) => d.lang === 'en') || cve.descriptions?.[0];
+        const description = descObj?.value || '';
+        const refs = (cve.references || []).map((r) => r.url).filter(Boolean);
+
+        items.push({
+            source: 'NVD',
+            cve: cve.id.toUpperCase(),
+            title: `${cve.id.toUpperCase()} (CVSS ${score})`,
+            description,
+            product: '',
+            cvss: Number(score),
+            isKev: false,
+            exploitationStatus: 'Critique (CVSS >= 8.8): surveiller l’apparition d’exploits',
+            actionHint: 'Appliquer le correctif officiel ou isoler le service exposé.',
+            url: refs[0] || `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve.id)}`,
+            publishedAt: cve.published || '',
+        });
+    }
+    return items;
+}
+
+function parseXmlTag(block, tag) {
+    const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i');
+    const m = block.match(re);
+    return m ? m[1].trim() : '';
+}
+
+function parseRssItems(xml, sourceName, referenceDate) {
+    const items = [];
+    const blocks = [
+        ...(xml.match(/<item\b[\s\S]*?<\/item>/gi) || []),
+        ...(xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || []),
+    ];
+
+    for (const block of blocks) {
+        const title = stripTags(parseXmlTag(block, 'title'));
+        let link = stripTags(parseXmlTag(block, 'link'));
+        if (!link) {
+            const hrefMatch = block.match(/<link[^>]+href=["']([^"']+)["']/i);
+            if (hrefMatch) link = hrefMatch[1];
+        }
+        const pubDate = stripTags(
+            parseXmlTag(block, 'pubDate') ||
+            parseXmlTag(block, 'published') ||
+            parseXmlTag(block, 'updated')
+        );
+        if (pubDate && !isWithinLastDays(pubDate, 7, referenceDate)) continue;
+
+        const desc = stripTags(
+            parseXmlTag(block, 'description') ||
+            parseXmlTag(block, 'summary') ||
+            parseXmlTag(block, 'content')
+        ).slice(0, 800);
+
+        const cves = extractCves(`${title} ${desc}`);
+        items.push({
+            source: sourceName,
+            cve: cves[0] || null,
+            allCves: cves,
+            title,
+            description: desc,
+            product: '',
+            cvss: null,
+            isKev: false,
+            exploitationStatus: sourceName === 'CERT-FR' ? 'Alerte / Avis CERT-FR' : 'Actualité menace / vulnérabilité',
+            actionHint: 'Consulter le bulletin officiel et appliquer les mesures recommandées.',
+            url: link,
+            publishedAt: pubDate,
+        });
+    }
+    return items;
+}
+
+async function fetchRssFeeds(referenceDate) {
+    const results = [];
+    let okCount = 0;
+    for (const feed of SOURCES.rss) {
+        try {
+            const res = await fetchWithTimeout(feed.url);
+            const xml = await res.text();
+            const parsed = parseRssItems(xml, feed.name, referenceDate);
+            results.push(...parsed);
+            okCount += 1;
+            console.log(`[OK] ${feed.name}: ${parsed.length} élément(s) sur 7 jours`);
+        } catch (err) {
+            console.warn(`[WARN] Échec flux ${feed.name}: ${err.message}`);
+        }
+    }
+    return { items: results, okCount };
+}
+
+function getWidespreadScore(item) {
+    const hay = `${item.title} ${item.description} ${item.product}`.toLowerCase();
+    let hits = 0;
+    for (const kw of WIDESPREAD_PRODUCTS) {
+        if (hay.includes(kw)) hits += 1;
+    }
+    return hits;
+}
+
+function deduplicateAndRank(rawItems) {
+    const byKey = new Map();
+
+    for (const item of rawItems) {
+        const key = item.cve
+            ? `CVE:${item.cve}`
+            : `TITLE:${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 60)}`;
+
+        const existing = byKey.get(key);
+        if (!existing) {
+            byKey.set(key, { ...item, sources: [item.source] });
+            continue;
+        }
+        existing.isKev = existing.isKev || item.isKev;
+        if (item.cvss !== null && (existing.cvss === null || item.cvss > existing.cvss)) {
+            existing.cvss = item.cvss;
+        }
+        if (item.isKev) {
+            existing.exploitationStatus = item.exploitationStatus;
+            existing.actionHint = item.actionHint || existing.actionHint;
+        }
+        if (!existing.product && item.product) existing.product = item.product;
+        if (item.description && item.description.length > existing.description.length) {
+            existing.description = item.description;
+        }
+        if (item.source === 'CERT-FR' && item.url) {
+            existing.url = item.url;
+        }
+        if (!existing.sources.includes(item.source)) {
+            existing.sources.push(item.source);
+        }
+    }
+
+    const ranked = [...byKey.values()].map((item) => {
+        const widespread = getWidespreadScore(item);
+        const cvssVal = item.cvss ?? 0;
+        const score =
+            (item.isKev ? 1000 : 0) +
+            cvssVal * 10 +
+            Math.min(widespread, 5) * 15 +
+            (item.sources.includes('CERT-FR') ? 12 : 0);
+        return { ...item, _score: score };
+    });
+
+    ranked.sort((a, b) => b._score - a._score);
+    return ranked.slice(0, 12);
+}
+
+function getSampleItems(dateStr) {
+    return [
+        {
+            source: 'CISA KEV',
+            sources: ['CISA KEV', 'NVD'],
+            cve: 'CVE-2026-0001',
+            title: 'Sample Critical RCE in Edge Gateway (Dry-Run)',
+            description: 'Exemple généré en mode --sample pour tester le rendu HTML hors-ligne sans accès réseau.',
+            product: 'Linux / Edge Gateway 4.x',
+            cvss: 9.8,
+            isKev: true,
+            exploitationStatus: `Exploitation active confirmée (CISA KEV, ${dateStr})`,
+            actionHint: 'Mettre à jour vers la version 4.2.1 et restreindre l’interface d’administration.',
+            url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
+        },
+        {
+            source: 'CERT-FR',
+            sources: ['CERT-FR'],
+            cve: 'CVE-2026-0002',
+            title: 'Multiples vulnérabilités dans OpenSSH (Dry-Run)',
+            description: 'Bulletin de test illustrant la mise en forme d’une alerte CERT-FR.',
+            product: 'OpenSSH < 9.9',
+            cvss: 8.8,
+            isKev: false,
+            exploitationStatus: 'Correctif disponible, aucune exploitation active connue',
+            actionHint: 'Appliquer les mises à jour de sécurité de votre distribution Linux.',
+            url: 'https://www.cert.ssi.gouv.fr/',
+        },
+    ];
+}
+
+async function rewriteWithLlm(items, dateStr, apiKey) {
+    const endpoint = process.env.LLM_API_URL || 'https://api.openai.com/v1/chat/completions';
+    const model = process.env.LLM_MODEL || 'gpt-4o-mini';
+
+    const promptPayload = items.map((it, idx) => ({
+        index: idx + 1,
+        sources: it.sources,
+        cve: it.cve || 'N/A',
+        cvss: it.cvss ?? 'N/A',
+        isKev: it.isKev,
+        title: it.title,
+        product: it.product,
+        description: it.description.slice(0, 600),
+        exploitationStatus: it.exploitationStatus,
+        actionHint: it.actionHint,
+        url: it.url,
+    }));
+
+    const systemPrompt =
+        'Rédige un récap hebdomadaire en français, clair, factuel, original (zéro copier-coller des sources), dans un langage simple et familier. Explique chaque faille en termes courants. ' +
+        'Retourne uniquement un JSON valide de la forme {"intro": "...", "items": [{"title": "...", "cve": "...", "cvss": "...", "affectedProducts": "...", "exploitationStatus": "...", "recommendedAction": "...", "summary": "...", "officialUrl": "...", "isKev": true/false}]}.';
+
+    const userPrompt = `Semaine du ${dateStr}. Voici les ${items.length} vulnérabilités/alertes sélectionnées :\n${JSON.stringify(promptPayload)}`;
+
+    const res = await fetchWithTimeout(
+        endpoint,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+                model,
+                temperature: 0.3,
+                response_format: { type: 'json_object' },
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: userPrompt },
+                ],
+            }),
+        },
+        60000
+    );
+
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) throw new Error('Réponse LLM vide.');
+    const parsed = JSON.parse(content);
+    if (!Array.isArray(parsed.items) || parsed.items.length === 0) {
+        throw new Error('Format JSON LLM invalide : items manquants.');
+    }
+    return parsed.items;
+}
+
+function slugify(str, idx) {
+    const base = String(str ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48);
+    return `${base || 'alerte'}-${idx + 1}`;
+}
+
+function buildArticleHtml(dateStr, entries) {
+    const pageUrl = `https://onlinepgp.com/veille-cyber/${dateStr}/`;
+    const title = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
+    const plainTitle = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
+    const description = `Récapitulatif cybersécurité du ${dateStr} : ${entries.length} vulnérabilités critiques (CISA KEV, NVD CVSS >= 8.8, CERT-FR) et actions de remédiation.`;
+
+    const tocLinks = entries
+        .map((e, i) => `<li><a href="#${slugify(e.cve !== 'N/A' ? e.cve : e.title, i)}">${escapeHtml(e.cve !== 'N/A' ? `${e.cve}: ${e.title}` : e.title)}</a></li>`)
+        .join('\n                        ');
+
+    const sectionsHtml = entries
+        .map((e, i) => {
+            const id = slugify(e.cve !== 'N/A' ? e.cve : e.title, i);
+            const badge = e.isKev ? 'Exploitation active (KEV)' : `CVSS ${escapeHtml(e.cvss)}`;
+            return `
+                <section id="${id}" class="cve-card">
+                    <h2>${escapeHtml(e.title)}</h2>
+                    <div class="cve-meta-grid">
+                        <div><strong>CVE :</strong> <code>${escapeHtml(e.cve)}</code></div>
+                        <div><strong>CVSS :</strong> ${escapeHtml(e.cvss)}</div>
+                        <div><strong>Statut :</strong> ${escapeHtml(badge)}</div>
+                    </div>
+                    <p><strong>Produits / versions touchés :</strong> ${escapeHtml(e.affectedProducts)}</p>
+                    <p><strong>Statut d'exploitation :</strong> ${escapeHtml(e.exploitationStatus)}</p>
+                    <p>${escapeHtml(e.summary)}</p>
+                    <p><strong>Action recommandée :</strong> ${escapeHtml(e.recommendedAction)}</p>
+                    <p><a class="cve-source-link" href="${escapeHtml(e.officialUrl)}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
+                </section>`;
+        })
+        .join('\n');
+
+    const jsonLd = JSON.stringify(
+        {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: plainTitle,
+            description,
+            image: 'https://onlinepgp.com/static/logo.webp',
+            author: { '@type': 'Person', name: 'Tony (OnlinePGP.com)' },
+            publisher: {
+                '@type': 'Organization',
+                name: 'OnlinePGP.com',
+                logo: { '@type': 'ImageObject', url: 'https://onlinepgp.com/static/logo.webp' },
+            },
+            datePublished: dateStr,
+            dateModified: dateStr,
+            mainEntityOfPage: pageUrl,
+        },
+        null,
+        8
+    );
+
+    return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>${title} - OnlinePGP.com</title>
+    <meta name="description" content="${escapeHtml(description)}">
+    <link rel="canonical" href="${pageUrl}">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="${escapeHtml(plainTitle)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:url" content="${pageUrl}">
+    <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js" defer></script>
+    <script src="/asset/consent.js" defer></script>
+    <script type="application/ld+json">
+${jsonLd}
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                            <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                            <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                            <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Veille cyber</a> &rsaquo; Semaine du ${dateStr}</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box" open>
+                    <summary>Sommaire (${entries.length})</summary>
+                    <ul>
+                        ${tocLinks}
+                    </ul>
+                </details>
+            </aside>
+            <article class="card article-content veille-article">
+                <h1>Veille cyber: semaine du ${dateStr}</h1>
+                <div class="article-meta">Publié le <time datetime="${dateStr}">${dateStr}</time> &bull; ${entries.length} alertes sélectionnées</div>
+
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Encrypt sensitive messages in your browser</h3>
+                    <p>OnlinePGP is a free, client-side OpenPGP tool. Generate keys, encrypt or decrypt messages, and sign or verify text locally in your browser. Your keys, passphrases, and messages never leave your device.</p>
+                    <a href="/" class="btn">Open the online PGP tool</a>
+                </aside>
+
+${sectionsHtml}
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/">PGP encryption</a>
+                        <a href="/tools/password-generator/">Password and passphrase generator</a>
+                        <a href="/tools/hash-generator/">Hash and checksum verifier</a>
+                    </div>
+                </aside>
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
+`;
+}
+
+async function updateVeilleIndex(dateStr, entriesCount) {
+    const indexPath = path.join(VEILLE_DIR, 'index.html');
+    let html = await fs.readFile(indexPath, 'utf8');
+    const cardUrl = `/veille-cyber/${dateStr}/`;
+    if (html.includes(`href="${cardUrl}"`)) {
+        console.log(`[INFO] Carte ${dateStr} déjà présente dans veille-cyber/index.html`);
+        return;
+    }
+
+    const newCard = `            <article class="blog-card">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">${dateStr} &bull; ${entriesCount} alertes</div>
+                        <h2><a href="${cardUrl}">Veille cyber: semaine du ${dateStr}</a></h2>
+                        <p>Sélection hebdomadaire des vulnérabilités critiques (CISA KEV, NVD CVSS &ge; 8.8, CERT-FR) et actions de remédiation.</p>
+                    </div>
+                    <a href="${cardUrl}" class="btn">Lire le récap</a>
+                </div>
+            </article>`;
+
+    const startMarker = '<!-- VEILLE_CARDS_START -->';
+    const endMarker = '<!-- VEILLE_CARDS_END -->';
+    const startIdx = html.indexOf(startMarker);
+    const endIdx = html.indexOf(endMarker);
+    if (startIdx === -1 || endIdx === -1) {
+        throw new Error('Marqueurs VEILLE_CARDS_START / VEILLE_CARDS_END introuvables.');
+    }
+
+    let inner = html.slice(startIdx + startMarker.length, endIdx);
+    if (inner.includes('Premier récap hebdomadaire à venir')) {
+        inner = '';
+    }
+    html =
+        html.slice(0, startIdx + startMarker.length) +
+        '\n' +
+        newCard +
+        inner +
+        html.slice(endIdx);
+
+    await fs.writeFile(indexPath, html, 'utf8');
+}
+
+async function updateSitemap(dateStr) {
+    let xml = await fs.readFile(SITEMAP_PATH, 'utf8');
+    const urls = [
+        `<url><loc>https://onlinepgp.com/veille-cyber/</loc><lastmod>${dateStr}</lastmod><priority>0.9</priority></url>`,
+        `<url><loc>https://onlinepgp.com/veille-cyber/${dateStr}/</loc><lastmod>${dateStr}</lastmod><priority>0.8</priority></url>`,
+    ];
+
+    let changed = false;
+    for (const entry of urls) {
+        const locMatch = entry.match(/<loc>(.*?)<\/loc>/);
+        if (locMatch && !xml.includes(locMatch[1])) {
+            xml = xml.replace('</urlset>', `  ${entry}\n</urlset>`);
+            changed = true;
+        }
+    }
+    if (changed) {
+        await fs.writeFile(SITEMAP_PATH, xml, 'utf8');
+    }
+}
+
+async function main() {
+    const args = parseArgs(process.argv.slice(2));
+    const referenceDate = new Date(`${args.date}T23:59:59Z`);
+
+    let rawItems = [];
+    let okSources = 0;
+
+    if (args.sample) {
+        console.log('[INFO] Mode --sample activé : utilisation de données de test.');
+        rawItems = getSampleItems(args.date);
+        okSources = 1;
+    } else {
+        try {
+            const kev = await fetchCisaKev(referenceDate);
+            rawItems.push(...kev);
+            okSources += 1;
+            console.log(`[OK] CISA KEV: ${kev.length} élément(s) sur 7 jours`);
+        } catch (err) {
+            console.warn(`[WARN] Échec CISA KEV: ${err.message}`);
+        }
+
+        try {
+            const nvd = await fetchNvdCritical(referenceDate);
+            rawItems.push(...nvd);
+            okSources += 1;
+            console.log(`[OK] NVD API 2.0: ${nvd.length} élément(s) CVSS >= 8.8`);
+        } catch (err) {
+            console.warn(`[WARN] Échec NVD API 2.0: ${err.message}`);
+        }
+
+        const rss = await fetchRssFeeds(referenceDate);
+        rawItems.push(...rss.items);
+        okSources += rss.okCount;
+    }
+
+    if (okSources === 0) {
+        console.error('[ERROR] Aucune source de veille n’a répondu. Abandon.');
+        process.exit(1);
+    }
+
+    const selected = deduplicateAndRank(rawItems);
+    if (selected.length === 0) {
+        console.error('[ERROR] Aucun élément pertinent trouvé sur les 7 derniers jours. Abandon.');
+        process.exit(1);
+    }
+
+    console.log(`[INFO] ${selected.length} élément(s) retenu(s) après déduplication et tri.`);
+    const apiKey = process.env.LLM_API_KEY;
+
+    if (!apiKey) {
+        const jsonPayload = {
+            date: args.date,
+            generatedAt: new Date().toISOString(),
+            count: selected.length,
+            items: selected.map(({ _score, ...item }) => item),
+        };
+        const jsonOutDir = args.dryRun
+            ? path.join('/tmp', 'onlinepgp-veille-dry-run')
+            : path.join(__dirname, 'out');
+        await fs.mkdir(jsonOutDir, { recursive: true });
+        const jsonOutPath = path.join(jsonOutDir, `${args.date}.json`);
+        await fs.writeFile(jsonOutPath, JSON.stringify(jsonPayload, null, 2) + '\n', 'utf8');
+        console.log(`[DONE] LLM_API_KEY absent : collecte triée exportée dans ${jsonOutPath} (${selected.length} éléments).`);
+        return;
+    }
+
+    const entries = await rewriteWithLlm(selected, args.date, apiKey);
+    const articleHtml = buildArticleHtml(args.date, entries);
+
+    if (args.dryRun) {
+        const previewDir = path.join('/tmp', 'onlinepgp-veille-dry-run', args.date);
+        await fs.mkdir(previewDir, { recursive: true });
+        const previewFile = path.join(previewDir, 'index.html');
+        await fs.writeFile(previewFile, articleHtml, 'utf8');
+        console.log(`[DRY-RUN] Page générée dans ${previewFile} (${entries.length} alertes).`);
+        console.log('[DRY-RUN] Aucun fichier du dépôt n’a été modifié.');
+        return;
+    }
+
+    const outDir = path.join(VEILLE_DIR, args.date);
+    await fs.mkdir(outDir, { recursive: true });
+    await fs.writeFile(path.join(outDir, 'index.html'), articleHtml, 'utf8');
+    await updateVeilleIndex(args.date, entries.length);
+    await updateSitemap(args.date);
+    console.log(`[DONE] Veille générée : onlinepgp/veille-cyber/${args.date}/index.html`);
+}
+
+main().catch((err) => {
+    console.error(`[FATAL] ${err.message}`);
+    process.exit(1);
+});

@@ -1,0 +1,44 @@
+name: Deploy onlinepgp.com to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy via FTPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required root files exist in onlinepgp/
+        run: |
+          for f in ads.txt googlede4d017be5701503.html; do
+            if [ ! -f "onlinepgp/$f" ]; then
+              echo "::warning::onlinepgp/$f is not tracked in git. Ensure it exists on the server (dangerous-clean-slate is false so remote files are preserved)."
+            fi
+          done
+
+      - name: Deploy files via FTP-Deploy-Action
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Si Hostinger rejette FTPS (TLS), passer protocol à "ftp"
+          protocol: ftps
+          local-dir: ./onlinepgp/
+          # Le compte FTP s'ouvre déjà directement dans public_html/
+          server-dir: ./
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/node_modules/**
+            **/*.md
