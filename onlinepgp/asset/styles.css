@@ -1474,6 +1474,10 @@ article.card .faq-section {
     .howto-steps[data-cols="5"] {
         grid-template-columns: 1fr 1fr;
     }
+
+    .howto-steps[data-cols="5"] > .howto-step:last-child {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (min-width: 1080px) {
