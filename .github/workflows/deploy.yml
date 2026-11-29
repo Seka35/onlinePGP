@@ -35,8 +35,8 @@ jobs:
           # Si Hostinger rejette FTPS (TLS), passer protocol à "ftp"
           protocol: ftps
           local-dir: ./onlinepgp/
-          # Si le compte FTP s'ouvre déjà directement dans public_html/, remplacer par "./"
-          server-dir: ./public_html/
+          # Le compte FTP s'ouvre déjà directement dans public_html/
+          server-dir: ./
           dangerous-clean-slate: false
           exclude: |
             **/.git*

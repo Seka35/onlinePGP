@@ -25,5 +25,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./ftp-test/
-          server-dir: ./public_html/_deploy-test/
+          server-dir: ./_deploy-test/
           dangerous-clean-slate: false
