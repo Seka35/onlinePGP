@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/{{DATE}}/cover.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129b">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129c">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -36,8 +36,8 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=20261129b" defer></script>
-    <script src="/asset/consent.js?v=20261129b" defer></script>
+    <script src="/asset/script.js?v=20261129c" defer></script>
+    <script src="/asset/consent.js?v=20261129c" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -92,7 +92,7 @@
         </div>
     </header>
     <main class="container" style="margin-top: 2rem;">
-        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Veille cyber</a> &rsaquo; Semaine du {{DATE}}</div>
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Security Watch</a> &rsaquo; Week of {{DATE}}</div>
         <div class="article-layout">
             <aside>
                 <details class="toc-box veille-toc" open>
@@ -110,7 +110,7 @@
             </aside>
             <article class="card article-content veille-article">
                 <h1>{{TITLE}}</h1>
-                <div class="article-meta">Publié le <time datetime="{{DATE}}">{{DATE}}</time> &bull; Veille cybersécurité hebdomadaire</div>
+                <div class="article-meta">Published <time datetime="{{DATE}}">{{DATE}}</time> &bull; Weekly Security Watch</div>
                 <img class="article-hero-img veille-cover-img" src="/veille-cyber/{{DATE}}/cover.webp" alt="{{COVER_ALT}}" width="1200" height="630">
 
                 <!-- Main CTA: point the href to ONE existing tool that matches the week's topic
@@ -124,10 +124,33 @@
                 <!-- Répéter ce bloc <section class="cve-card"> pour chaque faille (8 à 12 max) -->
                 <section id="faille-1" class="cve-card">
                     <h2>{{FAILLE_TITRE}}</h2>
+                    <!-- Meta card: three labeled cells (CVE chips, CVSS severity pill, status pill).
+                         CVSS uses the same .toc-badge / .toc-badge-critical|high|medium|low|na classes as the TOC.
+                         Status uses .status-badge plus .status-badge-exploited (red), .status-badge-patch (green),
+                         .status-badge-nopatch (amber), or .status-badge-other (grey). Keep source text like (NVD)
+                         in .cve-meta-source. Do not invent scores or statuses. -->
                     <div class="cve-meta-grid">
-                        <div><strong>CVE :</strong> <code>{{CVE}}</code></div>
-                        <div><strong>CVSS :</strong> {{CVSS}}</div>
-                        <div><strong>Statut :</strong> {{STATUT_BADGE}}</div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>{{CVE}}</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">{{CVSS}}</span>
+                                    <span class="cve-meta-source">(NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">{{STATUT_BADGE}}</span>
+                            </div>
+                        </div>
                     </div>
                     <p><strong>Produits / versions touchés :</strong> {{PRODUITS}}</p>
                     <p><strong>Statut d'exploitation :</strong> {{STATUT_EXPLOITATION}}</p>
