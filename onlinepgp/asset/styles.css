@@ -27,25 +27,6 @@
     --dropzone-glow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 14px 32px rgba(16, 185, 129, 0.14);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --bg-base: #f8fafc;
-        --bg-elevated: #ffffff;
-        --bg-card: rgba(255, 255, 255, 0.9);
-        --bg-input: #f1f5f9;
-        --border-subtle: rgba(15, 23, 42, 0.1);
-        --text-primary: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #64748b;
-        --shadow-soft: 0 8px 28px rgba(15, 23, 42, 0.08);
-        color-scheme: light;
-        --scrollbar-thumb: rgba(15, 23, 42, 0.4);
-        --scrollbar-thumb-hover: rgba(16, 185, 129, 0.7);
-        --scrollbar-track: rgba(15, 23, 42, 0.08);
-        --dropzone-glow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 12px 28px rgba(16, 185, 129, 0.12);
-    }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -881,10 +862,6 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     border-color: rgba(148, 163, 184, 0.32);
     color: var(--text-muted);
 }
-@media (prefers-color-scheme: light) {
-    .toc-badge-high { color: #c2410c; background: rgba(194, 65, 12, 0.1); border-color: rgba(194, 65, 12, 0.35); }
-    .toc-badge-low { color: #047857; background: rgba(4, 120, 87, 0.1); border-color: rgba(4, 120, 87, 0.28); }
-}
 
 .cve-card {
     background: var(--bg-elevated);
@@ -909,9 +886,6 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     font-size: 0.92rem;
-}
-@media (prefers-color-scheme: light) {
-    .cve-meta-grid { background: rgba(15, 23, 42, 0.035); }
 }
 @media (min-width: 640px) {
     .cve-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -993,11 +967,6 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     background: rgba(148, 163, 184, 0.12);
     border-color: rgba(148, 163, 184, 0.32);
     color: var(--text-muted);
-}
-@media (prefers-color-scheme: light) {
-    .status-badge-patch { color: #047857; background: rgba(4, 120, 87, 0.1); border-color: rgba(4, 120, 87, 0.28); }
-    .cve-meta-ids code,
-    .cve-meta-grid code { color: #047857; }
 }
 .cve-source-link {
     display: inline-flex;
@@ -1221,7 +1190,6 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
         font-size: 1.28rem;
     }
 }
-
 
 /* Themed scrollbars (page, textareas, menus, panels).
    Standard properties are limited to engines without ::-webkit-scrollbar
@@ -1605,17 +1573,6 @@ article.card .faq-section {
 .howto-tip strong {
     color: var(--text-primary);
     font-weight: 700;
-}
-
-@media (prefers-color-scheme: light) {
-    .howto-badge {
-        color: #043226;
-        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-    }
-
-    .howto-tip {
-        background: rgba(16, 185, 129, 0.12);
-    }
 }
 
 @media (max-width: 640px) {
