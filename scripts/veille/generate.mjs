@@ -15,8 +15,28 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129c';
+const STYLE_ASSET_VERSION = '20261129e';
 const SCRIPT_ASSET_VERSION = '6.3.3-1';
+
+const TOOL_ICONS = {
+    '/': '/static/tools/thumbs/pgp-tool.webp',
+    '/tools/pgp-file-encryption/': '/static/tools/thumbs/pgp-file-encryption.webp',
+    '/tools/pgp-key-viewer/': '/static/tools/thumbs/pgp-key-viewer.webp',
+    '/tools/password-generator/': '/static/tools/thumbs/password-generator.webp',
+    '/tools/hash-generator/': '/static/tools/thumbs/hash-generator.webp',
+    '/tools/base64/': '/static/tools/thumbs/base64.webp',
+    '/tools/verify-signature/': '/static/tools/thumbs/verify-signature.webp',
+};
+
+function toolIconImg(href, size = 32) {
+    const src = TOOL_ICONS[href];
+    if (!src) return '';
+    return `<img class="tool-link-icon" src="${src}" alt="" width="${size}" height="${size}" loading="lazy">`;
+}
+
+function toolChipHtml(href, label) {
+    return `<a href="${escapeHtml(href)}">${toolIconImg(href, 32)}${escapeHtml(label)}</a>`;
+}
 
 const SOURCES = {
     cisaKev: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
@@ -653,7 +673,7 @@ ${jsonLd}
                 <aside class="veille-cta" aria-label="Recommended tool">
                     <h3>Encrypt sensitive messages in your browser</h3>
                     <p>OnlinePGP is a free, client-side OpenPGP tool. Generate keys, encrypt or decrypt messages, and sign or verify text locally in your browser. Your keys, passphrases, and messages never leave your device.</p>
-                    <a href="/" class="btn">Open the online PGP tool</a>
+                    <a href="/" class="btn">${toolIconImg('/', 28)}Open the online PGP tool</a>
                 </aside>
 
 ${sectionsHtml}
@@ -662,9 +682,9 @@ ${sectionsHtml}
                     <h3>Free tools to protect yourself</h3>
                     <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
                     <div class="veille-cta-links">
-                        <a href="/">PGP encryption</a>
-                        <a href="/tools/password-generator/">Password and passphrase generator</a>
-                        <a href="/tools/hash-generator/">Hash and checksum verifier</a>
+                        ${toolChipHtml('/', 'PGP encryption')}
+                        ${toolChipHtml('/tools/password-generator/', 'Password and passphrase generator')}
+                        ${toolChipHtml('/tools/hash-generator/', 'Hash and checksum verifier')}
                     </div>
                 </aside>
             </article>
