@@ -42,11 +42,12 @@ async function encryptMessage() {
             setToolStatus("statusEncrypt", "Please provide both a recipient public key and a message.", "warn");
             return;
         }
-        const { keys: [publicKeyObject] } = await openpgp.key.readArmored(publicKey);
-        if (!publicKeyObject) throw new Error("Invalid public key.");
-        const { data: cipherText } = await openpgp.encrypt({
-            message: openpgp.message.fromText(plainText),
-            publicKeys: [publicKeyObject]
+        const encryptionKeys = await openpgp.readKeys({ armoredKeys: publicKey });
+        if (!encryptionKeys || !encryptionKeys.length) throw new Error("Invalid public key.");
+        const cipherText = await openpgp.encrypt({
+            message: await openpgp.createMessage({ text: plainText }),
+            encryptionKeys,
+            config: { aeadProtect: false }
         });
         document.getElementById("cipherText").value = cipherText;
         setToolStatus("statusEncrypt", "Message encrypted locally in your browser.", "success");
@@ -64,15 +65,18 @@ async function decryptMessage() {
             setToolStatus("statusDecrypt", "Please provide your private key and the encrypted message.", "warn");
             return;
         }
-        const { keys } = await openpgp.key.readArmored(privateKey);
-        const privateKeyObject = keys[0];
-        if (!privateKeyObject) throw new Error("Invalid private key.");
+        let privateKeyObject = await openpgp.readPrivateKey({ armoredKey: privateKey });
         if (!privateKeyObject.isDecrypted()) {
-            await privateKeyObject.decrypt(passphrase);
+            try {
+                privateKeyObject = await openpgp.decryptKey({ privateKey: privateKeyObject, passphrase });
+            } catch (_) {
+                throw new Error("Incorrect passphrase for private key.");
+            }
         }
+        const message = await openpgp.readMessage({ armoredMessage: cipherText });
         const { data: decryptedText } = await openpgp.decrypt({
-            message: await openpgp.message.readArmored(cipherText),
-            privateKeys: [privateKeyObject]
+            message,
+            decryptionKeys: privateKeyObject
         });
         document.getElementById("plainTextDecrypt").value = decryptedText;
         setToolStatus("statusDecrypt", "Message decrypted successfully.", "success");
@@ -90,15 +94,17 @@ async function signMessage() {
             setToolStatus("statusSign", "Please provide your private key and a message to sign.", "warn");
             return;
         }
-        const { keys } = await openpgp.key.readArmored(privateKey);
-        const privateKeyObject = keys[0];
-        if (!privateKeyObject) throw new Error("Invalid private key.");
+        let privateKeyObject = await openpgp.readPrivateKey({ armoredKey: privateKey });
         if (!privateKeyObject.isDecrypted()) {
-            await privateKeyObject.decrypt(passphrase);
+            try {
+                privateKeyObject = await openpgp.decryptKey({ privateKey: privateKeyObject, passphrase });
+            } catch (_) {
+                throw new Error("Incorrect passphrase for private key.");
+            }
         }
-        const { data: signedMessage } = await openpgp.sign({
-            message: openpgp.cleartext.fromText(plainText),
-            privateKeys: [privateKeyObject]
+        const signedMessage = await openpgp.sign({
+            message: await openpgp.createCleartextMessage({ text: plainText }),
+            signingKeys: privateKeyObject
         });
         document.getElementById("signedMessage").value = signedMessage;
         setToolStatus("statusSign", "Message signed locally.", "success");
@@ -108,6 +114,7 @@ async function signMessage() {
 }
 
 async function verifyMessage() {
+    const verificationResult = document.getElementById("verifyResult");
     try {
         const publicKey = document.getElementById("publicKeyVerify").value.trim();
         const signedMessage = document.getElementById("signedMessageVerify").value.trim();
@@ -115,17 +122,23 @@ async function verifyMessage() {
             setToolStatus("statusVerify", "Please provide the signer's public key and the signed message.", "warn");
             return;
         }
-        const { keys: [publicKeyObject] } = await openpgp.key.readArmored(publicKey);
-        if (!publicKeyObject) throw new Error("Invalid public key.");
+        const publicKeyObject = await openpgp.readKey({ armoredKey: publicKey });
         const verified = await openpgp.verify({
-            message: await openpgp.cleartext.readArmored(signedMessage),
-            publicKeys: publicKeyObject
+            message: await openpgp.readCleartextMessage({ cleartextMessage: signedMessage }),
+            verificationKeys: publicKeyObject
         });
-        const { valid } = verified.signatures[0];
-        const verificationResult = document.getElementById("verifyResult");
+        let valid = false;
+        if (verified.signatures && verified.signatures.length > 0) {
+            try {
+                await verified.signatures[0].verified;
+                valid = true;
+            } catch (_) {
+                valid = false;
+            }
+        }
         if (valid) {
             verificationResult.style.color = '#34d399';
-            const userIds = publicKeyObject.getUserIds();
+            const userIds = publicKeyObject.getUserIDs();
             verificationResult.innerText = `Signed by ${userIds.join(', ')} \n Signature is valid.`;
             setToolStatus("statusVerify", "Signature verified.", "success");
         } else {
@@ -134,6 +147,10 @@ async function verifyMessage() {
             setToolStatus("statusVerify", "Signature is invalid.", "error");
         }
     } catch (err) {
+        if (verificationResult) {
+            verificationResult.style.color = '#f87171';
+            verificationResult.innerText = "Invalid signature.";
+        }
         setToolStatus("statusVerify", "Verification failed: " + err.message, "error");
     }
 }
@@ -155,14 +172,17 @@ async function generateKeys() {
             setToolStatus("statusKeygen", "Generating 2048-bit RSA key pair in your browser...", "success");
         }
 
-        const { privateKeyArmored, publicKeyArmored } = await openpgp.generateKey({
-            userIds: [{ name: name || email, email }],
-            numBits: 2048,
-            passphrase
+        const { privateKey, publicKey } = await openpgp.generateKey({
+            type: 'rsa',
+            rsaBits: 2048,
+            userIDs: [{ name: name || email, email }],
+            passphrase: passphrase || undefined,
+            format: 'armored',
+            config: { v6Keys: false, aeadProtect: false }
         });
 
-        document.getElementById("privateKey").value = privateKeyArmored;
-        document.getElementById("publicKey").value = publicKeyArmored;
+        document.getElementById("privateKey").value = privateKey;
+        document.getElementById("publicKey").value = publicKey;
         if (passphrase) {
             setToolStatus("statusKeygen", "2048-bit RSA key pair generated locally. Download and back up your private key.", "success");
         }
