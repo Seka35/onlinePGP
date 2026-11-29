@@ -67,3 +67,9 @@ Sans `LLM_API_KEY`, le script :
 6. **Ouvrir une Pull Request vers `main`** :
    - Créer une branche `veille/AAAA-MM-JJ`, commiter les fichiers (`index.html` de la semaine, `cover.webp`, `veille-cyber/index.html`, `onlinepgp/index.html`, `sitemap.xml`), et ouvrir une **Pull Request vers `main`** (jamais de push direct sur `main`).
    - Tony relit puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
+
+---
+
+## Cache des assets CSS et JS
+
+Les pages HTML lient `/asset/styles.css`, `/asset/script.js`, `/asset/consent.js` (et les scripts d'outils) avec un paramètre `?v=...`. La même version est définie dans `generate.mjs` (`ASSET_VERSION`) et dans le gabarit `_template.html`. Dès que `styles.css` ou `script.js` change, augmenter cette valeur partout, sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
