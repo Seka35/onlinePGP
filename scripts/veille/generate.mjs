@@ -15,7 +15,8 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const ASSET_VERSION = '20261129c';
+const STYLE_ASSET_VERSION = '20261129c';
+const SCRIPT_ASSET_VERSION = '6.3.3-1';
 
 const SOURCES = {
     cisaKev: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
@@ -588,7 +589,7 @@ function buildArticleHtml(dateStr, entries) {
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=${ASSET_VERSION}">
+    <link rel="stylesheet" href="/asset/styles.css?v=${STYLE_ASSET_VERSION}">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -601,8 +602,8 @@ function buildArticleHtml(dateStr, entries) {
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=${ASSET_VERSION}" defer></script>
-    <script src="/asset/consent.js?v=${ASSET_VERSION}" defer></script>
+    <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
+    <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script type="application/ld+json">
 ${jsonLd}
     </script>
