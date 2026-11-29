@@ -297,6 +297,9 @@ document.addEventListener('DOMContentLoaded', function () {
             a.appendChild(sr);
             mobileTabbar.appendChild(a);
         }
+
+        const veilleHomeCard = document.getElementById('latest-cyber-watch');
+        if (veilleHomeCard) veilleHomeCard.hidden = false;
     }
 
     const dd = document.querySelector('.nav-dropdown');

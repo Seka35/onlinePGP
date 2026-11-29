@@ -877,3 +877,28 @@ input[type="range"], input[type="checkbox"] { accent-color: #10b981; }
     border-color: var(--border-accent);
     text-decoration: none;
 }
+
+/* Home guides grid: 1 col mobile, 2 tablet, 3 or 4 desktop */
+.home-guides-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+    .home-guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .home-guides-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-guides-grid:has(.veille-home-card:not([hidden])) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+.home-guides-actions {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+.home-guides-actions .btn {
+    width: auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.35rem;
+}

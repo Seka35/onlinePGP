@@ -51,13 +51,16 @@ Sans `LLM_API_KEY`, le script :
    - Insérer une nouvelle carte `<article class="blog-card">` **juste après** `<!-- VEILLE_CARDS_START -->` (ordre du plus récent au plus ancien), avec lien vers `/veille-cyber/AAAA-MM-JJ/` et miniature `cover.webp`.
    - Supprimer la carte placeholder initiale (« Premier récap hebdomadaire à venir ») si elle est encore présente.
 
-4. **Mettre à jour `onlinepgp/sitemap.xml`** :
+4. **Mettre à jour la carte d'accueil `onlinepgp/index.html`** :
+   - Remplacer le bloc entre `<!-- VEILLE_HOME_CARD_START -->` et `<!-- VEILLE_HOME_CARD_END -->` par la carte statique du dernier récap (`cover.webp`, date, titre, lien `/veille-cyber/AAAA-MM-JJ/`, bouton « Read this week's recap »), en conservant `id="latest-cyber-watch" hidden` (affiché automatiquement quand `ENABLE_VEILLE_NAV = true`).
+
+5. **Mettre à jour `onlinepgp/sitemap.xml`** :
    - S'assurer que `https://onlinepgp.com/veille-cyber/` est présent.
    - Ajouter l'entrée de la semaine avant `</urlset>` :
      ```xml
      <url><loc>https://onlinepgp.com/veille-cyber/AAAA-MM-JJ/</loc><lastmod>AAAA-MM-JJ</lastmod><priority>0.8</priority></url>
      ```
 
-5. **Ouvrir une Pull Request vers `main`** :
-   - Créer une branche `veille/AAAA-MM-JJ`, commiter les fichiers (`index.html` de la semaine, `cover.webp`, `veille-cyber/index.html`, `sitemap.xml`), et ouvrir une **Pull Request vers `main`** (jamais de push direct sur `main`).
+6. **Ouvrir une Pull Request vers `main`** :
+   - Créer une branche `veille/AAAA-MM-JJ`, commiter les fichiers (`index.html` de la semaine, `cover.webp`, `veille-cyber/index.html`, `onlinepgp/index.html`, `sitemap.xml`), et ouvrir une **Pull Request vers `main`** (jamais de push direct sur `main`).
    - Tony complète `<!-- AVIS_TONY -->` puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
