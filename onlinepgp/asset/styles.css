@@ -486,11 +486,10 @@ code {
         left: 0;
         right: 0;
         z-index: 200;
-        background: rgba(11, 17, 24, 0.92);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-top: 1px solid var(--border-subtle);
-        padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+        background: var(--accent-gradient);
+        border-top: 1px solid rgba(5, 34, 24, 0.28);
+        box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.32);
+        padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
         justify-content: space-around;
         align-items: center;
     }
@@ -501,13 +500,19 @@ code {
         justify-content: center;
         min-width: 48px;
         min-height: 44px;
-        color: var(--text-secondary);
+        padding: 0.4rem 0.7rem;
+        color: #052218;
         border-radius: 12px;
         position: relative;
     }
+    .mobile-tabbar a:focus-visible {
+        outline: 2px solid #052218;
+        outline-offset: 2px;
+    }
     .mobile-tabbar a[aria-current="page"] {
-        color: var(--accent-bright);
-        background: rgba(16, 185, 129, 0.12);
+        color: #052218;
+        background: rgba(0, 0, 0, 0.18);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28);
     }
 }
 
