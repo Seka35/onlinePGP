@@ -27,7 +27,7 @@
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129j">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129k">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -42,8 +42,8 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
-    <script src="/asset/consent.js?v=20261129j" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129j" defer></script>
+    <script src="/asset/consent.js?v=20261129k" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129k" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -86,6 +86,22 @@
             <h2>Educational Mission</h2>
             <p>Cryptography is only effective when people understand how to use it safely. Beyond the tool itself, our <a href="/blog/">PGP Blog</a>—written and maintained by the OnlinePGP Editorial Team—provides clear, practical guides on how Pretty Good Privacy works, how to verify key fingerprints, how to configure desktop email clients, and how to avoid common security pitfalls.</p>
             <p>Have feedback or spotted an issue? Reach out via our <a href="/contact/">Contact page</a>.</p>
+            <aside class="verify-key" id="verify-onlinepgp" aria-labelledby="verify-onlinepgp-heading">
+                <div class="verify-key-header">
+                    <div class="verify-key-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    </div>
+                    <div>
+                        <h2 id="verify-onlinepgp-heading">Verify OnlinePGP</h2>
+                        <p>Our official signing key is <strong>OnlinePGP &lt;contact@onlinepgp.com&gt;</strong>. Compare this full fingerprint before you trust a signature or a key that claims to be ours.</p>
+                    </div>
+                </div>
+                <p class="verify-key-fp"><code>27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435</code></p>
+                <p class="verify-key-links">
+                    <a href="https://keys.openpgp.org/search?q=contact%40onlinepgp.com" target="_blank" rel="noopener noreferrer">Find it on keys.openpgp.org</a>
+                    <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">Download the public key on GitHub</a>
+                </p>
+            </aside>
             <div class="cta-box">
                 <h3>Ready to try it?</h3>
                 <p>Generate your first key pair or encrypt a message in seconds.</p>

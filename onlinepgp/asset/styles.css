@@ -1491,6 +1491,7 @@ article.card .faq-section {
     border-radius: var(--radius-md);
     padding: 1.05rem 1.1rem;
     min-height: 100%;
+    min-width: 0;
 }
 
 .howto-badge {
@@ -1724,3 +1725,155 @@ article.card .faq-section {
 
 .footer-coffee:hover { color: var(--text-primary); border-color: rgba(251, 191, 36, 0.6); text-decoration: none; }
 .footer-ph:hover { color: var(--text-primary); border-color: rgba(255, 97, 84, 0.6); text-decoration: none; }
+
+/* Official key verification card */
+.verify-key {
+    margin: 0 0 2rem;
+    padding: 1.35rem 1.5rem;
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-card) 58%);
+    box-shadow: var(--shadow-soft);
+}
+
+.card.verify-key {
+    border-color: var(--border-accent);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-card) 58%);
+}
+
+.verify-key-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 0.7rem;
+}
+
+.verify-key-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--accent-bright);
+}
+
+.verify-key-header h2 {
+    margin: 0.15rem 0 0.2rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.verify-key-header p,
+.verify-key > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.verify-key-fp {
+    margin: 0.95rem 0;
+}
+
+.verify-key-fp code {
+    display: block;
+    width: 100%;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.045em;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding: 0.7rem 0.85rem;
+    user-select: all;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.verify-key-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0;
+}
+
+.verify-key-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.verify-key-links a:hover {
+    color: var(--accent-bright);
+    border-color: var(--border-accent);
+    text-decoration: none;
+}
+
+.verify-key-links a:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+}
+
+.howto-step code,
+.faq-answer code {
+    overflow-wrap: anywhere;
+}
+
+pre.gpg-cmd {
+    margin: 0.6rem 0 0;
+    padding: 0.55rem 0.75rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+pre.gpg-cmd code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    border-radius: 0;
+}
+
+.gpg-tok {
+    white-space: nowrap;
+}
+
+
+.faq-answer pre.gpg-cmd {
+    margin: 0.65rem 0;
+}
+
+
+@media (max-width: 640px) {
+    .verify-key {
+        padding: 1.15rem 1.1rem;
+    }
+
+    .verify-key-fp code {
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+        padding: 0.6rem 0.7rem;
+    }
+}
+
