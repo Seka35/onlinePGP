@@ -493,6 +493,13 @@ code {
         justify-content: space-around;
         align-items: center;
     }
+    @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+        .mobile-tabbar {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.88) 0%, rgba(52, 211, 153, 0.88) 100%);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+    }
     .mobile-tabbar a {
         display: flex;
         flex-direction: column;
