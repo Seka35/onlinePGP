@@ -1993,3 +1993,31 @@ pre.gpg-cmd code {
     .qr-result { grid-template-columns: 1fr; }
     .qr-preview { max-width: 280px; margin: 0 auto; }
 }
+
+/* Tools hub grid: 2 columns, centered equal-height cards */
+.tools-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+.tools-hub-grid .tool-card {
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    padding: 1.75rem 1.5rem;
+}
+.tools-hub-grid .tool-icon-wrap { width: 120px; height: 120px; margin: 0 auto; }
+.tools-hub-grid .tool-icon-wrap img { width: 104px; height: 104px; }
+.tools-hub-grid .tool-card h3 { margin: 0.15rem 0 0; }
+.tools-hub-grid .tool-card p { margin: 0 0 0.6rem; max-width: 42ch; color: var(--text-secondary); }
+.tools-hub-grid .tool-card .btn {
+    margin-top: auto;
+    margin-bottom: 0;
+    width: auto;
+    min-width: 180px;
+}
+@media (max-width: 767px) {
+    .tools-hub-grid { grid-template-columns: 1fr; }
+    .tools-hub-grid .tool-card .btn { width: 100%; }
+}
