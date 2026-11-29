@@ -48,7 +48,7 @@
         "image": "https://onlinepgp.com/veille-cyber/2026-11-29/cover.webp",
         "author": {
             "@type": "Person",
-            "name": "Tony — OnlinePGP.com"
+            "name": "Tony (OnlinePGP.com)"
         },
         "publisher": {
             "@type": "Organization",
@@ -114,181 +114,198 @@
                     </ul>
                 </details>
             </aside>
-                        <article class="card article-content">
+                        <article class="card article-content veille-article">
                 <h1>Weekly Vulnerability Roundup: Drupal, Mitel, GeoServer and 8 More</h1>
                 <div class="article-meta">Published <time datetime="2026-11-29">Nov 29, 2026</time> &bull; Weekly cybersecurity roundup</div>
-                <img class="article-hero-img" src="/veille-cyber/2026-11-29/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Nov 29, 2026, 5 actively exploited flaws, top CVSS 10.0 (Mitel MiCollab)" width="1200" height="630" loading="lazy">
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-11-29/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Nov 29, 2026, 5 actively exploited flaws, top CVSS 10.0 (Mitel MiCollab)" width="1200" height="630" loading="lazy">
                 <p>If you run a website or a server, this week’s list is worth a coffee. Five of the eleven items below are already being used by attackers in the real world, so start with those: Drupal, Mitel MiCollab, GeoServer, Xen Orchestra, and Juniper’s Session Smart Router.</p>
                 <p>The rest still matter, just for different reasons. VMware, Traefik, and the Linux NFS server got serious fixes. Cacti has a hole with no official patch yet. And two stories hit software people actually trust: a password manager (pCloud Pass) and a couple of Windows utilities whose official downloads were swapped for malware.</p>
                 <p class="article-meta" style="border-bottom: none;">We looked at the week of Nov 22 to Nov 29, 2026. Bugs that are already being exploited come first, then the ones with the highest severity scores, then the ones that show up on lots of machines. Every CVE number, score, and version in this post comes from the vendor advisory, NVD, CISA, or the news report linked under the item.</p>
 
-                <section id="drupal" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Encrypt sensitive messages in your browser</h3>
+                    <p>OnlinePGP is a free, client-side OpenPGP tool. Generate keys, encrypt or decrypt messages, and sign or verify text locally in your browser. Your keys, passphrases, and messages never leave your device.</p>
+                    <a href="/" class="btn">Open the online PGP tool</a>
+                </aside>
+
+                <section id="drupal" class="cve-card">
                     <h2>Drupal: leftover installer access can still hand someone your site</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-136716</code>, <code>CVE-2026-132165</code> &bull;
-                        <strong>CVSS:</strong> 9.8 (NVD) &bull;
-                        <strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span>
-                    </p>
-                    <p><strong>Affected products / versions:</strong> Drupal core 11.4.x before 11.4.14, 11.3.x before 11.3.23, 10.6.x before 10.6.23. Drupal 11.0–11.2 and 10.5 or older are end-of-life and get no fix.</p>
-                    <p>Drupal just warned about a highly critical bug, and people are already using it against real sites. The first problem, nicknamed Fail2Install (<code>CVE-2026-132165</code>), was a hole in the installer — those setup pages you normally use only when you first create a site. Drupal shipped a fix for several of those holes, but some live sites were left in a half-finished install state. In that state, someone who can still reach the installer can take over the site. This new advisory, <code>CVE-2026-136716</code>, is about those leftovers.</p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-136716</code>, <code>CVE-2026-132165</code></div>
+                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    </div>
+                    <p><strong>Affected products / versions:</strong> Drupal core 11.4.x before 11.4.14, 11.3.x before 11.3.23, 10.6.x before 10.6.23. Drupal 11.0 to 11.2 and 10.5 or older are end-of-life and get no fix.</p>
+                    <p>Drupal just warned about a highly critical bug, and people are already using it against real sites. The first problem, nicknamed Fail2Install (<code>CVE-2026-132165</code>), was a hole in the installer: those setup pages you normally use only when you first create a site. Drupal shipped a fix for several of those holes, but some live sites were left in a half-finished install state. In that state, someone who can still reach the installer can take over the site. This new advisory, <code>CVE-2026-136716</code>, is about those leftovers.</p>
                     <p>You would not necessarily notice. Nothing in the admin screens tells you whether your site is stuck in that weird state. And if someone already took it over, the site may no longer look vulnerable.</p>
                     <p>Drupal itself says this is being exploited. CISA, the U.S. cyber agency, added <code>CVE-2026-136716</code> to its Known Exploited Vulnerabilities catalog (a short list of bugs attackers are actually using) on Nov 27, with a Nov 30 deadline for U.S. federal agencies. The earlier installer bug has been on that list since Nov 24.</p>
-                    <p>If you run Drupal, this one is for you — especially if the installer file, <code>install.php</code>, was ever reachable from the internet after the first Fail2Install fix. StepSecurity counted about 55,800 Drupal sites facing the internet on Nov 26, and about 31,500 of them were on branches hit by the original bug.</p>
-                    <p>What to do: update to 11.4.14, 11.3.23, or 10.6.23, then run <code>update.php</code> so a production site can leave that risky state. Lock down <code>install.php</code> on every site. Check your logs for odd activity, make sure the “user 1” account (the main admin) still has an email address you control, and think about resetting that password. If you are on Drupal 11.0–11.2 or 10.5 or older, there is no patch. Those branches are end-of-life, so you need a plan to move.</p>
-                    <p><strong>Sources:</strong> <a href="https://www.drupal.org/sa-core-2026-019" target="_blank" rel="noopener noreferrer">Drupal advisory SA-CORE-2026-019</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-136716</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p>If you run Drupal, this one is for you, especially if the installer file, <code>install.php</code>, was ever reachable from the internet after the first Fail2Install fix. StepSecurity counted about 55,800 Drupal sites facing the internet on Nov 26, and about 31,500 of them were on branches hit by the original bug.</p>
+                    <p>What to do: update to 11.4.14, 11.3.23, or 10.6.23, then run <code>update.php</code> so a production site can leave that risky state. Lock down <code>install.php</code> on every site. Check your logs for odd activity, make sure the “user 1” account (the main admin) still has an email address you control, and think about resetting that password. If you are on Drupal 11.0 to 11.2 or 10.5 or older, there is no patch. Those branches are end-of-life, so you need a plan to move.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.drupal.org/sa-core-2026-019" target="_blank" rel="noopener noreferrer">Drupal advisory SA-CORE-2026-019</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-136716</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="mitel" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="mitel" class="cve-card">
                     <h2>Mitel MiCollab: five bugs in the conferencing part, one scored a perfect 10</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-133323</code>, <code>CVE-2026-133303</code>, <code>CVE-2026-133311</code>, <code>CVE-2026-133275</code>, <code>CVE-2026-133324</code> &bull;
-                        <strong>CVSS:</strong> 10.0 (CVE-2026-133323), 9.0 (CVE-2026-133303); the other three score 5.3–5.9 (Mitel) &bull;
-                        <strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-133323</code>, <code>CVE-2026-133303</code>, <code>CVE-2026-133311</code>, <code>CVE-2026-133275</code>, <code>CVE-2026-133324</code></div>
+                        <div><strong>CVSS:</strong> 10.0 (CVE-2026-133323), 9.0 (CVE-2026-133303); the other three score 5.3 to 5.9 (Mitel)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> Mitel MiCollab 10.3 (10.3.0.18) and earlier, in the Audio, Web and Video Conferencing (AWV) component.</p>
                     <p>MiCollab is Mitel’s office phone and collaboration product. This week’s trouble sits in the conferencing piece, which Mitel calls AWV. Two of the five bugs are nasty on their own. <code>CVE-2026-133323</code> is a command injection: an attacker slips their own instructions into a field the server then runs, and Mitel rates it 10.0, the maximum. <code>CVE-2026-133303</code> is an XML injection, where crafted data tricks the server into treating attacker content as part of a document, and it scores 9.0. The other three are a way to skip the login, a file-upload flaw, and a leak of sensitive information, scoring 5.3 to 5.9. Mitel warns that using them together multiplies the damage. You do not need to be logged in to start.</p>
-                    <p>All five landed on CISA’s exploited-bugs list on Nov 25. Accenture’s Apex Labs describes a data-theft campaign that may have used these bugs before patches even shipped. At one victim, a web shell (a small backdoor page) appeared a day before the fixes. The attacker ran a first command 12 minutes after the first request, reached root — full control of the server — within 30 minutes, then used the directory credentials MiCollab keeps for its LDAP connector (the account it uses to talk to the company directory) to sign in to a domain controller 32 minutes in. That is a short path from a meeting server to the heart of a Windows network.</p>
+                    <p>All five landed on CISA’s exploited-bugs list on Nov 25. Accenture’s Apex Labs describes a data-theft campaign that may have used these bugs before patches even shipped. At one victim, a web shell (a small backdoor page) appeared a day before the fixes. The attacker ran a first command 12 minutes after the first request, reached root (full control of the server) within 30 minutes, then used the directory credentials MiCollab keeps for its LDAP connector (the account it uses to talk to the company directory) to sign in to a domain controller 32 minutes in. That is a short path from a meeting server to the heart of a Windows network.</p>
                     <p>You should care if you have MiCollab 10.3 (10.3.0.18) or earlier reachable from the internet, especially if it talks to Active Directory. Mitel published the advisory on Nov 16. Apply the patch for release 10.3 (10.3.0.18) or move to a later release (their article KB000129195 has the steps). If you cannot patch today, at least block outside access to the AWV component. And if the server was exposed and unpatched, treat it as maybe already compromised: look for web shells, check outbound connections, and rotate that LDAP service account.</p>
-                    <p><strong>Sources:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" target="_blank" rel="noopener noreferrer">Mitel advisory MISA-2026-0012</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133323" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-133323</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" target="_blank" rel="noopener noreferrer">Mitel advisory MISA-2026-0012</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133323" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-133323</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="geoserver" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="geoserver" class="cve-card">
                     <h2>GeoServer: two bugs already being used, and they stack into a full takeover</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-120705</code>, <code>CVE-2026-129243</code> (chain: <code>CVE-2026-129244</code>, <code>CVE-2026-129245</code>, <code>CVE-2026-129242</code>) &bull;
-                        <strong>CVSS:</strong> 8.6 (CVE-2026-120705), 8.8 (CVE-2026-129243), 9.2 (CVE-2026-129245) &bull;
-                        <strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-120705</code>, <code>CVE-2026-129243</code> (chain: <code>CVE-2026-129244</code>, <code>CVE-2026-129245</code>, <code>CVE-2026-129242</code>)</div>
+                        <div><strong>CVSS:</strong> 8.6 (CVE-2026-120705), 8.8 (CVE-2026-129243), 9.2 (CVE-2026-129245)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> GeoServer before 2.27.7, 2.28.6 and 3.0.2.</p>
                     <p>GeoServer is the software a lot of teams use to publish maps and geographic data on the web. Two newly patched bugs in it are already being probed and used. Researchers say they can be stacked into unauthenticated remote code execution: a stranger, with no password, can run their own programs on your server.</p>
-                    <p>Here is the short version of how that stack works. <code>CVE-2026-120705</code> (scored 8.6) lets anyone make a single WFS request — a standard map-data query — and read local text files, or fetch a URL of their choosing. <code>CVE-2026-129243</code> (8.8) lets them slip past the rules that are supposed to protect certain operations, just by putting a prefix on the service name, like <code>x/WFS</code>. From there, researchers describe a path: leak the files that hold the administrator password digest (a stored form of the password) and the “remember me” signing key, forge an admin cookie without ever cracking the password, then abuse a JDBC user service to run commands. The maintainers are clear on one painful point: changing that key does not help if the same file leak also reveals the new one.</p>
+                    <p>Here is the short version of how that stack works. <code>CVE-2026-120705</code> (scored 8.6) lets anyone make a single WFS request (a standard map-data query) and read local text files, or fetch a URL of their choosing. <code>CVE-2026-129243</code> (8.8) lets them slip past the rules that are supposed to protect certain operations, just by putting a prefix on the service name, like <code>x/WFS</code>. From there, researchers describe a path: leak the files that hold the administrator password digest (a stored form of the password) and the “remember me” signing key, forge an admin cookie without ever cracking the password, then abuse a JDBC user service to run commands. The maintainers are clear on one painful point: changing that key does not help if the same file leak also reveals the new one.</p>
                     <p>watchTowr saw exploit probes on its honeypots (decoy servers set up to watch for attacks) on Nov 25. CISA added both CVEs to the exploited list on Nov 27, with a Nov 30 deadline.</p>
                     <p>If you run GeoServer older than 2.27.7, 2.28.6, or 3.0.2, update now, especially if it faces the internet. On any public instance that was unpatched, assume the data directory could have been read: change administrator passwords, and look for new or modified stored queries and JDBC settings. If you can keep GeoServer off the public internet, do that.</p>
-                    <p><strong>Sources:</strong> <a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" target="_blank" rel="noopener noreferrer">GeoServer security update</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-120705</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" target="_blank" rel="noopener noreferrer">GeoServer security update</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-120705</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="xen-orchestra" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="xen-orchestra" class="cve-card">
                     <h2>Xen Orchestra: an empty login token can let someone in as admin</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-133469</code> (Vates VSA-2026-062) &bull;
-                        <strong>CVSS:</strong> 9.8 (NVD) &bull;
-                        <strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-133469</code> (Vates VSA-2026-062)</div>
+                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> Xen Orchestra and the Xen Orchestra Appliance before 6.9.2 (stable) and 6.10.1 (latest).</p>
-                    <p>Xen Orchestra is the web console people use to manage Xen and XCP-ng virtual machines — the control room for a bunch of servers. This bug looks almost silly, and the result is brutal: an attacker can log in as an administrator without a real password.</p>
+                    <p>Xen Orchestra is the web console people use to manage Xen and XCP-ng virtual machines, the control room for a bunch of servers. This bug looks almost silly, and the result is brutal: an attacker can log in as an administrator without a real password.</p>
                     <p>The REST API (the machine-to-machine interface) takes a cookie like <code>authenticationToken=j:%7B%7D</code> and turns it into an empty object, basically <code>{}</code>. The token lookup then treats that empty object as “do not filter,” and hands back the first stored token it finds. The request is now authenticated as that token’s owner. From there, the attacker can list reusable login tokens and act as admin. Vates, the vendor, warns that because Orchestra manages hypervisors, this can lead to running code across managed pools and taking over XCP-ng hosts as root.</p>
                     <p>This is being used. Vates says a threat actor exploited it, and CISA added the bug to the exploited list on Nov 25.</p>
                     <p>If you run Xen Orchestra or the Appliance on a version before 6.9.2 (stable) or 6.10.1 (latest), upgrade, then go looking for signs of earlier abuse. Search HTTP traffic for those empty-token cookies (<code>authenticationToken=j:%7B%7D</code> or <code>authenticationToken=j:{}</code>), look for a running virtual machine named <code>pivot2</code>, and on XCP-ng hosts check for VMs defined with <code>hvm_serial: file</code>. Vates lists the attacker infrastructure it has seen in its advisory.</p>
-                    <p><strong>Sources:</strong> <a href="https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/" target="_blank" rel="noopener noreferrer">Vates advisory VSA-2026-062</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133469" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-133469</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/" target="_blank" rel="noopener noreferrer">Vates advisory VSA-2026-062</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133469" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-133469</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="juniper" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="juniper" class="cve-card">
                     <h2>Juniper Session Smart Conductor and Router: one crafted ID can run commands as root</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-103406</code> &bull;
-                        <strong>CVSS:</strong> 9.8 (Juniper SIRT, NVD) &bull;
-                        <strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-103406</code></div>
+                        <div><strong>CVSS:</strong> 9.8 (Juniper SIRT, NVD)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--danger);font-weight:700;">Actively exploited</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> HPE Juniper Session Smart Conductor and Session Smart Router (AutomatedProvisioner component). Check Juniper's bulletin for the exact affected and fixed releases.</p>
-                    <p>This is a command injection, which means the device can be tricked into running instructions an attacker packed into a value it was supposed to treat as data. Here, a remote attacker sends a specially crafted salt minion ID — an identifier the provisioning system is supposed to trust — and the appliance runs that command as root, the all-powerful account. That is full control of the device.</p>
+                    <p>This is a command injection, which means the device can be tricked into running instructions an attacker packed into a value it was supposed to treat as data. Here, a remote attacker sends a specially crafted salt minion ID, an identifier the provisioning system is supposed to trust, and the appliance runs that command as root, the all-powerful account. That is full control of the device.</p>
                     <p>Juniper’s own security team says at least one exploitation was reported to them. CISA added <code>CVE-2026-103406</code> to the exploited list on Nov 25. The record showed up in NVD on Oct 28, so exposed devices have had time to be scanned.</p>
                     <p>You should worry if you operate these Session Smart products, especially if the management side is reachable from the internet. Upgrade to a fixed release listed in Juniper’s bulletin as soon as you can. (We could not pull the exact version list from that page, so use the bulletin, not this recap, for the build numbers.) Until then, follow the mitigations in the bulletin, and keep management interfaces off the internet.</p>
-                    <p><strong>Sources:</strong> <a href="https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved" target="_blank" rel="noopener noreferrer">Juniper security bulletin</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103406" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-103406</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved" target="_blank" rel="noopener noreferrer">Juniper security bulletin</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-103406" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-103406</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="vcenter" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="vcenter" class="cve-card">
                     <h2>VMware vCenter: another way to skip the login, days after a zero-day</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-123903</code> (new), <code>CVE-2026-123890</code> (earlier, exploited) &bull;
-                        <strong>CVSS:</strong> 9.8 (both) &bull;
-                        <strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-123903</code> (new), <code>CVE-2026-123890</code> (earlier, exploited)</div>
+                        <div><strong>CVSS:</strong> 9.8 (both)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> VMware vCenter and VMware Cloud Foundation / vSphere Foundation. Fixed in vCenter 8.0 U3m, VCF/VVF 9.1.2 and 9.0.2.0300, VCF 5.2.5. vCenter 7.0 needs a Broadcom support contact.</p>
-                    <p>Broadcom shipped a batch of 23 fixes on Nov 24 for VMware ESX, vCenter, Workstation, Fusion, and Avi Load Balancer. Start with <code>CVE-2026-123903</code>, scored 9.8. It sits in the VMware Directory Service, known as vmdir — the piece that handles identity for vCenter. Someone who can simply reach vCenter on the network may skip authentication and get in. That is an auth bypass: the lock is on the door, but there is a way around it.</p>
-                    <p>This is a new bug. Broadcom says it is not the same as <code>CVE-2026-123890</code>, another 9.8 auth bypass in vmdir that was used as a zero-day (a hole attackers used before a patch existed) by a suspected China-nexus group called Armory Castle. That earlier bug has been on CISA’s exploited list since Nov 20. Broadcom has not reported exploitation of the new <code>CVE-2026-123903</code>. The same update also fixes four high-severity vCenter issues, including an arbitrary file write while processing certain archives that can lead to code execution on the appliance (<code>CVE-2026-123904</code>, 7.5) and three denial-of-service bugs in vmdir (7.5) — bugs that can knock the service over.</p>
+                    <p>Broadcom shipped a batch of 23 fixes on Nov 24 for VMware ESX, vCenter, Workstation, Fusion, and Avi Load Balancer. Start with <code>CVE-2026-123903</code>, scored 9.8. It sits in the VMware Directory Service, known as vmdir, the piece that handles identity for vCenter. Someone who can simply reach vCenter on the network may skip authentication and get in. That is an auth bypass: the lock is on the door, but there is a way around it.</p>
+                    <p>This is a new bug. Broadcom says it is not the same as <code>CVE-2026-123890</code>, another 9.8 auth bypass in vmdir that was used as a zero-day (a hole attackers used before a patch existed) by a suspected China-nexus group called Armory Castle. That earlier bug has been on CISA’s exploited list since Nov 20. Broadcom has not reported exploitation of the new <code>CVE-2026-123903</code>. The same update also fixes four high-severity vCenter issues, including an arbitrary file write while processing certain archives that can lead to code execution on the appliance (<code>CVE-2026-123904</code>, 7.5) and three denial-of-service bugs in vmdir (7.5): bugs that can knock the service over.</p>
                     <p>If you run vCenter or VMware Cloud Foundation / vSphere Foundation, install the fixed build for your branch. Limit who can reach vCenter on the network. And if you were on a build affected by <code>CVE-2026-123890</code>, review authentication logs for the period before you patched.</p>
-                    <p><strong>Sources:</strong> <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495" target="_blank" rel="noopener noreferrer">Broadcom advisory (CVE-2026-123890)</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-123903</a> &bull; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495" target="_blank" rel="noopener noreferrer">Broadcom advisory (CVE-2026-123890)</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-123903</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="traefik" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="traefik" class="cve-card">
                     <h2>Traefik: an odd-looking URL path can walk past the login check</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-137481</code> (GHSA-cp28-5662-543f) &bull;
-                        <strong>CVSS:</strong> 9.3 (CVSS 3.1, NVD); 7.8 (CVSS 4.0, GitHub advisory) &bull;
-                        <strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span>
-                    </p>
-                    <p><strong>Affected products / versions:</strong> Traefik v2 up to 2.11.61 and v3 up to 3.7.17 (plus 3.8.0-rc.1). Fixed in 2.11.62, 3.7.18 and 3.8.0-rc.2. Traefik v3.0–3.6 are end-of-life and will not be patched.</p>
-                    <p>Traefik is the reverse proxy a lot of people put in front of their apps — the doorman that decides which request goes where, and which ones need a login. <code>CVE-2026-137481</code> is an authorization bypass: a request can reach a protected page without passing the login (or other access-control) check.</p>
-                    <p>Here is why it works. By default, Traefik “sanitizes” URL paths, cleaning up sequences like <code>..</code> and <code>.</code> before it matches routes. But it leaves alone a path segment that carries a parameter, like <code>/..;x/</code>. Routers and middleware then look at that unresolved path and forward it as-is. If the same backend — for example a Java Servlet or Spring app that strips those path parameters — sits behind both a public route and a protected one, a request such as <code>/public/..;x/admin</code> can land on the admin page without credentials.</p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-137481</code> (GHSA-cp28-5662-543f)</div>
+                        <div><strong>CVSS:</strong> 9.3 (CVSS 3.1, NVD); 7.8 (CVSS 4.0, GitHub advisory)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    </div>
+                    <p><strong>Affected products / versions:</strong> Traefik v2 up to 2.11.61 and v3 up to 3.7.17 (plus 3.8.0-rc.1). Fixed in 2.11.62, 3.7.18 and 3.8.0-rc.2. Traefik v3.0 to 3.6 are end-of-life and will not be patched.</p>
+                    <p>Traefik is the reverse proxy a lot of people put in front of their apps: the doorman that decides which request goes where, and which ones need a login. <code>CVE-2026-137481</code> is an authorization bypass: a request can reach a protected page without passing the login (or other access-control) check.</p>
+                    <p>Here is why it works. By default, Traefik “sanitizes” URL paths, cleaning up sequences like <code>..</code> and <code>.</code> before it matches routes. But it leaves alone a path segment that carries a parameter, like <code>/..;x/</code>. Routers and middleware then look at that unresolved path and forward it as-is. If the same backend (for example a Java Servlet or Spring app that strips those path parameters) sits behind both a public route and a protected one, a request such as <code>/public/..;x/admin</code> can land on the admin page without credentials.</p>
                     <p>The GitHub advisory does not mention exploitation in the wild.</p>
-                    <p>If you run Traefik, upgrade to 2.11.62, 3.7.18, or 3.8.0-rc.2, or anything newer. On v3.0–3.6 you have to move to a supported branch, because those lines will not get a patch. After you update, check whether any backend is shared between a public router and a protected one, and do not rely on the proxy alone to guard sensitive routes.</p>
-                    <p><strong>Sources:</strong> <a href="https://github.com/traefik/traefik/security/advisories/GHSA-cp28-5662-543f" target="_blank" rel="noopener noreferrer">GitHub advisory GHSA-cp28-5662-543f</a> &bull; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137481" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-137481</a></p>
+                    <p>If you run Traefik, upgrade to 2.11.62, 3.7.18, or 3.8.0-rc.2, or anything newer. On v3.0 to 3.6 you have to move to a supported branch, because those lines will not get a patch. After you update, check whether any backend is shared between a public router and a protected one, and do not rely on the proxy alone to guard sensitive routes.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/traefik/traefik/security/advisories/GHSA-cp28-5662-543f" target="_blank" rel="noopener noreferrer">GitHub advisory GHSA-cp28-5662-543f</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-137481" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-137481</a></p>
                 </section>
-                <section id="nfs2root" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="nfs2root" class="cve-card">
                     <h2>Linux NFS server: a 12-year-old bug can give a stranger root</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> <code>CVE-2026-99362</code> &bull;
-                        <strong>CVSS:</strong> 9.8 (NVD) &bull;
-                        <strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> <code>CVE-2026-99362</code></div>
+                        <div><strong>CVSS:</strong> 9.8 (NVD)</div>
+                        <div><strong>Status:</strong> <span style="color:var(--accent-bright);font-weight:700;">Patch available</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> Linux kernels from 3.16 up to before 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1, when the NFS server (nfsd, NFSv4.1 or 4.2) is running and TCP port 2049 is reachable.</p>
                     <p>The Linux kernel’s NFS server is the service that shares folders over the network, usually on TCP port 2049. It has a heap buffer overflow that is about 12 years old. In plain words: a remote client can make the server write past the end of a chunk of memory it allocated, and that confusion can be turned into root, the all-powerful account on a Linux box. OpenSec named it NFS2ROOT. ANSSI researcher Jérémy Jean found it.</p>
                     <p>The trick starts when a client negotiates a tiny cached reply size, then sends crafted requests so nfsd writes past that buffer. That lets the attacker read kernel memory, defeat KASLR (a defense that hides where the kernel lives in memory), and plant a callback. When the NFS connection closes, the kernel runs a command as root.</p>
                     <p>Nobody has reported seeing it used in the wild, but OpenSec shared a working remote-root exploit with the maintainers. Port 2049 often sits open on file servers, NAS boxes, build farms, and Kubernetes storage nodes, so this is wider than “just the file server.”</p>
                     <p>If you run an NFS server, install your distribution’s kernel update and reboot. A patched kernel that never got rebooted is still vulnerable. If you cannot patch yet, allow port 2049 only from trusted clients, or stop and disable <code>nfs-server</code> if you do not need NFS. OpenSec suggests watching for <code>nfsd4_check_resp_size</code> kernel warnings and shells spawned by kernel workers on file servers.</p>
-                    <p><strong>Sources:</strong> <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-99362</a> &bull; <a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-99362</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
                 </section>
-                <section id="cacti" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="cacti" class="cve-card">
                     <h2>Cacti: an unpatched hole lets a guest run commands in four requests</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> No CVE assigned yet (PoC named <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>) &bull;
-                        <strong>CVSS:</strong> Not scored &bull;
-                        <strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">No patch yet</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> No CVE assigned yet (PoC named <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>)</div>
+                        <div><strong>CVSS:</strong> Not scored</div>
+                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">No patch yet</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> Cacti Core 1.2.31 (the latest release) when the guest account is enabled. The guest account has been disabled by default since 0.8.7.</p>
-                    <p>Cacti is a popular open-source tool for graphing and monitoring networks. A researcher has shown a way — with no official CVE number yet — to go from a fresh web session, with no login, to running commands as the Cacti server user, in four HTTP requests. The proof of concept is called <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>. There is no vendor patch at the time we wrote this, and the report we used does not mention attacks in the wild.</p>
+                    <p>Cacti is a popular open-source tool for graphing and monitoring networks. A researcher has shown a way, with no official CVE number yet, to go from a fresh web session, with no login, to running commands as the Cacti server user, in four HTTP requests. The proof of concept is called <code>4HTTP2SHELL</code> / <code>4HTTP2ROOT</code>. There is no vendor patch at the time we wrote this, and the report we used does not mention attacks in the wild.</p>
                     <p>It only works when the guest account is turned on. That account has been off by default since Cacti 0.8.7, but some installs still enable it.</p>
                     <p>The chain is almost mundane, which is what makes it dangerous. A guest can write arbitrary text into a setting that is supposed to be a number (<code>preview_graphs_per_page</code>). Cacti never checks that it really is a number, so later, when the graph preview page loads, that stored text becomes a second-order SQL injection: a sneaky database query the attacker planted earlier. That query edits a row in the poller table, the schedule Cacti uses to collect data. When the realtime poller runs, it passes that row to PHP’s <code>popen()</code> function, which starts a system command. The attacker now has a shell as the Cacti user.</p>
                     <p>That matters because Cacti often stores credentials for routers, switches, and servers. A compromised monitoring box can be a bridge into the rest of the network, and the attacker can also hide alerts by changing the poller table.</p>
                     <p>If you run Cacti, disable the guest account now and restrict the web interface to trusted networks. Review poller entries for unexpected command values, and install the official fix as soon as one is released.</p>
-                    <p><strong>Sources:</strong> <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="pcloud" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="pcloud" class="cve-card">
                     <h2>pCloud Pass: attackers touched a password manager; vaults are reportedly still safe</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> No CVE (security incident) &bull;
-                        <strong>CVSS:</strong> Not applicable &bull;
-                        <strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> No CVE (security incident)</div>
+                        <div><strong>CVSS:</strong> Not applicable</div>
+                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> pCloud Pass users (pCloud cloud storage is said to be unaffected).</p>
-                    <p>pCloud Pass, the company’s password manager, has confirmed it was hit by a cyber attack. A small number of user email addresses were exposed, and sign-in attempts were made. pCloud says the attack was contained, that vault data — passwords, notes, and the rest — is encrypted and only opens with the Master Password, and that no user data was compromised. It also says pCloud cloud storage is not affected.</p>
+                    <p>pCloud Pass, the company’s password manager, has confirmed it was hit by a cyber attack. A small number of user email addresses were exposed, and sign-in attempts were made. pCloud says the attack was contained, that vault data (passwords, notes, and the rest) is encrypted and only opens with the Master Password, and that no user data was compromised. It also says pCloud cloud storage is not affected.</p>
                     <p>Users on Reddit had already reported alerts about unknown devices signing in, even with two-factor authentication turned on (that extra code or app confirmation besides the password). The Hacker News notes it is still unclear whether any of those sign-in attempts actually succeeded, how the attackers got in, or how long they had access. The same report puts this next to two other password-manager incidents this month: mSeven’s mSecure and 1Password.</p>
-                    <p>If you use pCloud Pass, this one is for you. Use a strong, unique Master Password, keep two-factor authentication on, and review the list of connected devices. Be wary of emails or messages asking for your Master Password or recovery words — that is a classic follow-up after email addresses leak. This is also a good reminder of why encrypting data on your own device before it is stored, which is how OnlinePGP works in the browser, limits what a provider breach can reveal.</p>
-                    <p><strong>Sources:</strong> <a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p>If you use pCloud Pass, this one is for you. Use a strong, unique Master Password, keep two-factor authentication on, and review the list of connected devices. Be wary of emails or messages asking for your Master Password or recovery words. That is a classic follow-up after email addresses leak. If you want to encrypt a sensitive note before you store it anywhere, you can do that in your browser with our free <a href="/">PGP tool</a>. Your keys, passphrases, and messages never leave your device.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="qdir" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="qdir" class="cve-card">
                     <h2>Q-Dir and DesktopOK: official downloads were quietly swapped for malware</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE:</strong> No CVE (software supply-chain attack) &bull;
-                        <strong>CVSS:</strong> Not applicable &bull;
-                        <strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span>
-                    </p>
+                                        <div class="cve-meta-grid">
+                        <div><strong>CVE:</strong> No CVE (software supply-chain attack)</div>
+                        <div><strong>CVSS:</strong> Not applicable</div>
+                        <div><strong>Status:</strong> <span style="color:var(--warning);font-weight:700;">Incident</span></div>
+                    </div>
                     <p><strong>Affected products / versions:</strong> Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0; DesktopOK 12.82.0.0 and 12.85.0.0 (Windows), as served from the SoftwareOK website.</p>
                     <p>AhnLab, a South Korean security company, found that the official SoftwareOK website was serving tampered installers for two free Windows utilities: Q-Dir (a file manager) and DesktopOK (a tool that saves and restores your desktop icon layout). The poisoned files showed up both when people downloaded from the site and when already-installed programs checked for updates.</p>
-                    <p>The installer still launches the real program, so nothing looks immediately wrong. In the background it pulls a 7-Zip tool and a package containing a Python remote-access trojan — malware that lets someone control your PC from elsewhere. That program can run shell commands and Python code, move files, take screenshots, and inventory the machine, and it checks for installed security products. It sticks around with a scheduled task dressed up as a Microsoft Edge task, running a script named <code>py_client_dsv2.py</code>.</p>
+                    <p>The installer still launches the real program, so nothing looks immediately wrong. In the background it pulls a 7-Zip tool and a package containing a Python remote-access trojan, malware that lets someone control your PC from elsewhere. That program can run shell commands and Python code, move files, take screenshots, and inventory the machine, and it checks for installed security products. It sticks around with a scheduled task dressed up as a Microsoft Edge task, running a script named <code>py_client_dsv2.py</code>.</p>
                     <p>How the files on the official site were replaced is still unknown, and nobody has been named as the attacker.</p>
-                    <p>If you installed or updated either tool recently, compare the installer’s SHA-256 hash (a unique fingerprint of the file) with a trusted value, and look for that scheduled task, unexpected Python folders, related files, and odd outbound connections. AhnLab warns that simply uninstalling and reinstalling may not remove malware that is already there. Update your antivirus and run a full scan, or rebuild the machine if you find traces.</p>
-                    <p><strong>Sources:</strong> <a href="https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                    <p>If you installed or updated either tool recently, compare the installer's SHA-256 hash (a unique fingerprint of the file) with a trusted value. You can check a file hash locally with our <a href="/tools/hash-generator/">hash and checksum verifier</a>. Also look for that scheduled task, unexpected Python folders, related files, and odd outbound connections. AhnLab warns that simply uninstalling and reinstalling may not remove malware that is already there. Update your antivirus and run a full scan, or rebuild the machine if you find traces.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
-                <section id="danfoss" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="danfoss" class="cve-card">
                     <h2>Also on the exploited list: Danfoss AK-SM 800A refrigeration controllers</h2>
                     <p>One more group from the exploited-bugs list, for anyone who runs supermarket or building refrigeration controllers. Three flaws in Danfoss AK-SM 800A series devices were added to CISA’s catalog on Nov 25: <code>CVE-2023-25915</code> (a remote attacker can run commands, scored 9.9), <code>CVE-2023-25914</code> (a path traversal that can read server files through the XML interface, 8.8), and <code>CVE-2025-41450</code> (weak authentication that can expose a report with internal IPs, usernames, and store names, 8.5), according to The Hacker News. Danfoss’s own advisories do not mention exploitation, so the CISA listing is the warning sign. Apply the Danfoss updates, or take the controllers off the internet if no mitigation is available. Details: <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01" target="_blank" rel="noopener noreferrer">Danfoss advisory DSA-2023-08-01</a> and <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01" target="_blank" rel="noopener noreferrer">DSA-2025-03-01</a>.</p>
                 </section>
-                <section id="method" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="method" class="cve-card">
                     <h2>How we put this list together</h2>
                     <p>We build this list from CISA’s catalog of bugs that are already being exploited, from NVD records scored 8.8 or higher, and from the security feeds of The Hacker News, BleepingComputer, and CERT-FR. We drop duplicates, check each fact against the vendor advisory or NVD, and write the summary ourselves. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
-                    <p>That is it for this week. If one of these is on your stack, patch first and read the advisory second — not the other way around.</p>
+                    <p>That is it for this week. If one of these is on your stack, patch first and read the advisory second, not the other way around.</p>
                 </section>
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/">PGP encryption</a>
+                        <a href="/tools/password-generator/">Password and passphrase generator</a>
+                        <a href="/tools/hash-generator/">Hash and checksum verifier</a>
+                    </div>
+                </aside>
+
             </article>
         </div>
     </main>
     <footer class="site-footer">
         <div class="footer-inner">
-            <p>&copy; 2026 OnlinePGP.com &mdash; Client-Side OpenPGP Tool.</p>
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>

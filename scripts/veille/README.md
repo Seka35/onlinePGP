@@ -1,4 +1,4 @@
-# Guide Veille Cyber — Procédure de publication (agent externe)
+# Guide Veille Cyber : procédure de publication (agent externe)
 
 Ce dossier contient le collecteur `generate.mjs` pour la section `/veille-cyber/` d'**onlinepgp.com**.
 
@@ -29,18 +29,16 @@ Sans `LLM_API_KEY`, le script :
    - Remplacer tous les placeholders (`{{DATE}}`, `{{TITLE}}`, `{{META_DESCRIPTION}}`, `{{META_KEYWORDS}}`, `{{COVER_ALT}}`, et les blocs `<h2>` par faille).
    - Rédiger un texte **original en français** pour chaque faille (pas de copier-coller des sources) : CVE, CVSS, produits/versions touchés, statut d'exploitation, action recommandée, lien vers la source officielle.
    - Rédiger dans un langage simple, familier et clair (expliquer le jargon au premier usage). Pas de bloc « avis de Tony ».
-   - Adapter le CTA principal `.veille-cta` (attribut `data-tool`, titre, phrase, lien relatif sans `rel="nofollow"`) selon le sujet dominant du récap :
-
-| Sujet dominant du récap | `data-tool` | Lien relatif |
-| --- | --- | --- |
-| Faille messagerie, fuite de données, confidentialité | `pgp-encrypt` | `/` |
-| Exfiltration / protection de fichiers, sauvegardes | `pgp-file-encryption` | `/tools/pgp-file-encryption/` |
-| Vol d'identifiants, brute-force, mots de passe | `password-generator` | `/tools/password-generator/` |
-| Supply chain, téléchargement de correctifs / ISO | `hash-generator` | `/tools/hash-generator/` |
-| Usurpation, intégrité de paquets / signatures PGP | `verify-signature` | `/tools/verify-signature/` |
-| Audit / inspection de clés publiques PGP | `pgp-key-viewer` | `/tools/pgp-key-viewer/` |
-
-   - Conserver le bloc discret `.veille-cta-footer` en fin d'article (« Outils gratuits pour vous protéger ») avec 2 à 3 liens relatifs vers les outils du site (aucun lien d'affiliation, aucun `rel="nofollow"`).
+   - Ne jamais utiliser de tiret cadratin (—), de tiret demi-cadratin (–) ni de double tiret (--) dans le texte de l'article, les CTA, les balises meta, les titres, le JSON-LD, la page index ou le gabarit. Reformuler avec une virgule, un point, deux-points ou des parenthèses. Les plages de versions s'écrivent « 11.0 to 11.2 » (pas 11.0–11.2).
+   - Ajouter un bloc CTA `.veille-cta` après l'introduction, avec un lien interne vers **un seul** outil du site, choisi selon le sujet dominant de la semaine (pas de lien d'affiliation, pas de `rel="nofollow"`). Adapter le titre, la phrase et le `href`. S'en tenir aux pages qui existent vraiment :
+     - Messages, fuites, confidentialité, incident sur un gestionnaire de mots de passe : `/` (outil PGP : générer des clés, chiffrer, déchiffrer, signer ou vérifier dans le navigateur)
+     - Fichiers, sauvegardes, exfiltration : `/tools/pgp-file-encryption/`
+     - Vol d'identifiants, mots de passe faibles : `/tools/password-generator/`
+     - Supply chain, installeurs, sommes de contrôle : `/tools/hash-generator/`
+     - Intégrité de signatures PGP : `/tools/verify-signature/`
+     - Inspection d'une clé publique : `/tools/pgp-key-viewer/`
+     Le texte du CTA doit reprendre uniquement les engagements du site (outil gratuit, 100 % côté client, clés, phrases secrètes et messages ne quittent pas l'appareil).
+   - Optionnel, en fin d'article : un second bloc `.veille-cta-footer` avec 2 ou 3 liens internes vers d'autres outils existants. Maximum deux blocs CTA, plus au plus une ou deux mentions dans le corps si elles s'intègrent naturellement.
    - Vérifier les balises SEO : `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, `og:image`, `twitter:image` et le JSON-LD `Article`.
 
 2. **Ajouter l'image de couverture** :

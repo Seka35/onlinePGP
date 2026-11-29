@@ -115,7 +115,7 @@ async function fetchCisaKev(referenceDate) {
         items.push({
             source: 'CISA KEV',
             cve: v.cveID ? v.cveID.toUpperCase() : null,
-            title: `${v.vendorProject || ''} ${v.product || ''} — ${v.vulnerabilityName || v.cveID}`.trim(),
+            title: `${v.vendorProject || ''} ${v.product || ''}: ${v.vulnerabilityName || v.cveID}`.trim(),
             description: v.shortDescription || '',
             product: `${v.vendorProject || ''} ${v.product || ''}`.trim(),
             cvss: null,
@@ -161,7 +161,7 @@ async function fetchNvdCritical(referenceDate) {
             product: '',
             cvss: Number(score),
             isKev: false,
-            exploitationStatus: 'Critique (CVSS >= 8.8) — surveiller l’apparition d’exploits',
+            exploitationStatus: 'Critique (CVSS >= 8.8): surveiller l’apparition d’exploits',
             actionHint: 'Appliquer le correctif officiel ou isoler le service exposé.',
             url: refs[0] || `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve.id)}`,
             publishedAt: cve.published || '',
@@ -321,7 +321,7 @@ function getSampleItems(dateStr) {
             product: 'OpenSSH < 9.9',
             cvss: 8.8,
             isKev: false,
-            exploitationStatus: 'Correctif disponible — aucune exploitation active connue',
+            exploitationStatus: 'Correctif disponible, aucune exploitation active connue',
             actionHint: 'Appliquer les mises à jour de sécurité de votre distribution Linux.',
             url: 'https://www.cert.ssi.gouv.fr/',
         },
@@ -396,12 +396,12 @@ function slugify(str, idx) {
 
 function buildArticleHtml(dateStr, entries) {
     const pageUrl = `https://onlinepgp.com/veille-cyber/${dateStr}/`;
-    const title = `Veille cyber de la semaine du ${dateStr} — CVE critiques &amp; CISA KEV`;
-    const plainTitle = `Veille cyber de la semaine du ${dateStr} — CVE critiques & CISA KEV`;
+    const title = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
+    const plainTitle = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
     const description = `Récapitulatif cybersécurité du ${dateStr} : ${entries.length} vulnérabilités critiques (CISA KEV, NVD CVSS >= 8.8, CERT-FR) et actions de remédiation.`;
 
     const tocLinks = entries
-        .map((e, i) => `<li><a href="#${slugify(e.cve !== 'N/A' ? e.cve : e.title, i)}">${escapeHtml(e.cve !== 'N/A' ? `${e.cve} — ${e.title}` : e.title)}</a></li>`)
+        .map((e, i) => `<li><a href="#${slugify(e.cve !== 'N/A' ? e.cve : e.title, i)}">${escapeHtml(e.cve !== 'N/A' ? `${e.cve}: ${e.title}` : e.title)}</a></li>`)
         .join('\n                        ');
 
     const sectionsHtml = entries
@@ -409,18 +409,18 @@ function buildArticleHtml(dateStr, entries) {
             const id = slugify(e.cve !== 'N/A' ? e.cve : e.title, i);
             const badge = e.isKev ? 'Exploitation active (KEV)' : `CVSS ${escapeHtml(e.cvss)}`;
             return `
-                <section id="${id}" style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                <section id="${id}" class="cve-card">
                     <h2>${escapeHtml(e.title)}</h2>
-                    <p class="article-meta" style="border-bottom: none; padding-bottom: 0.25rem;">
-                        <strong>CVE :</strong> <code>${escapeHtml(e.cve)}</code> &bull;
-                        <strong>CVSS :</strong> ${escapeHtml(e.cvss)} &bull;
-                        <strong>Statut :</strong> ${escapeHtml(badge)}
-                    </p>
+                    <div class="cve-meta-grid">
+                        <div><strong>CVE :</strong> <code>${escapeHtml(e.cve)}</code></div>
+                        <div><strong>CVSS :</strong> ${escapeHtml(e.cvss)}</div>
+                        <div><strong>Statut :</strong> ${escapeHtml(badge)}</div>
+                    </div>
                     <p><strong>Produits / versions touchés :</strong> ${escapeHtml(e.affectedProducts)}</p>
                     <p><strong>Statut d'exploitation :</strong> ${escapeHtml(e.exploitationStatus)}</p>
                     <p>${escapeHtml(e.summary)}</p>
                     <p><strong>Action recommandée :</strong> ${escapeHtml(e.recommendedAction)}</p>
-                    <p><a href="${escapeHtml(e.officialUrl)}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
+                    <p><a class="cve-source-link" href="${escapeHtml(e.officialUrl)}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
                 </section>`;
         })
         .join('\n');
@@ -432,7 +432,7 @@ function buildArticleHtml(dateStr, entries) {
             headline: plainTitle,
             description,
             image: 'https://onlinepgp.com/static/logo.webp',
-            author: { '@type': 'Person', name: 'Tony — OnlinePGP.com' },
+            author: { '@type': 'Person', name: 'Tony (OnlinePGP.com)' },
             publisher: {
                 '@type': 'Organization',
                 name: 'OnlinePGP.com',
@@ -522,17 +522,33 @@ ${jsonLd}
                     </ul>
                 </details>
             </aside>
-            <article class="card article-content">
-                <h1>Veille cyber — Semaine du ${dateStr}</h1>
+            <article class="card article-content veille-article">
+                <h1>Veille cyber: semaine du ${dateStr}</h1>
                 <div class="article-meta">Publié le <time datetime="${dateStr}">${dateStr}</time> &bull; ${entries.length} alertes sélectionnées</div>
 
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Encrypt sensitive messages in your browser</h3>
+                    <p>OnlinePGP is a free, client-side OpenPGP tool. Generate keys, encrypt or decrypt messages, and sign or verify text locally in your browser. Your keys, passphrases, and messages never leave your device.</p>
+                    <a href="/" class="btn">Open the online PGP tool</a>
+                </aside>
+
 ${sectionsHtml}
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/">PGP encryption</a>
+                        <a href="/tools/password-generator/">Password and passphrase generator</a>
+                        <a href="/tools/hash-generator/">Hash and checksum verifier</a>
+                    </div>
+                </aside>
             </article>
         </div>
     </main>
     <footer class="site-footer">
         <div class="footer-inner">
-            <p>&copy; 2026 OnlinePGP.com &mdash; Client-Side OpenPGP Tool.</p>
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
@@ -560,7 +576,7 @@ async function updateVeilleIndex(dateStr, entriesCount) {
                 <div class="blog-card-body">
                     <div>
                         <div class="blog-card-meta">${dateStr} &bull; ${entriesCount} alertes</div>
-                        <h2><a href="${cardUrl}">Veille cyber &mdash; Semaine du ${dateStr}</a></h2>
+                        <h2><a href="${cardUrl}">Veille cyber: semaine du ${dateStr}</a></h2>
                         <p>Sélection hebdomadaire des vulnérabilités critiques (CISA KEV, NVD CVSS &ge; 8.8, CERT-FR) et actions de remédiation.</p>
                     </div>
                     <a href="${cardUrl}" class="btn">Lire le récap</a>
