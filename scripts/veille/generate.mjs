@@ -394,6 +394,54 @@ function slugify(str, idx) {
     return `${base || 'alerte'}-${idx + 1}`;
 }
 
+function parseHighestCvss(cvss) {
+    if (cvss === null || cvss === undefined || cvss === '') return null;
+    if (typeof cvss === 'number' && Number.isFinite(cvss) && cvss >= 0.1 && cvss <= 10) {
+        return cvss;
+    }
+    const raw = String(cvss).trim();
+    if (!raw || /^n\/?a$/i.test(raw) || /^not\s+(scored|applicable)$/i.test(raw)) return null;
+    const nums = raw.match(/\d+\.\d+/g) || [];
+    const scores = nums.map(Number).filter((n) => n >= 0.1 && n <= 10);
+    return scores.length ? Math.max(...scores) : null;
+}
+
+function cvssBand(score) {
+    if (score >= 9.0) return 'critical';
+    if (score >= 7.0) return 'high';
+    if (score >= 4.0) return 'medium';
+    if (score >= 0.1) return 'low';
+    return 'na';
+}
+
+const CVSS_BAND_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+
+function isLikelyZeroDay(entry) {
+    const hay = `${entry.cve || ''} ${entry.title || ''} ${entry.summary || ''} ${entry.exploitationStatus || ''}`.toLowerCase();
+    return /0-day|zero-day|0 day|zeroday|no cve assigned|pas de cve|cve[^.]*(pas encore|non attribue)/i.test(hay);
+}
+
+function tocShortName(entry) {
+    const product = String(entry.product || '').trim();
+    if (product) return product;
+    const title = String(entry.title || '').trim();
+    const cut = title.split(':')[0].trim();
+    return cut || title || 'Alerte';
+}
+
+function tocBadgeHtml(entry) {
+    const score = parseHighestCvss(entry.cvss);
+    if (score !== null) {
+        const band = cvssBand(score);
+        const label = score.toFixed(1);
+        const sev = CVSS_BAND_LABEL[band];
+        return `<span class="toc-badge toc-badge-${band}" title="CVSS ${label}, ${sev}" aria-label="CVSS ${label}, ${sev}">${label}</span>`;
+    }
+    const text = isLikelyZeroDay(entry) ? '0-day' : 'N/A';
+    const hint = text === '0-day' ? 'No CVSS score, 0-day' : 'No CVSS score';
+    return `<span class="toc-badge toc-badge-na" title="${hint}" aria-label="${hint}">${text}</span>`;
+}
+
 function buildArticleHtml(dateStr, entries) {
     const pageUrl = `https://onlinepgp.com/veille-cyber/${dateStr}/`;
     const title = `Veille cyber de la semaine du ${dateStr}: CVE critiques et CISA KEV`;
@@ -401,7 +449,10 @@ function buildArticleHtml(dateStr, entries) {
     const description = `Récapitulatif cybersécurité du ${dateStr} : ${entries.length} vulnérabilités critiques (CISA KEV, NVD CVSS >= 8.8, CERT-FR) et actions de remédiation.`;
 
     const tocLinks = entries
-        .map((e, i) => `<li><a href="#${slugify(e.cve !== 'N/A' ? e.cve : e.title, i)}">${escapeHtml(e.cve !== 'N/A' ? `${e.cve}: ${e.title}` : e.title)}</a></li>`)
+        .map((e, i) => {
+            const id = slugify(e.cve !== 'N/A' ? e.cve : e.title, i);
+            return `<li><a href="#${id}"><span class="toc-name">${escapeHtml(tocShortName(e))}</span>${tocBadgeHtml(e)}</a></li>`;
+        })
         .join('\n                        ');
 
     const sectionsHtml = entries
@@ -515,7 +566,7 @@ ${jsonLd}
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Veille cyber</a> &rsaquo; Semaine du ${dateStr}</div>
         <div class="article-layout">
             <aside>
-                <details class="toc-box" open>
+                <details class="toc-box veille-toc" open>
                     <summary>Sommaire (${entries.length})</summary>
                     <ul>
                         ${tocLinks}
