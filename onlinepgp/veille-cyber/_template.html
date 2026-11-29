@@ -95,10 +95,16 @@
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Veille cyber</a> &rsaquo; Semaine du {{DATE}}</div>
         <div class="article-layout">
             <aside>
-                <details class="toc-box" open>
+                <details class="toc-box veille-toc" open>
                     <summary>Sommaire</summary>
                     <ul>
-                        <!-- Répéter un <li> par faille : <li><a href="#faille-1">CVE-... : Titre</a></li> -->
+                        <!-- One line per flaw: short product name + CVSS pill (highest score on the card).
+                             Bands: toc-badge-critical (9.0-10.0), toc-badge-high (7.0-8.9),
+                             toc-badge-medium (4.0-6.9), toc-badge-low (0.1-3.9).
+                             No score: toc-badge-na with N/A, or 0-day if no CVE is assigned yet.
+                             Methodology links have no pill. -->
+                        <li><a href="#faille-1"><span class="toc-name">{{PRODUIT_COURT}}</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
+                        <li><a href="#faille-2"><span class="toc-name">{{PRODUIT_COURT}}</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
                     </ul>
                 </details>
             </aside>
