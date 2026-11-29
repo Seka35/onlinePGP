@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129c">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129e">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -37,7 +37,7 @@
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
     <script src="/asset/script.js?v=6.3.3-1" defer></script>
     <script src="/asset/tools/pgp-key-viewer.js?v=6.3.3" defer></script>
-    <script src="/asset/consent.js?v=20261129c" defer></script>
+    <script src="/asset/consent.js?v=20261129e" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Key Viewer", "url": "https://onlinepgp.com/tools/pgp-key-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool upload my PGP key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Key parsing runs 100% locally in your browser via OpenPGP.js."}}, {"@type": "Question", "name": "Why does it warn if I paste a private key?", "acceptedAnswer": {"@type": "Answer", "text": "Private keys must stay secret. While this page never uploads your key, you should avoid pasting private keys unnecessarily."}}, {"@type": "Question", "name": "What is the difference between a fingerprint and a Key ID?", "acceptedAnswer": {"@type": "Answer", "text": "A Key ID is a shorter suffix of the full fingerprint. Always verify the full fingerprint to prevent collision attacks."}}, {"@type": "Question", "name": "Can I inspect keys generated on OnlinePGP.com?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys."}}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP Key Viewer", "item": "https://onlinepgp.com/tools/pgp-key-viewer/"}]}</script>
@@ -108,7 +108,27 @@
         <section>
             <h2>Related Tools</h2>
             <div class="steps-grid">
-                <article class="step-card"><h3><a href="/">Online PGP Tool</a></h3><p>Generate keys, encrypt, decrypt, sign, and verify text.</p></article><article class="step-card"><h3><a href="/tools/verify-signature/">PGP Signature Verifier</a></h3><p>Verify detached file signatures and clear-signed text.</p></article><article class="step-card"><h3><a href="/tools/pgp-file-encryption/">PGP File Encryption</a></h3><p>Encrypt and decrypt files locally in your browser.</p></article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height=" 64" loading="lazy">
+                    <div>
+                        <h3><a href="/">Online PGP Tool</a></h3>
+                        <p>Generate keys, encrypt, decrypt, sign, and verify text.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/verify-signature.webp" alt="" width="64" height=" 64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/verify-signature/">PGP Signature Verifier</a></h3>
+                        <p>Verify detached file signatures and clear-signed text.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-file-encryption.webp" alt="" width="64" height=" 64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/pgp-file-encryption/">PGP File Encryption</a></h3>
+                        <p>Encrypt and decrypt files locally in your browser.</p>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
