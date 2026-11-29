@@ -114,6 +114,16 @@
                     <p><em>À compléter avant le merge de la Pull Request.</em></p>
                 </section>
 
+                <!-- CTA principal : adapter data-tool et le lien selon le sujet dominant (voir scripts/veille/README.md)
+                     Variantes valides : pgp-encrypt (/), pgp-file-encryption (/tools/pgp-file-encryption/),
+                     password-generator (/tools/password-generator/), hash-generator (/tools/hash-generator/),
+                     verify-signature (/tools/verify-signature/), pgp-key-viewer (/tools/pgp-key-viewer/) -->
+                <aside class="veille-cta" data-tool="pgp-encrypt" aria-label="Outil recommandé">
+                    <h3>Chiffrez vos échanges sensibles</h3>
+                    <p>Protégez vos messages et informations confidentielles directement dans votre navigateur, sans serveur.</p>
+                    <a href="/" class="btn">Ouvrir l'outil PGP en ligne</a>
+                </aside>
+
                 <!-- Répéter ce bloc <section class="cve-card"> pour chaque faille (8 à 12 max) -->
                 <section id="faille-1" class="cve-card">
                     <h2>{{FAILLE_TITRE}}</h2>
@@ -128,6 +138,16 @@
                     <p><strong>Action recommandée :</strong> {{ACTION_RECOMMANDEE}}</p>
                     <p><a class="cve-source-link" href="{{SOURCE_OFFICIELLE_URL}}" target="_blank" rel="noopener noreferrer">Consulter la source officielle &rarr;</a></p>
                 </section>
+
+                <aside class="veille-cta-footer" data-tool="tools-suite" aria-label="Outils gratuits">
+                    <h3>Outils gratuits pour vous protéger</h3>
+                    <p>Vérifiez vos correctifs et sécurisez vos accès localement, 100 % côté client.</p>
+                    <div class="veille-cta-links">
+                        <a href="/">Chiffrement PGP</a>
+                        <a href="/tools/password-generator/">Générateur de mots de passe</a>
+                        <a href="/tools/hash-generator/">Vérificateur de hash</a>
+                    </div>
+                </aside>
             </article>
         </div>
     </main>

@@ -29,6 +29,18 @@ Sans `LLM_API_KEY`, le script :
    - Remplacer tous les placeholders (`{{DATE}}`, `{{TITLE}}`, `{{META_DESCRIPTION}}`, `{{META_KEYWORDS}}`, `{{COVER_ALT}}`, et les blocs `<h2>` par faille).
    - Rédiger un texte **original en français** pour chaque faille (pas de copier-coller des sources) : CVE, CVSS, produits/versions touchés, statut d'exploitation, action recommandée, lien vers la source officielle.
    - Conserver le bloc **L'avis de Tony (pentesteur)** avec le marqueur `<!-- AVIS_TONY -->` en haut de l'article.
+   - Adapter le CTA principal `.veille-cta` (attribut `data-tool`, titre, phrase, lien relatif sans `rel="nofollow"`) selon le sujet dominant du récap :
+
+| Sujet dominant du récap | `data-tool` | Lien relatif |
+| --- | --- | --- |
+| Faille messagerie, fuite de données, confidentialité | `pgp-encrypt` | `/` |
+| Exfiltration / protection de fichiers, sauvegardes | `pgp-file-encryption` | `/tools/pgp-file-encryption/` |
+| Vol d'identifiants, brute-force, mots de passe | `password-generator` | `/tools/password-generator/` |
+| Supply chain, téléchargement de correctifs / ISO | `hash-generator` | `/tools/hash-generator/` |
+| Usurpation, intégrité de paquets / signatures PGP | `verify-signature` | `/tools/verify-signature/` |
+| Audit / inspection de clés publiques PGP | `pgp-key-viewer` | `/tools/pgp-key-viewer/` |
+
+   - Conserver le bloc discret `.veille-cta-footer` en fin d'article (« Outils gratuits pour vous protéger ») avec 2 à 3 liens relatifs vers les outils du site (aucun lien d'affiliation, aucun `rel="nofollow"`).
    - Vérifier les balises SEO : `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, `og:image`, `twitter:image` et le JSON-LD `Article`.
 
 2. **Ajouter l'image de couverture** :
