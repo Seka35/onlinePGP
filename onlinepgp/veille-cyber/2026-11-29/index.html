@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-11-29/cover.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129y" integrity="sha384-5lHjyMV0LAvoLmiKFI5YRzjxZAcpizDbQhuM9sYxd3TEPiQ7eEHaastTvlnbrWHQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261201a" integrity="sha384-ii29j7uj2di//BSe8NJsfI8Alt8sixKz2GsoOfuY6UTZCet/i7sZ/9nPnuTfXQEI" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -47,9 +47,10 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=6.3.3-7" integrity="sha384-pH2JLsGZ/PpYz1sGwg+UaGjEZ+znD6eWdBXNKBhOnAbvaplGvPt/BJhR6pZxH7sy" crossorigin="anonymous" defer></script>
-    <script src="/asset/consent.js?v=20261129y" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129y" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
-    <script src="/asset/pwa.js?v=20261129y" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/consent.js?v=20261201a" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/newsletter.js?v=20261201a" integrity="sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3" crossorigin="anonymous" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -598,6 +599,26 @@
                     <p>We build this list from CISA’s catalog of bugs that are already being exploited, from NVD records scored 8.8 or higher, and from the security feeds of The Hacker News, BleepingComputer, and CERT-FR. We drop duplicates, check each fact against the vendor advisory or NVD, and write the summary ourselves. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
                     <p>That is it for this week. If one of these is on your stack, patch first and read the advisory second, not the other way around.</p>
                 </section>
+
+                <aside class="newsletter-box" aria-labelledby="nl-title-article">
+                    <p class="newsletter-kicker">Free weekly email</p>
+                    <h3 class="newsletter-title" id="nl-title-article">Get the Security Watch in your inbox</h3>
+                    <p class="newsletter-lead">One short email per week: actively exploited flaws, critical CVEs and what to patch first, in plain English.</p>
+                    <form class="newsletter-form" action="/api/newsletter/subscribe.php" method="post">
+                        <div class="newsletter-fields">
+                            <div class="newsletter-row">
+                                <label for="nl-email-article" class="sr-only">Email address</label>
+                                <input type="email" id="nl-email-article" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                                <button type="submit">Subscribe</button>
+                            </div>
+                            <label class="newsletter-consent" for="nl-consent-article"><input type="checkbox" id="nl-consent-article" name="consent" value="1" required><span>Weekly Security Watch recap. Unsubscribe anytime. See our <a href="/privacy/#newsletter">privacy policy</a>.</span></label>
+                            <div class="newsletter-hp" aria-hidden="true"><label for="nl-website-article">Leave this field empty</label><input type="text" id="nl-website-article" name="website" tabindex="-1" autocomplete="off"></div>
+                            <input type="hidden" name="ts" value="">
+                            <noscript><p class="newsletter-noscript">Please enable JavaScript to subscribe.</p></noscript>
+                        </div>
+                        <p class="newsletter-status" role="status" aria-live="polite"></p>
+                    </form>
+                </aside>
 
                 <aside class="veille-cta-footer" aria-label="Free tools">
                     <h3>Free tools to protect yourself</h3>

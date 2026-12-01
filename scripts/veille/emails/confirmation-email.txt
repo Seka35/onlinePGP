@@ -1,0 +1,10 @@
+OnlinePGP Security Watch
+
+Someone (hopefully you) asked to receive the weekly Security Watch recap from OnlinePGP.com at this address.
+
+Confirm your subscription:
+{{{CONFIRM_URL}}}
+
+This link expires in 48 hours. If you did not ask for this, ignore this email and you will not be added to the list.
+
+Privacy policy: https://onlinepgp.com/privacy/#newsletter
