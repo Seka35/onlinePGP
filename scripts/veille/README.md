@@ -75,7 +75,7 @@ Sans `LLM_API_KEY`, le script :
 
 ## Cache des assets CSS et JS
 
-Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css` et `consent.js` utilisent `20261129u` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-5` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Le module des zones de dépôt (`file-dropzone.js`) utilise aussi `20261129u`. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css` ou `consent.js` change, augmenter `20261129u` (par exemple `20261129v`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-5` (par exemple `6.3.3-6`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css` et `consent.js` utilisent `20261129v` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-5` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Le module des zones de dépôt (`file-dropzone.js`) utilise aussi `20261129v`. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css` ou `consent.js` change, augmenter `20261129v` (par exemple `20261129w`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-5` (par exemple `6.3.3-6`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
 
 ## Affiliation Proton et FlokiNET dans les récaps Security Watch
 
@@ -90,3 +90,33 @@ Si aucun thème ne ressort clairement, aucun encadré n'est ajouté. Il n'y a pa
 
 Cet encadré est distinct des deux CTA internes vers les outils OnlinePGP, qui restent sans lien d'affiliation. Si tu rédiges la page à la main depuis `_template.html`, suis la même règle : une mention seulement si elle est pertinente, sinon n'ajoute rien. Un commentaire dans le gabarit rappelle l'emplacement.
 
+
+## Tableaux responsives (blog et Security Watch)
+
+Tout tableau dans un article du blog ou un récap Security Watch doit utiliser le motif « cartes empilées » : en dessous de 720px, chaque ligne devient une carte, sans défilement horizontal. Le générateur `generate.mjs` ne produit pas de tableau aujourd'hui ; si tu en ajoutes un (à la main ou dans le générateur), respecte ce balisage :
+
+```html
+<div class="table-wrap">
+    <table class="compare-table compare-table--stack" role="table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">Criterion</th>
+                <th scope="col" role="columnheader" class="is-proton">Option mise en avant</th>
+                <th scope="col" role="columnheader">Autre option</th>
+            </tr>
+        </thead>
+        <tbody role="rowgroup">
+            <tr role="row">
+                <th scope="row" role="rowheader">Nom de la ligne</th>
+                <td class="is-proton" data-label="Option mise en avant" role="cell">...</td>
+                <td data-label="Autre option" role="cell">...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+```
+
+- `data-label` sur chaque `td` reprend exactement le texte de l'en-tête de sa colonne (affiché avant la cellule sur mobile via `td::before`).
+- Le `th scope="row"` sert de titre de carte. La colonne mise en avant garde la classe `is-proton` (fond vert et liseré à gauche sur mobile).
+- Les rôles ARIA explicites gardent la sémantique de tableau quand le CSS change le `display` sur mobile.
+- Sur desktop, le tableau reste un tableau classique. Vérifie à 390px que `scrollWidth == clientWidth`.

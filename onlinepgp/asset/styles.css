@@ -2659,3 +2659,78 @@ body::before {
     .mega-menu .mega-group:nth-child(3) { grid-column: 2; grid-row: 2; }
     .mega-menu .mega-group:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* Responsive blog tables: below 720px each row becomes a stacked card.
+   Markup: <table class="compare-table compare-table--stack" role="table">,
+   th scope="col"/"row", and data-label="<column header>" on every td.
+   Explicit ARIA roles keep table semantics when display is changed. */
+.compare-table--stack tbody th { white-space: normal; min-width: 7rem; }
+@media (max-width: 720px) {
+    .table-wrap:has(.compare-table--stack) {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+    .compare-table--stack {
+        min-width: 0;
+        font-size: 0.9rem;
+    }
+    .compare-table--stack,
+    .compare-table--stack tbody,
+    .compare-table--stack tr,
+    .compare-table--stack th,
+    .compare-table--stack td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .compare-table--stack thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .compare-table--stack tbody tr {
+        margin: 0 0 0.9rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        background: rgba(13, 21, 30, 0.85);
+        overflow: hidden;
+    }
+    .compare-table--stack tbody tr:last-child { margin-bottom: 0; }
+    .compare-table--stack tbody th {
+        padding: 0.75rem 0.9rem;
+        white-space: normal;
+        font-size: 0.95rem;
+        color: var(--accent-bright);
+        background: rgba(16, 185, 129, 0.1);
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .compare-table--stack td {
+        padding: 0.6rem 0.9rem;
+        overflow-wrap: anywhere;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .compare-table--stack tbody tr td:last-child { border-bottom: 0; }
+    .compare-table--stack td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.15rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+    .compare-table--stack td.is-proton {
+        background: rgba(16, 185, 129, 0.08);
+        box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .compare-table--stack td.is-proton::before { color: var(--accent-bright); }
+}
