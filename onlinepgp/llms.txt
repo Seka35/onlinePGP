@@ -7,6 +7,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 ## Main tools
 
 - [Online PGP Tool](https://onlinepgp.com/): Generate 2048-bit PGP key pairs, encrypt, decrypt, sign, and verify text. All-in-one homepage tool.
+- [PGP Key Generator](https://onlinepgp.com/pgp-key-generator/): Create a PGP public and private key pair in the browser. Opens the Generate Keys tab first.
 - [PGP Decrypt](https://onlinepgp.com/decrypt/): Decrypt a PGP or GPG message with your private key. Opens the Decrypt tab first.
 - [PGP Encrypt](https://onlinepgp.com/encrypt/): PGP encryption tool. Encrypt a message with a recipient public key. Opens the Encrypt tab first.
 - [PGP Sign](https://onlinepgp.com/sign/): Sign a clear-signed PGP message with your private key. Opens the Sign tab first.

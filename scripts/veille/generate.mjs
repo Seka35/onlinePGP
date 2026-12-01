@@ -15,8 +15,8 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129r';
-const SCRIPT_ASSET_VERSION = '6.3.3-4';
+const STYLE_ASSET_VERSION = '20261129s';
+const SCRIPT_ASSET_VERSION = '6.3.3-5';
 
 const TOOL_ICONS = {
     '/': '/static/tools/thumbs/pgp-tool.webp',
@@ -760,8 +760,11 @@ ${jsonLd}
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
                             <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
                             <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                            <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                            <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -815,8 +818,11 @@ ${protonBoxHtml}
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
                 <li><a href="/encrypt/">Encrypt</a></li>
                 <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
                 <li><a href="/tools/">Tools</a></li>
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>

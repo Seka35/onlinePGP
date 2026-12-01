@@ -231,6 +231,13 @@ a:hover { color: #6ee7b7; text-decoration: underline; }
 
 .tab-pane { display: none; }
 .tab-pane.active { display: block; }
+.tab-landing-link {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.tab-landing-link a { color: var(--text-secondary); }
+.tab-landing-link a:hover { color: var(--accent-bright); }
 
 /* Form Elements */
 input[type="text"],
