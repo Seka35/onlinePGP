@@ -10,7 +10,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261129w-df1cfeb57a';
+const CACHE_VERSION = '20261129x-1c68962131';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -33,12 +33,12 @@ const PRECACHE_URLS = [
     "/tools/tax-id-generator/",
     "/tools/test-credit-card-generator/",
     "/tools/verify-signature/",
-    "/asset/consent.js?v=20261129w",
-    "/asset/file-dropzone.js?v=20261129w",
+    "/asset/consent.js?v=20261129x",
+    "/asset/file-dropzone.js?v=20261129x",
     "/asset/openpgp.min.js?v=6.3.3",
-    "/asset/pwa.js?v=20261129w",
-    "/asset/script.js?v=6.3.3-5",
-    "/asset/styles.css?v=20261129w",
+    "/asset/pwa.js?v=20261129x",
+    "/asset/script.js?v=6.3.3-6",
+    "/asset/styles.css?v=20261129x",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/fake-address-generator.js?v=20261201a",
     "/asset/tools/fake-name-generator.js?v=20261201a",
@@ -52,7 +52,7 @@ const PRECACHE_URLS = [
     "/asset/tools/test-data-locales.js?v=20261201a",
     "/asset/tools/verify-signature.js?v=6.3.3",
     "/asset/vendor/qrcode-generator.js?v=2.0.4",
-    "/asset/verify-site.js?v=20261129w",
+    "/asset/verify-site.js?v=20261129x",
     "/manifest.webmanifest",
     "/static/blog/common-pgp-mistakes-hero.webp",
     "/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp",

@@ -28,15 +28,15 @@
     },
     {
       "path": "/asset/script.js",
-      "bytes": 16872,
-      "sha256": "6cc0390eedb7cacb751f8c8d499b87073d71d18d82d9a89698030e6f7551822b",
-      "sri": "sha384-xFNq8UTXSNAWZN4dr6ClLpLrH3egGlFMNyqHXT4ZRB9310hfHFYzirNW2CTI22E1"
+      "bytes": 18246,
+      "sha256": "d915f3a20809cd79d62202e10227c0b577a965f0231fb03f0053a7fcd98b38d8",
+      "sri": "sha384-/FfaK3MdRZreS1muMK0LaSuDp/AiSt4dW6VhyyODCCvTr904OKira1T2FWbcOUZL"
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 77785,
-      "sha256": "0f4d6977f586986b8946b22947d6c8ce80014e78b7adf10040854c9b8aed7570",
-      "sri": "sha384-gV+mesu8FT6Lu7DdnsIR1tODFI9ZoqBpaQG4ThDAaw2YEQkmuByJJx7mhA310L5R"
+      "bytes": 78493,
+      "sha256": "5db369495497d290f9c95724ae0d7a7f4e51ddb45325c84e87368532f51da16d",
+      "sri": "sha384-RE/eAolSDNuFUrFIh6GGh9uv0m1f2xLZ+iVUMZshv2Gp5oduag43us22SmaYpkgk"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -125,8 +125,8 @@
     {
       "path": "/sw.js",
       "bytes": 7063,
-      "sha256": "699240fae723958304eb96d368491e52c92d0acf1d9ffc82aba2056503ab6303",
-      "sri": "sha384-A/ajnsaXwYbGpX4blN4Elhb0oCD1aNO8kclBRhfzdS/3z2sRhg5HhEWpBR8iUHVw"
+      "sha256": "ee5705263adf6ef6597f6ad830f56dcd46c4984af2640ae96b4f17755a490c22",
+      "sri": "sha384-Ta+yu0NXvFBIW/tiMBchOsee1yz7Sis8Gdu+4X2RD7ukmCeSpYE7nkpwEe5Pc2xd"
     },
     {
       "path": "/manifest.webmanifest",

@@ -407,26 +407,64 @@ document.addEventListener('DOMContentLoaded', function () {
     const toggle = dd.querySelector('.nav-dropdown-toggle');
     const menu = dd.querySelector('.mega-menu');
     if (!toggle || !menu) return;
+    const header = document.querySelector('.site-header');
+    let closeTimer = null;
 
-    function setOpen(open) {
-        dd.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    function cancelClose() {
+        if (closeTimer !== null) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+    }
+
+    function setOpen(open, immediate) {
+        if (open) {
+            cancelClose();
+            dd.classList.add('open');
+            toggle.setAttribute('aria-expanded', 'true');
+            return;
+        }
+        function closeNow() {
+            dd.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            closeTimer = null;
+        }
+        if (immediate) {
+            cancelClose();
+            closeNow();
+            return;
+        }
+        cancelClose();
+        closeTimer = setTimeout(closeNow, 250);
     }
 
     toggle.addEventListener('click', function (e) {
         e.preventDefault();
-        setOpen(!dd.classList.contains('open'));
+        setOpen(!dd.classList.contains('open'), true);
     });
 
     dd.addEventListener('mouseenter', function () { setOpen(true); });
-    dd.addEventListener('mouseleave', function () { setOpen(false); });
+    /* The mega menu is a descendant of the header but sits below it, and
+       Tools is on the right while items span the full header width. Closing
+       on .nav-dropdown mouseleave makes the panel collapse as soon as the
+       pointer leaves the small trigger, including on a diagonal path toward
+       a link. Close only when the pointer leaves the header (and thus the
+       menu), and keep a short delay so a brief gap still stays open. */
+    if (header) {
+        header.addEventListener('mouseenter', function () {
+            if (closeTimer !== null) cancelClose();
+        });
+        header.addEventListener('mouseleave', function () { setOpen(false); });
+    } else {
+        dd.addEventListener('mouseleave', function () { setOpen(false); });
+    }
     dd.addEventListener('focusout', function (e) {
-        if (!dd.contains(e.relatedTarget)) setOpen(false);
+        if (!dd.contains(e.relatedTarget)) setOpen(false, true);
     });
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setOpen(false);
+        if (e.key === 'Escape') setOpen(false, true);
     });
     document.addEventListener('click', function (e) {
-        if (!dd.contains(e.target)) setOpen(false);
+        if (!dd.contains(e.target)) setOpen(false, true);
     });
 });
