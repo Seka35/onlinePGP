@@ -14,6 +14,13 @@ function switchTab(tabId) {
     }
 }
 
+function setProtonResultCard(tabId, visible) {
+    const pane = document.getElementById(tabId);
+    if (!pane) return;
+    const card = pane.querySelector('[data-proton-affiliate="result"]');
+    if (card) card.hidden = !visible;
+}
+
 function setToolStatus(statusId, message, type) {
     const el = document.getElementById(statusId);
     if (!el) return;
@@ -51,8 +58,10 @@ async function encryptMessage() {
         });
         document.getElementById("cipherText").value = cipherText;
         setToolStatus("statusEncrypt", "Message encrypted locally in your browser.", "success");
+        setProtonResultCard("tab-encrypt", true);
     } catch (err) {
         setToolStatus("statusEncrypt", "Encryption failed: " + err.message, "error");
+        setProtonResultCard("tab-encrypt", false);
     }
 }
 
@@ -186,8 +195,10 @@ async function generateKeys() {
         if (passphrase) {
             setToolStatus("statusKeygen", "2048-bit RSA key pair generated locally. Download and back up your private key.", "success");
         }
+        setProtonResultCard("tab-keygen", true);
     } catch (err) {
         setToolStatus("statusKeygen", "Key generation failed: " + err.message, "error");
+        setProtonResultCard("tab-keygen", false);
     }
 }
 
