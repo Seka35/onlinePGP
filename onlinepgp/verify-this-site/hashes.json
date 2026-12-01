@@ -34,9 +34,9 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 78493,
-      "sha256": "5db369495497d290f9c95724ae0d7a7f4e51ddb45325c84e87368532f51da16d",
-      "sri": "sha384-RE/eAolSDNuFUrFIh6GGh9uv0m1f2xLZ+iVUMZshv2Gp5oduag43us22SmaYpkgk"
+      "bytes": 78820,
+      "sha256": "4cab3f51f8b8c92cfa5a6d18e66dfb4f1e84c2f35fef60d07ad772b73fc36bea",
+      "sri": "sha384-5lHjyMV0LAvoLmiKFI5YRzjxZAcpizDbQhuM9sYxd3TEPiQ7eEHaastTvlnbrWHQ"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -75,10 +75,16 @@
       "sri": "sha384-08iQe04Q00se1yXBNH608YSakqvJ8/TgGU7FJPeowfbYHp5XwFPho2bjSENc+X5V"
     },
     {
+      "path": "/asset/tools/pgp-key-revocation-certificate.js",
+      "bytes": 5461,
+      "sha256": "402f3cf7e9fdc61c736e6494a46b2968423cec398e84027763c83b2ed217756a",
+      "sri": "sha384-MeLfTZun3jzvjrwvGutaCmFMtWCUPtFgMHDYb0SHixHNVuJgcI12wm7a5aZ+bU5z"
+    },
+    {
       "path": "/asset/tools/pgp-key-viewer.js",
-      "bytes": 3228,
-      "sha256": "39a1354b327e67824e98746f5fbebc638a0fe354e1403e7dc9edb61257fd8280",
-      "sri": "sha384-UbwEV15zz0ty263ShSwfRsehpB6gbx5JwjRv5D9f1/m5WmkZtpPvJqUs3e8tYphj"
+      "bytes": 4265,
+      "sha256": "bdc1a75eb0dd28c20a8e18cf7ba78f862c40a047b72b976850b3dd4d0b394020",
+      "sri": "sha384-jmIhzGS+//a+QYsWqqZI1HN780Ew/w8dRvDnh/Ys+s2tJFkN1SWo4yOMWNrSPN3P"
     },
     {
       "path": "/asset/tools/pgp-qr-code.js",
@@ -124,9 +130,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7063,
-      "sha256": "ee5705263adf6ef6597f6ad830f56dcd46c4984af2640ae96b4f17755a490c22",
-      "sri": "sha384-Ta+yu0NXvFBIW/tiMBchOsee1yz7Sis8Gdu+4X2RD7ukmCeSpYE7nkpwEe5Pc2xd"
+      "bytes": 7298,
+      "sha256": "c51e587efe68dae27740cab4333ae297781c93ffd6051613d318e2cc1304daaf",
+      "sri": "sha384-rSg2aeb/7fIu9161wm/6cOCQma8jmnh5h2ywJK48gDU/iz1ITXTsvGTNvDdq/P6q"
     },
     {
       "path": "/manifest.webmanifest",

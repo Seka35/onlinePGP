@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>PGP Key Revocation Certificate Generator in Your Browser</title>
+    <meta name="description" content="Create a PGP revocation certificate in your browser with OpenPGP.js. Signed with your private key, never uploaded. Download revoke.asc and learn how to publish it.">
+    <link rel="canonical" href="https://onlinepgp.com/tools/pgp-key-revocation-certificate/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PGP Key Revocation Certificate Generator in Your Browser">
+    <meta property="og:description" content="Create a PGP revocation certificate in your browser with OpenPGP.js. Signed with your private key, never uploaded. Download revoke.asc and learn how to publish it.">
+    <meta property="og:url" content="https://onlinepgp.com/tools/pgp-key-revocation-certificate/">
+    <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PGP Key Revocation Certificate Generator in Your Browser">
+    <meta name="twitter:description" content="Create a PGP revocation certificate in your browser with OpenPGP.js. Signed with your private key, never uploaded. Download revoke.asc and learn how to publish it.">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129y" integrity="sha384-5lHjyMV0LAvoLmiKFI5YRzjxZAcpizDbQhuM9sYxd3TEPiQ7eEHaastTvlnbrWHQ" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* TODO: Enable Google's certified CMP (Privacy & messaging) in Google AdSense for EEA/UK traffic. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/openpgp.min.js?v=6.3.3" integrity="sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f" crossorigin="anonymous" defer></script>
+    <script src="/asset/script.js?v=6.3.3-6" integrity="sha384-/FfaK3MdRZreS1muMK0LaSuDp/AiSt4dW6VhyyODCCvTr904OKira1T2FWbcOUZL" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/pgp-key-revocation-certificate.js?v=20261201a" integrity="sha384-MeLfTZun3jzvjrwvGutaCmFMtWCUPtFgMHDYb0SHixHNVuJgcI12wm7a5aZ+bU5z" crossorigin="anonymous" defer></script>
+    <script src="/asset/consent.js?v=20261129y" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129y" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261129y" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PGP Key Revocation Certificate Generator",
+    "url": "https://onlinepgp.com/tools/pgp-key-revocation-certificate/",
+    "description": "Create a PGP revocation certificate in your browser with OpenPGP.js. Signed with your private key, never uploaded. Download revoke.asc and learn how to publish it.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires a modern web browser with JavaScript enabled."
+}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can anyone revoke my PGP key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. A revocation certificate must be signed with the matching private key, so only the key owner can create one. The only exception is a designated revoker that you added to the key yourself. Protect your revoke.asc file: anyone who has that certificate can publish it and mark the key as revoked, but they still cannot decrypt or sign as you."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does my private key leave the browser?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The certificate is created locally with OpenPGP.js 6.3.3. Your private key, passphrase, and the resulting certificate are not uploaded to OnlinePGP servers. Still, never paste a private key on a site you do not trust. For higher assurance, install the OnlinePGP app and generate the certificate offline, or use GnuPG on an offline computer."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I apply a revocation certificate?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Import revoke.asc into your OpenPGP software, then publish the revoked public key wherever people already have the old one: a keyserver such as keys.openpgp.org, Web Key Directory (WKD), and your website. Generating the certificate here does not publish it. After you publish, inspect the key in the PGP Key Viewer to confirm it shows as revoked."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Where should I store revoke.asc?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Keep it offline in a safe place, separate from your everyday devices. Anyone who obtains the certificate can revoke the key, even without the private key or passphrase. Do not email it, commit it to a public repository, or leave it in downloads."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the difference between the certificate and the revoked public key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The revocation certificate (revoke.asc) is a small signed statement you can store until you need it. The revoked public key is your public key with that revocation already applied. Use the certificate if you want a file you can import later. Use the revoked public key when you are ready to replace the published key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I create a certificate without a network connection?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. After you open this page once, the OnlinePGP progressive web app can load the tool and OpenPGP.js from its offline cache. Disconnect from the network before you paste your private key if you want that extra isolation."
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP Revocation Certificate", "item": "https://onlinepgp.com/tools/pgp-key-revocation-certificate/"}]}</script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/" aria-current="page">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-privacy">Privacy &amp; test data</p>
+                                <a href="/tools/test-credit-card-generator/" class="mega-item" role="menuitem"><img src="/static/tools/test-credit-card-generator.webp" alt="" width="40" height="40"><div><strong>Test Credit Card Generator</strong><span>Luhn-valid test cards for checkout QA, with realistic previews</span></div></a>
+                                <a href="/tools/fake-name-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-name-generator.webp" alt="" width="40" height="40"><div><strong>Fake Name Generator</strong><span>Random test identities with names, emails and phone formats</span></div></a>
+                                <a href="/tools/fake-address-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-address-generator.webp" alt="" width="40" height="40"><div><strong>Fake Address Generator</strong><span>Fictional streets with real cities and correct postal formats</span></div></a>
+                                <a href="/tools/tax-id-generator/" class="mega-item" role="menuitem"><img src="/static/tools/tax-id-generator.webp" alt="" width="40" height="40"><div><strong>Tax ID Generator</strong><span>Random EIN, VAT, SSN and more, plus a live validator</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <img class="tool-hero-icon" src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="72" height="72">
+            <h1>PGP Key Revocation Certificate Generator</h1>
+            <p>Create a revocation certificate for your PGP key in the browser. The certificate is signed with your private key, stays on your device, and is not published until you choose to import and share it.</p>
+        </div>
+    </section>
+    <main class="container">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; PGP Revocation Certificate</div>
+        <section class="tool-panel" aria-label="PGP Key Revocation Certificate">
+            <aside class="tool-status warn" style="display:block;">
+                Never paste a private key on a website you do not trust. This tool runs locally in your browser and does not upload the key. For higher assurance, install the OnlinePGP app and generate the certificate offline, or use GnuPG on an offline computer.
+            </aside>
+            <div id="revStatus" class="tool-status" role="status"></div>
+            <label for="revPrivateKey">Private key</label>
+            <textarea id="revPrivateKey" placeholder="Paste -----BEGIN PGP PRIVATE KEY BLOCK----- here" aria-label="PGP private key input"></textarea>
+            <button type="button" class="importButton" onclick="importKey('revPrivateKey')">IMPORT KEY FILE</button>
+            <label for="revPassphrase">Passphrase</label>
+            <input type="password" id="revPassphrase" placeholder="Passphrase for the private key (leave empty if it has none)" aria-label="Private key passphrase" autocomplete="off">
+            <label for="revReason">Reason for revocation</label>
+            <select id="revReason" aria-label="Reason for revocation" style="width:100%;margin-bottom:1rem;">
+                <option value="keyCompromised">Key material has been compromised</option>
+                <option value="keySuperseded">Key is superseded</option>
+                <option value="keyRetired">Key is retired and no longer used</option>
+                <option value="noReason">No reason specified</option>
+            </select>
+            <label for="revComment">Comment (optional)</label>
+            <input type="text" id="revComment" placeholder="Optional note stored in the certificate" aria-label="Optional revocation comment" style="width:100%;margin-bottom:1rem;">
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button type="button" onclick="generateRevocationCertificate()" style="flex:1;">GENERATE REVOCATION CERTIFICATE</button>
+                <button type="button" class="importButton" onclick="clearRevocationForm()">CLEAR FORM</button>
+            </div>
+            <div id="revOutput" hidden>
+                <p style="margin-top:1.25rem;"><strong>Fingerprint:</strong><br><code id="revFingerprint"></code></p>
+                <p><strong>Reason:</strong> <span id="revReasonOut"></span></p>
+                <h3>Revocation certificate</h3>
+                <p>Download this as <code>revoke.asc</code> and keep it offline until you need to revoke the key. Creating the file here does not publish the revocation.</p>
+                <div class="output-container">
+                    <div class="output-toolbar"><button type="button" class="copyIcon" onclick="copyToClipboard('revCert')" aria-label="Copy revocation certificate" title="Copy revocation certificate">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button></div>
+                    <textarea id="revCert" readonly placeholder="The revocation certificate will appear here" aria-label="Revocation certificate"></textarea>
+                </div>
+                <button type="button" class="downloadButton" onclick="downloadRevocationFile('revCert', 'revoke.asc')">DOWNLOAD REVOKE.ASC</button>
+                <h3>Revoked public key</h3>
+                <p>This is your public key with the revocation already applied. When you are ready to revoke, replace the published public key with this block and share it on keyservers, WKD, or your website.</p>
+                <div class="output-container">
+                    <div class="output-toolbar"><button type="button" class="copyIcon" onclick="copyToClipboard('revokedPublicKey')" aria-label="Copy revoked public key" title="Copy revoked public key">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button></div>
+                    <textarea id="revokedPublicKey" readonly placeholder="The revoked public key will appear here" aria-label="Revoked public key"></textarea>
+                </div>
+                <button type="button" class="downloadButton" onclick="downloadRevocationFile('revokedPublicKey', 'revoked-public-key.asc')">DOWNLOAD REVOKED PUBLIC KEY</button>
+                <p>Then open the <a href="/tools/pgp-key-viewer/">PGP Key Viewer</a> and paste the revoked public key to confirm it shows as revoked.</p>
+            </div>
+        </section>
+        <div class="ad-slot" aria-label="Advertisement"></div>
+        <article class="card">
+            <h2>What is a PGP revocation certificate?</h2>
+            <p>A revocation certificate is a small file signed with your private key. Once it is imported and published, OpenPGP software treats the key as revoked. People should stop encrypting to it, and they can still use the key to verify old signatures or, if they have the matching private key, to decrypt old messages.</p>
+            <p>Only the owner of the private key can create this certificate, unless you previously designated another key as a revoker. Generating the certificate does not revoke the key by itself. Nothing leaves this page, and nothing is sent to a keyserver, until you publish the result.</p>
+            <h2>How do I revoke a PGP key?</h2>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Paste your private key</h3>
+                        <p>Paste the ASCII-armored private key, or click IMPORT KEY FILE, and enter its passphrase. Prefer an offline session if you can.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span>Choose a reason</h3>
+                        <p>Pick why the key is being revoked: compromised, superseded, no longer used, or unspecified. You can add a short optional comment.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg></span>Download revoke.asc</h3>
+                        <p>Generate the certificate, then download <code>revoke.asc</code> and, if you are ready to revoke now, the revoked public key. Use CLEAR FORM when you are done.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Publish only when needed</h3>
+                        <p>Keep the certificate offline until you need it. Then import it, replace the public key on keyservers such as keys.openpgp.org, on WKD, and on your website, and check the status in the key viewer.</p>
+                    </div>
+                </li>
+            </ol>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Keep revoke.asc offline.</strong> Anyone who has the certificate can publish it and revoke the key. They still cannot decrypt your messages or sign in your name.</p>
+            </aside>
+            <h2>How to apply the certificate</h2>
+            <p>In GnuPG, import the certificate, export the now-revoked public key, and send it to a keyserver:</p>
+            <pre class="command-block"><code>gpg --import revoke.asc
+gpg --armor --export YOUR_FINGERPRINT &gt; revoked-public-key.asc
+gpg --keyserver hkps://keys.openpgp.org --send-keys YOUR_FINGERPRINT</code></pre>
+            <p>Also replace the public key file on your website and update WKD if you use it. Then paste the revoked public key into the <a href="/tools/pgp-key-viewer/">PGP Key Viewer</a> to confirm the revoked status and the reason.</p>
+            <p>You can generate a certificate in advance, even if the key is still fine. That is useful if you later lose the passphrase or the private key. Create the file while you still have access, store it offline, and publish it only if the key must be retired.</p>
+            <p>Learn more in <a href="/blog/how-to-generate-pgp-key/">How to Generate a PGP Key Safely</a> and <a href="/blog/how-to-read-a-pgp-key/">How to Read a PGP Key</a>, or explore <a href="/tools/">all security tools</a>.</p>
+            <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Can anyone revoke my PGP key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. A revocation certificate must be signed with the matching private key, so only the key owner can create one. The only exception is a designated revoker that you added to the key yourself. Protect your revoke.asc file: anyone who has that certificate can publish it and mark the key as revoked, but they still cannot decrypt or sign as you.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Does my private key leave the browser?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. The certificate is created locally with OpenPGP.js 6.3.3. Your private key, passphrase, and the resulting certificate are not uploaded to OnlinePGP servers. Still, never paste a private key on a site you do not trust. For higher assurance, install the OnlinePGP app and generate the certificate offline, or use GnuPG on an offline computer.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I apply a revocation certificate?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Import revoke.asc into your OpenPGP software, then publish the revoked public key wherever people already have the old one: a keyserver such as keys.openpgp.org, Web Key Directory (WKD), and your website. Generating the certificate here does not publish it. After you publish, inspect the key in the PGP Key Viewer to confirm it shows as revoked.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Where should I store revoke.asc?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Keep it offline in a safe place, separate from your everyday devices. Anyone who obtains the certificate can revoke the key, even without the private key or passphrase. Do not email it, commit it to a public repository, or leave it in downloads.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between the certificate and the revoked public key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The revocation certificate (revoke.asc) is a small signed statement you can store until you need it. The revoked public key is your public key with that revocation already applied. Use the certificate if you want a file you can import later. Use the revoked public key when you are ready to replace the published key.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I create a certificate without a network connection?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. After you open this page once, the OnlinePGP progressive web app can load the tool and OpenPGP.js from its offline cache. Disconnect from the network before you paste your private key if you want that extra isolation.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
+        </article>
+        <section>
+            <h2>Related Tools</h2>
+            <div class="steps-grid">
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/pgp-key-viewer/">PGP Key Viewer</a></h3>
+                        <p>Inspect fingerprint, dates, subkeys, and whether a key is revoked.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/pgp-key-generator/">PGP Key Generator</a></h3>
+                        <p>Create a new public and private key pair in the browser.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/">Online PGP Tool</a></h3>
+                        <p>Generate keys, encrypt, decrypt, sign, and verify text.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+        <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-current="page" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+    <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent">
+        <div class="consent-inner">
+            <p>We use cookies for Google Analytics and Google AdSense. Your PGP keys and messages are always processed locally in your browser. See our <a href="/privacy/">Privacy Policy</a>.</p>
+            <div class="consent-actions"><button type="button" id="consent-reject" class="consent-reject">Reject</button><button type="button" id="consent-accept">Accept</button></div>
+        </div>
+    </div>
+</body>
+</html>

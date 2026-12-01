@@ -42,12 +42,13 @@ OnlinePGP started as a way to generate keys, encrypt a message, or verify a sign
 
 ## Features
 
-Eight tools, all running locally in your browser. Each icon and name opens the live page.
+Client-side tools, all running locally in your browser. Each icon and name opens the live page.
 
 | | Tool | What it does |
 |:---:|:---|:---|
 | <a href="https://onlinepgp.com/"><img src="onlinepgp/static/tools/thumbs/pgp-tool.webp" width="64" height="64" alt=""></a> | **[Online PGP Tool](https://onlinepgp.com/)** | Generate 2048-bit RSA key pairs, encrypt, decrypt, sign, and verify text messages. |
 | <a href="https://onlinepgp.com/tools/pgp-key-viewer/"><img src="onlinepgp/static/tools/thumbs/pgp-key-viewer.webp" width="64" height="64" alt=""></a> | **[PGP Key Viewer](https://onlinepgp.com/tools/pgp-key-viewer/)** | Inspect fingerprint, key ID, algorithm, dates, user IDs, subkeys, and revocation status. |
+| <a href="https://onlinepgp.com/tools/pgp-key-revocation-certificate/"><img src="onlinepgp/static/tools/thumbs/pgp-key-revocation-certificate.webp" width="64" height="64" alt=""></a> | **[PGP Revocation Certificate](https://onlinepgp.com/tools/pgp-key-revocation-certificate/)** | Create a revocation certificate for your PGP key in the browser, then keep `revoke.asc` offline. |
 | <a href="https://onlinepgp.com/tools/pgp-file-encryption/"><img src="onlinepgp/static/tools/thumbs/pgp-file-encryption.webp" width="64" height="64" alt=""></a> | **[PGP File Encryption](https://onlinepgp.com/tools/pgp-file-encryption/)** | Encrypt or decrypt files locally using a PGP key or a symmetric passphrase. |
 | <a href="https://onlinepgp.com/tools/verify-signature/"><img src="onlinepgp/static/tools/thumbs/verify-signature.webp" width="64" height="64" alt=""></a> | **[PGP Signature Verifier](https://onlinepgp.com/tools/verify-signature/)** | Verify detached (`.asc` / `.sig`) file signatures and clear-signed text messages. |
 | <a href="https://onlinepgp.com/tools/pgp-qr-code/"><img src="onlinepgp/static/tools/thumbs/pgp-qr-code.webp" width="64" height="64" alt=""></a> | **[PGP QR Code Generator](https://onlinepgp.com/tools/pgp-qr-code/)** | Turn a fingerprint, public key, or keys.openpgp.org link into a scannable QR code for cards and key signing. |

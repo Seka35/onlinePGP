@@ -14,6 +14,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [PGP Verify](https://onlinepgp.com/verify/): Verify a signed PGP message with a public key. Opens the Verify tab first.
 - [PGP File Encryption](https://onlinepgp.com/tools/pgp-file-encryption/): Encrypt files, or decrypt .gpg, .pgp, and .asc files in the browser.
 - [PGP Key Reader and Viewer](https://onlinepgp.com/tools/pgp-key-viewer/): Read a public key's fingerprint, user ID, algorithm, dates, and subkeys.
+- [PGP Key Revocation Certificate](https://onlinepgp.com/tools/pgp-key-revocation-certificate/): Create a revocation certificate in the browser with your private key. Download revoke.asc and keep it offline until you need to publish it.
 - [Verify a PGP Signature Online](https://onlinepgp.com/tools/verify-signature/): Verify clear-signed text and detached .asc/.sig file signatures. Use this tool for separate .asc or .sig files.
 - [PGP QR Code Generator](https://onlinepgp.com/tools/pgp-qr-code/): Turn a fingerprint or public key into a QR code.
 - [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
