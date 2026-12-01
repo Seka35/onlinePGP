@@ -1,61 +1,34 @@
 OnlinePGP Security Watch, Nov 29, 2026
 
-Weekly Vulnerability Roundup: Drupal, Mitel, GeoServer and 8 More
+The week's most serious flaws
 
-If you run a website or a server, this week’s list is worth a coffee. Five of the eleven items below are already being used by attackers in the real world, so start with those: Drupal, Mitel MiCollab, GeoServer, Xen Orchestra, and Juniper’s Session Smart Router.
+A short look at the 5 most serious flaws of the week, starting with those already used in the wild.
 
-The rest still matter, just for different reasons. VMware, Traefik, and the Linux NFS server got serious fixes. Cacti has a hole with no official patch yet. And two stories hit software people actually trust: a password manager (pCloud Pass) and a couple of Windows utilities whose official downloads were swapped for malware.
-
-1. Drupal core (CVSS 9.8), Actively exploited
-   Drupal: leftover installer access can still hand someone your site
-   What to do: update to 11.4.14, 11.3.23, or 10.6.23, then run update.php so a production site can leave that risky state. Lock down install.php on every site.
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#drupal
-
-2. Mitel MiCollab (CVSS 10.0), Actively exploited
-   Mitel MiCollab: five bugs in the conferencing part, one scored a perfect 10
+1. Mitel MiCollab (CVSS 10.0), Actively exploited
+   Five bugs in the conferencing part, one scored a perfect 10. Patch now.
    https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#mitel
 
-3. GeoServer (CVSS 9.2), Actively exploited
-   GeoServer: two bugs already being used, and they stack into a full takeover
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#geoserver
+2. Danfoss AK-SM 800A (CVSS 9.9), Actively exploited
+   Three flaws in Danfoss AK-SM 800A series devices were added to CISA’s catalog on Nov 25. Patch now.
+   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#danfoss
+
+3. Drupal core (CVSS 9.8), Actively exploited
+   Leftover installer access can still hand someone your site. Patch now.
+   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#drupal
 
 4. Xen Orchestra (CVSS 9.8), Actively exploited
-   Xen Orchestra: an empty login token can let someone in as admin
+   An empty login token can let someone in as admin. Patch now.
    https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#xen-orchestra
 
 5. Juniper SSR (CVSS 9.8), Actively exploited
-   Juniper Session Smart Conductor and Router: one crafted ID can run commands as root
+   One crafted ID can run commands as root. Patch now.
    https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#juniper
 
-6. VMware vCenter (CVSS 9.8), Patch available
-   VMware vCenter: another way to skip the login, days after a zero-day
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#vcenter
-
-7. Traefik (CVSS 9.3), Patch available
-   Traefik: an odd-looking URL path can walk past the login check
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#traefik
-
-8. Linux NFS (NFS2ROOT) (CVSS 9.8), Patch available
-   Linux NFS server: a 12-year-old bug can give a stranger root
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#nfs2root
-
-9. Cacti (CVSS Not scored), No patch yet
-   Cacti: an unpatched hole lets a guest run commands in four requests
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#cacti
-
-10. pCloud Pass (CVSS Not applicable), Incident
-   pCloud Pass: attackers touched a password manager; vaults are reportedly still safe
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#pcloud
-
-11. Q-Dir / DesktopOK (CVSS Not applicable), Incident
-   Q-Dir and DesktopOK: official downloads were quietly swapped for malware
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#qdir
-
-12. Danfoss AK-SM 800A (CVSS 9.9), Actively exploited
-   Also on the exploited list: Danfoss AK-SM 800A refrigeration controllers
-   https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29#danfoss
-
 Full roundup: https://onlinepgp.com/veille-cyber/2026-11-29/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-11-29
+
+Keep credentials in an encrypted vault
+This week includes login bypasses, credential theft or a password manager incident. Proton Pass keeps passwords in an end-to-end encrypted vault. A free plan is available.
+Try Proton Pass (affiliate link): https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp
 
 Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
 Privacy policy: https://onlinepgp.com/privacy/#newsletter

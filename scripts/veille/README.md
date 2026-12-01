@@ -154,12 +154,18 @@ Tout tableau dans un article du blog ou un récap Security Watch doit utiliser l
 
 ### Construire le mail hebdomadaire
 
+Le mail est court, en anglais, sur le thème sombre du site : une phrase d'intro, les 3 à 5 failles les plus graves (exploitation active d'abord, puis score CVSS, puis l'ordre de l'article en cas d'égalité), une ligne par faille, un bouton vers l'article complet, puis un encadré Proton en affiliation choisi selon le thème de la semaine.
+
 1. Publier le récap de la semaine comme d'habitude (`onlinepgp/veille-cyber/AAAA-MM-JJ/`).
-2. `node scripts/veille/build-email.mjs --date=AAAA-MM-JJ` : remplit `scripts/veille/email-template.html` (thème sombre du site, logo `https://onlinepgp.com/static/email/logo.png`, couverture JPEG `cover-email.jpg` créée depuis `cover.webp`, pastilles CVSS et statut aux couleurs du site, liens UTM `utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-AAAA-MM-JJ`). Sorties : `scripts/veille/emails/email-AAAA-MM-JJ.html`, `.txt` et `.json` (sujet, preheader, expéditeur, segment). Commiter `cover-email.jpg` avec le récap, sinon l'image du mail sera cassée.
+2. `node scripts/veille/build-email.mjs --date=AAAA-MM-JJ` : remplit `scripts/veille/email-template.html` (logo `https://onlinepgp.com/static/email/logo.png`, couverture JPEG `cover-email.jpg` créée depuis `cover.webp` si besoin, pastilles CVSS et statut, liens UTM `utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-AAAA-MM-JJ`). Sorties : `scripts/veille/emails/email-AAAA-MM-JJ.html`, `.txt` et `.json` (sujet, preheader, expéditeur, segment, produit Proton retenu et scores). Commiter `cover-email.jpg` avec le récap, sinon l'image du mail sera cassée.
+   - Choix Proton automatique, par score de mots-clés sur tout le récap (titre, intro, toutes les fiches, pas seulement les 5 du mail) : Proton Pass pour les fuites de mots de passe, le vol d'identifiants, les contournements de login ; Proton VPN pour le réseau, la surveillance, les failles routeur, VPN ou Wi-Fi ; Proton Mail pour le phishing, l'e-mail ou le chiffrement. À scores égaux, ou si rien ne ressort, le défaut est Pass.
+   - Pour forcer un produit : `node scripts/veille/build-email.mjs --date=AAAA-MM-JJ --proton=pass` (ou `vpn`, ou `mail`).
+   - L'encadré est sous le bouton vers l'article, avec la mention « Affiliate link » et `rel="sponsored noopener"`. Les URLs sont celles de la PR #38 (`aff_id=22558`, `source=onlinepgp`).
+   - Ne pas utiliser de tiret cadratin, de tiret demi-cadratin ni de double tiret dans le texte du mail.
 3. Créer le broadcast Resend (MCP `create-broadcast` ou API `POST /broadcasts`) :
    - `segment_id` : `59b5b070-e3db-4a56-a79d-f86ab375d9f8`
    - `from` : `OnlinePGP Security Watch <contact@onlinepgp.com>`, `reply_to` : `contact@onlinepgp.com`
-   - `subject` : celui du `.json` (format « Security Watch, Nov 29, 2026: Drupal core, Mitel MiCollab, GeoServer and more », sans tiret cadratin ni double tiret)
+   - `subject` : celui du `.json` (format « Security Watch, Nov 29, 2026: Mitel MiCollab, Danfoss AK-SM 800A, Drupal core and more », sans tiret cadratin ni double tiret)
    - `html` / `text` : les fichiers générés. Ils contiennent `{{{RESEND_UNSUBSCRIBE_URL}}}`, que Resend remplace par le lien de désinscription en un clic de chaque destinataire. Ne jamais l'enlever.
    - `name` : `Security Watch AAAA-MM-JJ`
 4. Toujours envoyer d'abord un aperçu à une seule adresse (`send-email` avec le même HTML, sujet préfixé `[Preview]`), puis `send-broadcast` seulement après le go explicite de Tony.

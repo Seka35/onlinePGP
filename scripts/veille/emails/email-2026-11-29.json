@@ -1,8 +1,27 @@
 {
-  "subject": "Security Watch, Nov 29, 2026: Drupal core, Mitel MiCollab, GeoServer and more",
-  "preheader": "Drupal core, Mitel MiCollab, GeoServer, Xen Orchestra and more. If you run a website or a server, this week’s list is worth a coffee.",
+  "subject": "Security Watch, Nov 29, 2026: Mitel MiCollab, Danfoss AK-SM 800A, Drupal core and more",
+  "preheader": "5 serious flaws to patch or watch, including Mitel MiCollab and Danfoss AK-SM 800A. Full details on the site.",
   "from": "OnlinePGP Security Watch <contact@onlinepgp.com>",
   "replyTo": "contact@onlinepgp.com",
   "segmentId": "59b5b070-e3db-4a56-a79d-f86ab375d9f8",
-  "items": 12
+  "items": 5,
+  "itemsTotal": 12,
+  "proton": {
+    "product": "pass",
+    "label": "Proton Pass",
+    "overridden": false,
+    "scores": {
+      "pass": 68,
+      "vpn": 7,
+      "mail": 4
+    },
+    "url": "https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp"
+  },
+  "selected": [
+    "mitel",
+    "danfoss",
+    "drupal",
+    "xen-orchestra",
+    "juniper"
+  ]
 }
