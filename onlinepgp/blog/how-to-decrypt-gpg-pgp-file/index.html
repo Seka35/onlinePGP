@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>How to Decrypt a GPG or PGP File Online - OnlinePGP.com</title>
+    <meta name="description" content="Decrypt a .gpg, .pgp, or .asc file in your browser with a private key or password. Learn how file decryption differs from a PGP message, and how to fix common errors.">
+    <link rel="canonical" href="https://onlinepgp.com/blog/how-to-decrypt-gpg-pgp-file/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Decrypt a GPG or PGP File Online">
+    <meta property="og:description" content="Decrypt a .gpg, .pgp, or .asc file in your browser with a private key or password. Learn how file decryption differs from a PGP message, and how to fix common errors.">
+    <meta property="og:url" content="https://onlinepgp.com/blog/how-to-decrypt-gpg-pgp-file/">
+    <meta property="og:image" content="https://onlinepgp.com/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Decrypt a GPG or PGP File Online">
+    <meta name="twitter:description" content="Decrypt a .gpg, .pgp, or .asc file in your browser with a private key or password. Learn how file decryption differs from a PGP message, and how to fix common errors.">
+    <meta name="twitter:image" content="https://onlinepgp.com/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* TODO: Enable Google's certified CMP (Privacy & messaging) in Google AdSense for EEA/UK traffic. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=6.3.3-3" defer></script>
+    <script src="/asset/consent.js?v=20261129r" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Decrypt a GPG or PGP File Online",
+        "description": "Decrypt a .gpg, .pgp, or .asc file in your browser with a private key or password. Learn how file decryption differs from a PGP message, and how to fix common errors.",
+        "image": "https://onlinepgp.com/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp",
+        "author": {
+                "@type": "Organization",
+                "name": "OnlinePGP Editorial Team"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "OnlinePGP.com",
+                "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://onlinepgp.com/static/logo.webp"
+                }
+        },
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "mainEntityOfPage": "https://onlinepgp.com/blog/how-to-decrypt-gpg-pgp-file/"
+}
+    </script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Can I decrypt a .gpg file in my browser?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes, if the file is a standard OpenPGP ciphertext and you have the matching private key and passphrase, or the shared password for a symmetrically encrypted file. Use a file decryption tool and select the file from disk rather than pasting it as text."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Is a .pgp file the same as a .gpg file?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Often yes. Both extensions are commonly used for OpenPGP-encrypted files. The extension is a hint, not a guarantee. Let the decryption tool read the file, and confirm with the sender which software and key they used if the file will not open."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Why does my PGP file decrypt on one computer but not in the browser?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "The browser tool may be missing the private key that sits in your desktop keyring, the file may have been damaged when you copied it, or the sender may have used an option your browser library does not support. Export the correct private key, re-download the original file, and try again. If it still fails, decrypt with the same desktop software that can already open it."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Can I decrypt a PGP file without a private key?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Only if the file was encrypted with a shared password rather than a public key. If it was encrypted to a public key, the matching private key is required. There is no backdoor or recovery code on this site."
+                        }
+                }
+        ]
+}
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                            <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                            <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                            <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                            <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                            <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                        </div>
+                    </li>
+                    <li><a href="/blog/" aria-current="page">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Decrypt a GPG or PGP File Online</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box" open>
+                    <summary>Table of Contents</summary>
+                    <ul>
+                        <li><a href="#what-is-the-difference-between-a-pgp-file-and-a-pgp-message">What is the difference between a PGP file and a PGP message?</a></li>
+                        <li><a href="#how-do-i-decrypt-a-gpg-pgp-or-asc-file-online">How do I decrypt a .gpg, .pgp, or .asc file online?</a></li>
+                        <li><a href="#do-i-need-a-private-key-or-a-password">Do I need a private key or a password?</a></li>
+                        <li><a href="#why-did-file-decryption-fail">Why did file decryption fail?</a></li>
+                        <li><a href="#can-i-decrypt-a-gpg-file-with-pgp-tools">Can I decrypt a GPG file with PGP tools?</a></li>
+                        <li><a href="#when-should-i-use-gnupg-instead-of-the-browser">When should I use GnuPG instead of the browser?</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                    </ul>
+                </details>
+            </aside>
+            <article class="card article-content">
+
+                <h1>How to Decrypt a GPG or PGP File Online</h1>
+                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-12-01">December 1, 2026</time> &bull; 9 min read</div>
+                <img class="article-hero-img" src="/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp" alt="A laptop beside a locked emerald folder and a document, illustrating decrypting a PGP or GPG file" width="1200" height="630" loading="lazy">
+                <p>To decrypt a GPG or PGP file online, open a browser tool that accepts <code>.gpg</code>, <code>.pgp</code>, or <code>.asc</code> files, then unlock the file with the matching private key and passphrase, or with the password if it was encrypted symmetrically. The plaintext is rebuilt on your device. This guide explains how file decryption differs from a text message, walks through the steps, and covers the errors people hit most often.</p>
+                <h2 id="what-is-the-difference-between-a-pgp-file-and-a-pgp-message">What is the difference between a PGP file and a PGP message?</h2>
+<p>A <strong>PGP message</strong> is usually a block of ASCII-armored text that starts with <code>-----BEGIN PGP MESSAGE-----</code>. You can paste that block into a form, send it in email, or copy it from a chat window. A <strong>PGP or GPG file</strong> is a document, photo, archive, or other binary payload that has been encrypted (and sometimes signed) as a file. It often has a <code>.gpg</code>, <code>.pgp</code>, or <code>.asc</code> extension, and you open it with a file tool rather than a message form.</p>
+<p>The cryptography is the same OpenPGP format. GnuPG, Kleopatra, Thunderbird, and browser tools that implement OpenPGP can read each other's output when the packet is intact. What changes is the container: a message is text you paste; a file is an attachment or download you select from disk.</p>
+<p>If someone sent you a block of text with BEGIN and END lines, use the <a href="/decrypt/">PGP decrypt</a> page (or the Decrypt tab on the <a href="/#decrypt">homepage</a>). If they sent a <code>.gpg</code> or <code>.pgp</code> attachment, use the <a href="/tools/pgp-file-encryption/">PGP file encryption tool</a>. Mixing the two forms is a common reason decryption appears to fail. For a full walkthrough of text messages, see <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message with PGP</a>.</p>
+<p>Some mail clients wrap a small encrypted file as ASCII armor with a <code>.asc</code> name. That file is still a file: import it in the file tool, or open it as text only if it is clearly a <code>BEGIN PGP MESSAGE</code> block and not a binary transfer.</p><h2 id="how-do-i-decrypt-a-gpg-pgp-or-asc-file-online">How do I decrypt a .gpg, .pgp, or .asc file online?</h2>
+<p>You can decrypt a GPG or PGP file in the browser without installing GnuPG, as long as you have the secret that unlocks it and the file was not truncated in transit.</p>
+<p>1. Save the attachment to disk. Keep the original filename if you can, and do not open it in a word processor or image editor first. Those apps can alter bytes and make the ciphertext unreadable.</p>
+<p>2. Open the <a href="/tools/pgp-file-encryption/">file decryption tool</a>. Choose the option to decrypt a file, then select the <code>.gpg</code>, <code>.pgp</code>, or <code>.asc</code> file from your device.</p>
+<p>3. If the file was encrypted to a public key, import the matching <strong>private key</strong> and type its passphrase. If the sender used a shared password (symmetric encryption), enter that password instead. The tool will tell you which secret it needs once it reads the file headers.</p>
+<p>4. Start decryption. The recovered file is built in your browser and offered as a download. Check that the output name and type match what you expected (a PDF should open as a PDF, not as more ciphertext).</p>
+<p>5. When you are finished, clear the private key and passphrase from the form, and close the tab if you used a shared computer. OnlinePGP runs the cryptography locally with OpenPGP.js; keys and file contents are not uploaded to the server. For a closer look at that model, read <a href="/blog/is-online-pgp-safe/">Is Online PGP Safe?</a>.</p>
+<p>To encrypt a file the other way, use the same tool: choose a recipient public key or a password, select the original file, and download the encrypted result. You can also encrypt a text message (not a binary file) on the <a href="/encrypt/">PGP encryption tool</a> page.</p><h2 id="do-i-need-a-private-key-or-a-password">Do I need a private key or a password?</h2>
+<p>It depends on how the file was encrypted. OpenPGP supports two common modes, and the decrypting side must use the same mode the sender chose.</p>
+<p><strong>Public-key encryption</strong> (the usual case when you already exchange PGP keys) locks the file to one or more public keys. Only the matching private key can open it. The passphrase you type is not a second copy of the file password; it unlocks your private key so the tool can use it. If you have the right key file but the wrong passphrase, decryption still fails. If you want a deeper explanation of this split, see <a href="/blog/pgp-decrypt-needs-private-key/">Why You Need Your Private Key to Decrypt a PGP Message</a>. The same rule applies to files.</p>
+<p><strong>Symmetric encryption</strong> locks the file to a shared password or passphrase, with no key pair involved. Anyone who has that password can decrypt the file. This is convenient for a one-off transfer, but you must send the password on a different channel than the file, and you cannot later prove who created the ciphertext from the password alone.</p>
+<p>A file can also be both encrypted and signed. Signature checking is separate from decryption: after the file opens, you may still want to <a href="/tools/verify-signature/">verify the PGP signature online</a> with the sender's public key, and <a href="/blog/how-to-share-public-key-verify-fingerprints/">confirm the fingerprint</a> out of band. A valid signature proves the matching private key was used; it does not, by itself, prove you should trust that key.</p><h2 id="why-did-file-decryption-fail">Why did file decryption fail?</h2>
+<p>When a .gpg or .pgp file will not decrypt, work through these checks before you assume the tool is broken.</p>
+<p>1. Confirm you have the private key that matches the public key the sender used, not a different key pair and not the public key itself. If the sender encrypted to an older or revoked key, the key you use every day will not open the file.</p>
+<p>2. Recheck the passphrase or the symmetric password. A single typo or Caps Lock will fail, and there is no reset. If you use a password manager, paste the value instead of retyping it.</p>
+<p>3. Make sure the file was not truncated or re-encoded. Email systems sometimes wrap attachments, convert them to a different encoding, or prepend a disclaimer. Re-download the original attachment if you can. Do not rename a random download to <code>.gpg</code> and expect it to decrypt.</p>
+<p>4. If you pasted a text block into a file tool, or dropped a binary file into the message decrypt form, switch to the matching tool. ASCII armor must keep its <code>BEGIN</code> and <code>END</code> lines intact; a binary <code>.gpg</code> file should be selected from disk, not pasted as text.</p>
+<p>5. Algorithm or version mismatches are less common but real. A file produced with a newer OpenPGP feature may not open in an older desktop client, and the reverse can also happen. If the browser tool fails, try a current GnuPG install as a second check, or ask the sender which software and key they used.</p>
+<p>More general pitfalls, including sending the wrong key and damaged armor, are covered in <a href="/blog/common-pgp-mistakes/">Common PGP Mistakes</a>.</p><h2 id="can-i-decrypt-a-gpg-file-with-pgp-tools">Can I decrypt a GPG file with PGP tools?</h2>
+<p>Yes, in the usual cases. GPG is the GnuPG implementation of the OpenPGP standard. PGP was the original product name. A file created with GnuPG encrypt is typically an OpenPGP file, and a browser tool that speaks OpenPGP can decrypt it when you supply the right private key or password. Ciphertext produced in the browser can usually be decrypted later with GnuPG, Kleopatra, or a mail client that supports OpenPGP.</p>
+<p>The names on the file are not a guarantee of the format. Some programs use <code>.pgp</code> for older PGP output, <code>.gpg</code> for GnuPG, and <code>.asc</code> for ASCII armor, but those extensions are conventions. Always let the tool read the file. If you want the terminology spelled out, read <a href="/blog/pgp-vs-gpg-vs-openpgp/">PGP vs GPG vs OpenPGP</a>.</p>
+<p>Compatibility still has limits. If the sender used a cipher, AEAD mode, or key version that your tool does not implement yet, decryption will fail even with the correct secret. In that situation, decrypt on the same software the sender used, or agree on a widely supported profile (a current OpenPGP key and a standard cipher) before you exchange sensitive files.</p><h2 id="when-should-i-use-gnupg-instead-of-the-browser">When should I use GnuPG instead of the browser?</h2>
+<p>A browser tool is a good fit when you need to open a single file quickly, you do not want to install desktop software, and you understand that the private key will be used in that browser session. It is also useful on a machine where you cannot install GnuPG.</p>
+<p>Prefer GnuPG, Kleopatra, Gpg4win, or a mail client with an OpenPGP add-on when you decrypt files often, when the files are very large, or when your threat model says a private key should never be pasted into a web page. Desktop tools can keep keys in a local keyring, use a pinentry prompt, and integrate with hardware tokens.</p>
+<p>For very sensitive work, generate and store keys on a machine you control, verify software downloads, and treat any browser tab that has held a private key as a session you close when the task is done. The browser path is convenient; it is not a replacement for a carefully maintained keyring.</p>
+<p>If you do not have a key pair yet and you want to receive encrypted files, <a href="/blog/how-to-generate-pgp-key/">generate a PGP key</a> first, share only the public key, and keep the private key offline or in a protected store. Then ask the sender to encrypt to that public key.</p>
+                <h2 id="faq">Frequently Asked Questions</h2>
+                <h3>Can I decrypt a .gpg file in my browser?</h3>
+<p>Yes, if the file is a standard OpenPGP ciphertext and you have the matching private key and passphrase, or the shared password for a symmetrically encrypted file. Use the <a href="/tools/pgp-file-encryption/">PGP file encryption tool</a> and select the file from disk rather than pasting it as text.</p><h3>Is a .pgp file the same as a .gpg file?</h3>
+<p>Often yes. Both extensions are commonly used for OpenPGP-encrypted files. The extension is a hint, not a guarantee. Let the decryption tool read the file, and confirm with the sender which software and key they used if the file will not open.</p><h3>Why does my PGP file decrypt on one computer but not in the browser?</h3>
+<p>The browser tool may be missing the private key that sits in your desktop keyring, the file may have been damaged when you copied it, or the sender may have used an option your browser library does not support. Export the correct private key, re-download the original file, and try again. If it still fails, decrypt with the same desktop software that can already open it.</p><h3>Can I decrypt a PGP file without a private key?</h3>
+<p>Only if the file was encrypted with a shared password rather than a public key. If it was encrypted to a public key, the matching private key is required. There is no backdoor or recovery code on this site.</p>
+                <div class="cta-box">
+                    <h3>Decrypt a file or a message now</h3>
+                    <p>Use the file tool for .gpg, .pgp, and .asc attachments, or the PGP decrypt page if you have an ASCII-armored text block.</p>
+                    <p>
+                        <a href="/tools/pgp-file-encryption/" class="btn">Open the file tool</a>
+                        <a href="/decrypt/" class="btn">Decrypt a message</a>
+                    </p>
+                </div>
+
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+        <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-current="page" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+    <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent">
+        <div class="consent-inner">
+            <p>We use cookies for Google Analytics and Google AdSense. Your PGP keys and messages are always processed locally in your browser. See our <a href="/privacy/">Privacy Policy</a>.</p>
+            <div class="consent-actions">
+                <button type="button" id="consent-reject" class="consent-reject">Reject</button>
+                <button type="button" id="consent-accept">Accept</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

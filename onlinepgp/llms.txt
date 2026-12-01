@@ -11,7 +11,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [PGP Encrypt](https://onlinepgp.com/encrypt/): PGP encryption tool. Encrypt a message with a recipient public key. Opens the Encrypt tab first.
 - [PGP File Encryption](https://onlinepgp.com/tools/pgp-file-encryption/): Encrypt files, or decrypt .gpg, .pgp, and .asc files in the browser.
 - [PGP Key Reader and Viewer](https://onlinepgp.com/tools/pgp-key-viewer/): Read a public key's fingerprint, user ID, algorithm, dates, and subkeys.
-- [PGP Signature Verifier](https://onlinepgp.com/tools/verify-signature/): Verify clear-signed text and detached signatures.
+- [Verify a PGP Signature Online](https://onlinepgp.com/tools/verify-signature/): Verify clear-signed text and detached .asc/.sig signatures.
 - [PGP QR Code Generator](https://onlinepgp.com/tools/pgp-qr-code/): Turn a fingerprint or public key into a QR code.
 - [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
 - [Hash and Checksum Verifier](https://onlinepgp.com/tools/hash-generator/): SHA-2, SHA-1, and MD5 for text or files.
@@ -23,6 +23,11 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [What Is PGP and How Does It Work?](https://onlinepgp.com/blog/what-is-pgp/)
 - [How to Generate a PGP Key Safely](https://onlinepgp.com/blog/how-to-generate-pgp-key/)
 - [How to Encrypt and Decrypt a Message with PGP](https://onlinepgp.com/blog/how-to-encrypt-decrypt-pgp/)
+- [How to Decrypt a GPG or PGP File Online](https://onlinepgp.com/blog/how-to-decrypt-gpg-pgp-file/)
+- [Why You Need Your Private Key to Decrypt a PGP Message](https://onlinepgp.com/blog/pgp-decrypt-needs-private-key/)
+- [What a PGP Message Looks Like and How to Read One](https://onlinepgp.com/blog/what-is-a-pgp-message/)
+- [How to Read a PGP Key: Fingerprint, User ID and Expiry](https://onlinepgp.com/blog/how-to-read-a-pgp-key/)
+- [iGolder Alternative: A Browser PGP Tool You Can Still Use](https://onlinepgp.com/blog/igolder-alternative/)
 - [PGP vs GPG vs OpenPGP](https://onlinepgp.com/blog/pgp-vs-gpg-vs-openpgp/)
 - [How to Share Your Public Key and Verify Fingerprints](https://onlinepgp.com/blog/how-to-share-public-key-verify-fingerprints/)
 - [Common PGP Mistakes](https://onlinepgp.com/blog/common-pgp-mistakes/)

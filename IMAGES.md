@@ -23,3 +23,8 @@ All blog images should be placed in `onlinepgp/static/blog/` as `.webp` files.
 | `/static/blog/is-online-pgp-safe-1.webp` | 900x500 | Flat modern illustration of a browser developer network panel showing zero outgoing lines, minimalist vector art, no text |
 | `/static/blog/proton-review-hero.webp` | 1200x630 | Flat modern illustration of a locked envelope inside a shield beside a key, dark slate and emerald palette, clean geometric shapes, no text |
 | `/static/blog/proton-review-1.webp` | 900x500 | Flat modern illustration of three tiles showing an envelope, a globe with a lock, and a vault, representing encrypted mail, a VPN and a password manager, dark slate and emerald palette, no text |
+| `/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp` | 1200x630 | Flat modern illustration of a laptop beside a locked emerald folder and a document, dark slate and emerald palette, no text |
+| `/static/blog/pgp-decrypt-needs-private-key-hero.webp` | 1200x630 | Flat modern illustration of an outlined public key beside a solid private key unlocking a padlock, dark slate and emerald palette, no text |
+| `/static/blog/what-is-a-pgp-message-hero.webp` | 1200x630 | Flat modern illustration of an emerald capsule with geometric bars and a padlock, dark slate background, no text |
+| `/static/blog/how-to-read-a-pgp-key-hero.webp` | 1200x630 | Flat modern illustration of a key card, magnifier, fingerprint, user badge and calendar, dark slate and emerald palette, no text |
+| `/static/blog/igolder-alternative-hero.webp` | 1200x630 | Flat modern illustration of a dim unused browser window beside a glowing emerald lock and key window, dark slate and emerald palette, no logos, no text |
