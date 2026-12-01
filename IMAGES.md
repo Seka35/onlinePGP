@@ -21,3 +21,5 @@ All blog images should be placed in `onlinepgp/static/blog/` as `.webp` files.
 | `/static/blog/pgp-for-email-1.webp` | 900x500 | Flat modern illustration of a desktop email client window with a green padlock badge, minimalist vector art, no text |
 | `/static/blog/is-online-pgp-safe-hero.webp` | 1200x630 | Flat modern illustration of a laptop browser running local cryptography inside a protective emerald dome, dark slate background, no text |
 | `/static/blog/is-online-pgp-safe-1.webp` | 900x500 | Flat modern illustration of a browser developer network panel showing zero outgoing lines, minimalist vector art, no text |
+| `/static/blog/proton-review-hero.webp` | 1200x630 | Flat modern illustration of a locked envelope inside a shield beside a key, dark slate and emerald palette, clean geometric shapes, no text |
+| `/static/blog/proton-review-1.webp` | 900x500 | Flat modern illustration of three tiles showing an envelope, a globe with a lock, and a vault, representing encrypted mail, a VPN and a password manager, dark slate and emerald palette, no text |
