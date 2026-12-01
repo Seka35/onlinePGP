@@ -2562,7 +2562,27 @@ input[type="number"] {
     .nav-dropdown.open .mega-menu {
         transform: translateY(0);
     }
-    .mega-menu::before { top: -30px; height: 30px; }
+    /* .mega-menu has overflow: auto, so its ::before bridge is clipped and
+       cannot cover the site-header padding (~0.85rem) between the Tools item
+       and the panel. Put an unclipped bridge on .nav-dropdown instead.
+       It is positioned against .header-inner and spans the panel width. */
+    .mega-menu::before { top: -30px; height: 30px; pointer-events: none; }
+    .nav-dropdown::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 1.5rem;
+        z-index: 299;
+        pointer-events: none;
+        background: transparent;
+    }
+    .nav-dropdown:hover::after,
+    .nav-dropdown:focus-within::after,
+    .nav-dropdown.open::after {
+        pointer-events: auto;
+    }
 }
 .mega-menu {
     background: #0f1822;
