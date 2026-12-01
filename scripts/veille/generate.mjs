@@ -16,8 +16,9 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129y';
+const STYLE_ASSET_VERSION = '20261201a';
 const SCRIPT_ASSET_VERSION = '6.3.3-7';
+const NEWSLETTER_ASSET_VERSION = '20261201a';
 
 const TOOL_ICONS = {
     '/': '/static/tools/thumbs/pgp-tool.webp',
@@ -38,6 +39,29 @@ function toolIconImg(href, size = 32) {
 
 function toolChipHtml(href, label) {
     return `<a href="${escapeHtml(href)}">${toolIconImg(href, 32)}${escapeHtml(label)}</a>`;
+}
+
+// Security Watch newsletter signup box (same markup as onlinepgp/veille-cyber/index.html).
+function newsletterBoxHtml(id, heading = 'h3', indent = '                ') {
+    return `<aside class="newsletter-box" aria-labelledby="nl-title-${id}">
+    <p class="newsletter-kicker">Free weekly email</p>
+    <${heading} class="newsletter-title" id="nl-title-${id}">Get the Security Watch in your inbox</${heading}>
+    <p class="newsletter-lead">One short email per week: actively exploited flaws, critical CVEs and what to patch first, in plain English.</p>
+    <form class="newsletter-form" action="/api/newsletter/subscribe.php" method="post">
+        <div class="newsletter-fields">
+            <div class="newsletter-row">
+                <label for="nl-email-${id}" class="sr-only">Email address</label>
+                <input type="email" id="nl-email-${id}" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                <button type="submit">Subscribe</button>
+            </div>
+            <label class="newsletter-consent" for="nl-consent-${id}"><input type="checkbox" id="nl-consent-${id}" name="consent" value="1" required><span>Weekly Security Watch recap. Unsubscribe anytime. See our <a href="/privacy/#newsletter">privacy policy</a>.</span></label>
+            <div class="newsletter-hp" aria-hidden="true"><label for="nl-website-${id}">Leave this field empty</label><input type="text" id="nl-website-${id}" name="website" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="ts" value="">
+            <noscript><p class="newsletter-noscript">Please enable JavaScript to subscribe.</p></noscript>
+        </div>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+    </form>
+</aside>`.split('\n').map((l, i) => (i ? indent : '') + l).join('\n');
 }
 
 const PROTON_AFFILIATE_URLS = {
@@ -760,6 +784,7 @@ function buildArticleHtml(dateStr, entries) {
     <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/file-dropzone.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/pwa.js?v=${STYLE_ASSET_VERSION}" defer></script>
+    <script src="/asset/newsletter.js?v=${NEWSLETTER_ASSET_VERSION}" defer></script>
     <script type="application/ld+json">
 ${jsonLd}
     </script>
@@ -835,6 +860,8 @@ ${jsonLd}
 
 ${sectionsHtml}
 ${protonBoxHtml}
+                ${newsletterBoxHtml('article', 'h3', '                ')}
+
                 <aside class="veille-cta-footer" aria-label="Free tools">
                     <h3>Free tools to protect yourself</h3>
                     <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>

@@ -75,7 +75,7 @@ Sans `LLM_API_KEY`, le script :
 
 ## Cache des assets CSS et JS
 
-Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css`, `consent.js`, `file-dropzone.js` et `pwa.js` utilisent `20261129y` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-7` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css`, `consent.js`, `file-dropzone.js` ou `pwa.js` change, augmenter `20261129y` (par exemple `20261129y`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-7` (par exemple `6.3.3-8`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css`, `consent.js`, `file-dropzone.js` et `pwa.js` utilisent `20261201a` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-7` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css`, `consent.js`, `file-dropzone.js` ou `pwa.js` change, augmenter `20261201a` (par exemple `20261201b`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-7` (par exemple `6.3.3-8`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
 
 ### Intégrité (SRI), service worker et hashes publiés
 
@@ -132,3 +132,35 @@ Tout tableau dans un article du blog ou un récap Security Watch doit utiliser l
 - Le `th scope="row"` sert de titre de carte. La colonne mise en avant garde la classe `is-proton` (fond vert et liseré à gauche sur mobile).
 - Les rôles ARIA explicites gardent la sémantique de tableau quand le CSS change le `display` sur mobile.
 - Sur desktop, le tableau reste un tableau classique. Vérifie à 390px que `scrollWidth == clientWidth`.
+
+---
+
+## Newsletter Security Watch (inscription et envoi hebdomadaire)
+
+### Comment ça marche (sans base de données)
+
+- Formulaire d'inscription (`aside.newsletter-box`) sur `/veille-cyber/`, sur chaque récap et dans le gabarit (`_template.html` et `newsletterBoxHtml()` dans `generate.mjs`, donc les futurs récaps l'ont automatiquement). JS : `/asset/newsletter.js` (version `NEWSLETTER_ASSET_VERSION` dans `generate.mjs`, à augmenter si le fichier change). CSS : bloc « Security Watch newsletter signup » de `styles.css`.
+- `POST /api/newsletter/subscribe.php` : champs `email`, `consent`, `website` (honeypot, doit rester vide), `ts` (heure d'affichage du formulaire, remplie par le JS ; refus si envoi en moins de 3 s ou après 24 h). Vérifie l'origine (onlinepgp.com), le format et le DNS du domaine, puis applique des limites (5 requêtes par IP et par heure, 3 mails par adresse et par jour, 200 mails par jour au total). Envoie ensuite un mail de confirmation (double opt-in) depuis `contact@onlinepgp.com` avec un lien signé HMAC valable 48 h. Répond en JSON, même réponse que l'adresse soit déjà inscrite ou non.
+- `GET /api/newsletter/confirm.php?e=...&x=...&s=...` : vérifie la signature et l'expiration, crée le contact Resend (`unsubscribed: false`) dans le segment, ou le réabonne et l'ajoute au segment s'il existe déjà, puis redirige vers `/newsletter/confirmed/` (ou `/newsletter/link-invalid/`).
+- Le service worker ne met jamais `/api/` en cache (règle `BYPASS` de `sw.js`). `/api/.htaccess` bloque les fichiers `_*.php` et le listage.
+- **Secrets** : clé API Resend et secret HMAC dans `~/domains/onlinepgp.com/onlinepgp-private/newsletter-config.php` sur Hostinger, **hors de `public_html`** (chmod 600). Jamais dans git. Le déploiement FTP ne s'ouvre que dans `public_html/` (`server-dir: ./`, `dangerous-clean-slate: false`), il ne peut donc ni lire ni supprimer ce dossier. Les compteurs anti-abus sont dans `onlinepgp-private/ratelimit/` (hachés, purgés après 48 h).
+- Pour changer la clé : supprimer `newsletter-config.php` via le gestionnaire de fichiers hPanel, remettre temporairement un `setup.php` (voir l'historique git) avec un nouveau jeton à usage unique, puis le retirer.
+
+### Liste Resend
+
+- Segment : **OnlinePGP Security Watch**, id `59b5b070-e3db-4a56-a79d-f86ab375d9f8` (les « Audiences » s'appellent désormais « Segments » chez Resend).
+- Domaine d'envoi vérifié : `onlinepgp.com` (id `c1ebd813-34cf-4fe8-9a18-4ae2626745b1`).
+- Templates visibles dans le dashboard Resend : « OnlinePGP Security Watch recap » et « OnlinePGP newsletter confirmation ».
+
+### Construire le mail hebdomadaire
+
+1. Publier le récap de la semaine comme d'habitude (`onlinepgp/veille-cyber/AAAA-MM-JJ/`).
+2. `node scripts/veille/build-email.mjs --date=AAAA-MM-JJ` : remplit `scripts/veille/email-template.html` (thème sombre du site, logo `https://onlinepgp.com/static/email/logo.png`, couverture JPEG `cover-email.jpg` créée depuis `cover.webp`, pastilles CVSS et statut aux couleurs du site, liens UTM `utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-AAAA-MM-JJ`). Sorties : `scripts/veille/emails/email-AAAA-MM-JJ.html`, `.txt` et `.json` (sujet, preheader, expéditeur, segment). Commiter `cover-email.jpg` avec le récap, sinon l'image du mail sera cassée.
+3. Créer le broadcast Resend (MCP `create-broadcast` ou API `POST /broadcasts`) :
+   - `segment_id` : `59b5b070-e3db-4a56-a79d-f86ab375d9f8`
+   - `from` : `OnlinePGP Security Watch <contact@onlinepgp.com>`, `reply_to` : `contact@onlinepgp.com`
+   - `subject` : celui du `.json` (format « Security Watch, Nov 29, 2026: Drupal core, Mitel MiCollab, GeoServer and more », sans tiret cadratin ni double tiret)
+   - `html` / `text` : les fichiers générés. Ils contiennent `{{{RESEND_UNSUBSCRIBE_URL}}}`, que Resend remplace par le lien de désinscription en un clic de chaque destinataire. Ne jamais l'enlever.
+   - `name` : `Security Watch AAAA-MM-JJ`
+4. Toujours envoyer d'abord un aperçu à une seule adresse (`send-email` avec le même HTML, sujet préfixé `[Preview]`), puis `send-broadcast` seulement après le go explicite de Tony.
+5. Avant le premier vrai envoi : retirer du segment les contacts de test.
