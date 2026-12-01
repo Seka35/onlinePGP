@@ -27,6 +27,7 @@ function pathDefaultTab() {
     if (path === '/encrypt') return 'tab-encrypt';
     if (path === '/sign') return 'tab-sign';
     if (path === '/verify') return 'tab-verify';
+    if (path === '/pgp-key-generator') return 'tab-keygen';
     return null;
 }
 

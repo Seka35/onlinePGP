@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/static/blog/how-to-generate-pgp-key-hero.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129s">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -45,9 +45,9 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=6.3.3-4" defer></script>
-    <script src="/asset/consent.js?v=20261129r" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
+    <script src="/asset/script.js?v=6.3.3-5" defer></script>
+    <script src="/asset/consent.js?v=20261129s" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129s" defer></script>
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
@@ -68,7 +68,7 @@
                 }
         },
         "datePublished": "2026-11-23",
-        "dateModified": "2026-11-23",
+        "dateModified": "2026-12-01",
         "mainEntityOfPage": "https://onlinepgp.com/blog/how-to-generate-pgp-key/"
 }
     </script>
@@ -127,6 +127,7 @@
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
                             <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
                             <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                             <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
@@ -166,9 +167,9 @@
             </aside>
             <article class="card article-content">
                 <h1>How to Generate a PGP Key Safely</h1>
-                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-11-23">November 23, 2026</time> &bull; 5 min read</div>
+                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-11-23">November 23, 2026</time> &bull; Updated <time datetime="2026-12-01">December 1, 2026</time> &bull; 5 min read</div>
                 <img class="article-hero-img" src="/static/blog/how-to-generate-pgp-key-hero.webp" alt="Browser window with a shield and a pair of cryptographic keys, illustrating in-browser PGP key generation" width="1200" height="630" loading="lazy">
-                <h2 id="why-key-generation-matters">Why Key Generation Matters</h2><p>Your PGP key pair is the foundation of your cryptographic identity. If your key is generated with weak randomness, protected by a guessable passphrase, or lost without a backup, your encrypted communications are at risk. Taking a few minutes to generate and store your key properly saves you from permanent data loss later.</p><p>You can <a href='/'>generate a PGP key online</a> in seconds using our client-side tool, or use desktop software like GnuPG. In both cases, the same core security principles apply.</p>
+                <h2 id="why-key-generation-matters">Why Key Generation Matters</h2><p>Your PGP key pair is the foundation of your cryptographic identity. If your key is generated with weak randomness, protected by a guessable passphrase, or lost without a backup, your encrypted communications are at risk. Taking a few minutes to generate and store your key properly saves you from permanent data loss later.</p><p>You can <a href="/pgp-key-generator/">generate a PGP key online</a> in seconds using our client-side tool, or use desktop software like GnuPG. In both cases, the same core security principles apply.</p>
 <h2 id="step-1-choose-your-user-id-name-and-email">Step 1: Choose Your User ID (Name and Email)</h2><p>Every PGP key includes a User ID, typically formatted as <code>Your Name &lt;you@example.com&gt;</code>. Email clients such as Thunderbird and Proton Mail use this email address to automatically match incoming public keys to your contacts.</p><p>If you are creating a key for work or everyday correspondence, use your real name and primary email address. If you are creating a key for anonymous or pseudonymous communication, use a dedicated pseudonym and avoid linking it to your personal accounts.</p>
 <img class="article-mid-img" src="/static/blog/how-to-generate-pgp-key-1.webp" alt="Password vault cards and a USB security key on a desk, illustrating private-key backup" width="900" height="500" loading="lazy">
 <h2 id="step-2-pick-a-strong-unique-passphrase">Step 2: Pick a Strong, Unique Passphrase</h2><p>Your private key is protected by a passphrase. If someone steals your private key file, the passphrase is the last line of defense preventing them from reading your messages or signing statements in your name.</p><p>Avoid short passwords, birthdays, or common dictionary words. Instead, use a passphrase of at least 4 to 6 random words (such as a Diceware passphrase) or a 16+ character random string stored in a reputable password manager. Never reuse your email or banking password as your PGP passphrase. Note that the current web form on OnlinePGP.com does not enforce a minimum passphrase length, so it is up to you to choose a strong one.</p>
@@ -186,10 +187,10 @@
 <h2 id="faq">Frequently Asked Questions</h2><h3>What key size should I choose for PGP?</h3><p>OnlinePGP.com currently generates 2048-bit RSA keys, which remain widely interoperable. For new long-term keys in desktop GnuPG, 4096-bit RSA or Curve25519 (Ed25519/X25519) is a stronger default.</p><h3>What happens if I forget my PGP passphrase?</h3><p>If you forget your passphrase, your private key cannot be unlocked and any messages encrypted to that key cannot be decrypted. There is no password reset in PGP.</p><h3>Should I put my real name and email in my PGP key?</h3><p>For standard email communication, yes, because mail clients match keys by email address. For pseudonymous use, you can use a pseudonym.</p><h3>Can I generate a PGP key offline?</h3><p>Yes. Using GnuPG on an offline or air-gapped computer is the gold standard for high-risk threat models, because the key never touches an internet-connected device.</p>
                 <div class="cta-box">
                     <h3>Try It Now with OnlinePGP.com</h3>
-                    <p>Put this guide into practice right away. Generate a PGP key pair, encrypt a message, or verify a signature 100% locally in your browser.</p>
-                    <a href="/" class="btn">
+                    <p>Put this guide into practice right away. Open the <a href="/pgp-key-generator/">PGP key generator</a> to create a key pair in your browser, then encrypt or verify with the other tools.</p>
+                    <a href="/pgp-key-generator/" class="btn">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        Open the Online PGP Tool
+                        Open the PGP Key Generator
                     </a>
                 </div>
             </article>
@@ -199,6 +200,7 @@
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
                 <li><a href="/encrypt/">Encrypt</a></li>
                 <li><a href="/decrypt/">Decrypt</a></li>
                 <li><a href="/sign/">Sign</a></li>
