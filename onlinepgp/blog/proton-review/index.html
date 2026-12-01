@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/static/blog/proton-review-hero.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129u">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129v">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -46,8 +46,8 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=6.3.3-5" defer></script>
-    <script src="/asset/consent.js?v=20261129u" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129u" defer></script>
+    <script src="/asset/consent.js?v=20261129v" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129v" defer></script>
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
@@ -233,58 +233,58 @@
                 <h3 id="mail-comparison">Encrypted email: Proton Mail vs Gmail, Outlook and Tuta</h3>
                 <p class="compare-caption">Consumer and standard accounts, unless noted. Workspace or Microsoft 365 add-ons are called out in the cell.</p>
                 <div class="table-wrap">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Criterion</th>
-                                <th scope="col" class="is-proton">Proton Mail</th>
-                                <th scope="col">Gmail</th>
-                                <th scope="col">Outlook.com</th>
-                                <th scope="col">Tuta</th>
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Criterion</th>
+                                <th scope="col" role="columnheader" class="is-proton">Proton Mail</th>
+                                <th scope="col" role="columnheader">Gmail</th>
+                                <th scope="col" role="columnheader">Outlook.com</th>
+                                <th scope="col" role="columnheader">Tuta</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Jurisdiction</th>
-                                <td class="is-proton">Switzerland</td>
-                                <td>United States</td>
-                                <td>United States</td>
-                                <td>Germany</td>
+                        <tbody role="rowgroup">
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Jurisdiction</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Switzerland</td>
+                                <td data-label="Gmail" role="cell">United States</td>
+                                <td data-label="Outlook.com" role="cell">United States</td>
+                                <td data-label="Tuta" role="cell">Germany</td>
                             </tr>
-                            <tr>
-                                <th scope="row">E2E / zero-access</th>
-                                <td class="is-proton">Yes for stored bodies and attachments, and for Proton-to-Proton mail. Incoming mail from other providers is stored with zero-access after it arrives.</td>
-                                <td>No for standard Gmail. Google can access ordinary message content. TLS protects mail in transit. Workspace client-side encryption or S/MIME is a separate, eligible-account feature.</td>
-                                <td>No for standard Outlook.com or consumer Microsoft 365 mail. Desktop Outlook can add OpenPGP only through third-party tools such as GpgOL.</td>
-                                <td>Yes, including subject lines, according to Tuta's own encryption documentation.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">E2E / zero-access</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Yes for stored bodies and attachments, and for Proton-to-Proton mail. Incoming mail from other providers is stored with zero-access after it arrives.</td>
+                                <td data-label="Gmail" role="cell">No for standard Gmail. Google can access ordinary message content. TLS protects mail in transit. Workspace client-side encryption or S/MIME is a separate, eligible-account feature.</td>
+                                <td data-label="Outlook.com" role="cell">No for standard Outlook.com or consumer Microsoft 365 mail. Desktop Outlook can add OpenPGP only through third-party tools such as GpgOL.</td>
+                                <td data-label="Tuta" role="cell">Yes, including subject lines, according to Tuta's own encryption documentation.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Open source</th>
-                                <td class="is-proton">Yes, the apps are published and audited.</td>
-                                <td>No</td>
-                                <td>No</td>
-                                <td>Yes, Tuta publishes its clients as open source.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Open source</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Yes, the apps are published and audited.</td>
+                                <td data-label="Gmail" role="cell">No</td>
+                                <td data-label="Outlook.com" role="cell">No</td>
+                                <td data-label="Tuta" role="cell">Yes, Tuta publishes its clients as open source.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Independent audits</th>
-                                <td class="is-proton">Yes, with public reports.</td>
-                                <td>Not a zero-access consumer mail model.</td>
-                                <td>Not a zero-access consumer mail model.</td>
-                                <td>Yes. Tuta says its clients were independently audited before public release, including a SySS GmbH penetration test.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Independent audits</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Yes, with public reports.</td>
+                                <td data-label="Gmail" role="cell">Not a zero-access consumer mail model.</td>
+                                <td data-label="Outlook.com" role="cell">Not a zero-access consumer mail model.</td>
+                                <td data-label="Tuta" role="cell">Yes. Tuta says its clients were independently audited before public release, including a SySS GmbH penetration test.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Free plan</th>
-                                <td class="is-proton">Yes</td>
-                                <td>Yes</td>
-                                <td>Yes</td>
-                                <td>Yes</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Free plan</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Yes</td>
+                                <td data-label="Gmail" role="cell">Yes</td>
+                                <td data-label="Outlook.com" role="cell">Yes</td>
+                                <td data-label="Tuta" role="cell">Yes</td>
                             </tr>
-                            <tr>
-                                <th scope="row">OpenPGP / PGP</th>
-                                <td class="is-proton">Built in. You can import and export keys, and encrypt mail to external PGP users.</td>
-                                <td>No native support.</td>
-                                <td>No native OpenPGP in consumer Outlook.</td>
-                                <td>No. Tuta uses its own scheme and sends password-protected mail to outsiders.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">OpenPGP / PGP</th>
+                                <td class="is-proton" data-label="Proton Mail" role="cell">Built in. You can import and export keys, and encrypt mail to external PGP users.</td>
+                                <td data-label="Gmail" role="cell">No native support.</td>
+                                <td data-label="Outlook.com" role="cell">No native OpenPGP in consumer Outlook.</td>
+                                <td data-label="Tuta" role="cell">No. Tuta uses its own scheme and sends password-protected mail to outsiders.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -293,58 +293,58 @@
                 <h3 id="vpn-comparison">VPN: Proton VPN vs NordVPN, ExpressVPN and Mullvad</h3>
                 <p class="compare-caption">Open source here means the provider publishes its full client apps, not only a protocol or a library.</p>
                 <div class="table-wrap">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Criterion</th>
-                                <th scope="col" class="is-proton">Proton VPN</th>
-                                <th scope="col">NordVPN</th>
-                                <th scope="col">ExpressVPN</th>
-                                <th scope="col">Mullvad</th>
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Criterion</th>
+                                <th scope="col" role="columnheader" class="is-proton">Proton VPN</th>
+                                <th scope="col" role="columnheader">NordVPN</th>
+                                <th scope="col" role="columnheader">ExpressVPN</th>
+                                <th scope="col" role="columnheader">Mullvad</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Jurisdiction</th>
-                                <td class="is-proton">Switzerland</td>
-                                <td>Panama (operating company)</td>
-                                <td>British Virgin Islands (operating company)</td>
-                                <td>Sweden</td>
+                        <tbody role="rowgroup">
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Jurisdiction</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Switzerland</td>
+                                <td data-label="NordVPN" role="cell">Panama (operating company)</td>
+                                <td data-label="ExpressVPN" role="cell">British Virgin Islands (operating company)</td>
+                                <td data-label="Mullvad" role="cell">Sweden</td>
                             </tr>
-                            <tr>
-                                <th scope="row">E2E / zero-access</th>
-                                <td class="is-proton">Encrypts your connection. Proton publishes a no-logs policy and says it does not log activity.</td>
-                                <td>Encrypts your connection and publishes a no-logs policy, with independent no-logs audits.</td>
-                                <td>Encrypts your connection and publishes a no-logs policy, with independent no-logs audits.</td>
-                                <td>Encrypts your connection and publishes a no-logs policy, with a long public audit history.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">E2E / zero-access</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Encrypts your connection. Proton publishes a no-logs policy and says it does not log activity.</td>
+                                <td data-label="NordVPN" role="cell">Encrypts your connection and publishes a no-logs policy, with independent no-logs audits.</td>
+                                <td data-label="ExpressVPN" role="cell">Encrypts your connection and publishes a no-logs policy, with independent no-logs audits.</td>
+                                <td data-label="Mullvad" role="cell">Encrypts your connection and publishes a no-logs policy, with a long public audit history.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Open source</th>
-                                <td class="is-proton">Yes, full client apps.</td>
-                                <td>No, not the full client apps.</td>
-                                <td>No, not the full client apps.</td>
-                                <td>Yes, full client apps.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Open source</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Yes, full client apps.</td>
+                                <td data-label="NordVPN" role="cell">No, not the full client apps.</td>
+                                <td data-label="ExpressVPN" role="cell">No, not the full client apps.</td>
+                                <td data-label="Mullvad" role="cell">Yes, full client apps.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Independent audits</th>
-                                <td class="is-proton">Yes, with public reports.</td>
-                                <td>Yes, including no-logs audits.</td>
-                                <td>Yes, including no-logs audits.</td>
-                                <td>Yes, including infrastructure and app audits.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Independent audits</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Yes, with public reports.</td>
+                                <td data-label="NordVPN" role="cell">Yes, including no-logs audits.</td>
+                                <td data-label="ExpressVPN" role="cell">Yes, including no-logs audits.</td>
+                                <td data-label="Mullvad" role="cell">Yes, including infrastructure and app audits.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Free plan</th>
-                                <td class="is-proton">Yes. Official limits: one device and 10 countries, with no data cap and no artificial speed limit.</td>
-                                <td>No lasting free plan. A short trial is offered in some countries.</td>
-                                <td>No lasting free plan.</td>
-                                <td>No lasting free plan. Mullvad is a paid service.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Free plan</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Yes. Official limits: one device and 10 countries, with no data cap and no artificial speed limit.</td>
+                                <td data-label="NordVPN" role="cell">No lasting free plan. A short trial is offered in some countries.</td>
+                                <td data-label="ExpressVPN" role="cell">No lasting free plan.</td>
+                                <td data-label="Mullvad" role="cell">No lasting free plan. Mullvad is a paid service.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">OpenPGP / PGP</th>
-                                <td class="is-proton">Not applicable to a VPN.</td>
-                                <td>Not applicable.</td>
-                                <td>Not applicable.</td>
-                                <td>Not applicable.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">OpenPGP / PGP</th>
+                                <td class="is-proton" data-label="Proton VPN" role="cell">Not applicable to a VPN.</td>
+                                <td data-label="NordVPN" role="cell">Not applicable.</td>
+                                <td data-label="ExpressVPN" role="cell">Not applicable.</td>
+                                <td data-label="Mullvad" role="cell">Not applicable.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -353,58 +353,58 @@
                 <h3 id="pass-comparison">Password managers: Proton Pass vs 1Password, Bitwarden and LastPass</h3>
                 <p class="compare-caption">Zero-knowledge or zero-access means the provider says it cannot read your vault. That claim did not prevent LastPass from losing a copy of encrypted vault backups in 2022.</p>
                 <div class="table-wrap">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Criterion</th>
-                                <th scope="col" class="is-proton">Proton Pass</th>
-                                <th scope="col">1Password</th>
-                                <th scope="col">Bitwarden</th>
-                                <th scope="col">LastPass</th>
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Criterion</th>
+                                <th scope="col" role="columnheader" class="is-proton">Proton Pass</th>
+                                <th scope="col" role="columnheader">1Password</th>
+                                <th scope="col" role="columnheader">Bitwarden</th>
+                                <th scope="col" role="columnheader">LastPass</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Jurisdiction</th>
-                                <td class="is-proton">Switzerland</td>
-                                <td>Canada (AgileBits Inc., Toronto)</td>
-                                <td>United States</td>
-                                <td>United States</td>
+                        <tbody role="rowgroup">
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Jurisdiction</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Switzerland</td>
+                                <td data-label="1Password" role="cell">Canada (AgileBits Inc., Toronto)</td>
+                                <td data-label="Bitwarden" role="cell">United States</td>
+                                <td data-label="LastPass" role="cell">United States</td>
                             </tr>
-                            <tr>
-                                <th scope="row">E2E / zero-access</th>
-                                <td class="is-proton">Yes. Proton says even it cannot read vault data.</td>
-                                <td>Yes, with a master password plus a Secret Key stored on your devices.</td>
-                                <td>Yes. Bitwarden describes a zero-knowledge model and allows self-hosting.</td>
-                                <td>LastPass describes a zero-knowledge model. In December 2022 it reported that an attacker copied a backup of customer vault data.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">E2E / zero-access</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Yes. Proton says even it cannot read vault data.</td>
+                                <td data-label="1Password" role="cell">Yes, with a master password plus a Secret Key stored on your devices.</td>
+                                <td data-label="Bitwarden" role="cell">Yes. Bitwarden describes a zero-knowledge model and allows self-hosting.</td>
+                                <td data-label="LastPass" role="cell">LastPass describes a zero-knowledge model. In December 2022 it reported that an attacker copied a backup of customer vault data.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Open source</th>
-                                <td class="is-proton">Yes, the apps are published and audited.</td>
-                                <td>No</td>
-                                <td>Yes, including the option to run your own server.</td>
-                                <td>No</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Open source</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Yes, the apps are published and audited.</td>
+                                <td data-label="1Password" role="cell">No</td>
+                                <td data-label="Bitwarden" role="cell">Yes, including the option to run your own server.</td>
+                                <td data-label="LastPass" role="cell">No</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Independent audits</th>
-                                <td class="is-proton">Yes, with a public report.</td>
-                                <td>Yes, 1Password publishes security assessments.</td>
-                                <td>Yes, including public source-code audits.</td>
-                                <td>Has published security information. The 2022 incident is the event most people should weigh first.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Independent audits</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Yes, with a public report.</td>
+                                <td data-label="1Password" role="cell">Yes, 1Password publishes security assessments.</td>
+                                <td data-label="Bitwarden" role="cell">Yes, including public source-code audits.</td>
+                                <td data-label="LastPass" role="cell">Has published security information. The 2022 incident is the event most people should weigh first.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">Free plan</th>
-                                <td class="is-proton">Yes</td>
-                                <td>No lasting free plan, only a trial.</td>
-                                <td>Yes, including a full-featured free personal plan.</td>
-                                <td>Yes. LastPass documents a free plan with limits, including use on only one device type at a time.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">Free plan</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Yes</td>
+                                <td data-label="1Password" role="cell">No lasting free plan, only a trial.</td>
+                                <td data-label="Bitwarden" role="cell">Yes, including a full-featured free personal plan.</td>
+                                <td data-label="LastPass" role="cell">Yes. LastPass documents a free plan with limits, including use on only one device type at a time.</td>
                             </tr>
-                            <tr>
-                                <th scope="row">OpenPGP / PGP</th>
-                                <td class="is-proton">Uses OpenPGP with elliptic-curve cryptography for vault keys and sharing, according to Proton.</td>
-                                <td>No built-in OpenPGP email support.</td>
-                                <td>No built-in OpenPGP email support. It is still a sound place to store a PGP passphrase.</td>
-                                <td>No built-in OpenPGP email support.</td>
+                            <tr role="row">
+                                <th scope="row" role="rowheader">OpenPGP / PGP</th>
+                                <td class="is-proton" data-label="Proton Pass" role="cell">Uses OpenPGP with elliptic-curve cryptography for vault keys and sharing, according to Proton.</td>
+                                <td data-label="1Password" role="cell">No built-in OpenPGP email support.</td>
+                                <td data-label="Bitwarden" role="cell">No built-in OpenPGP email support. It is still a sound place to store a PGP passphrase.</td>
+                                <td data-label="LastPass" role="cell">No built-in OpenPGP email support.</td>
                             </tr>
                         </tbody>
                     </table>
