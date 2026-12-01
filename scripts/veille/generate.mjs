@@ -8,6 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applySri } from '../lib/sri.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -15,7 +16,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261129v';
+const STYLE_ASSET_VERSION = '20261129w';
 const SCRIPT_ASSET_VERSION = '6.3.3-5';
 
 const TOOL_ICONS = {
@@ -758,6 +759,7 @@ function buildArticleHtml(dateStr, entries) {
     <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
     <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/file-dropzone.js?v=${STYLE_ASSET_VERSION}" defer></script>
+    <script src="/asset/pwa.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script type="application/ld+json">
 ${jsonLd}
     </script>
@@ -861,6 +863,7 @@ ${protonBoxHtml}
                 <li><a href="/disclaimer/">Disclaimer</a></li>
                 <li><a href="/about/">About</a></li>
                 <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
             </ul>
             <div class="footer-support">
                 <p>OnlinePGP is free, open source and self-funded.</p>
@@ -916,7 +919,7 @@ async function updateVeilleIndex(dateStr, entriesCount) {
         inner +
         html.slice(endIdx);
 
-    await fs.writeFile(indexPath, html, 'utf8');
+    await fs.writeFile(indexPath, applySri(html, SITE_DIR), 'utf8');
 }
 
 async function updateSitemap(dateStr) {
@@ -1012,7 +1015,7 @@ async function main() {
         const previewDir = path.join('/tmp', 'onlinepgp-veille-dry-run', args.date);
         await fs.mkdir(previewDir, { recursive: true });
         const previewFile = path.join(previewDir, 'index.html');
-        await fs.writeFile(previewFile, articleHtml, 'utf8');
+        await fs.writeFile(previewFile, applySri(articleHtml, SITE_DIR), 'utf8');
         console.log(`[DRY-RUN] Page générée dans ${previewFile} (${entries.length} alertes).`);
         console.log('[DRY-RUN] Aucun fichier du dépôt n’a été modifié.');
         return;
@@ -1020,7 +1023,7 @@ async function main() {
 
     const outDir = path.join(VEILLE_DIR, args.date);
     await fs.mkdir(outDir, { recursive: true });
-    await fs.writeFile(path.join(outDir, 'index.html'), articleHtml, 'utf8');
+    await fs.writeFile(path.join(outDir, 'index.html'), applySri(articleHtml, SITE_DIR), 'utf8');
     await updateVeilleIndex(args.date, entries.length);
     await updateSitemap(args.date);
     console.log(`[DONE] Veille générée : onlinepgp/veille-cyber/${args.date}/index.html`);

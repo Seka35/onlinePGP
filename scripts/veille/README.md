@@ -75,7 +75,19 @@ Sans `LLM_API_KEY`, le script :
 
 ## Cache des assets CSS et JS
 
-Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css` et `consent.js` utilisent `20261129v` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-5` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Le module des zones de dépôt (`file-dropzone.js`) utilise aussi `20261129v`. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css` ou `consent.js` change, augmenter `20261129v` (par exemple `20261129w`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-5` (par exemple `6.3.3-6`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css`, `consent.js`, `file-dropzone.js` et `pwa.js` utilisent `20261129w` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-5` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css`, `consent.js`, `file-dropzone.js` ou `pwa.js` change, augmenter `20261129w` (par exemple `20261129x`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-5` (par exemple `6.3.3-6`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+
+### Intégrité (SRI), service worker et hashes publiés
+
+Chaque `<script src>` et `<link rel="stylesheet">` local porte un attribut `integrity="sha384-..."` et `crossorigin="anonymous"`. `generate.mjs` le calcule lui même (via `scripts/lib/sri.mjs`) pour les pages qu'il écrit. **Après toute modification d'un fichier JS/CSS, d'une icône ou d'une page outil, lancer :**
+
+```bash
+node scripts/build-integrity.mjs          # réécrit SRI, précache de onlinepgp/sw.js et hashes de /verify-this-site/
+node scripts/build-integrity.mjs --check  # échoue si quelque chose est périmé (lancé par deploy.yml avant le FTP)
+node scripts/build-integrity.mjs --live   # compare le site en ligne aux hashes publiés
+```
+
+Fragilité avec Hostinger : le CDN (hcdn) garde les fichiers 7 jours. Si un fichier change sans changer son `?v=`, le CDN peut servir l'ancienne version, dont le hash ne correspond plus à l'attribut `integrity` : le navigateur bloque alors le script et les outils cassent. Règle : toujours augmenter `?v=` quand un asset change, relancer `build-integrity.mjs`, puis vider le cache CDN dans hPanel si un doute subsiste. Le job `--live` du déploiement signale tout écart.
 
 ## Affiliation Proton et FlokiNET dans les récaps Security Watch
 

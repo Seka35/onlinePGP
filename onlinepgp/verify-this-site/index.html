@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>Verify This Site: Hashes, SRI and Signed security.txt | OnlinePGP</title>
+    <meta name="description" content="Check that the code onlinepgp.com runs matches the open source GitHub repository: published SHA-256 and SRI hashes, a live in-browser comparison, curl commands and a signed security.txt.">
+    <link rel="canonical" href="https://onlinepgp.com/verify-this-site/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Verify OnlinePGP: hashes, SRI and signed security.txt">
+    <meta property="og:description" content="Compare the live files of onlinepgp.com with the GitHub source in your browser, and verify the signed security.txt.">
+    <meta property="og:url" content="https://onlinepgp.com/verify-this-site/">
+    <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://onlinepgp.com/verify-this-site/#webpage", "url": "https://onlinepgp.com/verify-this-site/", "name": "Verify this site", "description": "How to check that onlinepgp.com serves the same code as its open source GitHub repository.", "inLanguage": "en", "isPartOf": {"@id": "https://onlinepgp.com/#website"}, "breadcrumb": {"@id": "https://onlinepgp.com/verify-this-site/#breadcrumb"}, "about": {"@id": "https://onlinepgp.com/verify-this-site/#source"}}, {"@type": "BreadcrumbList", "@id": "https://onlinepgp.com/verify-this-site/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Verify this site", "item": "https://onlinepgp.com/verify-this-site/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://onlinepgp.com/verify-this-site/#source", "name": "OnlinePGP", "codeRepository": "https://github.com/Seka35/onlinePGP", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "JavaScript", "runtimePlatform": "Web browser", "url": "https://onlinepgp.com/"}]}</script>
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129w" integrity="sha384-gV+mesu8FT6Lu7DdnsIR1tODFI9ZoqBpaQG4ThDAaw2YEQkmuByJJx7mhA310L5R" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* TODO: Enable Google's certified CMP (Privacy & messaging) in Google AdSense for EEA/UK traffic. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=6.3.3-5" integrity="sha384-xFNq8UTXSNAWZN4dr6ClLpLrH3egGlFMNyqHXT4ZRB9310hfHFYzirNW2CTI22E1" crossorigin="anonymous" defer></script>
+    <script src="/asset/consent.js?v=20261129w" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129w" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261129w" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="36" height="36"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-privacy">Privacy &amp; test data</p>
+                                <a href="/tools/test-credit-card-generator/" class="mega-item" role="menuitem"><img src="/static/tools/test-credit-card-generator.webp" alt="" width="40" height="40"><div><strong>Test Credit Card Generator</strong><span>Luhn-valid test cards for checkout QA, with realistic previews</span></div></a>
+                                <a href="/tools/fake-name-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-name-generator.webp" alt="" width="40" height="40"><div><strong>Fake Name Generator</strong><span>Random test identities with names, emails and phone formats</span></div></a>
+                                <a href="/tools/fake-address-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-address-generator.webp" alt="" width="40" height="40"><div><strong>Fake Address Generator</strong><span>Fictional streets with real cities and correct postal formats</span></div></a>
+                                <a href="/tools/tax-id-generator/" class="mega-item" role="menuitem"><img src="/static/tools/tax-id-generator.webp" alt="" width="40" height="40"><div><strong>Tax ID Generator</strong><span>Random EIN, VAT, SSN and more, plus a live validator</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container verify-site-page">
+        <div class="card">
+            <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; Verify this site</div>
+            <h1>Verify this site</h1>
+            <p>OnlinePGP asks you to trust a web page with your keys and messages. You should not have to take that on faith. This page explains how the site works and gives you the tools to check, by yourself, that the code your browser runs is the same code that is published on GitHub.</p>
+
+            <h2 id="client-side">Everything runs in your browser</h2>
+            <p>OnlinePGP is a static website. There is no application server, no database and no API that receives your data. Key generation, encryption, decryption, signing and verification run locally with <a href="https://openpgpjs.org/" target="_blank" rel="noopener noreferrer">OpenPGP.js</a> 6.3.3 and the Web Crypto API of your browser.</p>
+            <ul>
+                <li>Private keys, passphrases, messages and files never leave your device.</li>
+                <li>After your first visit the PGP tools are saved for offline use, so they keep working without any connection. You can even turn off your network before you paste a private key.</li>
+                <li>The site does load Google Analytics and Google AdSense to fund hosting. These scripts never receive the content of the tools. See the <a href="/privacy/">Privacy Policy</a>.</li>
+            </ul>
+
+            <h2 id="open-source">Open source under the MIT license</h2>
+            <p>The full source of the site lives in the public repository <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">github.com/Seka35/onlinePGP</a>, released under the <a href="https://github.com/Seka35/onlinePGP/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>. The folder <code>onlinepgp/</code> is deployed as is to the web server on every push to the main branch: no bundler, no minifier and no build step changes the files in between. That is what makes the checks below possible.</p>
+
+            <h2 id="published-hashes">Published hashes of the key files</h2>
+            <p>The table lists every script and stylesheet the site serves, plus the service worker, the web app manifest, <code>security.txt</code> and the OnlinePGP public key. The SHA-256 and SRI values are generated from the repository by <code>scripts/build-integrity.mjs</code>, and the same file can be downloaded as <a href="/verify-this-site/hashes.json">hashes.json</a>.</p>
+            <div class="verify-site-actions">
+                <button type="button" class="btn" id="verify-live-btn">Check live files now</button>
+                <p class="verify-site-summary" id="verify-live-summary" aria-live="polite">Downloads each file from this site and from GitHub, then compares their SHA-256 hashes in your browser.</p>
+            </div>
+            <div class="table-wrap">
+                <table class="compare-table compare-table--stack verify-site-table" role="table">
+                    <caption class="sr-only">SHA-256 and SRI hashes of the files served by onlinepgp.com</caption>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader">File</th>
+                            <th scope="col" role="columnheader">Size</th>
+                            <th scope="col" role="columnheader">SHA-256</th>
+                            <th scope="col" role="columnheader">SRI (sha384)</th>
+                            <th scope="col" role="columnheader">Live check</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                            <!-- HASH-ROWS:START -->
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/consent.js</code></th>
+                                <td data-label="Size" role="cell">1,737 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">6c63afeede018c50a1b5ba9beac86edf44e0223bf18514170b07e0ec3780b0d7</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/consent.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/file-dropzone.js</code></th>
+                                <td data-label="Size" role="cell">5,190 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">727b1d4b8f8c44aeef7902d18b1410d398b563b894604776394f06bd2a2a1883</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/file-dropzone.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/openpgp.min.js</code></th>
+                                <td data-label="Size" role="cell">395,214 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">5c2c44a97f16aee9ff1b7bfdc483b63a3139ad830d81ec5f61c1c0c0e5618ba5</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/openpgp.min.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/pwa.js</code></th>
+                                <td data-label="Size" role="cell">3,472 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">8a8cbd0ba7ceb3d0fb8f3d56feacba4466f503fe8b6eb32529d86d8bf0988823</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/pwa.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/script.js</code></th>
+                                <td data-label="Size" role="cell">16,872 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">6cc0390eedb7cacb751f8c8d499b87073d71d18d82d9a89698030e6f7551822b</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-xFNq8UTXSNAWZN4dr6ClLpLrH3egGlFMNyqHXT4ZRB9310hfHFYzirNW2CTI22E1</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/script.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/styles.css</code></th>
+                                <td data-label="Size" role="cell">77,785 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">0f4d6977f586986b8946b22947d6c8ce80014e78b7adf10040854c9b8aed7570</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-gV+mesu8FT6Lu7DdnsIR1tODFI9ZoqBpaQG4ThDAaw2YEQkmuByJJx7mhA310L5R</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/styles.css">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/base64.js</code></th>
+                                <td data-label="Size" role="cell">3,945 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">f87284bb54007608815a93154fa8eac2cec25114ff3e19d138fca7c72d88f5e5</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/base64.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/fake-address-generator.js</code></th>
+                                <td data-label="Size" role="cell">3,976 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">8f8070fefb02d987d6db0583d9a1172441720430c0262c2f4d9c2ed78320e28b</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/fake-address-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/fake-name-generator.js</code></th>
+                                <td data-label="Size" role="cell">4,624 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">dc7a9edc8092acdd6fcf725e804a63a35f448edc6621c51c18e328abe9b6b399</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/fake-name-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/hash-generator.js</code></th>
+                                <td data-label="Size" role="cell">5,337 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">82a20e29ee745a0711ffd3e4068336709a34007a83403097e0ec33a4a0bc7cc0</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/hash-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/password-generator.js</code></th>
+                                <td data-label="Size" role="cell">7,704 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">d9a0bb9ec411df647b2bfa19a7bcec0d17f0b7205a16a4b36be37a4b03b82c3f</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/password-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/pgp-file-encryption.js</code></th>
+                                <td data-label="Size" role="cell">4,205 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">1429e994a366953e6d60ddfaa101ee04dc1dd88770a1e50aad7f95806d721af8</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-08iQe04Q00se1yXBNH608YSakqvJ8/TgGU7FJPeowfbYHp5XwFPho2bjSENc+X5V</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/pgp-file-encryption.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/pgp-key-viewer.js</code></th>
+                                <td data-label="Size" role="cell">3,228 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">39a1354b327e67824e98746f5fbebc638a0fe354e1403e7dc9edb61257fd8280</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-UbwEV15zz0ty263ShSwfRsehpB6gbx5JwjRv5D9f1/m5WmkZtpPvJqUs3e8tYphj</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/pgp-key-viewer.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/pgp-qr-code.js</code></th>
+                                <td data-label="Size" role="cell">16,768 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">08cb419d7fb0a85da7213387353729e6a7fc18dac1502401f22363610e4735ad</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/pgp-qr-code.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/tax-id-generator.js</code></th>
+                                <td data-label="Size" role="cell">58,996 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">7dcfe1904d05588be3d86cf11ea791ce56487fd6b40769dee5c999bfe1736de0</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/tax-id-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/test-credit-card-generator.js</code></th>
+                                <td data-label="Size" role="cell">12,753 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">18e0a94ff14a8fcf11c3a3ec01957cc0956985b7c670084ec9e570d753f0e3c6</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/test-credit-card-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/test-data-locales.js</code></th>
+                                <td data-label="Size" role="cell">48,726 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">1c670e1be0843b7e20b34f8440eff261c7bbdf7778d8fdc67d379f8e76c86ffc</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/test-data-locales.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/tools/verify-signature.js</code></th>
+                                <td data-label="Size" role="cell">2,842 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">09aae0d7b13e082d6a018ca001f5ba390c66ec67fb1b26d74be1feb9e14a4189</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-omKkbO0xwxtXw5QTsu5UBGyBAJ/5/d4CcIpvWxok9DXCZIAveqUnt/gBSTNFLVqS</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/tools/verify-signature.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/vendor/qrcode-generator.js</code></th>
+                                <td data-label="Size" role="cell">56,694 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/vendor/qrcode-generator.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/asset/verify-site.js</code></th>
+                                <td data-label="Size" role="cell">3,977 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">3c227c8240898dd7915ab0a06ccbb3c8cb26f2e9679361079f30107bf63b9e24</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-zIVh2ItbU5cGh8qYLJHKSTDCizayT/+XC8JITkld5D0dNFvJ1qfOh39TEnDGEdy3</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/asset/verify-site.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/sw.js</code></th>
+                                <td data-label="Size" role="cell">7,063 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">699240fae723958304eb96d368491e52c92d0acf1d9ffc82aba2056503ab6303</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-A/ajnsaXwYbGpX4blN4Elhb0oCD1aNO8kclBRhfzdS/3z2sRhg5HhEWpBR8iUHVw</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/sw.js">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/manifest.webmanifest</code></th>
+                                <td data-label="Size" role="cell">1,439 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">73c9481ad49f4de3c8371a94b3846b0c189d7951466245d006b11c284c1bfcb1</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-fnr4iyXav+y1G3LMx1XpdYB9wImpqOahJHpSkmCW7PlUOOUnunN9ZoxdePMvXiSz</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/manifest.webmanifest">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/.well-known/security.txt</code></th>
+                                <td data-label="Size" role="cell">1,144 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">b875aef6c843924592c92fde1fbcfca2e2d32e5aee50d67687162d1d10d94968</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-u404rOXBbvSugOgxkZB9FTZ1sbifQAh4vJlIFlhfU5o67+kGzY4bwM0MOZZKoSbV</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/.well-known/security.txt">Not checked</span></td>
+                            </tr>
+                            <tr role="row">
+                                <th scope="row" role="rowheader"><code>/pgp-key.asc</code></th>
+                                <td data-label="Size" role="cell">1,934 bytes</td>
+                                <td data-label="SHA-256" role="cell"><span class="hash">f5b26e9274ada71f0e7e6752916cf846c97b65654460e943c8e2253be3939296</span></td>
+                                <td data-label="SRI (sha384)" role="cell"><span class="hash">sha384-iIey/g6WlBs45H9w2Xu67BV/bqq3B3f49eoPklfNOM6wAhQasdwg3EXQ8PpXkpu9</span></td>
+                                <td data-label="Live check" role="cell"><span class="verify-status" data-path="/pgp-key.asc">Not checked</span></td>
+                            </tr>
+                            <!-- HASH-ROWS:END -->
+                    </tbody>
+                </table>
+            </div>
+            <p>The button fetches the live copy with a unique <code>?verify=</code> parameter, so neither the offline cache of your browser nor the CDN can answer with an old copy. The GitHub copy comes from <code>raw.githubusercontent.com</code>, which is independent from this server. If the main branch changed after the last deploy, the GitHub column can briefly differ while the live file still matches this table.</p>
+
+            <h2 id="check-with-curl">Check the files yourself with curl</h2>
+            <p>You do not need to trust the button above either. Run these commands on any machine and compare the result with the table, or with the same file on GitHub:</p>
+            <pre><code># Hash of the live OpenPGP.js library
+curl -s "https://onlinepgp.com/asset/openpgp.min.js?verify=$RANDOM" | sha256sum
+
+# Hash of the same file in the GitHub repository
+curl -s https://raw.githubusercontent.com/Seka35/onlinePGP/main/onlinepgp/asset/openpgp.min.js | sha256sum
+
+# Compare every published file in one go
+curl -s https://onlinepgp.com/verify-this-site/hashes.json \
+  | python3 -c 'import json,sys;[print(f["sha256"]+"  "+f["path"]) for f in json.load(sys.stdin)["files"]]'</code></pre>
+            <p>On macOS, replace <code>sha256sum</code> with <code>shasum -a 256</code>. Developers can also clone the repository and run <code>node scripts/build-integrity.mjs</code> with the live check option to compare every file at once.</p>
+
+            <h2 id="sri">Subresource Integrity</h2>
+            <p>Every script and stylesheet served from onlinepgp.com is loaded with an <code>integrity</code> attribute. Your browser computes the hash of the file it receives and refuses to run it if it differs from the value written in the page. A tampered copy of <code>openpgp.min.js</code> or <code>script.js</code> would simply not execute. You can see these attributes with View Source on any page.</p>
+            <p>Third party scripts from Google (Analytics, AdSense) and Google Fonts change without notice and cannot carry a fixed integrity hash. They run in the page but they are never given access to the tool content.</p>
+
+            <h2 id="security-txt">Verify the signed security.txt</h2>
+            <p>The file <a href="/.well-known/security.txt">/.well-known/security.txt</a> follows <a href="https://www.rfc-editor.org/rfc/rfc9116" target="_blank" rel="noopener noreferrer">RFC 9116</a> and is clear-signed with the OnlinePGP key. Its fingerprint is:</p>
+            <p class="verify-key-fp"><code>27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435</code></p>
+            <pre><code>curl -sO https://onlinepgp.com/pgp-key.asc
+curl -sO https://onlinepgp.com/.well-known/security.txt
+gpg --import pgp-key.asc
+gpg --verify security.txt</code></pre>
+            <p>GnuPG should report a good signature from <strong>OnlinePGP &lt;contact@onlinepgp.com&gt;</strong> with the fingerprint above. Cross check the key on <a href="https://keys.openpgp.org/search?q=contact%40onlinepgp.com" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> and on <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">GitHub</a>. You can also paste both files into our own <a href="/tools/verify-signature/">PGP Signature Verifier</a>.</p>
+
+            <h2 id="headers">Content Security Policy and headers</h2>
+            <p>The site is served over HTTPS only and the server sends <code>content-security-policy: upgrade-insecure-requests</code>, which upgrades any stray HTTP request to HTTPS. A strict script policy is not set today because Google Analytics, AdSense and the consent defaults need inline scripts and a long list of Google domains, and a policy that allows all of that would add little real protection. Subresource Integrity on our own files, the open source code and the checks on this page are the stronger guarantees. You can inspect the headers yourself:</p>
+            <pre><code>curl -sI https://onlinepgp.com/</code></pre>
+
+            <h2 id="report-a-vulnerability">Report a vulnerability</h2>
+            <p>If you find a security issue, write to <a href="mailto:contact@onlinepgp.com">contact@onlinepgp.com</a>, ideally encrypted to the <a href="/pgp-key.asc">OnlinePGP public key</a>, or use the <a href="/contact/">contact page</a>. Please give us a reasonable time to fix the problem before you publish it. Reports that lead to a fix are credited on this page if you wish.</p>
+        </div>
+    </main>
+    <script type="application/json" id="published-hashes-data">[{"path":"/asset/consent.js","bytes":1737,"sha256":"6c63afeede018c50a1b5ba9beac86edf44e0223bf18514170b07e0ec3780b0d7","sri":"sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz"},{"path":"/asset/file-dropzone.js","bytes":5190,"sha256":"727b1d4b8f8c44aeef7902d18b1410d398b563b894604776394f06bd2a2a1883","sri":"sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"},{"path":"/asset/openpgp.min.js","bytes":395214,"sha256":"5c2c44a97f16aee9ff1b7bfdc483b63a3139ad830d81ec5f61c1c0c0e5618ba5","sri":"sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f"},{"path":"/asset/pwa.js","bytes":3472,"sha256":"8a8cbd0ba7ceb3d0fb8f3d56feacba4466f503fe8b6eb32529d86d8bf0988823","sri":"sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0"},{"path":"/asset/script.js","bytes":16872,"sha256":"6cc0390eedb7cacb751f8c8d499b87073d71d18d82d9a89698030e6f7551822b","sri":"sha384-xFNq8UTXSNAWZN4dr6ClLpLrH3egGlFMNyqHXT4ZRB9310hfHFYzirNW2CTI22E1"},{"path":"/asset/styles.css","bytes":77785,"sha256":"0f4d6977f586986b8946b22947d6c8ce80014e78b7adf10040854c9b8aed7570","sri":"sha384-gV+mesu8FT6Lu7DdnsIR1tODFI9ZoqBpaQG4ThDAaw2YEQkmuByJJx7mhA310L5R"},{"path":"/asset/tools/base64.js","bytes":3945,"sha256":"f87284bb54007608815a93154fa8eac2cec25114ff3e19d138fca7c72d88f5e5","sri":"sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"},{"path":"/asset/tools/fake-address-generator.js","bytes":3976,"sha256":"8f8070fefb02d987d6db0583d9a1172441720430c0262c2f4d9c2ed78320e28b","sri":"sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV"},{"path":"/asset/tools/fake-name-generator.js","bytes":4624,"sha256":"dc7a9edc8092acdd6fcf725e804a63a35f448edc6621c51c18e328abe9b6b399","sri":"sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8"},{"path":"/asset/tools/hash-generator.js","bytes":5337,"sha256":"82a20e29ee745a0711ffd3e4068336709a34007a83403097e0ec33a4a0bc7cc0","sri":"sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"},{"path":"/asset/tools/password-generator.js","bytes":7704,"sha256":"d9a0bb9ec411df647b2bfa19a7bcec0d17f0b7205a16a4b36be37a4b03b82c3f","sri":"sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6"},{"path":"/asset/tools/pgp-file-encryption.js","bytes":4205,"sha256":"1429e994a366953e6d60ddfaa101ee04dc1dd88770a1e50aad7f95806d721af8","sri":"sha384-08iQe04Q00se1yXBNH608YSakqvJ8/TgGU7FJPeowfbYHp5XwFPho2bjSENc+X5V"},{"path":"/asset/tools/pgp-key-viewer.js","bytes":3228,"sha256":"39a1354b327e67824e98746f5fbebc638a0fe354e1403e7dc9edb61257fd8280","sri":"sha384-UbwEV15zz0ty263ShSwfRsehpB6gbx5JwjRv5D9f1/m5WmkZtpPvJqUs3e8tYphj"},{"path":"/asset/tools/pgp-qr-code.js","bytes":16768,"sha256":"08cb419d7fb0a85da7213387353729e6a7fc18dac1502401f22363610e4735ad","sri":"sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"},{"path":"/asset/tools/tax-id-generator.js","bytes":58996,"sha256":"7dcfe1904d05588be3d86cf11ea791ce56487fd6b40769dee5c999bfe1736de0","sri":"sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f"},{"path":"/asset/tools/test-credit-card-generator.js","bytes":12753,"sha256":"18e0a94ff14a8fcf11c3a3ec01957cc0956985b7c670084ec9e570d753f0e3c6","sri":"sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x"},{"path":"/asset/tools/test-data-locales.js","bytes":48726,"sha256":"1c670e1be0843b7e20b34f8440eff261c7bbdf7778d8fdc67d379f8e76c86ffc","sri":"sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04"},{"path":"/asset/tools/verify-signature.js","bytes":2842,"sha256":"09aae0d7b13e082d6a018ca001f5ba390c66ec67fb1b26d74be1feb9e14a4189","sri":"sha384-omKkbO0xwxtXw5QTsu5UBGyBAJ/5/d4CcIpvWxok9DXCZIAveqUnt/gBSTNFLVqS"},{"path":"/asset/vendor/qrcode-generator.js","bytes":56694,"sha256":"79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c","sri":"sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA"},{"path":"/asset/verify-site.js","bytes":3977,"sha256":"3c227c8240898dd7915ab0a06ccbb3c8cb26f2e9679361079f30107bf63b9e24","sri":"sha384-zIVh2ItbU5cGh8qYLJHKSTDCizayT/+XC8JITkld5D0dNFvJ1qfOh39TEnDGEdy3"},{"path":"/sw.js","bytes":7063,"sha256":"699240fae723958304eb96d368491e52c92d0acf1d9ffc82aba2056503ab6303","sri":"sha384-A/ajnsaXwYbGpX4blN4Elhb0oCD1aNO8kclBRhfzdS/3z2sRhg5HhEWpBR8iUHVw"},{"path":"/manifest.webmanifest","bytes":1439,"sha256":"73c9481ad49f4de3c8371a94b3846b0c189d7951466245d006b11c284c1bfcb1","sri":"sha384-fnr4iyXav+y1G3LMx1XpdYB9wImpqOahJHpSkmCW7PlUOOUnunN9ZoxdePMvXiSz"},{"path":"/.well-known/security.txt","bytes":1144,"sha256":"b875aef6c843924592c92fde1fbcfca2e2d32e5aee50d67687162d1d10d94968","sri":"sha384-u404rOXBbvSugOgxkZB9FTZ1sbifQAh4vJlIFlhfU5o67+kGzY4bwM0MOZZKoSbV"},{"path":"/pgp-key.asc","bytes":1934,"sha256":"f5b26e9274ada71f0e7e6752916cf846c97b65654460e943c8e2253be3939296","sri":"sha384-iIey/g6WlBs45H9w2Xu67BV/bqq3B3f49eoPklfNOM6wAhQasdwg3EXQ8PpXkpu9"}]</script>
+    <script src="/asset/verify-site.js?v=20261129w" integrity="sha384-zIVh2ItbU5cGh8qYLJHKSTDCizayT/+XC8JITkld5D0dNFvJ1qfOh39TEnDGEdy3" crossorigin="anonymous" defer></script>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+            <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+    <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent">
+        <div class="consent-inner">
+            <p>We use cookies for Google Analytics and Google AdSense. Your PGP keys and messages are always processed locally in your browser. See our <a href="/privacy/" style="color:#6ee7b7;">Privacy Policy</a>.</p>
+            <div class="consent-actions">
+                <button type="button" id="consent-reject" class="consent-reject">Reject</button>
+                <button type="button" id="consent-accept">Accept</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

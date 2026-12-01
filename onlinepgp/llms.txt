@@ -48,6 +48,9 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 ## Optional
 
 - [About](https://onlinepgp.com/about/)
+- [Verify this site](https://onlinepgp.com/verify-this-site/): published SHA-256 and SRI hashes of every script, a live comparison with the GitHub source, and a signed security.txt.
+- [security.txt](https://onlinepgp.com/.well-known/security.txt): RFC 9116 security contact, clear-signed with the OnlinePGP key.
+- [OnlinePGP public key](https://onlinepgp.com/pgp-key.asc): fingerprint 27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435.
 - [Contact](https://onlinepgp.com/contact/): contact@onlinepgp.com
 - [Privacy Policy](https://onlinepgp.com/privacy/)
 - [GitHub repository](https://github.com/Seka35/onlinePGP)

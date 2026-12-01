@@ -1,0 +1,150 @@
+{
+  "site": "https://onlinepgp.com",
+  "source": "https://github.com/Seka35/onlinePGP",
+  "files": [
+    {
+      "path": "/asset/consent.js",
+      "bytes": 1737,
+      "sha256": "6c63afeede018c50a1b5ba9beac86edf44e0223bf18514170b07e0ec3780b0d7",
+      "sri": "sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz"
+    },
+    {
+      "path": "/asset/file-dropzone.js",
+      "bytes": 5190,
+      "sha256": "727b1d4b8f8c44aeef7902d18b1410d398b563b894604776394f06bd2a2a1883",
+      "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
+    },
+    {
+      "path": "/asset/openpgp.min.js",
+      "bytes": 395214,
+      "sha256": "5c2c44a97f16aee9ff1b7bfdc483b63a3139ad830d81ec5f61c1c0c0e5618ba5",
+      "sri": "sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f"
+    },
+    {
+      "path": "/asset/pwa.js",
+      "bytes": 3472,
+      "sha256": "8a8cbd0ba7ceb3d0fb8f3d56feacba4466f503fe8b6eb32529d86d8bf0988823",
+      "sri": "sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0"
+    },
+    {
+      "path": "/asset/script.js",
+      "bytes": 16872,
+      "sha256": "6cc0390eedb7cacb751f8c8d499b87073d71d18d82d9a89698030e6f7551822b",
+      "sri": "sha384-xFNq8UTXSNAWZN4dr6ClLpLrH3egGlFMNyqHXT4ZRB9310hfHFYzirNW2CTI22E1"
+    },
+    {
+      "path": "/asset/styles.css",
+      "bytes": 77785,
+      "sha256": "0f4d6977f586986b8946b22947d6c8ce80014e78b7adf10040854c9b8aed7570",
+      "sri": "sha384-gV+mesu8FT6Lu7DdnsIR1tODFI9ZoqBpaQG4ThDAaw2YEQkmuByJJx7mhA310L5R"
+    },
+    {
+      "path": "/asset/tools/base64.js",
+      "bytes": 3945,
+      "sha256": "f87284bb54007608815a93154fa8eac2cec25114ff3e19d138fca7c72d88f5e5",
+      "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
+    },
+    {
+      "path": "/asset/tools/fake-address-generator.js",
+      "bytes": 3976,
+      "sha256": "8f8070fefb02d987d6db0583d9a1172441720430c0262c2f4d9c2ed78320e28b",
+      "sri": "sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV"
+    },
+    {
+      "path": "/asset/tools/fake-name-generator.js",
+      "bytes": 4624,
+      "sha256": "dc7a9edc8092acdd6fcf725e804a63a35f448edc6621c51c18e328abe9b6b399",
+      "sri": "sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8"
+    },
+    {
+      "path": "/asset/tools/hash-generator.js",
+      "bytes": 5337,
+      "sha256": "82a20e29ee745a0711ffd3e4068336709a34007a83403097e0ec33a4a0bc7cc0",
+      "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
+    },
+    {
+      "path": "/asset/tools/password-generator.js",
+      "bytes": 7704,
+      "sha256": "d9a0bb9ec411df647b2bfa19a7bcec0d17f0b7205a16a4b36be37a4b03b82c3f",
+      "sri": "sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6"
+    },
+    {
+      "path": "/asset/tools/pgp-file-encryption.js",
+      "bytes": 4205,
+      "sha256": "1429e994a366953e6d60ddfaa101ee04dc1dd88770a1e50aad7f95806d721af8",
+      "sri": "sha384-08iQe04Q00se1yXBNH608YSakqvJ8/TgGU7FJPeowfbYHp5XwFPho2bjSENc+X5V"
+    },
+    {
+      "path": "/asset/tools/pgp-key-viewer.js",
+      "bytes": 3228,
+      "sha256": "39a1354b327e67824e98746f5fbebc638a0fe354e1403e7dc9edb61257fd8280",
+      "sri": "sha384-UbwEV15zz0ty263ShSwfRsehpB6gbx5JwjRv5D9f1/m5WmkZtpPvJqUs3e8tYphj"
+    },
+    {
+      "path": "/asset/tools/pgp-qr-code.js",
+      "bytes": 16768,
+      "sha256": "08cb419d7fb0a85da7213387353729e6a7fc18dac1502401f22363610e4735ad",
+      "sri": "sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"
+    },
+    {
+      "path": "/asset/tools/tax-id-generator.js",
+      "bytes": 58996,
+      "sha256": "7dcfe1904d05588be3d86cf11ea791ce56487fd6b40769dee5c999bfe1736de0",
+      "sri": "sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f"
+    },
+    {
+      "path": "/asset/tools/test-credit-card-generator.js",
+      "bytes": 12753,
+      "sha256": "18e0a94ff14a8fcf11c3a3ec01957cc0956985b7c670084ec9e570d753f0e3c6",
+      "sri": "sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x"
+    },
+    {
+      "path": "/asset/tools/test-data-locales.js",
+      "bytes": 48726,
+      "sha256": "1c670e1be0843b7e20b34f8440eff261c7bbdf7778d8fdc67d379f8e76c86ffc",
+      "sri": "sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04"
+    },
+    {
+      "path": "/asset/tools/verify-signature.js",
+      "bytes": 2842,
+      "sha256": "09aae0d7b13e082d6a018ca001f5ba390c66ec67fb1b26d74be1feb9e14a4189",
+      "sri": "sha384-omKkbO0xwxtXw5QTsu5UBGyBAJ/5/d4CcIpvWxok9DXCZIAveqUnt/gBSTNFLVqS"
+    },
+    {
+      "path": "/asset/vendor/qrcode-generator.js",
+      "bytes": 56694,
+      "sha256": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
+      "sri": "sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA"
+    },
+    {
+      "path": "/asset/verify-site.js",
+      "bytes": 3977,
+      "sha256": "3c227c8240898dd7915ab0a06ccbb3c8cb26f2e9679361079f30107bf63b9e24",
+      "sri": "sha384-zIVh2ItbU5cGh8qYLJHKSTDCizayT/+XC8JITkld5D0dNFvJ1qfOh39TEnDGEdy3"
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 7063,
+      "sha256": "699240fae723958304eb96d368491e52c92d0acf1d9ffc82aba2056503ab6303",
+      "sri": "sha384-A/ajnsaXwYbGpX4blN4Elhb0oCD1aNO8kclBRhfzdS/3z2sRhg5HhEWpBR8iUHVw"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "bytes": 1439,
+      "sha256": "73c9481ad49f4de3c8371a94b3846b0c189d7951466245d006b11c284c1bfcb1",
+      "sri": "sha384-fnr4iyXav+y1G3LMx1XpdYB9wImpqOahJHpSkmCW7PlUOOUnunN9ZoxdePMvXiSz"
+    },
+    {
+      "path": "/.well-known/security.txt",
+      "bytes": 1144,
+      "sha256": "b875aef6c843924592c92fde1fbcfca2e2d32e5aee50d67687162d1d10d94968",
+      "sri": "sha384-u404rOXBbvSugOgxkZB9FTZ1sbifQAh4vJlIFlhfU5o67+kGzY4bwM0MOZZKoSbV"
+    },
+    {
+      "path": "/pgp-key.asc",
+      "bytes": 1934,
+      "sha256": "f5b26e9274ada71f0e7e6752916cf846c97b65654460e943c8e2253be3939296",
+      "sri": "sha384-iIey/g6WlBs45H9w2Xu67BV/bqq3B3f49eoPklfNOM6wAhQasdwg3EXQ8PpXkpu9"
+    }
+  ]
+}
