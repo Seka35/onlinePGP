@@ -42,7 +42,7 @@ Sans `LLM_API_KEY`, le script :
      - Inspection d'une clé publique : `/tools/pgp-key-viewer/`
      - Échange et vérification de clé en personne (QR code d'empreinte) : `/tools/pgp-qr-code/`
      Le texte du CTA doit reprendre uniquement les engagements du site (outil gratuit, 100 % côté client, clés, phrases secrètes et messages ne quittent pas l'appareil).
-   - Optionnel, en fin d'article : un second bloc `.veille-cta-footer` avec 2 ou 3 liens internes vers d'autres outils existants. Chaque lien du bloc `.veille-cta-links` doit afficher l'icône de l'outil (miniature WebP 128x128 dans `/static/tools/thumbs/`, classe `.tool-link-icon`) à côté du libellé. Le générateur `generate.mjs` le fait via le tableau `TOOL_ICONS` (URL de l'outil vers le chemin de l'image) et les helpers `toolIconImg` / `toolChipHtml`. Si tu ajoutes un outil, mets aussi son entrée dans `TOOL_ICONS`. Maximum deux blocs CTA, plus au plus une ou deux mentions dans le corps si elles s'intègrent naturellement.
+   - Optionnel, en fin d'article : un second bloc `.veille-cta-footer` avec 2 ou 3 liens internes vers d'autres outils existants. Chaque lien du bloc `.veille-cta-links` doit afficher l'icône de l'outil (miniature WebP 128x128 dans `/static/tools/thumbs/`, classe `.tool-link-icon`) à côté du libellé. Le générateur `generate.mjs` le fait via le tableau `TOOL_ICONS` (URL de l'outil vers le chemin de l'image) et les helpers `toolIconImg` / `toolChipHtml`. Si tu ajoutes un outil, mets aussi son entrée dans `TOOL_ICONS`. Maximum deux blocs CTA internes (sans lien d'affiliation). En plus, le générateur peut ajouter au plus un encadré d'affiliation Proton, décrit plus bas.
    - Vérifier les balises SEO : `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, `og:image`, `twitter:image` et le JSON-LD `Article`.
 
 2. **Ajouter l'image de couverture** :
@@ -76,3 +76,16 @@ Sans `LLM_API_KEY`, le script :
 ## Cache des assets CSS et JS
 
 Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css` et `consent.js` utilisent `20261129q` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-2` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Le module des zones de dépôt (`file-dropzone.js`) utilise aussi `20261129q`. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css` ou `consent.js` change, augmenter `20261129q`. Dès que `script.js` change, augmenter le suffixe de `6.3.3-2` (par exemple `6.3.3-3`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+
+## Affiliation Proton dans les récaps Security Watch
+
+`generate.mjs` peut insérer au plus un encadré « Recommended tool » (classes `.recommended-box.proton-recommended`) juste avant le bloc `.veille-cta-footer`. Le produit est choisi automatiquement par mots-clés sur le titre, le résumé et les fiches de la semaine :
+
+- Proton Pass : fuite de mots de passe ou d'identifiants, gestionnaire de mots de passe, passphrase
+- Proton Mail : confidentialité de l'email, hameçonnage, messagerie chiffrée
+- Proton VPN : pistage, surveillance réseau, FAI, Wi-Fi public
+
+Si aucun thème ne ressort clairement, aucun encadré n'est ajouté. Il n'y a pas de produit par défaut, et jamais plus d'un encadré Proton par article. Le lien utilise `rel="sponsored noopener"`, `target="_blank"` et un libellé visible « Affiliate link ». Le texte est en anglais, sans tiret cadratin, demi-cadratin ni double tiret.
+
+Cet encadré est distinct des deux CTA internes vers les outils OnlinePGP, qui restent sans lien d'affiliation. Si tu rédiges la page à la main depuis `_template.html`, suis la même règle : une mention seulement si elle est pertinente, sinon n'ajoute rien. Un commentaire dans le gabarit rappelle l'emplacement.
+

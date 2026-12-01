@@ -39,6 +39,110 @@ function toolChipHtml(href, label) {
     return `<a href="${escapeHtml(href)}">${toolIconImg(href, 32)}${escapeHtml(label)}</a>`;
 }
 
+const PROTON_AFFILIATE_URLS = {
+    pass: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp',
+    mail: 'https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp',
+    vpn: 'https://go.getproton.me/aff_c?offer_id=26&aff_id=22558&url_id=397&source=onlinepgp',
+};
+
+const PROTON_AFFILIATE_COPY = {
+    pass: 'Store your passphrases and credentials in an encrypted vault with {link}. A free plan is available.',
+    mail: 'Want encrypted email without managing keys by hand? Try {link}. A free plan is available, with a $1 promo and 40% off paid plans.',
+    vpn: 'Need a VPN for public Wi-Fi or ISP-level tracking? Try {link}. A free plan is available.',
+};
+
+const PROTON_AFFILIATE_NAMES = {
+    pass: 'Proton Pass',
+    mail: 'Proton Mail',
+    vpn: 'Proton VPN',
+};
+
+// Strong topical keywords only. Bare words like "email", "password", "network",
+// or "login" are avoided or low-weighted so a generic CVE roundup does not get
+// a box. Minimum score is 3, so at least one strong match is required.
+const PROTON_AFFILIATE_RULES = {
+    pass: [
+        { re: /password managers?/i, weight: 3 },
+        { re: /gestionnaires? de mots? de passe/i, weight: 3 },
+        { re: /\b(?:lastpass|1password|bitwarden|keeper|dashlane|nordpass|msecure|pcloud pass|proton pass)\b/i, weight: 3 },
+        { re: /credential leaks?/i, weight: 3 },
+        { re: /fuite[s]? (?:de )?(?:mots? de passe|identifiants?)/i, weight: 3 },
+        { re: /passwords? (?:leak|leaked|dump|breach|stolen|steal)/i, weight: 3 },
+        { re: /stolen (?:passwords?|credentials?)/i, weight: 3 },
+        { re: /\bpassphrases?\b/i, weight: 2 },
+    ],
+    mail: [
+        { re: /encrypted e-?mails?/i, weight: 3 },
+        { re: /e-?mail (?:privacy|encryption|phishing)/i, weight: 3 },
+        { re: /\b(?:phishing|spear-?phishing|hame[cç]onnage)\b/i, weight: 3 },
+        { re: /\b(?:webmail|thunderbird|mailbox(?:es)?)\b/i, weight: 3 },
+        { re: /\b(?:courriels?|messagerie)\b/i, weight: 3 },
+        { re: /\b(?:e-?mails?|bo[iî]tes? mail)\b/i, weight: 1 },
+    ],
+    vpn: [
+        { re: /public wi-?fi/i, weight: 3 },
+        { re: /\bisp\b|fournisseur d['’]acc[eè]s/i, weight: 3 },
+        { re: /isp-level tracking/i, weight: 3 },
+        { re: /(?:online|ad|network|isp) tracking/i, weight: 3 },
+        { re: /\b(?:surveillance|pistage|tra[cç]age)\b/i, weight: 3 },
+        { re: /deep packet|[\s(]\bdpi\b/i, weight: 3 },
+        { re: /man[ -]?in[ -]?the[ -]?middle|\bmitm\b/i, weight: 3 },
+        { re: /\bvpns?\b/i, weight: 2 },
+    ],
+};
+
+function scoreProtonAffiliate(text, id) {
+    let score = 0;
+    for (const { re, weight } of PROTON_AFFILIATE_RULES[id]) {
+        const matches = text.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'));
+        if (matches) score += weight * matches.length;
+    }
+    return score;
+}
+
+function pickProtonAffiliate(text) {
+    if (!text) return null;
+    const scores = ['pass', 'mail', 'vpn'].map((id) => ({
+        id,
+        score: scoreProtonAffiliate(text, id),
+        index: (() => {
+            let first = -1;
+            for (const { re } of PROTON_AFFILIATE_RULES[id]) {
+                const m = re.exec(text);
+                if (m && (first === -1 || m.index < first)) first = m.index;
+            }
+            return first;
+        })(),
+    }));
+    const eligible = scores.filter((s) => s.score >= 3);
+    if (!eligible.length) return null;
+    eligible.sort((a, b) => b.score - a.score || a.index - b.index);
+    return eligible[0].id;
+}
+
+function collectVeilleAffiliateText(entries, extraText = '') {
+    const parts = [extraText];
+    for (const e of entries || []) {
+        parts.push(e.title, e.summary, e.affectedProducts, e.recommendedAction, e.exploitationStatus, e.cve);
+    }
+    return parts.filter(Boolean).join('\n');
+}
+
+function protonRecommendedBoxHtml(kind) {
+    if (!kind || !PROTON_AFFILIATE_URLS[kind]) return '';
+    const name = PROTON_AFFILIATE_NAMES[kind];
+    const href = PROTON_AFFILIATE_URLS[kind];
+    const link = `<a href="${escapeHtml(href)}" target="_blank" rel="sponsored noopener">${escapeHtml(name)}</a> <span class="affiliate-label">Affiliate link</span>`;
+    const sentence = PROTON_AFFILIATE_COPY[kind].replace('{link}', link);
+    return `
+                <aside class="recommended-box proton-recommended" aria-label="Recommended tool">
+                    <h3>Recommended tool</h3>
+                    <p>${sentence}</p>
+                </aside>
+`;
+}
+
+
 const SOURCES = {
     cisaKev: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json',
     nvd: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
@@ -546,6 +650,8 @@ function buildArticleHtml(dateStr, entries) {
     const title = `Security Watch for the week of ${dateStr}: critical CVEs and CISA KEV`;
     const plainTitle = `Security Watch for the week of ${dateStr}: critical CVEs and CISA KEV`;
     const description = `Récapitulatif cybersécurité du ${dateStr} : ${entries.length} vulnérabilités critiques (CISA KEV, NVD CVSS >= 8.8, CERT-FR) et actions de remédiation.`;
+    const protonKind = pickProtonAffiliate(collectVeilleAffiliateText(entries, `${plainTitle}\n${description}`));
+    const protonBoxHtml = protonRecommendedBoxHtml(protonKind);
 
     const tocLinks = entries
         .map((e, i) => {
@@ -690,7 +796,7 @@ ${jsonLd}
                 </aside>
 
 ${sectionsHtml}
-
+${protonBoxHtml}
                 <aside class="veille-cta-footer" aria-label="Free tools">
                     <h3>Free tools to protect yourself</h3>
                     <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
