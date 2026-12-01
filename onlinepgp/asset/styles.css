@@ -2734,3 +2734,96 @@ body::before {
     }
     .compare-table--stack td.is-proton::before { color: var(--accent-bright); }
 }
+
+/* PWA: install hint in the footer and offline indicator */
+.pwa-hint {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+    margin: 0.35rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+.pwa-hint svg { color: var(--accent-bright); flex: 0 0 auto; }
+.pwa-hint span { flex: 1 1 14rem; }
+.pwa-install-btn {
+    width: auto;
+    margin: 0;
+    min-height: 32px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    border-radius: 999px;
+}
+.pwa-install-btn[hidden] { display: none; }
+.offline-indicator {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 999px;
+    background: #1d1a10;
+    color: #fde68a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.offline-indicator[hidden] { display: none; }
+@media (max-width: 480px) {
+    .offline-indicator { top: 70px; font-size: 0.76rem; border-radius: 14px; }
+}
+/* Third party badges cannot load offline: hide them instead of showing a broken image */
+html.is-offline img[src^="https://"] { visibility: hidden; }
+.offline-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+/* Verify this site page */
+.verify-site-table td code,
+.verify-site-table td .hash {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+.verify-site-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+.verify-site-actions .btn,
+.verify-site-actions button { width: auto; margin: 0; }
+.verify-site-summary {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.verify-status { font-weight: 700; white-space: nowrap; }
+.verify-status.is-ok { color: var(--accent-bright); }
+.verify-status.is-bad { color: #f87171; }
+.verify-status.is-warn { color: #fbbf24; }
+.verify-site-page pre {
+    overflow-x: auto;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}

@@ -100,6 +100,22 @@ gpg --verify keys/show-hn-announcement.asc
 
 </details>
 
+### Verify the live site
+
+[onlinepgp.com/verify-this-site](https://onlinepgp.com/verify-this-site/) publishes the SHA-256 and SRI hash of every script and stylesheet, with an in-browser button that compares the live files with this repository. The site also serves a clear-signed [security.txt](https://onlinepgp.com/.well-known/security.txt) (RFC 9116) and the public key at [/pgp-key.asc](https://onlinepgp.com/pgp-key.asc).
+
+### Integrity build step (required after any asset change)
+
+Every same-origin `<script>` and stylesheet carries an `integrity="sha384-..."` attribute, and the service worker (`onlinepgp/sw.js`) precaches the tools for offline use. Both are generated:
+
+```bash
+node scripts/build-integrity.mjs           # rewrite SRI attributes, sw.js precache and published hashes
+node scripts/build-integrity.mjs --check   # CI: fail if anything is stale (runs before every deploy)
+node scripts/build-integrity.mjs --live    # compare https://onlinepgp.com with the published hashes
+```
+
+After editing a JS or CSS file: bump its `?v=` version in every page, run the script, and commit the result. The Hostinger CDN caches files for 7 days, so a file changed under an unchanged `?v=` URL would no longer match its integrity hash and browsers would block it. If that happens, purge the CDN cache in hPanel.
+
 ## Security Watch
 
 OnlinePGP also publishes a weekly [Security Watch](https://onlinepgp.com/veille-cyber/) recap: critical CVEs, actively exploited vulnerabilities from the CISA KEV catalog, CERT-FR alerts, and practical remediation notes, written in plain language.

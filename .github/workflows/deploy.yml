@@ -26,6 +26,17 @@ jobs:
             fi
           done
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check SRI, service worker precache and published hashes
+        # Fails the deploy if an asset changed without running
+        # `node scripts/build-integrity.mjs` (a stale integrity hash would
+        # make browsers refuse to run the PGP scripts).
+        run: node scripts/build-integrity.mjs --check
+
       - name: Deploy files via FTP-Deploy-Action
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,3 +53,10 @@ jobs:
             **/.git*
             **/node_modules/**
             **/*.md
+
+      - name: Post-deploy check (live files match the repository)
+        # Non-blocking: the Hostinger CDN can lag a few seconds after upload.
+        continue-on-error: true
+        run: |
+          sleep 20
+          node scripts/build-integrity.mjs --live https://onlinepgp.com || echo "::warning::Some live files differ from the repository. Purge the Hostinger CDN cache and re-run this check."

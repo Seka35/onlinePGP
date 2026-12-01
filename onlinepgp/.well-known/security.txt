@@ -1,0 +1,26 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+# Security contact for onlinepgp.com (RFC 9116)
+# This file is clear-signed with the OnlinePGP key
+# 27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435
+Contact: mailto:contact@onlinepgp.com
+Contact: https://onlinepgp.com/contact/
+Encryption: https://onlinepgp.com/pgp-key.asc
+Encryption: openpgp4fpr:27EBF294F07765D26FB2232E7BC4848108DB6435
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://onlinepgp.com/.well-known/security.txt
+Policy: https://onlinepgp.com/verify-this-site/#report-a-vulnerability
+Acknowledgments: https://onlinepgp.com/verify-this-site/#report-a-vulnerability
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEJ+vylPB3ZdJvsiMue8SEgQjbZDUFAmsOWicACgkQe8SEgQjb
+ZDVgxAf/T7zAjsIG8pfQgTdlqnyMqQOdciKKwvIZrvCIFbz22eQ3BQKd+raT+NmT
+rVbWwO5SeTFzHv84XeBb5CvxoRNI/89TVlP0yjXgvg3nddABezwUQAa8DFHZE9ca
+y1BBiHZa9Eub5x2KNr27nu33y8DjCSgVYb0Pof92ZRsioFy0skhHiOC67WAABkQu
+mtX1n7jRr5qwnPszlaGuJmmBCljcwmwDcXLhxrnDDiJxpLQNdXXK8pCHcxsmMBFO
+xgwMyVymvz2kCOn+kZUGSshu0Lx1q1lKtpYf+jVYjaMmHc9BAqRLk+3YvbTQGAyV
+7esrfRJWc5S4AMi7JytB9CICXR2n4g==
+=Qw1k
+-----END PGP SIGNATURE-----

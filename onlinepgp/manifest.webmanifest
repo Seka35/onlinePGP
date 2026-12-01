@@ -1,21 +1,25 @@
 {
-  "name": "OnlinePGP - Client-Side OpenPGP Tool",
+  "id": "/",
+  "name": "OnlinePGP",
   "short_name": "OnlinePGP",
-  "description": "Generate PGP keys, encrypt, decrypt, sign, and verify messages 100% locally in your browser.",
+  "description": "Generate PGP keys, encrypt, decrypt, sign, and verify messages 100% locally in your browser. Works offline after the first visit.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0b1118",
   "theme_color": "#0b1118",
+  "categories": ["security", "utilities", "productivity"],
   "icons": [
-    {
-      "src": "/static/favicon.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/static/logo.webp",
-      "sizes": "512x512",
-      "type": "image/webp"
-    }
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Encrypt a message", "short_name": "Encrypt", "url": "/encrypt/", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Decrypt a message", "short_name": "Decrypt", "url": "/decrypt/", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Generate a key pair", "short_name": "Keys", "url": "/pgp-key-generator/", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
