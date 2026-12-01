@@ -77,15 +77,16 @@ Sans `LLM_API_KEY`, le script :
 
 Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css` et `consent.js` utilisent `20261129t` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-5` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Le module des zones de dépôt (`file-dropzone.js`) utilise aussi `20261129t`. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css` ou `consent.js` change, augmenter `20261129t` (par exemple `20261129u`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-5` (par exemple `6.3.3-6`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
 
-## Affiliation Proton dans les récaps Security Watch
+## Affiliation Proton et FlokiNET dans les récaps Security Watch
 
 `generate.mjs` peut insérer au plus un encadré « Recommended tool » (classes `.recommended-box.proton-recommended`) juste avant le bloc `.veille-cta-footer`. Le produit est choisi automatiquement par mots-clés sur le titre, le résumé et les fiches de la semaine :
 
 - Proton Pass : fuite de mots de passe ou d'identifiants, gestionnaire de mots de passe, passphrase
 - Proton Mail : confidentialité de l'email, hameçonnage, messagerie chiffrée
 - Proton VPN : pistage, surveillance réseau, FAI, Wi-Fi public
+- FlokiNET (hébergement offshore, hors Proton) : DDoS, hébergement web, VPS, serveur dédié, panneaux d'hébergement (cPanel, Plesk, Proxmox...), registrar ou détournement de domaine, auto-hébergement, censure ou retrait de contenu. Lien d'affiliation `https://billing.flokinet.is/aff.php?aff=678`, classes `.recommended-box.flokinet-recommended`, avec un lien interne vers `/blog/offshore-hosting-privacy/`. Les mots « server » ou « denial of service » seuls ne comptent pas, car presque chaque récap CVE les contient.
 
-Si aucun thème ne ressort clairement, aucun encadré n'est ajouté. Il n'y a pas de produit par défaut, et jamais plus d'un encadré Proton par article. Le lien utilise `rel="sponsored noopener"`, `target="_blank"` et un libellé visible « Affiliate link ». Le texte est en anglais, sans tiret cadratin, demi-cadratin ni double tiret.
+Si aucun thème ne ressort clairement, aucun encadré n'est ajouté. Il n'y a pas de produit par défaut, et jamais plus d'un encadré d'affiliation (Proton ou FlokiNET) par article. Le lien utilise `rel="sponsored noopener"`, `target="_blank"` et un libellé visible « Affiliate link ». Le texte est en anglais, sans tiret cadratin, demi-cadratin ni double tiret.
 
 Cet encadré est distinct des deux CTA internes vers les outils OnlinePGP, qui restent sans lien d'affiliation. Si tu rédiges la page à la main depuis `_template.html`, suis la même règle : une mention seulement si elle est pertinente, sinon n'ajoute rien. Un commentaire dans le gabarit rappelle l'emplacement.
 

@@ -43,18 +43,22 @@ const PROTON_AFFILIATE_URLS = {
     pass: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp',
     mail: 'https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp',
     vpn: 'https://go.getproton.me/aff_c?offer_id=26&aff_id=22558&url_id=397&source=onlinepgp',
+    // Not a Proton product: FlokiNET offshore hosting, used for hosting/VPS/DDoS topics.
+    hosting: 'https://billing.flokinet.is/aff.php?aff=678',
 };
 
 const PROTON_AFFILIATE_COPY = {
     pass: 'Store your passphrases and credentials in an encrypted vault with {link}. A free plan is available.',
     mail: 'Want encrypted email without managing keys by hand? Try {link}. A free plan is available, with a $1 promo and 40% off paid plans.',
     vpn: 'Need a VPN for public Wi-Fi or ISP-level tracking? Try {link}. A free plan is available.',
+    hosting: 'Running your own site or server? {link} offers privacy-focused offshore hosting, VPS and DDoS protection in Iceland, Romania, the Netherlands and Finland, with sign-up by email only. Read our <a href="/blog/offshore-hosting-privacy/">offshore hosting guide</a>.',
 };
 
 const PROTON_AFFILIATE_NAMES = {
     pass: 'Proton Pass',
     mail: 'Proton Mail',
     vpn: 'Proton VPN',
+    hosting: 'FlokiNET',
 };
 
 // Strong topical keywords only. Bare words like "email", "password", "network",
@@ -89,6 +93,17 @@ const PROTON_AFFILIATE_RULES = {
         { re: /man[ -]?in[ -]?the[ -]?middle|\bmitm\b/i, weight: 3 },
         { re: /\bvpns?\b/i, weight: 2 },
     ],
+    // Hosting, VPS, DDoS and server-admin topics. Bare "server" or "denial of
+    // service" are avoided because almost every CVE roundup mentions them.
+    hosting: [
+        { re: /\bddos\b|distributed denial[- ]of[- ]service|d[ée]ni de service distribu[ée]/i, weight: 3 },
+        { re: /\b(?:web ?hosting|hosting (?:providers?|companies|company|panels?)|h[ée]bergeurs?|h[ée]bergement web)\b/i, weight: 3 },
+        { re: /\b(?:vps|virtual private servers?|dedicated servers?|serveurs? d[ée]di[ée]s?|bare[- ]metal servers?)\b/i, weight: 3 },
+        { re: /\b(?:cpanel|whm|plesk|directadmin|virtualizor|solusvm|proxmox)\b/i, weight: 3 },
+        { re: /\b(?:domain (?:hijack\w*|registrars?|seizures?)|registrars? de domaine|whois privacy)\b/i, weight: 3 },
+        { re: /\bself-?host(?:ed|ing)?\b|\bauto-?h[ée]berg\w*/i, weight: 2 },
+        { re: /\b(?:takedowns?|censorship|censure)\b/i, weight: 2 },
+    ],
 };
 
 function scoreProtonAffiliate(text, id) {
@@ -102,7 +117,7 @@ function scoreProtonAffiliate(text, id) {
 
 function pickProtonAffiliate(text) {
     if (!text) return null;
-    const scores = ['pass', 'mail', 'vpn'].map((id) => ({
+    const scores = ['pass', 'mail', 'vpn', 'hosting'].map((id) => ({
         id,
         score: scoreProtonAffiliate(text, id),
         index: (() => {
@@ -134,8 +149,9 @@ function protonRecommendedBoxHtml(kind) {
     const href = PROTON_AFFILIATE_URLS[kind];
     const link = `<a href="${escapeHtml(href)}" target="_blank" rel="sponsored noopener">${escapeHtml(name)}</a> <span class="affiliate-label">Affiliate link</span>`;
     const sentence = PROTON_AFFILIATE_COPY[kind].replace('{link}', link);
+    const boxClass = kind === 'hosting' ? 'recommended-box flokinet-recommended' : 'recommended-box proton-recommended';
     return `
-                <aside class="recommended-box proton-recommended" aria-label="Recommended tool">
+                <aside class="${boxClass}" aria-label="Recommended tool">
                     <h3>Recommended tool</h3>
                     <p>${sentence}</p>
                 </aside>

@@ -187,6 +187,19 @@
 <img class="article-mid-img" src="/static/blog/is-online-pgp-safe-1.webp" alt="An empty browser developer-tools network panel, illustrating that keys are not uploaded during local PGP operations" width="900" height="500" loading="lazy">
 <h2 id="how-to-verify-it-yourself-and-works-offline-after-loading">How to Verify It Yourself (and Works Offline After Loading)</h2><p>You do not need to take any website's word on faith. Open your browser's Developer Tools (<code>F12</code>), switch to the <strong>Network</strong> tab, and click <em>GENERATE NEW PGP KEYS PAIR</em> or <em>ENCRYPT TEXT</em>. Confirm that your key material and message text do not appear in any outgoing request payload. (Note: if you consented to analytics or ads, unrelated third-party requests may still appear in the log.)</p><p>In fact, once the page and <code>/asset/openpgp.min.js</code> have finished loading, you can disconnect from the internet and the cryptographic functions will continue to work locally (though ad/analytics scripts may log console errors while offline).</p>
 <h2 id="real-risks-of-any-browser-based-cryptography">Real Risks of Any Browser-Based Cryptography</h2><p>Even when a server never sees your keys, browser-based cryptography has real limitations you should understand: malicious or compromised browser extensions can read page inputs; a compromised operating system or shoulder surfer can capture what is on your screen; and any hosted JavaScript site relies on the integrity of the server delivering the script. Using a strong, unique passphrase mitigates key theft, but it cannot protect against a compromised device.</p>
+<aside class="proton-affiliate-card flokinet-affiliate-card" aria-label="FlokiNET affiliate offer">
+    <div class="proton-affiliate-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+    </div>
+    <div class="proton-affiliate-body">
+        <p class="proton-affiliate-title">Prefer to serve the tool yourself?</p>
+        <p>OnlinePGP is open source, so you can run your own copy on a private server. We use FlokiNET offshore hosting in Iceland. See our <a href="/blog/offshore-hosting-privacy/">offshore hosting guide</a>.</p>
+    </div>
+    <div class="proton-affiliate-actions">
+        <a class="btn proton-affiliate-btn" href="https://billing.flokinet.is/aff.php?aff=678" target="_blank" rel="sponsored noopener">See FlokiNET plans</a>
+        <span class="affiliate-label">Affiliate link</span>
+    </div>
+</aside>
 <h2 id="cookies-analytics-and-ads-vs-key-handling">Cookies, Analytics, and Ads vs. Key Handling</h2><p>OnlinePGP.com uses Google Analytics and Google AdSense (with Google Consent Mode v2) to measure traffic and fund hosting. Those cookies are completely separate from your local OpenPGP.js operations—your keys and messages are never sent to analytics or ad servers. Read our <a href='/privacy/'>Privacy Policy</a> for full details.</p>
 <h2 id="when-to-use-offline-gnupg-instead">When to Use Offline GnuPG Instead</h2><p>If you are a journalist, activist, or whistleblower facing targeted adversaries, or if you are managing high-value secrets and long-term master keys, use an offline, preferably air-gapped computer running GnuPG. For everyday learning and quick tasks, <a href='/'>OnlinePGP.com</a> offers a fast, accessible starting point. Read <a href='/blog/how-to-generate-pgp-key/'>How to Generate a PGP Key Safely</a>, <a href='/blog/common-pgp-mistakes/'>Common PGP Mistakes</a>, and <a href='/blog/what-is-pgp/'>What Is PGP?</a>.</p>
 

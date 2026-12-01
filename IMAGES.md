@@ -28,3 +28,4 @@ All blog images should be placed in `onlinepgp/static/blog/` as `.webp` files.
 | `/static/blog/what-is-a-pgp-message-hero.webp` | 1200x630 | Flat modern illustration of an emerald capsule with geometric bars and a padlock, dark slate background, no text |
 | `/static/blog/how-to-read-a-pgp-key-hero.webp` | 1200x630 | Flat modern illustration of a key card, magnifier, fingerprint, user badge and calendar, dark slate and emerald palette, no text |
 | `/static/blog/igolder-alternative-hero.webp` | 1200x630 | Flat modern illustration of a dim unused browser window beside a glowing emerald lock and key window, dark slate and emerald palette, no logos, no text |
+| `/static/blog/offshore-hosting-privacy-hero.webp` | 1200x630 | Flat modern illustration of a server rack inside an emerald shield standing on a globe with location pins, dark slate and emerald palette, clean geometric shapes, no text |
