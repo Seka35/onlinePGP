@@ -435,6 +435,20 @@ code {
     border: 1px solid var(--border-subtle);
 }
 
+pre.command-block {
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
 .cta-box, .recommended-box {
     background: rgba(16, 185, 129, 0.08);
     border: 1px solid var(--border-accent);

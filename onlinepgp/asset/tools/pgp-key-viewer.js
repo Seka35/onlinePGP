@@ -1,3 +1,31 @@
+const REVOKE_REASON_LABELS = {
+    0: 'No reason specified',
+    1: 'Key is superseded',
+    2: 'Key material has been compromised',
+    3: 'Key is retired and no longer used',
+    32: 'User ID information is no longer valid'
+};
+
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function formatRevocationReason(key) {
+    const sigs = key.revocationSignatures || [];
+    if (!sigs.length) return '';
+    const sig = sigs[0];
+    const flag = sig.reasonForRevocationFlag;
+    const label = Object.prototype.hasOwnProperty.call(REVOKE_REASON_LABELS, flag)
+        ? REVOKE_REASON_LABELS[flag]
+        : 'Reason code ' + flag;
+    const text = (sig.reasonForRevocationString || '').trim();
+    return text ? label + ' (' + escapeHtml(text) + ')' : label;
+}
+
 async function inspectPgpKey() {
     const status = document.getElementById('kvStatus');
     const out = document.getElementById('kvOutput');
@@ -40,7 +68,11 @@ async function inspectPgpKey() {
         let revoked = 'No';
         try {
             const isRev = await key.isRevoked();
-            if (isRev) revoked = 'Yes (REVOKED)';
+            if (isRev) {
+                revoked = 'Yes (REVOKED)';
+                const reason = formatRevocationReason(key);
+                if (reason) revoked += ': ' + reason;
+            }
         } catch (_) {}
 
         const userIds = key.getUserIDs();

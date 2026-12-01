@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="PGP key reader: inspect any OpenPGP public key locally in your browser. Read the fingerprint, user ID, algorithm, creation and expiration dates, and subkeys.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261129x" integrity="sha384-RE/eAolSDNuFUrFIh6GGh9uv0m1f2xLZ+iVUMZshv2Gp5oduag43us22SmaYpkgk" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129y" integrity="sha384-5lHjyMV0LAvoLmiKFI5YRzjxZAcpizDbQhuM9sYxd3TEPiQ7eEHaastTvlnbrWHQ" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -46,10 +46,10 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" integrity="sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f" crossorigin="anonymous" defer></script>
     <script src="/asset/script.js?v=6.3.3-6" integrity="sha384-/FfaK3MdRZreS1muMK0LaSuDp/AiSt4dW6VhyyODCCvTr904OKira1T2FWbcOUZL" crossorigin="anonymous" defer></script>
-    <script src="/asset/tools/pgp-key-viewer.js?v=6.3.3" integrity="sha384-UbwEV15zz0ty263ShSwfRsehpB6gbx5JwjRv5D9f1/m5WmkZtpPvJqUs3e8tYphj" crossorigin="anonymous" defer></script>
-    <script src="/asset/consent.js?v=20261129x" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
-    <script src="/asset/file-dropzone.js?v=20261129x" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
-    <script src="/asset/pwa.js?v=20261129x" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/pgp-key-viewer.js?v=6.3.3-1" integrity="sha384-jmIhzGS+//a+QYsWqqZI1HN780Ew/w8dRvDnh/Ys+s2tJFkN1SWo4yOMWNrSPN3P" crossorigin="anonymous" defer></script>
+    <script src="/asset/consent.js?v=20261129y" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129y" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261129y" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Key Reader and Viewer", "url": "https://onlinepgp.com/tools/pgp-key-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">
 {
@@ -87,6 +87,14 @@
                 "@type": "Answer",
                 "text": "Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "Can anyone revoke my PGP key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. A revocation certificate must be signed with the matching private key, so only the key owner can create one. The only exception is a designated revoker that you added to the key yourself. Protect your revoke.asc file: anyone who has that certificate can publish it and mark the key as revoked, but they still cannot decrypt or sign as you."
+            }
         }
     ]
 }
@@ -118,6 +126,7 @@
                             <div class="mega-group">
                                 <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
                                 <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
                                 <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
                                 <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
                             </div>
@@ -164,7 +173,7 @@
             
             <h2>What does this PGP key reader show?</h2>
             <p>It shows what is actually inside a public key block before you trust a contact or encrypt to them. Our client-side PGP key reader parses any ASCII-armored OpenPGP key locally in your browser using OpenPGP.js, without uploading anything to a server.</p>
-            <p>It extracts the full cryptographic fingerprint (formatted in readable 4-character groups), the long 64-bit Key ID, the public-key algorithm and bit length (such as RSA-2048, RSA-4096, or Ed25519/X25519), creation and expiration dates, attached User IDs (name and email), subkeys, and whether the key has been revoked.</p>
+            <p>It extracts the full cryptographic fingerprint (formatted in readable 4-character groups), the long 64-bit Key ID, the public-key algorithm and bit length (such as RSA-2048, RSA-4096, or Ed25519/X25519), creation and expiration dates, attached User IDs (name and email), subkeys, and whether the key has been revoked. If the key is revoked, the viewer also shows the revocation reason when the certificate includes one. To create a certificate, use the <a href="/tools/pgp-key-revocation-certificate/">PGP Key Revocation Certificate</a> tool.</p>
             <h2>How do I read a PGP key?</h2>
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
@@ -231,12 +240,25 @@
                         <p>Yes. Keys generated on the homepage tool are standard OpenPGP v4 RSA-2048 keys.</p>
                     </div>
                 </details>
+                <details class="faq-item">
+                    <summary>Can anyone revoke my PGP key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. A revocation certificate must be signed with the matching private key, so only the key owner can create one. The only exception is a designated revoker that you added to the key yourself. Protect your revoke.asc file: anyone who has that certificate can publish it and mark the key as revoked, but they still cannot decrypt or sign as you.</p>
+                    </div>
+                </details>
                 </div>
             </section>
         </article>
         <section>
             <h2>Related Tools</h2>
             <div class="steps-grid">
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-revocation-certificate.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/pgp-key-revocation-certificate/">PGP Revocation Certificate</a></h3>
+                        <p>Create a revocation certificate for your PGP key and keep revoke.asc offline.</p>
+                    </div>
+                </article>
                 <article class="step-card tool-related-card">
                     <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height=" 64" loading="lazy">
                     <div>
