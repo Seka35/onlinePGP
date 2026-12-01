@@ -64,7 +64,7 @@
             "name": "Is OnlinePGP safe and private?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on GitHub. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the Privacy Policy."
+                "text": "The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on GitHub. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the Privacy Policy. Every script is loaded with Subresource Integrity, so the browser refuses a modified file, and the Verify this site page compares the live files with the MIT-licensed GitHub source in one click."
             }
         },
         {
@@ -88,7 +88,7 @@
             "name": "How do I encrypt or decrypt a message with PGP?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "To encrypt, paste the recipient's public key and your message into the PGP encryption tool at /encrypt/, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message into the PGP decrypt page at /decrypt/. Signing works the other way: you sign with your private key on the <a href="/sign/">PGP Sign</a> page, and others verify with your public key on the <a href="/verify/">PGP Verify</a> page."
+                "text": "To encrypt, paste the recipient's public key and your message into the PGP encryption tool, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message into the PGP decrypt page. Signing works the other way: you sign with your private key, and others verify with your public key."
             }
         },
         {
@@ -128,7 +128,15 @@
             "name": "Can I use OnlinePGP offline?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device."
+                "text": "Yes. After your first visit, the PGP tools are saved in your browser, so key generation, encryption, decryption, signing, and verification keep working without an internet connection. You can also install OnlinePGP as an app from your browser menu (Install app or Add to Home Screen). Tip: disconnect from the network before you paste a private key, so nothing can leave the device even by accident."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I report a security vulnerability in OnlinePGP?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Email contact@onlinepgp.com, ideally encrypted to the OnlinePGP public key at onlinepgp.com/pgp-key.asc (fingerprint 27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435). The same contact details are published in a signed security.txt file at onlinepgp.com/.well-known/security.txt, which follows RFC 9116."
             }
         },
         {
@@ -672,7 +680,7 @@
                 <details class="faq-item">
                     <summary>Is OnlinePGP safe and private?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the <a href="/privacy/">Privacy Policy</a>.</p>
+                        <p>The cryptographic work runs entirely in your browser with OpenPGP.js 6.3.3. Your keys, passphrases, and messages are never sent to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. Like any browser tool, it is a good fit for everyday privacy and learning. For high-risk or life-critical secrets, an offline program such as GnuPG is a safer choice. The site also uses cookies and advertising, which are described in the <a href="/privacy/">Privacy Policy</a>. Every script is loaded with Subresource Integrity, so the browser refuses a modified file, and the <a href="/verify-this-site/">Verify this site</a> page compares the live files with the MIT-licensed GitHub source in one click.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -720,7 +728,13 @@
                 <details class="faq-item">
                     <summary>Can I use OnlinePGP offline?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>Yes. Once this page and the OpenPGP.js library have loaded, key generation, encryption, decryption, signing, and verification all work without an internet connection. Your keys still never leave the device.</p>
+                        <p>Yes. After your first visit, the PGP tools are saved in your browser, so key generation, encryption, decryption, signing, and verification keep working without an internet connection. You can also install OnlinePGP as an app from your browser menu (Install app or Add to Home Screen). Tip: disconnect from the network before you paste a private key, so nothing can leave the device even by accident.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I report a security vulnerability in OnlinePGP?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Email <a href="mailto:contact@onlinepgp.com">contact@onlinepgp.com</a>, ideally encrypted to the OnlinePGP public key at <a href="/pgp-key.asc">onlinepgp.com/pgp-key.asc</a> (fingerprint 27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435). The same contact details are published in a signed security.txt file at <a href="/.well-known/security.txt">onlinepgp.com/.well-known/security.txt</a>, which follows RFC 9116.</p>
                     </div>
                 </details>
                 <details class="faq-item">
