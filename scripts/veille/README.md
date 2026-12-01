@@ -144,7 +144,7 @@ Tout tableau dans un article du blog ou un récap Security Watch doit utiliser l
 - `GET /api/newsletter/confirm.php?e=...&x=...&s=...` : vérifie la signature et l'expiration, crée le contact Resend (`unsubscribed: false`) dans le segment, ou le réabonne et l'ajoute au segment s'il existe déjà, puis redirige vers `/newsletter/confirmed/` (ou `/newsletter/link-invalid/`).
 - Le service worker ne met jamais `/api/` en cache (règle `BYPASS` de `sw.js`). `/api/.htaccess` bloque les fichiers `_*.php` et le listage.
 - **Secrets** : clé API Resend et secret HMAC dans `~/domains/onlinepgp.com/onlinepgp-private/newsletter-config.php` sur Hostinger, **hors de `public_html`** (chmod 600). Jamais dans git. Le déploiement FTP ne s'ouvre que dans `public_html/` (`server-dir: ./`, `dangerous-clean-slate: false`), il ne peut donc ni lire ni supprimer ce dossier. Les compteurs anti-abus sont dans `onlinepgp-private/ratelimit/` (hachés, purgés après 48 h).
-- Pour changer la clé : supprimer `newsletter-config.php` via le gestionnaire de fichiers hPanel, remettre temporairement un `setup.php` (voir l'historique git) avec un nouveau jeton à usage unique, puis le retirer.
+- Pour changer la clé : supprimer `newsletter-config.php` via le gestionnaire de fichiers hPanel, remettre temporairement `onlinepgp/api/newsletter/setup.php` (récupérable dans le commit ff4e2d3) avec le SHA-256 d'un nouveau jeton à usage unique, déployer, faire le POST, puis le retirer.
 
 ### Liste Resend
 
