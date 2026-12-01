@@ -1,0 +1,41 @@
+# OnlinePGP
+
+> Free, open-source, client-side OpenPGP tool. Generate keys, encrypt and decrypt messages and files, sign and verify text, and inspect public keys in your browser with OpenPGP.js.
+
+OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic work runs locally in the visitor's browser. Private keys, passphrases, plaintext, and file contents are not uploaded to OnlinePGP servers. The project is free to use, with no account required, and the source is public on GitHub.
+
+## Main tools
+
+- [Online PGP Tool](https://onlinepgp.com/): Generate 2048-bit PGP key pairs, encrypt, decrypt, sign, and verify text. All-in-one homepage tool.
+- [PGP Decrypt](https://onlinepgp.com/decrypt/): Decrypt a PGP or GPG message with your private key. Opens the Decrypt tab first.
+- [PGP Encrypt](https://onlinepgp.com/encrypt/): PGP encryption tool. Encrypt a message with a recipient public key. Opens the Encrypt tab first.
+- [PGP File Encryption](https://onlinepgp.com/tools/pgp-file-encryption/): Encrypt files, or decrypt .gpg, .pgp, and .asc files in the browser.
+- [PGP Key Reader and Viewer](https://onlinepgp.com/tools/pgp-key-viewer/): Read a public key's fingerprint, user ID, algorithm, dates, and subkeys.
+- [PGP Signature Verifier](https://onlinepgp.com/tools/verify-signature/): Verify clear-signed text and detached signatures.
+- [PGP QR Code Generator](https://onlinepgp.com/tools/pgp-qr-code/): Turn a fingerprint or public key into a QR code.
+- [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
+- [Hash and Checksum Verifier](https://onlinepgp.com/tools/hash-generator/): SHA-2, SHA-1, and MD5 for text or files.
+- [Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/): UTF-8 and file Base64, with URL-safe mode.
+- [All tools](https://onlinepgp.com/tools/): Directory of client-side security tools.
+
+## Guides
+
+- [What Is PGP and How Does It Work?](https://onlinepgp.com/blog/what-is-pgp/)
+- [How to Generate a PGP Key Safely](https://onlinepgp.com/blog/how-to-generate-pgp-key/)
+- [How to Encrypt and Decrypt a Message with PGP](https://onlinepgp.com/blog/how-to-encrypt-decrypt-pgp/)
+- [PGP vs GPG vs OpenPGP](https://onlinepgp.com/blog/pgp-vs-gpg-vs-openpgp/)
+- [How to Share Your Public Key and Verify Fingerprints](https://onlinepgp.com/blog/how-to-share-public-key-verify-fingerprints/)
+- [Common PGP Mistakes](https://onlinepgp.com/blog/common-pgp-mistakes/)
+- [PGP for Email](https://onlinepgp.com/blog/pgp-for-email/)
+- [Is Online PGP Safe?](https://onlinepgp.com/blog/is-online-pgp-safe/)
+- [Proton Review: Mail, VPN and Pass](https://onlinepgp.com/blog/proton-review/)
+- [Blog index](https://onlinepgp.com/blog/)
+- [Security Watch](https://onlinepgp.com/veille-cyber/): Weekly vulnerability recap.
+
+## Optional
+
+- [About](https://onlinepgp.com/about/)
+- [Contact](https://onlinepgp.com/contact/): contact@onlinepgp.com
+- [Privacy Policy](https://onlinepgp.com/privacy/)
+- [GitHub repository](https://github.com/Seka35/onlinePGP)
+- [keys.openpgp.org listing](https://keys.openpgp.org/search?q=contact%40onlinepgp.com)

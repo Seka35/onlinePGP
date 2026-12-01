@@ -42,7 +42,7 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
-    <script src="/asset/script.js?v=6.3.3-2" defer></script>
+    <script src="/asset/script.js?v=6.3.3-3" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
     <script type="application/ld+json">
@@ -87,7 +87,7 @@
             "name": "How do I encrypt or decrypt a message with PGP?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "To encrypt, paste the recipient's public key and your message into the tool above, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message. Signing works the other way: you sign with your private key, and others verify with your public key."
+                "text": "To encrypt, paste the recipient's public key and your message into the PGP encryption tool at /encrypt/, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message into the PGP decrypt page at /decrypt/. Signing works the other way: you sign with your private key, and others verify with your public key."
             }
         },
         {
@@ -157,6 +157,51 @@
     ]
 }
     </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://onlinepgp.com/#organization",
+            "name": "OnlinePGP",
+            "url": "https://onlinepgp.com/",
+            "logo": "https://onlinepgp.com/static/logo.webp",
+            "email": "contact@onlinepgp.com"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://onlinepgp.com/#website",
+            "name": "OnlinePGP",
+            "url": "https://onlinepgp.com/",
+            "inLanguage": "en",
+            "publisher": {
+                "@id": "https://onlinepgp.com/#organization"
+            }
+        },
+        {
+            "@type": "WebApplication",
+            "@id": "https://onlinepgp.com/#webapp",
+            "name": "OnlinePGP",
+            "url": "https://onlinepgp.com/",
+            "description": "Free, browser-based, client-side OpenPGP tool powered by OpenPGP.js. Generate PGP keys, encrypt and decrypt messages, and sign or verify text in your browser. No account required, and keys are not uploaded to the server.",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires a JavaScript-enabled browser",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+                "@id": "https://onlinepgp.com/#website"
+            },
+            "publisher": {
+                "@id": "https://onlinepgp.com/#organization"
+            },
+            "sourceOrganization": {
+                "@id": "https://onlinepgp.com/#organization"
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -175,6 +220,8 @@
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -196,7 +243,7 @@
                 <a href="https://www.producthunt.com/products/onlinepgp?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-onlinepgp" target="_blank" rel="noopener noreferrer"><img alt="OnlinePGP - Free PGP encryption that never leaves your browser | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1335316&amp;theme=dark&amp;t=1795931776419"></a>
             </div>
             <h1>Generate PGP Keys, Encrypt, Decrypt &amp; Sign Messages</h1>
-            <p>A fast, open-source, client-side OpenPGP tool. Generate 2048-bit PGP key pairs, encrypt or decrypt sensitive messages, and sign or verify text directly in your browser.</p>
+            <p>OnlinePGP is a free, client-side OpenPGP tool that runs in your browser with OpenPGP.js, so your keys and messages are not uploaded to our server. You can generate 2048-bit PGP key pairs, <a href="/encrypt/">encrypt</a> or <a href="/decrypt/">decrypt</a> messages, and sign or verify text, or open the focused <a href="/encrypt/">PGP encryption tool</a> and <a href="/decrypt/">PGP decrypt</a> pages.</p>
             <div class="trust-pills">
                 <span class="trust-pill">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -360,7 +407,8 @@
         <div class="ad-slot" aria-label="Advertisement"></div>
 
         <section>
-            <h2>How It Works</h2>
+            <h2>How does OnlinePGP work?</h2>
+            <p>OnlinePGP runs OpenPGP.js in your browser so you can generate a key pair, encrypt or decrypt a message, and sign or verify text without sending keys or message contents to our server.</p>
             <div class="steps-grid">
                 <div class="step-card">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
@@ -370,7 +418,7 @@
                 <div class="step-card">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     <h3>2. Encrypt &amp; Decrypt</h3>
-                    <p>Lock messages with a recipient's public key so only their private key and passphrase can unlock them.</p>
+                    <p>Lock messages with a recipient's public key so only their private key and passphrase can unlock them. Use the <a href="/encrypt/">PGP encryption tool</a> or <a href="/decrypt/">PGP decrypt</a> when you want that tab to open first.</p>
                 </div>
                 <div class="step-card">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -387,7 +435,7 @@
         </section>
 
         <section class="card" id="publish-key" aria-labelledby="publish-key-heading">
-            <h2 id="publish-key-heading">Publish your public key</h2>
+            <h2 id="publish-key-heading">How do I publish my public key?</h2>
             <p>A public key is only useful if other people can find it and check that it belongs to you. Publishing it on <a href="https://keys.openpgp.org/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> lets contacts look it up with just your email address, then encrypt messages to you or verify your signatures. The keyserver publishes an identity only after you confirm the verification email, which keeps the directory cleaner than older keyservers.</p>
             <ol class="howto-steps" data-cols="5">
                 <li class="howto-step">
@@ -440,7 +488,7 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
                 </div>
                 <div>
-                    <h2 id="verify-onlinepgp-heading">Verify OnlinePGP</h2>
+                    <h2 id="verify-onlinepgp-heading">How can I verify OnlinePGP?</h2>
                     <p>Our official signing key is <strong>OnlinePGP &lt;contact@onlinepgp.com&gt;</strong>. Compare this full fingerprint before you trust a signature or a key that claims to be ours.</p>
                 </div>
             </div>
@@ -452,14 +500,16 @@
         </aside>
 
         <section class="card">
-            <h2>Security &amp; Privacy Transparency</h2>
+            <h2>Is OnlinePGP private and client-side?</h2>
             <p>All cryptographic operations (key generation, encryption, decryption, signing, and verification) run locally in your browser via OpenPGP.js. Your keys, passphrases, and messages are never transmitted to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. This website uses cookies and third-party services (Google Analytics and Google AdSense) for traffic analysis and advertising. Read our <a href="/privacy/">Privacy Policy</a> for full details.</p>
         </section>
 
         <section class="card">
-            <h2>More Security Tools</h2>
-            <p>Need to inspect a PGP key, encrypt a file, generate a strong passphrase, or verify a checksum? Explore our <a href="/tools/">free client-side security tools</a>:</p>
+            <h2>What other security tools are available?</h2>
+            <p>Need to <a href="/encrypt/">encrypt a message</a>, <a href="/decrypt/">decrypt a PGP message</a>, inspect a key, or encrypt a file? Explore our <a href="/tools/">free client-side security tools</a>:</p>
             <div class="tool-chip-list">
+                <a href="/encrypt/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="32" height="32" loading="lazy">PGP Encrypt</a>
+                <a href="/decrypt/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="32" height="32" loading="lazy">PGP Decrypt</a>
                 <a href="/tools/pgp-key-viewer/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="32" height="32" loading="lazy">PGP Key Viewer</a>
                 <a href="/tools/pgp-file-encryption/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-file-encryption.webp" alt="" width="32" height="32" loading="lazy">PGP File Encryption</a>
                 <a href="/tools/password-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="32" height="32" loading="lazy">Password &amp; Passphrase Generator</a>
@@ -485,7 +535,8 @@
         <!-- VEILLE_HOME_CARD_END -->
 
         <section>
-            <h2>Learn PGP &amp; Encryption Best Practices</h2>
+            <h2>Where can I learn PGP and encryption best practices?</h2>
+            <p>OnlinePGP publishes free English guides on how PGP works, how to generate a key, how to encrypt and decrypt a message, and how to use PGP with email. Start with a guide below, then come back to the tool. The step-by-step tutorial is <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message with PGP</a>.</p>
             <div class="blog-grid home-guides-grid">
                 <article class="blog-card">
                     <img src="/static/blog/what-is-pgp-hero.webp" alt="Two people exchanging a locked envelope, illustrating public-key message encryption" width="1200" height="630" loading="lazy">
@@ -515,6 +566,36 @@
                             <h3><a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message</a></h3>
                         </div>
                         <a href="/blog/how-to-encrypt-decrypt-pgp/" class="btn">Read Guide</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="/static/blog/common-pgp-mistakes-hero.webp" alt="Warning marks around a key and a padlock, illustrating common PGP mistakes" width="1200" height="630" loading="lazy">
+                    <div class="blog-card-body">
+                        <div>
+                            <div class="blog-card-meta">Best Practices</div>
+                            <h3><a href="/blog/common-pgp-mistakes/">Common PGP Mistakes (and How to Avoid Them)</a></h3>
+                        </div>
+                        <a href="/blog/common-pgp-mistakes/" class="btn">Read Guide</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="/static/blog/pgp-for-email-hero.webp" alt="An envelope with a padlock, illustrating encrypted email" width="1200" height="630" loading="lazy">
+                    <div class="blog-card-body">
+                        <div>
+                            <div class="blog-card-meta">Email</div>
+                            <h3><a href="/blog/pgp-for-email/">PGP for Email: Thunderbird, Proton Mail, and Gmail</a></h3>
+                        </div>
+                        <a href="/blog/pgp-for-email/" class="btn">Read Guide</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="/static/blog/is-online-pgp-safe-hero.webp" alt="A browser window with a shield, illustrating client-side encryption safety" width="1200" height="630" loading="lazy">
+                    <div class="blog-card-body">
+                        <div>
+                            <div class="blog-card-meta">Safety</div>
+                            <h3><a href="/blog/is-online-pgp-safe/">Is Online PGP Safe? Client-Side Encryption Explained</a></h3>
+                        </div>
+                        <a href="/blog/is-online-pgp-safe/" class="btn">Read Guide</a>
                     </div>
                 </article>
             </div>
@@ -553,7 +634,7 @@
                 <details class="faq-item">
                     <summary>How do I encrypt or decrypt a message with PGP?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>To encrypt, paste the recipient's public key and your message into the tool above, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message. Signing works the other way: you sign with your private key, and others verify with your public key.</p>
+                        <p>To encrypt, paste the recipient's public key and your message into the <a href="/encrypt/">PGP encryption tool</a>, then encrypt. Only someone with the matching private key can decrypt it. To decrypt, paste your private key, your passphrase, and the encrypted message into the <a href="/decrypt/">PGP decrypt</a> page. Signing works the other way: you sign with your private key, and others verify with your public key.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -613,6 +694,10 @@
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>

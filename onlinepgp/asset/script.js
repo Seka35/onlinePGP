@@ -1,4 +1,54 @@
-function switchTab(tabId) {
+const TAB_HASHES = {
+    keygen: 'tab-keygen',
+    keys: 'tab-keygen',
+    generate: 'tab-keygen',
+    encrypt: 'tab-encrypt',
+    decrypt: 'tab-decrypt',
+    sign: 'tab-sign',
+    verify: 'tab-verify'
+};
+
+const HASH_BY_TAB = {
+    'tab-keygen': 'keygen',
+    'tab-encrypt': 'encrypt',
+    'tab-decrypt': 'decrypt',
+    'tab-sign': 'sign',
+    'tab-verify': 'verify'
+};
+
+function normalizePathname(pathname) {
+    const path = (pathname || '/').replace(/\/+$/, '');
+    return path === '' ? '/' : path;
+}
+
+function pathDefaultTab() {
+    const path = normalizePathname(window.location.pathname);
+    if (path === '/decrypt') return 'tab-decrypt';
+    if (path === '/encrypt') return 'tab-encrypt';
+    return null;
+}
+
+function tabIdFromLocation() {
+    const raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    if (raw && TAB_HASHES[raw]) return TAB_HASHES[raw];
+    return pathDefaultTab();
+}
+
+function syncTabHash(tabId) {
+    const path = normalizePathname(window.location.pathname);
+    if (path !== '/') return;
+    const hash = HASH_BY_TAB[tabId];
+    if (!hash) return;
+    const next = '#' + hash;
+    if (window.location.hash !== next) {
+        if (history.replaceState) {
+            history.replaceState(null, '', next);
+        }
+    }
+}
+
+function switchTab(tabId, options) {
+    options = options || {};
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.remove('active');
@@ -10,7 +60,21 @@ function switchTab(tabId) {
     if (btn) {
         btn.classList.add('active');
         btn.setAttribute('aria-selected', 'true');
-        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (options.scroll !== false) {
+            const behavior = options.smooth === false ? 'auto' : 'smooth';
+            btn.scrollIntoView({ behavior: behavior, inline: 'center', block: 'nearest' });
+        }
+    }
+    if (options.updateHash !== false) {
+        syncTabHash(tabId);
+    }
+}
+
+function applyTabFromLocation() {
+    if (!document.querySelector('.tool-tabs')) return;
+    const tabId = tabIdFromLocation();
+    if (tabId && document.getElementById(tabId)) {
+        switchTab(tabId, { updateHash: false, scroll: false });
     }
 }
 
@@ -297,6 +361,8 @@ function createVeilleSvg(size) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+    applyTabFromLocation();
+    window.addEventListener('hashchange', applyTabFromLocation);
     if (ENABLE_VEILLE_NAV) {
         const isVeillePage = window.location.pathname.startsWith('/veille-cyber/');
 
