@@ -156,8 +156,10 @@ async function decryptMessage() {
         });
         document.getElementById("plainTextDecrypt").value = decryptedText;
         setToolStatus("statusDecrypt", "Message decrypted successfully.", "success");
+        setProtonResultCard("tab-decrypt", true);
     } catch (err) {
         setToolStatus("statusDecrypt", "Decryption failed: " + err.message, "error");
+        setProtonResultCard("tab-decrypt", false);
     }
 }
 
@@ -184,8 +186,10 @@ async function signMessage() {
         });
         document.getElementById("signedMessage").value = signedMessage;
         setToolStatus("statusSign", "Message signed locally.", "success");
+        setProtonResultCard("tab-sign", true);
     } catch (err) {
         setToolStatus("statusSign", "Signing failed: " + err.message, "error");
+        setProtonResultCard("tab-sign", false);
     }
 }
 
@@ -217,10 +221,12 @@ async function verifyMessage() {
             const userIds = publicKeyObject.getUserIDs();
             verificationResult.innerText = `Signed by ${userIds.join(', ')} \n Signature is valid.`;
             setToolStatus("statusVerify", "Signature verified.", "success");
+            setProtonResultCard("tab-verify", true);
         } else {
             verificationResult.style.color = '#f87171';
             verificationResult.innerText = "Invalid signature.";
             setToolStatus("statusVerify", "Signature is invalid.", "error");
+            setProtonResultCard("tab-verify", false);
         }
     } catch (err) {
         if (verificationResult) {
@@ -228,6 +234,7 @@ async function verifyMessage() {
             verificationResult.innerText = "Invalid signature.";
         }
         setToolStatus("statusVerify", "Verification failed: " + err.message, "error");
+        setProtonResultCard("tab-verify", false);
     }
 }
 

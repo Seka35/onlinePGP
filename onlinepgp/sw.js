@@ -10,7 +10,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261129y-404d8f160b';
+const CACHE_VERSION = '20261129y-3baf1b41a0';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -38,7 +38,7 @@ const PRECACHE_URLS = [
     "/asset/file-dropzone.js?v=20261129y",
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261129y",
-    "/asset/script.js?v=6.3.3-6",
+    "/asset/script.js?v=6.3.3-7",
     "/asset/styles.css?v=20261129y",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/fake-address-generator.js?v=20261201a",
