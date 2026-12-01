@@ -103,11 +103,17 @@
             <p>OnlinePGP.com is maintained as an open-source web utility (<a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">view the source on GitHub</a>) built for privacy-conscious individuals, developers, journalists, and students who need a fast, zero-install way to work with PGP keys and messages.</p>
             <p>Traditional web tools often process user input on a remote server. For cryptography, that model creates unnecessary risk: if a server receives your private key or passphrase, you have to trust that the operator never logs, leaks, or misuses it. That is why OnlinePGP.com is architected as a static website where all cryptographic operations run <strong>100% locally in your browser</strong>.</p>
             <h2>How It Works Under the Hood</h2>
-            <p>Every cryptographic operation on OnlinePGP.com—including 2048-bit RSA key pair generation, message encryption, decryption, digital signing, and signature verification—executes inside your browser's JavaScript engine using the open-source <a href="https://openpgpjs.org/" target="_blank" rel="noopener noreferrer">OpenPGP.js</a> library (v4.10.10) and your browser's Web Crypto random number generator.</p>
+            <p>Every cryptographic operation on OnlinePGP.com, including 2048-bit RSA key pair generation, message encryption, decryption, digital signing, and signature verification, runs inside your browser's JavaScript engine with the open-source <a href="https://openpgpjs.org/" target="_blank" rel="noopener noreferrer">OpenPGP.js</a> library (version 6.3.3) and the Web Crypto random number generator of your browser. We update the library as new releases come out.</p>
+            <ul>
+                <li><strong>Works offline:</strong> after your first visit, the PGP tools are saved in your browser and keep working without a connection. You can also install OnlinePGP as an app.</li>
+                <li><strong>Tamper-evident scripts:</strong> every script and stylesheet is loaded with Subresource Integrity, so your browser refuses a file that has been modified.</li>
+                <li><strong>Verifiable:</strong> the <a href="/verify-this-site/">Verify this site</a> page lets you compare the live files with the source code on GitHub in one click.</li>
+                <li><strong>Open source:</strong> the whole project is published on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a> under the MIT license.</li>
+            </ul>
             <p>Your private keys, passphrases, and plaintext messages are never uploaded to our servers. At the same time, we are transparent about how the website itself operates: we use Google Analytics and Google AdSense to measure aggregate traffic and fund hosting, with Google Consent Mode v2 enabled for visitors in the EEA and UK. Read our <a href="/privacy/">Privacy Policy</a> for full details.</p>
             <h2>Educational Mission</h2>
-            <p>Cryptography is only effective when people understand how to use it safely. Beyond the tool itself, our <a href="/blog/">PGP Blog</a>—written and maintained by the OnlinePGP Editorial Team—provides clear, practical guides on how Pretty Good Privacy works, how to verify key fingerprints, how to configure desktop email clients, and how to avoid common security pitfalls.</p>
-            <p>Have feedback or spotted an issue? Reach out via our <a href="/contact/">Contact page</a>.</p>
+            <p>Cryptography is only effective when people understand how to use it safely. Beyond the tool itself, our <a href="/blog/">PGP Blog</a>, written and maintained by the OnlinePGP Editorial Team, provides clear, practical guides on how Pretty Good Privacy works, how to verify key fingerprints, how to configure desktop email clients, and how to avoid common security pitfalls.</p>
+            <p>Have feedback or spotted an issue? Reach out via our <a href="/contact/">Contact page</a>. Security reports are welcome too: see our signed <a href="/.well-known/security.txt">security.txt</a>.</p>
             <aside class="verify-key" id="verify-onlinepgp" aria-labelledby="verify-onlinepgp-heading">
                 <div class="verify-key-header">
                     <div class="verify-key-icon" aria-hidden="true">
@@ -121,7 +127,8 @@
                 <p class="verify-key-fp"><code>27EB F294 F077 65D2 6FB2 232E 7BC4 8481 08DB 6435</code></p>
                 <p class="verify-key-links">
                     <a href="https://keys.openpgp.org/search?q=contact%40onlinepgp.com" target="_blank" rel="noopener noreferrer">Find it on keys.openpgp.org</a>
-                    <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">Download the public key on GitHub</a>
+                    <a href="/pgp-key.asc">Download the public key</a>
+                    <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">View it on GitHub</a>
                 </p>
             </aside>
             <div class="cta-box">
