@@ -37,6 +37,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [PGP for Email](https://onlinepgp.com/blog/pgp-for-email/)
 - [Is Online PGP Safe?](https://onlinepgp.com/blog/is-online-pgp-safe/)
 - [Proton Review: Mail, VPN and Pass](https://onlinepgp.com/blog/proton-review/)
+- [Offshore Hosting for Privacy: Which Country to Choose](https://onlinepgp.com/blog/offshore-hosting-privacy/): Iceland, Romania, Netherlands, Finland and Switzerland compared, with a FlokiNET review.
 - [Blog index](https://onlinepgp.com/blog/)
 - [Security Watch](https://onlinepgp.com/veille-cyber/): Weekly vulnerability recap.
 
