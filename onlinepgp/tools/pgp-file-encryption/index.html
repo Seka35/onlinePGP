@@ -15,19 +15,19 @@
         })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP File Encryption: Encrypt &amp; Decrypt Files Online</title>
-    <meta name="description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
+    <title>Decrypt a PGP or GPG File Online: .gpg, .pgp and .asc</title>
+    <meta name="description" content="Decrypt .gpg, .pgp, or .asc files in your browser with a private key or password, and encrypt files the same way. Nothing is uploaded.">
     <link rel="canonical" href="https://onlinepgp.com/tools/pgp-file-encryption/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP File Encryption: Encrypt &amp; Decrypt Files Online">
-    <meta property="og:description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
+    <meta property="og:title" content="Decrypt a PGP or GPG File Online: .gpg, .pgp and .asc">
+    <meta property="og:description" content="Decrypt .gpg, .pgp, or .asc files in your browser with a private key or password, and encrypt files the same way. Nothing is uploaded.">
     <meta property="og:url" content="https://onlinepgp.com/tools/pgp-file-encryption/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP File Encryption: Encrypt &amp; Decrypt Files Online">
-    <meta name="twitter:description" content="Encrypt any file with a PGP public key or password, and decrypt .pgp, .gpg, or .asc files 100% locally in your browser.">
+    <meta name="twitter:title" content="Decrypt a PGP or GPG File Online: .gpg, .pgp and .asc">
+    <meta name="twitter:description" content="Decrypt .gpg, .pgp, or .asc files in your browser with a private key or password, and encrypt files the same way. Nothing is uploaded.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
@@ -45,11 +45,11 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
-    <script src="/asset/script.js?v=6.3.3-2" defer></script>
+    <script src="/asset/script.js?v=6.3.3-3" defer></script>
     <script src="/asset/tools/pgp-file-encryption.js?v=6.3.3" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP File Encryption", "url": "https://onlinepgp.com/tools/pgp-file-encryption/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP File Encryption and Decryption", "url": "https://onlinepgp.com/tools/pgp-file-encryption/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -106,6 +106,8 @@
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -123,8 +125,8 @@
     <section class="hero">
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/pgp-file-encryption.webp" alt="" width="72" height="72">
-            <h1>PGP File Encryption</h1>
-            <p>Encrypt and decrypt files locally in your browser using OpenPGP.js. No file is ever uploaded.</p>
+            <h1>Decrypt a PGP or GPG File Online</h1>
+            <p>You can decrypt a .gpg, .pgp, or .asc file in your browser with a private key or a password, and you can encrypt a file with a public key the same way. The file stays on your device and is never uploaded.</p>
         </div>
     </section>
     <main class="container">
@@ -149,9 +151,9 @@
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
             
-            <h2>Client-Side PGP File Encryption</h2>
-            <p>While our <a href="/">homepage PGP tool</a> focuses on text messages, you often need to protect binary files, such as PDFs, tax documents, archives, or backups. This tool encrypts and decrypts files directly in your browser's memory using OpenPGP.js and triggers a local download.</p>
-            <h2>How to Encrypt and Decrypt Step by Step</h2>
+            <h2>Can I decrypt a .gpg or .pgp file in the browser?</h2>
+            <p>Yes. This page decrypts <code>.gpg</code>, <code>.pgp</code>, and <code>.asc</code> files in your browser with a private key or a password. The <a href="/decrypt/">PGP decrypt</a> and <a href="/encrypt/">PGP encrypt</a> pages handle text messages. Use this page when you need to decrypt a <code>.gpg</code>, <code>.pgp</code>, or <code>.asc</code> file, or to encrypt a PDF, archive, or other file. Everything runs in your browser's memory with OpenPGP.js and downloads locally.</p>
+            <h2>How do I encrypt or decrypt a PGP file?</h2>
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -250,6 +252,10 @@
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>

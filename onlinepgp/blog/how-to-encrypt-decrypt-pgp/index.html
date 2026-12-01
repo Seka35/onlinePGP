@@ -45,7 +45,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=6.3.3-2" defer></script>
+    <script src="/asset/script.js?v=6.3.3-3" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
     <script type="application/ld+json">
@@ -68,7 +68,7 @@
                 }
         },
         "datePublished": "2026-11-23",
-        "dateModified": "2026-11-23",
+        "dateModified": "2026-12-01",
         "mainEntityOfPage": "https://onlinepgp.com/blog/how-to-encrypt-decrypt-pgp/"
 }
     </script>
@@ -98,7 +98,15 @@
                         "name": "Can I encrypt attachments or files with PGP?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Yes, desktop tools like GnuPG can encrypt arbitrary binary files, while browser tools like OnlinePGP.com focus on text messages."
+                                "text": "Yes. Use the PGP file tool in your browser, or desktop software such as GnuPG, to encrypt PDFs, photos, and other files. The message tool on this site is for text."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Why can't I decrypt a PGP message with a public key?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "A public key only encrypts or verifies a signature. To decrypt, you need the matching private key and its passphrase."
                         }
                 },
                 {
@@ -127,6 +135,8 @@
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -152,6 +162,8 @@
                         <li><a href="#part-1-how-to-encrypt-a-message">Part 1: How to Encrypt a Message</a></li>
                         <li><a href="#encrypting-to-yourself-keeping-a-readable-copy">Encrypting to Yourself (Keeping a Readable Copy)</a></li>
                         <li><a href="#part-2-how-to-decrypt-a-message">Part 2: How to Decrypt a Message</a></li>
+                        <li><a href="#which-key-decrypts-a-pgp-message">Which key decrypts a PGP message?</a></li>
+                        <li><a href="#decrypting-a-gpg-message-in-the-browser">Can I decrypt a GPG message in the browser?</a></li>
                         <li><a href="#ascii-armor-pitfalls-to-watch-out-for">ASCII Armor Pitfalls to Watch Out For</a></li>
                         <li><a href="#troubleshooting-common-decryption-errors">Troubleshooting Common Decryption Errors</a></li>
                         <li><a href="#text-messages-vs-binary-files">Text Messages vs. Binary Files</a></li>
@@ -161,24 +173,25 @@
             </aside>
             <article class="card article-content">
                 <h1>How to Encrypt and Decrypt a Message with PGP Step by Step</h1>
-                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-11-23">November 23, 2026</time> &bull; 4 min read</div>
+                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-11-23">November 23, 2026</time> &bull; Updated <time datetime="2026-12-01">December 1, 2026</time> &bull; 7 min read</div>
                 <img class="article-hero-img" src="/static/blog/how-to-encrypt-decrypt-pgp-hero.webp" alt="A document beside a locked capsule, illustrating PGP encryption and decryption" width="1200" height="630" loading="lazy">
+<p>To encrypt a PGP message, you use the recipient's public key; to decrypt one, you use your matching private key and its passphrase. This guide walks through both steps in the browser, then explains common errors, GPG compatibility, and when to use the <a href="/encrypt/">PGP encryption tool</a> or the <a href="/decrypt/">PGP decrypt</a> page.</p>
                 <h2 id="before-you-begin">Before You Begin</h2><p>To exchange encrypted messages with someone using PGP, you need two things: the recipient's <strong>public key</strong> (to encrypt messages to them) and your own <strong>private key</strong> plus passphrase (to decrypt messages they send to you).</p><p>If you do not have a key pair yet, <a href='/'>generate a PGP key online</a> first and share your public key with your contact. Before trusting a new contact's public key for sensitive topics, always <a href='/blog/how-to-share-public-key-verify-fingerprints/'>verify their key fingerprint</a>.</p>
-<h2 id="part-1-how-to-encrypt-a-message">Part 1: How to Encrypt a Message</h2><p>1. Obtain the recipient's ASCII-armored public key. It starts with <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code> and ends with <code>-----END PGP PUBLIC KEY BLOCK-----</code>.</p><p>2. Open the <strong>Encrypt</strong> tab on <a href='/'>OnlinePGP.com</a>.</p><p>3. Paste the recipient's public key into the field labeled <em>Enter the recipient's public key here</em> (or click <strong>IMPORT PUBLIC KEY</strong> to load a <code>.txt</code> file).</p><p>4. Type or paste your confidential message into the <em>Enter the text to be encrypted here</em> box and click <strong>ENCRYPT TEXT</strong>.</p><p>5. Copy the resulting <code>-----BEGIN PGP MESSAGE-----</code> block and send it to your recipient over email, chat, or any other channel. Even if intercepted, the ciphertext is unreadable without the recipient's private key.</p>
+<h2 id="part-1-how-to-encrypt-a-message">Part 1: How to Encrypt a Message</h2><p>1. Obtain the recipient's ASCII-armored public key. It starts with <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code> and ends with <code>-----END PGP PUBLIC KEY BLOCK-----</code>.</p><p>2. Open the <a href="/encrypt/">PGP encryption tool</a> (or the Encrypt tab on <a href="/#encrypt">the homepage</a>).</p><p>3. Paste the recipient's public key into the field labeled <em>Enter the recipient's public key here</em> (or click <strong>IMPORT PUBLIC KEY</strong> to load a <code>.txt</code> file).</p><p>4. Type or paste your confidential message into the <em>Enter the text to be encrypted here</em> box and click <strong>ENCRYPT TEXT</strong>.</p><p>5. Copy the resulting <code>-----BEGIN PGP MESSAGE-----</code> block and send it to your recipient over email, chat, or any other channel. Even if intercepted, the ciphertext is unreadable without the recipient's private key.</p>
 <img class="article-mid-img" src="/static/blog/how-to-encrypt-decrypt-pgp-1.webp" alt="Two browser windows connected by a padlock and key, illustrating encrypting in one place and decrypting in another" width="900" height="500" loading="lazy">
 <h2 id="encrypting-to-yourself-keeping-a-readable-copy">Encrypting to Yourself (Keeping a Readable Copy)</h2><p>A common surprise for newcomers is that once you encrypt a message to someone else's public key, <em>you cannot decrypt it yourself</em>. If you want to keep a readable copy of what you sent, desktop clients like Thunderbird and GnuPG can encrypt a message to both the recipient's key and your own public key at the same time.</p><p>Note that the current web interface on OnlinePGP.com encrypts to the single public key pasted into the field. If you need an encrypted archive copy for yourself, you would either save the plaintext locally in an encrypted folder or run a second encryption pass with your own public key.</p>
-<h2 id="part-2-how-to-decrypt-a-message">Part 2: How to Decrypt a Message</h2><p>1. Copy the entire encrypted message block, including the <code>-----BEGIN PGP MESSAGE-----</code> and <code>-----END PGP MESSAGE-----</code> lines.</p><p>2. In the <strong>Decrypt</strong> tab of <a href='/'>our PGP tool</a>, paste your private key into <em>Enter the private key here</em> (or click <strong>IMPORT PRIVATE KEY</strong>).</p><p>3. Enter the passphrase that protects your private key in <em>Enter the passphrase here</em>.</p><p>4. Paste the encrypted message into <em>Enter the text to be decoded here</em> and click <strong>DECRYPT TEXT</strong>. Your original plaintext message will appear in the output box.</p>
+<h2 id="part-2-how-to-decrypt-a-message">Part 2: How to Decrypt a Message</h2><p>1. Copy the entire encrypted message block, including the <code>-----BEGIN PGP MESSAGE-----</code> and <code>-----END PGP MESSAGE-----</code> lines. If a mail or chat app added extra spaces or broke lines, paste it as plain text and restore the header and footer exactly.</p><p>2. Open the <a href="/decrypt/">PGP decrypt</a> page (or the Decrypt tab on <a href="/#decrypt">the homepage</a>). Paste your private key into <em>Enter the private key here</em>, or click <strong>IMPORT PRIVATE KEY</strong>.</p><p>3. Enter the passphrase that protects your private key in <em>Enter the passphrase here</em>. There is no recovery if the passphrase is wrong: the site never sees it and cannot reset it.</p><p>4. Paste the encrypted message into <em>Enter the text to be decoded here</em> and click <strong>DECRYPT TEXT</strong>. Your original plaintext message will appear in the output box. When you are finished, clear the private key and passphrase from the form.</p><h2 id="which-key-decrypts-a-pgp-message">Which key decrypts a PGP message?</h2><p>A PGP message is locked to one or more public keys. Only the matching <strong>private key</strong> (and its passphrase) can unlock it. The sender's public key cannot decrypt the message, and your own public key cannot decrypt a message that was encrypted only to someone else.</p><p>If decryption fails with an error about a missing key, you almost always have the wrong private key, or the sender used an old or different public key than the one you think they used. Confirm which public key they encrypted to, then import the private key that belongs to that public key.</p><h2 id="decrypting-a-gpg-message-in-the-browser">Can I decrypt a GPG message in the browser?</h2><p>Yes. GnuPG (GPG), Kleopatra, Thunderbird, and this site all speak OpenPGP, so a message created with GPG can be decrypted here if you paste the ASCII armor block and the matching private key. Ciphertext from OnlinePGP can also be decrypted in GPG.</p><p>If you have a <code>.gpg</code>, <code>.pgp</code>, or <code>.asc</code> file instead of a text block, use the <a href="/tools/pgp-file-encryption/">file decryption tool</a> rather than the message form.</p>
 <h2 id="ascii-armor-pitfalls-to-watch-out-for">ASCII Armor Pitfalls to Watch Out For</h2><p>Because PGP messages are sent as plain text, formatting changes introduced by email clients or chat apps can break decryption. Watch out for missing header or footer lines (leaving out even a single hyphen in <code>-----BEGIN PGP MESSAGE-----</code> makes the block unreadable), rich-text line wrapping, invisible HTML tags, and smart quotes.</p><p>Always paste PGP blocks in plain-text mode whenever your email client or chat app supports it.</p>
-<h2 id="troubleshooting-common-decryption-errors">Troubleshooting Common Decryption Errors</h2><p>If decryption fails, work through this checklist: first, confirm the sender encrypted the message using your <em>current</em> public key and not an older or revoked key. Second, verify you are using the matching private key. Third, double-check your passphrase for typos or Caps Lock. Fourth, check that the ciphertext was not truncated. Finally, if the sender used a newer OpenPGP v6-only key or algorithm, an older v4 client may not support it.</p>
-<h2 id="text-messages-vs-binary-files">Text Messages vs. Binary Files</h2><p>Browser-based tools like OnlinePGP.com are designed for text messages. If you need to encrypt photos, PDFs, or large archives, use desktop software such as GnuPG (<code>gpg --encrypt --recipient user@example.com file.pdf</code>), which can encrypt arbitrary binary files directly on your computer.</p><p>Next, learn how digital signatures prove who sent a message in <a href='/blog/what-is-pgp/'>What Is PGP and How Does It Work?</a>, avoid common pitfalls in <a href='/blog/common-pgp-mistakes/'>Common PGP Mistakes</a>, or set up daily encrypted email in <a href='/blog/pgp-for-email/'>PGP for Email</a>.</p>
-<h2 id="faq">Frequently Asked Questions</h2><h3>Whose key do I use to encrypt a message?</h3><p>Always use the recipient&#x27;s public key—never your own public key (unless you are encrypting a note to yourself).</p><h3>Why can&#x27;t I decrypt a message I just encrypted?</h3><p>Because it was encrypted with the recipient&#x27;s public key, only the recipient&#x27;s private key can decrypt it.</p><h3>Can I encrypt attachments or files with PGP?</h3><p>Yes, desktop tools like GnuPG can encrypt arbitrary binary files, while browser tools like OnlinePGP.com focus on text messages.</p><h3>Is it safe to send PGP ciphertext over ordinary email or chat?</h3><p>Yes. The entire purpose of PGP is that the encrypted message block can travel over untrusted channels without revealing its contents.</p>
+<h2 id="troubleshooting-common-decryption-errors">Troubleshooting Common Decryption Errors</h2><p>If decryption fails, work through this checklist:</p><p>1. Confirm the sender encrypted the message using your <em>current</em> public key, not an older or revoked key.</p><p>2. Verify you imported the matching private key, not a public key and not a different key pair.</p><p>3. Recheck the passphrase for typos or Caps Lock. A single wrong character will fail, and there is no reset.</p><p>4. Check that the ciphertext was not truncated and that the BEGIN and END lines are intact. Re-copy the block as plain text if a mail client wrapped or escaped it.</p><p>5. If the sender used a newer OpenPGP v6-only key or algorithm, an older v4 client may not support it. Try decrypting in a current GnuPG install as a second check.</p><p>Still stuck? The <a href="/decrypt/">PGP decrypt</a> page shows a status message under the form that often names the problem (missing key, bad passphrase, or unreadable armor).</p>
+<h2 id="text-messages-vs-binary-files">Text Messages vs. Binary Files</h2><p>The <a href="/encrypt/">PGP encryption tool</a> and <a href="/decrypt/">PGP decrypt</a> page are designed for text messages. If you need to encrypt or decrypt photos, PDFs, or archives, use the <a href="/tools/pgp-file-encryption/">PGP file tool</a>, which runs in the browser, or desktop software such as GnuPG on your computer.</p><p>Next, learn how digital signatures prove who sent a message in <a href='/blog/what-is-pgp/'>What Is PGP and How Does It Work?</a>, avoid common pitfalls in <a href='/blog/common-pgp-mistakes/'>Common PGP Mistakes</a>, or set up daily encrypted email in <a href='/blog/pgp-for-email/'>PGP for Email</a>.</p>
+<h2 id="faq">Frequently Asked Questions</h2><h3>Whose key do I use to encrypt a message?</h3><p>Always use the recipient&#x27;s public key, never your own public key (unless you are encrypting a note to yourself).</p><h3>Why can&#x27;t I decrypt a message I just encrypted?</h3><p>Because it was encrypted with the recipient&#x27;s public key, only the recipient&#x27;s private key can decrypt it.</p><h3>Can I encrypt attachments or files with PGP?</h3><p>Yes. Use the <a href="/tools/pgp-file-encryption/">PGP file tool</a> in your browser, or desktop software such as GnuPG, to encrypt PDFs, photos, and other files. The message tool on this site is for text.</p><h3>Why can't I decrypt a PGP message with a public key?</h3><p>A public key only encrypts (or verifies a signature). To decrypt, you need the matching private key and its passphrase. If you only have a public key, ask the intended recipient to decrypt the message, or check that you imported the correct private key.</p><h3>Is it safe to send PGP ciphertext over ordinary email or chat?</h3><p>Yes. The entire purpose of PGP is that the encrypted message block can travel over untrusted channels without revealing its contents.</p>
                 <div class="cta-box">
                     <h3>Try It Now with OnlinePGP.com</h3>
-                    <p>Put this guide into practice right away. Generate a PGP key pair, encrypt a message, or verify a signature 100% locally in your browser.</p>
-                    <a href="/" class="btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        Open the Online PGP Tool
-                    </a>
+                    <p>Put this guide into practice right away. Encrypt or decrypt a message 100% locally in your browser.</p>
+                    <p>
+                        <a href="/encrypt/" class="btn">Open the PGP encryption tool</a>
+                        <a href="/decrypt/" class="btn">Open PGP Decrypt</a>
+                    </p>
                 </div>
             </article>
         </div>
@@ -187,6 +200,10 @@
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>

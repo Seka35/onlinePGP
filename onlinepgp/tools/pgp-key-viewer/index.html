@@ -15,19 +15,19 @@
         })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP Key Viewer: Check Fingerprint &amp; Key Info Online</title>
-    <meta name="description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
+    <title>PGP Key Reader and Viewer: Fingerprint, User ID and Expiry</title>
+    <meta name="description" content="PGP key reader: inspect any OpenPGP public key locally in your browser. Read the fingerprint, user ID, algorithm, creation and expiration dates, and subkeys.">
     <link rel="canonical" href="https://onlinepgp.com/tools/pgp-key-viewer/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP Key Viewer: Check Fingerprint &amp; Key Info Online">
-    <meta property="og:description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
+    <meta property="og:title" content="PGP Key Reader and Viewer: Fingerprint, User ID and Expiry">
+    <meta property="og:description" content="PGP key reader: inspect any OpenPGP public key locally in your browser. Read the fingerprint, user ID, algorithm, creation and expiration dates, and subkeys.">
     <meta property="og:url" content="https://onlinepgp.com/tools/pgp-key-viewer/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP Key Viewer: Check Fingerprint &amp; Key Info Online">
-    <meta name="twitter:description" content="Inspect any OpenPGP public key locally in your browser. View fingerprint, key ID, algorithm, creation/expiration dates, user IDs, and subkeys.">
+    <meta name="twitter:title" content="PGP Key Reader and Viewer: Fingerprint, User ID and Expiry">
+    <meta name="twitter:description" content="PGP key reader: inspect any OpenPGP public key locally in your browser. Read the fingerprint, user ID, algorithm, creation and expiration dates, and subkeys.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
@@ -45,11 +45,11 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
-    <script src="/asset/script.js?v=6.3.3-2" defer></script>
+    <script src="/asset/script.js?v=6.3.3-3" defer></script>
     <script src="/asset/tools/pgp-key-viewer.js?v=6.3.3" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Key Viewer", "url": "https://onlinepgp.com/tools/pgp-key-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Key Reader and Viewer", "url": "https://onlinepgp.com/tools/pgp-key-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -106,6 +106,8 @@
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -123,8 +125,8 @@
     <section class="hero">
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/pgp-key-viewer.webp" alt="" width="72" height="72">
-            <h1>PGP Key Viewer</h1>
-            <p>Paste an ASCII-armored OpenPGP key to inspect its fingerprint, algorithm, dates, user IDs, and subkeys 100% client-side.</p>
+            <h1>PGP Key Reader and Viewer</h1>
+            <p>This PGP key reader shows the fingerprint, user ID, algorithm, dates, and subkeys of an ASCII-armored OpenPGP key. Everything runs locally in your browser, and the key is not uploaded to our server.</p>
         </div>
     </section>
     <main class="container">
@@ -141,10 +143,10 @@
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
             
-            <h2>What the PGP Key Viewer Does</h2>
-            <p>Before trusting a contact's public key or encrypting sensitive data, you should verify what is actually inside the key block. Our client-side PGP Key Viewer parses any ASCII-armored OpenPGP key locally in your browser using OpenPGP.js, without uploading anything to a server.</p>
+            <h2>What does this PGP key reader show?</h2>
+            <p>It shows what is actually inside a public key block before you trust a contact or encrypt to them. Our client-side PGP key reader parses any ASCII-armored OpenPGP key locally in your browser using OpenPGP.js, without uploading anything to a server.</p>
             <p>It extracts the full cryptographic fingerprint (formatted in readable 4-character groups), the long 64-bit Key ID, the public-key algorithm and bit length (such as RSA-2048, RSA-4096, or Ed25519/X25519), creation and expiration dates, attached User IDs (name and email), subkeys, and whether the key has been revoked.</p>
-            <h2>How to Use It Step by Step</h2>
+            <h2>How do I read a PGP key?</h2>
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -244,6 +246,10 @@
         <div class="footer-inner">
             <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
             <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>
