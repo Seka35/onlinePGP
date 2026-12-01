@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>How to Read a PGP Key: Fingerprint, User ID and Expiry - OnlinePGP.com</title>
+    <meta name="description" content="Learn how to read a PGP public key safely: fingerprint versus key ID, user ID, expiry dates, and subkeys. Inspect a key in your browser without uploading it.">
+    <link rel="canonical" href="https://onlinepgp.com/blog/how-to-read-a-pgp-key/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Read a PGP Key: Fingerprint, User ID and Expiry">
+    <meta property="og:description" content="Learn how to read a PGP public key safely: fingerprint versus key ID, user ID, expiry dates, and subkeys. Inspect a key in your browser without uploading it.">
+    <meta property="og:url" content="https://onlinepgp.com/blog/how-to-read-a-pgp-key/">
+    <meta property="og:image" content="https://onlinepgp.com/static/blog/how-to-read-a-pgp-key-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Read a PGP Key: Fingerprint, User ID and Expiry">
+    <meta name="twitter:description" content="Learn how to read a PGP public key safely: fingerprint versus key ID, user ID, expiry dates, and subkeys. Inspect a key in your browser without uploading it.">
+    <meta name="twitter:image" content="https://onlinepgp.com/static/blog/how-to-read-a-pgp-key-hero.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* TODO: Enable Google's certified CMP (Privacy & messaging) in Google AdSense for EEA/UK traffic. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=6.3.3-4" defer></script>
+    <script src="/asset/consent.js?v=20261129r" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Read a PGP Key: Fingerprint, User ID and Expiry",
+        "description": "Learn how to read a PGP public key safely: fingerprint versus key ID, user ID, expiry dates, and subkeys. Inspect a key in your browser without uploading it.",
+        "image": "https://onlinepgp.com/static/blog/how-to-read-a-pgp-key-hero.webp",
+        "author": {
+                "@type": "Organization",
+                "name": "OnlinePGP Editorial Team"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "OnlinePGP.com",
+                "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://onlinepgp.com/static/logo.webp"
+                }
+        },
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "mainEntityOfPage": "https://onlinepgp.com/blog/how-to-read-a-pgp-key/"
+}
+    </script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Is it safe to paste a PGP public key into a key reader?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. A public key is meant to be shared and inspected. Do not paste a private key into a viewer or into any form that only needs a fingerprint. Use a private key only in a decrypt or sign tool on a machine you trust."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "What is the difference between a fingerprint and a key ID?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "The fingerprint is the long hash you should verify with the key owner. A key ID is a shorter suffix used as a label. Short key IDs can collide, so they are not a safe way to identify a key on their own."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Can I trust a PGP key because the user ID has the right name?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. Anyone can type a name or email address onto a key they create. Confirm the full fingerprint with the person you intend to reach, using a channel you already trust."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "What happens when a PGP key expires?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Software will usually refuse to encrypt new messages to an expired key and may warn about signatures. You can often still decrypt old messages with the private key. For a lost or leaked key, revoke it instead of waiting for the expiry date."
+                        }
+                }
+        ]
+}
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
+                            <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                            <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                            <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                            <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                            <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                            <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                            <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                            <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                            <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                        </div>
+                    </li>
+                    <li><a href="/blog/" aria-current="page">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Read a PGP Key: Fingerprint, User ID and Expiry</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box" open>
+                    <summary>Table of Contents</summary>
+                    <ul>
+                        <li><a href="#what-information-is-safe-to-read-on-a-pgp-key">What information is safe to read on a PGP key?</a></li>
+                        <li><a href="#what-is-a-pgp-fingerprint-and-how-is-it-different-from-a-key-id">What is a PGP fingerprint and how is it different from a key ID?</a></li>
+                        <li><a href="#what-is-a-user-id-on-a-pgp-key">What is a user ID on a PGP key?</a></li>
+                        <li><a href="#what-does-a-key-expiry-date-mean">What does a key expiry date mean?</a></li>
+                        <li><a href="#what-are-subkeys">What are subkeys?</a></li>
+                        <li><a href="#how-do-i-inspect-a-key-in-the-browser">How do I inspect a key in the browser?</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                    </ul>
+                </details>
+            </aside>
+            <article class="card article-content">
+
+                <h1>How to Read a PGP Key: Fingerprint, User ID and Expiry</h1>
+                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-12-01">December 1, 2026</time> &bull; 8 min read</div>
+                <img class="article-hero-img" src="/static/blog/how-to-read-a-pgp-key-hero.webp" alt="A key card with a magnifier, fingerprint, user badge and calendar, illustrating how to read a PGP key" width="1200" height="630" loading="lazy">
+                <p>You can read a PGP public key by pasting the ASCII-armored block into a key reader and checking the fingerprint, user ID, algorithm, creation and expiry dates, and subkeys. That inspection is safe because a public key is meant to be shared. This guide explains what each field means, why a fingerprint is safer than a short key ID, and how to inspect a key in the browser before you encrypt to it.</p>
+                <h2 id="what-information-is-safe-to-read-on-a-pgp-key">What information is safe to read on a PGP key?</h2>
+<p>A <strong>public key</strong> is safe to open, inspect, and share. It is the block that starts with <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code>. Reading it does not give anyone the power to decrypt your mail or to sign as you. Tools that only parse a public key, such as the <a href="/tools/pgp-key-viewer/">PGP key viewer</a>, are designed for this job: they show identity and metadata so you can decide whether to use the key.</p>
+<p>A <strong>private key</strong> is not for casual reading and not for sharing. It starts with <code>-----BEGIN PGP PRIVATE KEY BLOCK-----</code>. Do not paste a private key into a key viewer, a chat, or a website that only needs to display a fingerprint. If you need to confirm you have the right secret key, do it on a machine you trust, and prefer your own keyring or a local tool. The decrypt flow that actually uses a private key is described in <a href="/blog/pgp-decrypt-needs-private-key/">Why You Need Your Private Key to Decrypt a PGP Message</a>.</p>
+<p>When someone sends you a key, they should send the public block only. If a file contains both, or if the header says PRIVATE, stop and treat it as a secret. Public key inspection is the topic of this article.</p><h2 id="what-is-a-pgp-fingerprint-and-how-is-it-different-from-a-key-id">What is a PGP fingerprint and how is it different from a key ID?</h2>
+<p>The <strong>fingerprint</strong> is a hash of the public key material, usually shown as 40 hexadecimal characters for a v4 key (sometimes grouped in five-character clusters). It is the value you should compare with the owner, on a call or another channel you already trust, before you encrypt sensitive data to that key or trust a signature from it.</p>
+<p>A <strong>key ID</strong> is a shorter suffix of that identity, often 8 or 16 hex characters. Clients print key IDs because they are easier to glance at, and encrypted messages may list them as a hint for which secret key to try. Short 8-character IDs are not unique enough. Different keys can share a short ID, which has been used in confusion and collision attacks historically. Do not accept a key because the last eight characters look familiar.</p>
+<p>When two people verify a key, they should read the full fingerprint, not a truncated ID. Our longer walkthrough is <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Share Your Public Key and Verify Fingerprints</a>. You can also turn a fingerprint into a QR code with the <a href="/tools/pgp-qr-code/">PGP QR code generator</a> if that makes an in-person check easier.</p>
+<p>If a fingerprint does not match what the owner read to you, do not use the key, even if the user ID shows the right name and email address. User IDs are labels; the fingerprint is the identifier that binds to the key material.</p><h2 id="what-is-a-user-id-on-a-pgp-key">What is a user ID on a PGP key?</h2>
+<p>A user ID (often written User ID or UID) is a label attached to the key, typically a name and email address such as <code>Alex Rivera &lt;alex@example.com&gt;</code>. A key can have more than one user ID. Nothing in OpenPGP stops someone from putting any name or email they want on a key they generated, so a familiar user ID is not proof of identity.</p>
+<p>Treat the user ID as a filing label. It helps you search a keyring and tell two of your own keys apart. Trust comes from fingerprint verification, from signatures by keys you already trust (the web of trust, if you use it), or from a directory you have a separate reason to believe.</p>
+<p>If you are generating a new pair, put an email address you actually use and will still use, because people will encrypt to that identity. You can add or revoke user IDs later in desktop GnuPG, but people who already saved the old key may not pick up the change automatically. For generation advice, see <a href="/blog/how-to-generate-pgp-key/">How to Generate a PGP Key Safely</a>.</p><h2 id="what-does-a-key-expiry-date-mean">What does a key expiry date mean?</h2>
+<p>Many OpenPGP keys have a creation date and, optionally, an expiration date. After a key expires, well-behaved software will refuse to encrypt new messages to it, and may warn when verifying signatures made after the expiry. Messages already encrypted to that key can often still be decrypted with the private key; expiry is a policy on future use, not a shredder for old ciphertext.</p>
+<p>Expiry is useful because it forces a check-in: you extend the date if the key is still in use, or you let it lapse if you have moved on. It is not a substitute for revocation. If a private key is lost or leaked before the expiry date, you should issue a revocation certificate so others stop using the public key immediately, rather than waiting for the clock.</p>
+<p>A key with no expiration is valid until it is revoked or people stop using it. That is convenient, and it is also easy to forget in a backup. Whether you set an expiry is a trade-off; many guides suggest a period such as one or two years and a reminder to extend it. The <a href="/tools/pgp-key-viewer/">key viewer</a> shows creation and expiration dates when they are present in the packet.</p>
+<p>If a key looks expired and you still need to talk to that person, contact them out of band and ask for a renewed or new public key, then verify the new fingerprint. Do not disable expiry checks just to force a message through unless you understand the risk.</p><h2 id="what-are-subkeys">What are subkeys?</h2>
+<p>A modern OpenPGP key is often a <strong>primary key</strong> plus one or more <strong>subkeys</strong>. The primary key usually certifies identity (it signs user IDs and other keys). A separate subkey is often used for encryption, and another may be used for day-to-day signing. From the outside, people still share one public key block that contains all of these parts.</p>
+<p>When you inspect a key, you may see several fingerprints or key IDs, plus algorithms such as RSA, ECDSA, EdDSA, or ECDH, and flags that say what each part is for. The fingerprint you generally verify with the owner is the primary key fingerprint, unless they have told you to check a specific subkey.</p>
+<p>Subkeys matter when decryption fails even though "you have the key." If you exported only a signing subkey, or imported a partial backup, the encryption subkey may be missing. Export the complete public or private bundle from your keyring, then inspect it again. Terminology for implementations is covered in <a href="/blog/pgp-vs-gpg-vs-openpgp/">PGP vs GPG vs OpenPGP</a>.</p><h2 id="how-do-i-inspect-a-key-in-the-browser">How do I inspect a key in the browser?</h2>
+<p>1. Copy the public key block, including <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code> and the matching END line, or save it as a <code>.asc</code> file.</p>
+<p>2. Open the <a href="/tools/pgp-key-viewer/">PGP key reader and viewer</a>. Paste the block or import the file. The tool runs locally in your browser; the key is not uploaded to the server.</p>
+<p>3. Read the fingerprint, user IDs, algorithm, creation and expiry dates, and subkeys. Compare the fingerprint with the value the owner gave you on a trusted channel.</p>
+<p>4. Only then encrypt to that key, for example on the <a href="/encrypt/">PGP encryption tool</a> page, or accept signatures from it. If the armor is damaged, restore the BEGIN and END lines and try again. If you need a refresher on message blocks, see <a href="/blog/what-is-a-pgp-message/">What a PGP Message Looks Like</a>.</p>
+<p>If you are learning OpenPGP in general, the overview in <a href="/blog/what-is-pgp/">What Is PGP and How Does It Work?</a> puts these fields in context. If something about the key looks off (expired, unexpected user ID, or a fingerprint that does not match), do not ignore it. Pick another channel or wait for a key you can verify.</p>
+                <h2 id="faq">Frequently Asked Questions</h2>
+                <h3>Is it safe to paste a PGP public key into a key reader?</h3>
+<p>Yes. A public key is meant to be shared and inspected. Do not paste a private key into a viewer or into any form that only needs a fingerprint. Use a private key only in a decrypt or sign tool on a machine you trust.</p><h3>What is the difference between a fingerprint and a key ID?</h3>
+<p>The fingerprint is the long hash you should verify with the key owner. A key ID is a shorter suffix used as a label. Short key IDs can collide, so they are not a safe way to identify a key on their own.</p><h3>Can I trust a PGP key because the user ID has the right name?</h3>
+<p>No. Anyone can type a name or email address onto a key they create. Confirm the full fingerprint with the person you intend to reach, using a channel you already trust.</p><h3>What happens when a PGP key expires?</h3>
+<p>Software will usually refuse to encrypt new messages to an expired key and may warn about signatures. You can often still decrypt old messages with the private key. For a lost or leaked key, revoke it instead of waiting for the expiry date.</p>
+                <div class="cta-box">
+                    <h3>Inspect a public key now</h3>
+                    <p>Paste a public key into the key viewer to read its fingerprint, user ID, expiry, and subkeys, then encrypt only if the fingerprint matches.</p>
+                    <p>
+                        <a href="/tools/pgp-key-viewer/" class="btn">Open the key viewer</a>
+                        <a href="/blog/how-to-share-public-key-verify-fingerprints/" class="btn">Verify a fingerprint</a>
+                    </p>
+                </div>
+
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+        <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-current="page" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+    <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent">
+        <div class="consent-inner">
+            <p>We use cookies for Google Analytics and Google AdSense. Your PGP keys and messages are always processed locally in your browser. See our <a href="/privacy/">Privacy Policy</a>.</p>
+            <div class="consent-actions">
+                <button type="button" id="consent-reject" class="consent-reject">Reject</button>
+                <button type="button" id="consent-accept">Accept</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

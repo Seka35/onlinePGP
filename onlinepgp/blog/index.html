@@ -50,7 +50,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
-    <script src="/asset/script.js?v=6.3.3-3" defer></script>
+    <script src="/asset/script.js?v=6.3.3-4" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
 </head>
@@ -70,6 +70,8 @@
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
                             <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
                             <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                            <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                            <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -95,7 +97,7 @@
         <section class="card">
             <h2>Why Learn PGP?</h2>
             <p>Pretty Good Privacy (PGP) remains one of the most widely interoperable standards for end-to-end encrypted email, file protection, and cryptographic software signing. Whether you are sending a confidential message for the first time or setting up long-term keys in Thunderbird or GnuPG, understanding how public-key cryptography works in practice helps you avoid costly mistakes.</p>
-            <p>These guides are written for everyday users, developers, journalists, and privacy-conscious readers. Each tutorial pairs clear explanations with practical steps you can test immediately using our <a href="/">free client-side Online PGP tool</a>—where keys and messages stay in your browser.</p>
+            <p>These guides are written for everyday users, developers, journalists, and privacy-conscious readers. Each tutorial pairs clear explanations with practical steps you can test immediately using our <a href="/">free client-side Online PGP tool</a>, where keys and messages stay in your browser.</p>
         </section>
         <div class="blog-grid">
             <article class="blog-card featured">
@@ -107,6 +109,61 @@
                         <p>Understand public-key cryptography, hybrid encryption, digital signatures, and when OpenPGP is the right tool.</p>
                     </div>
                     <a href="/blog/what-is-pgp/" class="btn">Read Guide</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="/static/blog/how-to-decrypt-gpg-pgp-file-hero.webp" alt="A laptop beside a locked emerald folder and a document, illustrating decrypting a PGP or GPG file" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">How-to &bull; 9 min read</div>
+                        <h2><a href="/blog/how-to-decrypt-gpg-pgp-file/">How to Decrypt a GPG or PGP File Online</a></h2>
+                        <p>Decrypt a .gpg, .pgp, or .asc file in your browser with a private key or password, and learn how file decryption differs from a text message.</p>
+                    </div>
+                    <a href="/blog/how-to-decrypt-gpg-pgp-file/" class="btn">Read Guide</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="/static/blog/pgp-decrypt-needs-private-key-hero.webp" alt="An outlined public key beside a solid private key unlocking a padlock, illustrating why decryption needs the private key" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">Fundamentals &bull; 8 min read</div>
+                        <h2><a href="/blog/pgp-decrypt-needs-private-key/">Why You Need Your Private Key to Decrypt a PGP Message</a></h2>
+                        <p>A public key cannot open a PGP message. This guide explains the private key rule, wrong-key errors, and how to store a key and passphrase.</p>
+                    </div>
+                    <a href="/blog/pgp-decrypt-needs-private-key/" class="btn">Read Guide</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="/static/blog/what-is-a-pgp-message-hero.webp" alt="An emerald capsule with geometric bars and a padlock, illustrating an ASCII-armored PGP message" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">Fundamentals &bull; 7 min read</div>
+                        <h2><a href="/blog/what-is-a-pgp-message/">What a PGP Message Looks Like and How to Read One</a></h2>
+                        <p>Recognize BEGIN PGP MESSAGE armor, tell encrypted and signed blocks apart, and learn what a PGP message does and does not hide.</p>
+                    </div>
+                    <a href="/blog/what-is-a-pgp-message/" class="btn">Read Guide</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="/static/blog/how-to-read-a-pgp-key-hero.webp" alt="A key card with a magnifier, fingerprint, user badge and calendar, illustrating how to read a PGP key" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">How-to &bull; 8 min read</div>
+                        <h2><a href="/blog/how-to-read-a-pgp-key/">How to Read a PGP Key: Fingerprint, User ID and Expiry</a></h2>
+                        <p>Inspect a public key safely: fingerprint versus short key ID, user IDs, expiry dates, and subkeys, then confirm a key before you encrypt to it.</p>
+                    </div>
+                    <a href="/blog/how-to-read-a-pgp-key/" class="btn">Read Guide</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="/static/blog/igolder-alternative-hero.webp" alt="A dim unused browser window beside a glowing emerald lock and key window, illustrating a working browser PGP alternative" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">Comparisons &bull; 9 min read</div>
+                        <h2><a href="/blog/igolder-alternative/">iGolder Alternative: A Browser PGP Tool You Can Still Use</a></h2>
+                        <p>iGolder is no longer serving its PGP tool as of December 2026. Here is a factual status check and a fair look at browser and GnuPG alternatives.</p>
+                    </div>
+                    <a href="/blog/igolder-alternative/" class="btn">Read Guide</a>
                 </div>
             </article>
             <article class="blog-card">
@@ -170,7 +227,7 @@
                     <div>
                         <div class="blog-card-meta">Security &bull; 8 min read</div>
                         <h2><a href="/blog/common-pgp-mistakes/">Common PGP Mistakes (and How to Avoid Them)</a></h2>
-                        <p>From sharing private keys to skipping fingerprint checks—avoid the errors that break PGP security.</p>
+                        <p>From sharing private keys to skipping fingerprint checks, avoid the errors that break PGP security.</p>
                     </div>
                     <a href="/blog/common-pgp-mistakes/" class="btn">Read Guide</a>
                 </div>
@@ -205,6 +262,8 @@
             <ul class="footer-links">
                 <li><a href="/encrypt/">Encrypt</a></li>
                 <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
                 <li><a href="/tools/">Tools</a></li>
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>

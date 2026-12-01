@@ -15,19 +15,19 @@
         })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text</title>
-    <meta name="description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
+    <title>Verify a PGP Signature Online: Clear-Signed Text and .asc/.sig</title>
+    <meta name="description" content="Verify a PGP signature online in your browser. Check clear-signed text and detached .asc or .sig files with the signer public key. Nothing is uploaded.">
     <link rel="canonical" href="https://onlinepgp.com/tools/verify-signature/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text">
-    <meta property="og:description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
+    <meta property="og:title" content="Verify a PGP Signature Online: Clear-Signed Text and .asc/.sig">
+    <meta property="og:description" content="Verify a PGP signature online in your browser. Check clear-signed text and detached .asc or .sig files with the signer public key. Nothing is uploaded.">
     <meta property="og:url" content="https://onlinepgp.com/tools/verify-signature/">
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PGP Signature Verifier: Verify .asc/.sig &amp; Signed Text">
-    <meta name="twitter:description" content="Verify detached PGP signatures (.asc/.sig) on files and clear-signed text messages locally in your browser.">
+    <meta name="twitter:title" content="Verify a PGP Signature Online: Clear-Signed Text and .asc/.sig">
+    <meta name="twitter:description" content="Verify a PGP signature online in your browser. Check clear-signed text and detached .asc or .sig files with the signer public key. Nothing is uploaded.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/asset/styles.css?v=20261129r">
@@ -45,11 +45,22 @@
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/openpgp.min.js?v=6.3.3" defer></script>
-    <script src="/asset/script.js?v=6.3.3-3" defer></script>
+    <script src="/asset/script.js?v=6.3.3-4" defer></script>
     <script src="/asset/tools/verify-signature.js?v=6.3.3" defer></script>
     <script src="/asset/consent.js?v=20261129r" defer></script>
     <script src="/asset/file-dropzone.js?v=20261129r" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PGP Signature Verifier", "url": "https://onlinepgp.com/tools/verify-signature/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Verify a PGP Signature Online",
+    "url": "https://onlinepgp.com/tools/verify-signature/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "description": "Free, browser-based tool to verify a PGP signature online. Check clear-signed text and detached .asc or .sig files with a signer public key. Cryptography runs locally with OpenPGP.js, and files are not uploaded.",
+    "isAccessibleForFree": true
+}
+    </script>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -84,13 +95,46 @@
             "name": "Can I also sign messages on this site?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, use the Sign tab on the homepage Online PGP Tool."
+                "text": "Yes. Use the PGP Sign page, or the Sign tab on the homepage Online PGP Tool, to clear-sign a message with your private key."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When should I use this page instead of PGP Verify?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use this signature verifier when you have a detached .asc or .sig file, or when you want one page that also checks clear-signed text under the query verify pgp signature online. Use the PGP Verify page to check a pasted clear-signed message in the main tool's Verify tab."
             }
         }
     ]
 }
     </script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "PGP Signature Verifier", "item": "https://onlinepgp.com/tools/verify-signature/"}]}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://onlinepgp.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://onlinepgp.com/tools/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Verify a PGP Signature Online",
+            "item": "https://onlinepgp.com/tools/verify-signature/"
+        }
+    ]
+}
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -108,6 +152,8 @@
                             <a href="/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>Online PGP Tool</strong><span>Generate keys, encrypt, decrypt, sign and verify text</span></div></a>
                             <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
                             <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                            <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                            <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-tool.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
                             <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                             <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
@@ -125,13 +171,13 @@
     <section class="hero">
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/verify-signature.webp" alt="" width="72" height="72">
-            <h1>PGP Signature Verifier</h1>
-            <p>Verify detached file signatures (.asc/.sig) and clear-signed text messages using the signer&#x27;s public key.</p>
+            <h1>Verify a PGP Signature Online</h1>
+            <p>You can verify a PGP signature online by pasting the signer&#x27;s public key and either a clear-signed message or a file plus its detached .asc or .sig signature. The check runs locally in your browser with OpenPGP.js, and the file, message, and key are not uploaded.</p>
         </div>
     </section>
     <main class="container">
-        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; PGP Signature Verifier</div>
-        <section class="tool-panel" aria-label="PGP Signature Verifier">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Verify a PGP Signature Online</div>
+        <section class="tool-panel" aria-label="Verify a PGP Signature Online">
             
             <div id="vsStatus" class="tool-status" role="status"></div>
             <textarea id="vsPubKey" placeholder="Paste signer's -----BEGIN PGP PUBLIC KEY BLOCK-----" aria-label="Signer public key"></textarea>
@@ -145,9 +191,9 @@
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
             
-            <h2>Why Verify PGP Signatures?</h2>
-            <p>When you download software, security advisories, or important announcements, a valid PGP signature proves two things: the file or text came from the holder of the matching private key, and it has not been altered since it was signed.</p>
-            <h2>How to Verify a File or Message</h2>
+            <h2>Can I verify a PGP signature online?</h2>
+            <p>Yes. You can verify a PGP signature in your browser with the signer&#x27;s public key, without installing GnuPG. This page is the tool for checking clear-signed text and detached .asc or .sig files (the usual intent of &quot;verify pgp signature online&quot;). To verify a clear-signed message in the main OnlinePGP tool, use the <a href="/verify/">PGP Verify</a> page instead. When you download software, security advisories, or important announcements, a valid PGP signature proves two things: the file or text came from the holder of the matching private key, and it has not been altered since it was signed.</p>
+            <h2>How do I verify a PGP signature online?</h2>
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -194,6 +240,12 @@
                     </div>
                 </details>
                 <details class="faq-item">
+                    <summary>When should I use this page instead of PGP Verify?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Use this signature verifier when you have a detached .asc or .sig file, or when you want one page that also checks clear-signed text under the query &quot;verify pgp signature online.&quot; Use the <a href="/verify/">PGP Verify</a> page to check a pasted clear-signed message in the main tool's Verify tab.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
                     <summary>Does verifying a signature upload my file?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
                         <p>No. Verification runs 100% locally in your browser using OpenPGP.js.</p>
@@ -208,7 +260,7 @@
                 <details class="faq-item">
                     <summary>Can I also sign messages on this site?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>Yes, use the Sign tab on the homepage Online PGP Tool.</p>
+                        <p>Yes. Use the <a href="/sign/">PGP Sign</a> page, or the Sign tab on the homepage, to clear-sign a message with your private key.</p>
                     </div>
                 </details>
                 </div>
@@ -234,8 +286,22 @@
                 <article class="step-card tool-related-card">
                     <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height=" 64" loading="lazy">
                     <div>
+                        <h3><a href="/verify/">PGP Verify</a></h3>
+                        <p>Verify a clear-signed PGP message in the main tool.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height=" 64" loading="lazy">
+                    <div>
+                        <h3><a href="/sign/">PGP Sign</a></h3>
+                        <p>Create a clear-signed PGP message with your private key.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="64" height=" 64" loading="lazy">
+                    <div>
                         <h3><a href="/">Online PGP Tool</a></h3>
-                        <p>Sign and verify text messages or generate keys.</p>
+                        <p>Generate keys, encrypt, decrypt, sign and verify text.</p>
                     </div>
                 </article>
             </div>
@@ -247,6 +313,8 @@
             <ul class="footer-links">
                 <li><a href="/encrypt/">Encrypt</a></li>
                 <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
                 <li><a href="/tools/">Tools</a></li>
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="/privacy/">Privacy</a></li>

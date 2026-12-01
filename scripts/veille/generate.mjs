@@ -16,7 +16,7 @@ const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
 const STYLE_ASSET_VERSION = '20261129r';
-const SCRIPT_ASSET_VERSION = '6.3.3-3';
+const SCRIPT_ASSET_VERSION = '6.3.3-4';
 
 const TOOL_ICONS = {
     '/': '/static/tools/thumbs/pgp-tool.webp',

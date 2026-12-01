@@ -25,6 +25,8 @@ function pathDefaultTab() {
     const path = normalizePathname(window.location.pathname);
     if (path === '/decrypt') return 'tab-decrypt';
     if (path === '/encrypt') return 'tab-encrypt';
+    if (path === '/sign') return 'tab-sign';
+    if (path === '/verify') return 'tab-verify';
     return null;
 }
 
