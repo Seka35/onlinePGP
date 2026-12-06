@@ -81,11 +81,55 @@ function applyTabFromLocation() {
     }
 }
 
+const PROTON_DISMISS_PREFIX = 'opgp_proton_dismissed_';
+const PROTON_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
+
+function isProtonDismissed(kind) {
+    try {
+        const raw = localStorage.getItem(PROTON_DISMISS_PREFIX + kind);
+        if (!raw) return false;
+        if (Date.now() - Number(raw) < PROTON_DISMISS_MS) return true;
+        localStorage.removeItem(PROTON_DISMISS_PREFIX + kind);
+    } catch (_) {}
+    return false;
+}
+
+function dismissProtonCard(card) {
+    const kind = card.dataset.protonKind || 'mail';
+    try {
+        localStorage.setItem(PROTON_DISMISS_PREFIX + kind, String(Date.now()));
+    } catch (_) {}
+    document.querySelectorAll('[data-proton-affiliate="result"][data-proton-kind="' + kind + '"]').forEach(function (c) {
+        c.hidden = true;
+    });
+    const prev = card.previousElementSibling;
+    const target = prev && prev.matches('button, a, textarea') ? prev : card.closest('.tab-pane');
+    if (target) {
+        if (!target.matches('button, a, textarea')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+    }
+}
+
+function ensureProtonDismissButton(card) {
+    if (card.querySelector('.proton-affiliate-close')) return;
+    const kind = card.dataset.protonKind || 'mail';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'proton-affiliate-close';
+    btn.setAttribute('aria-label', 'Dismiss this ' + (kind === 'pass' ? 'Proton Pass' : 'Proton Mail') + ' suggestion for a few days');
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    btn.addEventListener('click', function () { dismissProtonCard(card); });
+    card.appendChild(btn);
+}
+
 function setProtonResultCard(tabId, visible) {
     const pane = document.getElementById(tabId);
     if (!pane) return;
     const card = pane.querySelector('[data-proton-affiliate="result"]');
-    if (card) card.hidden = !visible;
+    if (!card) return;
+    const show = visible && !isProtonDismissed(card.dataset.protonKind || 'mail');
+    if (show) ensureProtonDismissButton(card);
+    card.hidden = !show;
 }
 
 function setToolStatus(statusId, message, type) {

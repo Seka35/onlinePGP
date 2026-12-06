@@ -2106,6 +2106,40 @@ pre.gpg-cmd code {
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-lg);
     background: rgba(16, 185, 129, 0.08);
+    position: relative;
+    padding-right: 2.6rem;
+    animation: proton-card-in 0.25s ease-out;
+}
+@keyframes proton-card-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .proton-affiliate-card { animation: none; }
+}
+.proton-affiliate-close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.proton-affiliate-close:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+.proton-affiliate-close:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 1px;
 }
 .proton-affiliate-card[hidden] {
     display: none !important;
