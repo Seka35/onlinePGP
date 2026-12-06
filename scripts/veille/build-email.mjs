@@ -166,10 +166,11 @@ const pill = (kind, label, mono = false) => {
 };
 
 const tocNames = Object.fromEntries([...html.matchAll(/<a href="#([^"]+)"><span class="toc-name">([\s\S]*?)<\/span>/g)].map((m) => [m[1], stripTags(m[2])]));
-const sections = [...articleBody.matchAll(/<section id="([^"]+)" class="cve-card">([\s\S]*?)<\/section>/g)]
+const sections = [...articleBody.matchAll(/<section id="([^"]+)" class="cve-card"([^>]*)>([\s\S]*?)<\/section>/g)]
+    .map((m) => [m[0], m[1], m[3], (m[2].match(/data-mail-rank="(\d+)"/) || [])[1]])
     .filter((m) => m[1] !== 'method' && /cve-meta-grid/.test(m[2]));
 
-const items = sections.map(([, id, body], index) => {
+const items = sections.map(([, id, body, mailRank], index) => {
     const headline = stripTags((body.match(/<h2>([\s\S]*?)<\/h2>/) || [])[1] || id);
     const name = tocNames[id] || headline.split(':')[0];
     const scoreBadges = [...body.matchAll(/class="toc-badge toc-badge-(\w+)"[^>]*>([^<]+)</g)];
@@ -185,14 +186,17 @@ const items = sections.map(([, id, body], index) => {
     const cvss = best ? parseFloat(best.label) : NaN;
     const exploited = !!(status && (status[1] === 'exploited' || /exploited/i.test(status[2])));
     return {
-        id, name, headline, best, index,
+        id, name, headline, best, index, mailRank: mailRank ? parseInt(mailRank, 10) : 0,
         status: status ? { kind: status[1], label: stripTags(status[2]) } : null,
         summary, action, cvss: Number.isNaN(cvss) ? -1 : cvss, exploited,
     };
 });
 
 function rankScore(it) {
-    // Actively exploited first, then higher CVSS, then article order as a tie-break.
+    // Sections tagged data-mail-rank="N" (1 = first) lead the email, so a story that matters
+    // to a broad audience can outrank a higher CVSS. Then actively exploited first, then
+    // higher CVSS, then article order as a tie-break.
+    if (it.mailRank) return 100000 - it.mailRank;
     return (it.exploited ? 1000 : 0) + it.cvss;
 }
 function selectTopItems(all, max = 5, min = 3) {
@@ -267,7 +271,7 @@ function oneLiner(it) {
     const noOfficialPatch = /no patch/i.test(it.status?.label || '') || /no official patch|no patch yet/i.test(it.action);
     let hint = 'See the article for what to do.';
     if (noOfficialPatch) hint = 'No official patch yet. Limit exposure now.';
-    else if (it.exploited || it.status?.kind === 'patch' || /patch available/i.test(it.status?.label || '')) hint = 'Patch now.';
+    else if (it.exploited || it.status?.kind === 'patch' || /patch available/i.test(it.status?.label || '')) hint = it.mailRank ? 'Update now.' : 'Patch now.';
     return `${capitalize(what)}. ${hint}`;
 }
 
@@ -276,7 +280,7 @@ function itemHtml(it, i) {
         ? (Number.isNaN(parseFloat(it.best.label)) ? (it.best.label === '0-day' ? '0-day' : 'No CVSS') : `CVSS ${it.best.label}`)
         : '';
     const pills = [
-        it.best ? pill(it.best.kind, cvssLabel, true) : '',
+        it.best && !(it.best.kind === 'na' && cvssLabel === 'No CVSS') ? pill(it.best.kind, cvssLabel, true) : '',
         it.status ? pill(it.status.kind, it.status.label === 'Actively exploited' ? 'Exploited' : it.status.label) : '',
     ].join('');
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d151e" style="background-color:#0d151e;border:1px solid #223040;border-radius:12px;margin-bottom:10px;">
@@ -307,15 +311,19 @@ function protonBoxHtml(pick) {
 const topItems = selectTopItems(items);
 const proton = pickProton(items, intro, title, protonOverride);
 const exploitedCount = topItems.filter((it) => it.exploited).length;
-const introLine = exploitedCount
-    ? `A short look at the ${topItems.length} most serious flaws of the week, starting with those already used in the wild.`
-    : `A short look at the ${topItems.length} most serious flaws of the week.`;
+// Hand-ranked weeks (data-mail-rank) are general-audience stories, not only flaws.
+const broadWeek = topItems.some((it) => it.mailRank);
+const introLine = broadWeek
+    ? `A short look at the ${topItems.length} stories that matter most this week, in plain language.`
+    : exploitedCount
+        ? `A short look at the ${topItems.length} most serious flaws of the week, starting with those already used in the wild.`
+        : `A short look at the ${topItems.length} most serious flaws of the week.`;
 const introHtml = `<p style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;font-size:15px;line-height:23px;color:#cbd5e1;">${esc(introLine)}</p>`;
 const dateLabel = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const shortTitle = `The week's most serious flaws`;
+const shortTitle = broadWeek ? `The week's key stories` : `The week's most serious flaws`;
 // The subject names the top products of the short list, so it matches the email body.
 const subject = noDash(`Security Watch, ${dateLabel}: ${topItems.slice(0, 3).map((i) => i.name.split(' (')[0]).join(', ')} and more`);
-const preheader = noDash(clip(`${topItems.length} serious flaws to patch or watch, including ${topItems.slice(0, 2).map((i) => i.name.split(' (')[0]).join(' and ')}. Full details on the site.`, 140));
+const preheader = noDash(clip(`${topItems.length} ${broadWeek ? 'stories to know' : 'serious flaws to patch or watch'}, including ${topItems.slice(0, 2).map((i) => i.name.split(' (')[0]).join(' and ')}. Full details on the site.`, 140));
 
 const coverJpg = path.join(articleDir, 'cover-email.jpg');
 if (!fs.existsSync(coverJpg) && fs.existsSync(path.join(articleDir, 'cover.webp'))) {
@@ -341,7 +349,7 @@ const protonMeta = PROTON_AFFILIATE[proton.product];
 const text = [
     `OnlinePGP Security Watch, ${dateLabel}`, '', shortTitle, '', introLine, '',
     ...topItems.flatMap((it, i) => [
-        `${i + 1}. ${it.name}${it.best ? ` (CVSS ${it.best.label})` : ''}${it.status ? `, ${it.status.label}` : ''}`,
+        `${i + 1}. ${it.name}${it.best && !Number.isNaN(parseFloat(it.best.label)) ? ` (CVSS ${it.best.label})` : ''}${it.status ? `, ${it.status.label}` : ''}`,
         `   ${oneLiner(it)}`,
         `   ${utm(issueUrl)}#${it.id}`, '',
     ]),

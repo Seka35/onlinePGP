@@ -1,0 +1,34 @@
+OnlinePGP Security Watch, Dec 6, 2026
+
+The week's key stories
+
+A short look at the 5 stories that matter most this week, in plain language.
+
+1. RSA-2048, Heads-up
+   Nobody has shown it broken, and nobody named it as affected. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#rsa-2048
+
+2. 256-bit curves, Unconfirmed
+   Why experts think they are the real target. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#p256-curve25519
+
+3. iPhone, Actively exploited
+   Older iOS versions can be hacked just by visiting a web page. Update now.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#iphone-darksword
+
+4. WhatsApp, Update required
+   Old iPhone software will soon mean no WhatsApp. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#whatsapp-ios
+
+5. Woolworths, Data breach
+   About 14 million customer records exposed. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#woolworths-breach
+
+Full roundup: https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06
+
+Encrypted email with built-in OpenPGP
+This week is about phishing, email or encryption. Proton Mail gives you encrypted email without managing keys by hand. A free plan is available.
+Try Proton Mail (affiliate link): https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp
+
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
+Privacy policy: https://onlinepgp.com/privacy/#newsletter

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com</title>
+    <meta name="description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
+    <meta name="keywords" content="RSA-2048, is RSA-2048 broken, AI breaks encryption, NSA post-quantum advisory, post-quantum cryptography, P-256, Curve25519, PGP keys, iPhone security update, DarkSword, Coruna, WhatsApp iOS update, Chrome 158, Android December 2026 security update, Woolworths data breach, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Acronis Backup CVE-2026-87887, Rejetto HFS CVE-2026-61500, weekly security roundup">
+    <link rel="canonical" href="https://onlinepgp.com/veille-cyber/2026-12-06/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta property="og:description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
+    <meta property="og:url" content="https://onlinepgp.com/veille-cyber/2026-12-06/">
+    <meta property="og:image" content="https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta name="twitter:description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
+    <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261201a" integrity="sha384-ii29j7uj2di//BSe8NJsfI8Alt8sixKz2GsoOfuY6UTZCet/i7sZ/9nPnuTfXQEI" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* TODO: Enable Google's certified CMP (Privacy & messaging) in Google AdSense for EEA/UK traffic. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=6.3.3-7" integrity="sha384-pH2JLsGZ/PpYz1sGwg+UaGjEZ+znD6eWdBXNKBhOnAbvaplGvPt/BJhR6pZxH7sy" crossorigin="anonymous" defer></script>
+    <script src="/asset/consent.js?v=20261201a" integrity="sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/newsletter.js?v=20261201a" integrity="sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Security Watch: RSA-2048, iPhone, WhatsApp and 9 More",
+        "description": "Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.",
+        "keywords": "RSA-2048, is RSA-2048 broken, AI breaks encryption, NSA post-quantum advisory, post-quantum cryptography, P-256, Curve25519, PGP keys, iPhone security update, DarkSword, Coruna, WhatsApp iOS update, Chrome 158, Android December 2026 security update, Woolworths data breach, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Acronis Backup CVE-2026-87887, Rejetto HFS CVE-2026-61500, weekly security roundup",
+        "image": "https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp",
+        "author": {
+            "@type": "Person",
+            "name": "Tony (OnlinePGP.com)"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "OnlinePGP.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://onlinepgp.com/static/logo.webp"
+            }
+        },
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "mainEntityOfPage": "https://onlinepgp.com/veille-cyber/2026-12-06/"
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-privacy">Privacy &amp; test data</p>
+                                <a href="/tools/test-credit-card-generator/" class="mega-item" role="menuitem"><img src="/static/tools/test-credit-card-generator.webp" alt="" width="40" height="40"><div><strong>Test Credit Card Generator</strong><span>Luhn-valid test cards for checkout QA, with realistic previews</span></div></a>
+                                <a href="/tools/fake-name-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-name-generator.webp" alt="" width="40" height="40"><div><strong>Fake Name Generator</strong><span>Random test identities with names, emails and phone formats</span></div></a>
+                                <a href="/tools/fake-address-generator/" class="mega-item" role="menuitem"><img src="/static/tools/fake-address-generator.webp" alt="" width="40" height="40"><div><strong>Fake Address Generator</strong><span>Fictional streets with real cities and correct postal formats</span></div></a>
+                                <a href="/tools/tax-id-generator/" class="mega-item" role="menuitem"><img src="/static/tools/tax-id-generator.webp" alt="" width="40" height="40"><div><strong>Tax ID Generator</strong><span>Random EIN, VAT, SSN and more, plus a live validator</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Security Watch</a> &rsaquo; Week of Dec 6, 2026</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box veille-toc" open>
+                    <summary>Contents</summary>
+                    <ul>
+                        <li><a href="#rsa-2048"><span class="toc-name">RSA-2048</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#p256-curve25519"><span class="toc-name">256-bit curves</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#browsers-p256"><span class="toc-name">Chrome and Firefox</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#iphone-darksword"><span class="toc-name">iPhone</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#whatsapp-ios"><span class="toc-name">WhatsApp</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#chrome-158"><span class="toc-name">Chrome 158</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#android-december"><span class="toc-name">Android</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#woolworths-breach"><span class="toc-name">Woolworths</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#admins"><span class="toc-name">Server flaws (admins)</span></a></li>
+                        <li><a href="#pingidm"><span class="toc-name">PingIDM</span><span class="toc-badge toc-badge-critical" title="CVSS 9.9, Critical" aria-label="CVSS 9.9, Critical">9.9</span></a></li>
+                        <li><a href="#azure-apim"><span class="toc-name">Azure APIM</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
+                        <li><a href="#acronis"><span class="toc-name">Acronis Backup</span><span class="toc-badge toc-badge-high" title="CVSS 7.5, High" aria-label="CVSS 7.5, High">7.5</span></a></li>
+                        <li><a href="#rejetto-hfs"><span class="toc-name">Rejetto HFS</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
+                        <li><a href="#method"><span class="toc-name">How we put this list together</span></a></li>
+                    </ul>
+                </details>
+            </aside>
+                        <article class="card article-content veille-article">
+                <h1>Security Watch: RSA-2048, iPhone, WhatsApp and 9 More</h1>
+                <div class="article-meta">Published <time datetime="2026-12-06">Dec 6, 2026</time> &bull; Weekly security roundup</div>
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-12-06/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Dec 6, 2026, 5 actively exploited flaws, top CVSS 9.9 (PingIDM), 12 items covered" width="1200" height="630" loading="lazy">
+                <p>Big week for anyone who uses encryption, and that includes you if you have a PGP key, an iPhone or a WhatsApp account. We start with the story everyone was talking about: did AI crack RSA-2048? (Nobody has shown that.) Then come the iPhone and WhatsApp warnings, browsers, Chrome and Android updates and a huge supermarket data breach. We finish with four server flaws that attackers are already using.</p>
+                <p>Every story has a plain “what this means for you” line and one thing to do. Five of the twelve items are already being used in real attacks: the iPhone exploit kits, PingIDM, Azure API Management, the Acronis Backup plugin and Rejetto HFS.</p>
+                <p class="article-meta" style="border-bottom: none;">We looked at the week of Nov 29 to Dec 6, 2026. Every fact in this post comes from an official statement, vendor page, advisory or CISA, and we link a reputable news report too. Anything we could not confirm is labeled as unconfirmed or left out.</p>
+
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Make a PGP key in your browser</h3>
+                    <p>Our free PGP key generator creates a 2048-bit RSA key pair locally in your browser. Your keys and passphrase never leave your device. Already have a key? The <a href="/tools/pgp-key-viewer/">PGP key viewer</a> shows which algorithm it uses.</p>
+                    <a href="/pgp-key-generator/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="28" height="28" loading="lazy">Open the PGP key generator</a>
+                </aside>
+
+                <section id="rsa-2048" class="cve-card" data-mail-rank="1">
+                    <h2>RSA-2048 news: nobody has shown it broken, and nobody named it as affected</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography news)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Short version: nobody has shown that RSA-2048, the key size behind a huge number of PGP keys and HTTPS certificates, has been broken. Not the NSA, not the AI labs, not any researcher. But four separate stories got mixed together this week, so here they are in order.</p>
+                    <p><strong>What this means for you:</strong> If you use an RSA-2048 PGP key, nothing in the public record says it stopped working this week. It is still a good moment to learn what your key is made of and to start thinking about post-quantum keys.</p>
+                    <ul><li><strong>The rumor.</strong> For days, people online claimed an AI lab had cracked RSA-2048. NPR reported that those fears proved unfounded once Anthropic published its work.</li><li><strong>Nov 30, Anthropic’s papers.</strong> Anthropic released four theoretical papers on lattice cryptography, the math behind the new post-quantum standards (ML-KEM and ML-DSA). NPR reports that they do not affect RSA, and that the attack would need a quantum computer far bigger than anything that can exist, so it has no practical effect today.</li><li><strong>Dec 2, the NSA warning.</strong> The NSA told operators of U.S. national security systems to move to post-quantum cryptography immediately, saying AI companies had disclosed discoveries that affect the security of some cryptography in use today. A joint statement from the White House cyber office, the NSA and CISA says this is not an immediate and widespread threat. Neither document names an algorithm, RSA included.</li><li><strong>Dec 3, the UK confirms.</strong> The UK’s National Cyber Security Centre said the discovery is new and valid, concerns “other algorithms in use, currently in use”, and is separate from Anthropic’s lattice research. Its chief technology officer said the public “should not worry about their bank account security”.</li><li><strong>Dec 5, the labs speak.</strong> Anthropic and OpenAI confirmed that their researchers, separately and while testing unreleased models, found weaknesses in some of the cryptography that protects the internet. They say it is not an immediate threat to the public, it does not affect NIST’s post-quantum standards, and they are not publishing details or naming the algorithms. NIST says it remains confident in its post-quantum standards and will soon publish a more aggressive timeline for retiring quantum-vulnerable algorithms.</li></ul>
+                    <p>So what about RSA-2048 itself? The Financial Times reported, as relayed by the Sydney Morning Herald, that the flaws did not affect RSA. Separately, an Anthropic engineer factored the 896-bit RSA-896 challenge number in September using Claude on a fleet of GPUs. He wrote that this does not impact deployed RSA-2048 keys, but that 1024-bit keys are within reach of actors with data-center GPU fleets. The NSA’s own advisory, as quoted by cryptographer Filippo Valsorda, points to RSA 3072 or the P-384 curve as the base size for roots of trust, and notes that 2048-bit RSA may still be needed for legacy support.</p>
+                    <p><strong>What to do:</strong> Do not panic and do not delete anything. First, find out what your key is: paste your public key into our <a href="/tools/pgp-key-viewer/">PGP key viewer</a> and read the algorithm. Second, if you are making a new key and want extra margin, pick a bigger RSA size (3072 or 4096 bits) in a tool that offers it, such as GnuPG. Our <a href="/pgp-key-generator/">PGP key generator</a> currently creates 2048-bit RSA keys only. Third, watch for NIST’s updated timeline.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic and OpenAI joint statement</a> &bull; <a class="cve-source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA press release</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">ONCD, NSA and CISA joint statement</a> &bull; <a class="cve-source-link" href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener noreferrer">NIST statement</a> &bull; <a class="cve-source-link" href="https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption" target="_blank" rel="noopener noreferrer">NPR on Anthropic’s papers</a> &bull; <a class="cve-source-link" href="https://therecord.media/uk-cryptography-cyber-encryption" target="_blank" rel="noopener noreferrer">The Record on the UK NCSC</a> &bull; <a class="cve-source-link" href="https://www.smh.com.au/technology/do-not-ignore-this-why-the-ai-alarm-bells-are-ringing-even-louder-20261204-p61jrv.html" target="_blank" rel="noopener noreferrer">Sydney Morning Herald explainer</a> &bull; <a class="cve-source-link" href="https://saweis.net/posts/rsa-896.html" target="_blank" rel="noopener noreferrer">RSA-896 write-up</a> &bull; <a class="cve-source-link" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer">Filippo Valsorda</a></p>
+                </section>
+                <section id="p256-curve25519" class="cve-card" data-mail-rank="2">
+                    <h2>256-bit elliptic curves: why experts think they are the real target</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography news)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Unconfirmed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>RSA is not where the clues point. The NSA’s advice tells organizations to list every use of “elliptic curves other than P-384 or P-521” and of EdDSA. That leaves out the popular 256-bit curves: P-256 and Curve25519 (used by X25519 and Ed25519). Cryptography engineer Filippo Valsorda reads this as “likely broken or significantly weaker than we thought”. Bruce Schneier wrote that a reliable source told him P-256 was broken, but he does not know the details and notes that cryptographers use “broken” to mean weaker than expected.</p>
+                    <p>None of this is confirmed. The NSA, the UK NCSC and the AI labs have not named any algorithm. Mozilla says it has not been told what was found, but understands there has been a substantial advance in classical cryptanalysis (attacks on ordinary computers) of at least one widely deployed public-key cryptosystem. Markets noticed too: Bitcoin, which signs transactions with elliptic curves, fell to a two-year low, according to the Sydney Morning Herald.</p>
+                    <p><strong>What this means for you:</strong> If you made your PGP key with GnuPG’s defaults, it uses Ed25519 for signing and Curve25519 for encryption, so it sits in the group experts are watching. Nothing has been shown broken, but this is where the worry is. RSA is not called out, and Valsorda reads RSA and P-384 as possible stopgaps for now.</p>
+                    <p><strong>What to do:</strong> Check which algorithm your key uses with the <a href="/tools/pgp-key-viewer/">PGP key viewer</a>. If you rely on an elliptic curve key for something important, plan a replacement: a new key using RSA 3072 or more (or P-384 where your software supports it) as a stopgap, then move to post-quantum keys once your PGP software offers them. When you switch, retire the old key with a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a>. For a calm voice from the PGP world: one regular on the GnuPG users mailing list, Robert J. Hansen, wrote that people should read the NSA advice “but not be frightened by it”, and make a calm migration plan. That is his personal view, not an official GnuPG statement.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer">Filippo Valsorda: What to Make of the NSA Advisory</a> &bull; <a class="cve-source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA press release</a> &bull; <a class="cve-source-link" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla blog</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank" rel="noopener noreferrer">BleepingComputer on the labs’ statement</a> &bull; <a class="cve-source-link" href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank" rel="noopener noreferrer">Ars Technica on the NSA advice</a> &bull; <a class="cve-source-link" href="https://lists.gnupg.org/pipermail/gnupg-users/2026-December/068587.html" target="_blank" rel="noopener noreferrer">GnuPG users list: NSA and PQC</a> &bull; <a class="cve-source-link" href="https://computingforgeeks.com/find-replace-p256-ecdsa-keys-linux/" target="_blank" rel="noopener noreferrer">ComputingForGeeks on GnuPG defaults</a></p>
+                </section>
+                <section id="browsers-p256" class="cve-card">
+                    <h2>Chrome and Firefox: browsers speed up their move to stronger encryption</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (browser policy change)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google says that from March 15, 2027, Chrome intends to stop trusting certificate authorities, the companies that vouch for websites, whose keys use ECDSA P-256. A site that relies on one will show visitors a full-page warning until it gets a new certificate. Ars Technica notes that an estimated 27.5 percent of new TLS certificates issued in November 2026 were signed directly by CAs using P-256 keys.</p>
+                    <p>Mozilla says Firefox is speeding up its own post-quantum plan. Where a post-quantum option is not available, Firefox will favor the stronger P-384 curve over X25519 and P-256. Mozilla also reports that 52 percent of Firefox’s secure connections already use post-quantum encryption.</p>
+                    <p><strong>What this means for you:</strong> As a visitor, nothing to do beyond keeping your browser updated. The pressure is on website owners and certificate providers.</p>
+                    <p><strong>What to do:</strong> Keep Chrome and Firefox up to date. If you run a website, look at the certificate chain in your browser and check each CA key. If one is ECDSA P-256 (also written secp256r1 or prime256v1), ask your certificate provider or host for a replacement before March 15, 2027. Google also recommends moving your own server keys off P-256 and turning on hybrid ML-KEM key exchange (X25519MLKEM768).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome announcement</a> &bull; <a class="cve-source-link" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla blog</a> &bull; <a class="cve-source-link" href="https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/" target="_blank" rel="noopener noreferrer">Ars Technica report</a></p>
+                </section>
+                <section id="iphone-darksword" class="cve-card" data-mail-rank="3">
+                    <h2>iPhone: older iOS versions can be hacked just by visiting a web page</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">Several flaws (Coruna and DarkSword exploit kits)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Telegram’s CEO Pavel Durov warned over the weekend that iPhones are being hacked “on a massive scale” and that “just opening a website can be enough”. WhatsApp followed on Nov 30. WhatsApp says the malware infects vulnerable iPhones simply by visiting an infected website, with nothing downloaded and nothing else to tap.</p>
+                    <p>Neither company named the exact bugs. A WhatsApp spokesperson told The Hacker News the main concern is two exploit kits, Coruna (aimed at iOS 13.0 to 17.2.1) and DarkSword (iOS 18.4 to 18.7), per BleepingComputer. They chain several iOS bugs to steal data, including cryptocurrency wallet information. State-backed groups, spyware vendors and criminals have all used them. The kits are spread through ads and hijacked third-party scripts: in November, an attacker abused Optimizely, a service many websites use, and potentially exposed visitors to sites run by at least 178 organizations, including Zoom, CNN and IKEA. Security firm iVerify says it has not seen successful attacks on iOS past 18.7.</p>
+                    <p><strong>What this means for you:</strong> If your iPhone is not on the latest iOS it can run, a booby-trapped web page or ad can take over the phone and every app on it.</p>
+                    <p><strong>What to do:</strong> Open Settings, General, Software Update and install the latest iOS. Apple’s security releases page shows the newest versions: iOS 27.2.1 and iOS 26.7.3 for iPhone 11 and later, and iOS 18.7.12 for iPhone XS, XS Max and XR (all released Nov 9). Apple’s page lists nothing newer than Nov 9 for iPhone. WhatsApp lists the vulnerable versions as iOS 15 to 15.8.6, 16.0 to 16.7.14, 17 to 17.4.4 and 18.4 to 18.7.6, with fixes in 15.8.7, 16.7.15, 17.5 and 18.7.7 or later. Help your parents and friends update theirs too.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener noreferrer">Apple security releases</a> &bull; <a class="cve-source-link" href="https://faq.whatsapp.com/239772381906374/?cms_platform=iphone&amp;helpref=platform_switcher" target="_blank" rel="noopener noreferrer">WhatsApp Help Center</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="whatsapp-ios" class="cve-card" data-mail-rank="4">
+                    <h2>WhatsApp: old iPhone software will soon mean no WhatsApp</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (app policy change)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Update required</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>WhatsApp says its security teams found malware infecting iPhones on older iOS versions. It now logs people out when it sees signs of compromise and makes them update iOS before signing back in. It shows an in-app warning, and over the coming weeks it will require everyone on a vulnerable iOS version to update, even with no sign of an attack. New accounts will need an updated iOS too. Since Nov 30, WhatsApp supports only iOS 15.5 or newer, according to SecurityWeek.</p>
+                    <p>WhatsApp stresses this is not a WhatsApp bug: the flaw is in older iPhone software, so every app on the phone is at risk. End-to-end encryption still protects messages in transit, WABetaInfo quotes WhatsApp as saying, but it cannot protect what an attacker has already captured on a compromised phone.</p>
+                    <p><strong>What this means for you:</strong> If you use WhatsApp on an older iOS, you may soon be logged out until you update.</p>
+                    <p><strong>What to do:</strong> Update iOS (Settings, General, Software Update), then sign back in. WhatsApp also advises using only the official app, removing untrusted apps, not using a jailbroken phone, and checking links and files from unknown senders. If you think your phone is already infected, WhatsApp says that as a last resort you can reset it to factory settings, which erases everything, so back up what you want to keep first.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://faq.whatsapp.com/239772381906374/?cms_platform=iphone&amp;helpref=platform_switcher" target="_blank" rel="noopener noreferrer">WhatsApp Help Center</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a> &bull; <a class="cve-source-link" href="https://9to5mac.com/2026/12/04/whatsapp-is-urging-iphone-users-to-update-ios-amid-ongoing-security-threats/" target="_blank" rel="noopener noreferrer">9to5Mac report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="chrome-158" class="cve-card">
+                    <h2>Chrome 158: 229 security fixes, none marked as exploited</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">229 fixes (full list in Google’s notes)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google released Chrome 158 on Dec 1 with 229 security fixes, 21 of them rated critical, according to SecurityWeek. Google’s notes do not mention any of them being used in attacks. SecurityWeek says nearly 80 of the bugs were reported by researchers at Anthropic and OpenAI, a sign that AI tools are now finding lots of flaws in everyday software.</p>
+                    <p><strong>What this means for you:</strong> Your browser is the app you use most, and this update closes holes that a booby-trapped page could try to use.</p>
+                    <p><strong>What to do:</strong> Open Chrome’s menu, then Help, then About Google Chrome, and let it update and restart. You want 158.0.8127.107 or newer (158.0.8127.107 or .108 on Windows and Mac, .107 on Linux).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" target="_blank" rel="noopener noreferrer">Chrome Releases notes</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="android-december" class="cve-card">
+                    <h2>Android December update: 85 fixes, no known attacks</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">85 fixes (1 critical, 84 high)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google’s Android security bulletin of Dec 1 covers Android 17 QPR2. SecurityWeek counts 85 vulnerabilities fixed, one critical and 84 high, including three that could allow remote code execution. Google says it has no reports of active exploitation of these issues. Phones with a security patch level of 2026-12-01 or later have the fixes. The December update also adds opt-in expert features to Advanced Protection, such as USB protection and the option to stop auto-reconnecting to unsecured Wi-Fi, and expands scam detection to India and Japan.</p>
+                    <p><strong>What this means for you:</strong> Nobody is known to be attacking these bugs yet, and updating is how you stay ahead of that.</p>
+                    <p><strong>What to do:</strong> Check your Android security patch level in Settings and install any pending update. You want 2026-12-01 or later. If you are at higher risk (journalist, activist, public figure), look at Advanced Protection.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://source.android.com/docs/security/bulletin/android-17-qpr2" target="_blank" rel="noopener noreferrer">Android Security Bulletin, Android 17 QPR2</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="woolworths-breach" class="cve-card" data-mail-rank="5">
+                    <h2>Woolworths: about 14 million customer records exposed</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (data breach)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Data breach</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Australia’s biggest supermarket group said on Dec 4 that criminals got into its customer database, which holds about 14 million Australian member and customer records. The data accessed includes first and last names, dates of birth, addresses, emails, phone numbers and Everyday Rewards card numbers. Woolworths says credit card information, bank details and passwords were not affected. It restricted the Everyday Rewards app and website, and the exact number of affected customers is still being assessed. According to ABC News, no ransom demand had been received at that point.</p>
+                    <p><strong>What this means for you:</strong> Even without passwords, a name, birthday, address and phone number are enough to make a scam message look real.</p>
+                    <p><strong>What to do:</strong> If you are a Woolworths or Everyday Rewards customer, be suspicious of texts, emails or calls that claim to come from them. Woolworths says it will never ask for your password or banking details. Do not click links in unexpected messages, and go to the official website instead. The same advice applies after any breach.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html" target="_blank" rel="noopener noreferrer">Woolworths Group statement</a> &bull; <a class="cve-source-link" href="https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078" target="_blank" rel="noopener noreferrer">ABC News report</a></p>
+                </section>
+                <section id="admins" class="cve-card">
+                    <h2>For admins and website owners: server flaws already used in attacks</h2>
+                    <p>The next four are for people who run company software, hosting or servers. If that is not you, you can skip to the end. If it is, attackers are using these right now.</p>
+                </section>
+                <section id="pingidm" class="cve-card">
+                    <h2>PingIDM: a regular user can make the identity server run their own scripts</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-80325</code>
+                                <code>CVE-2026-80326</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.9, Critical" aria-label="CVSS 9.9, Critical">9.9</span>
+                                    <span class="cve-meta-source">(NVD, CVE-2026-80325)</span>
+                                </span>
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.8, High" aria-label="CVSS 8.8, High">8.8</span>
+                                    <span class="cve-meta-source">(NVD, CVE-2026-80326)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>PingIDM is software that large organizations use to decide who has an account and what each person can reach. Two bugs in it were added to CISA’s list of actively exploited flaws on Dec 4.</p>
+                    <p><strong>What this means for you:</strong> This matters only if your company runs its own PingIDM, but then it is urgent: one bug turns an ordinary account into control of the server, the other lets a low-level user grant themselves more rights.</p>
+                    <p><strong>Affected products / versions:</strong> Ping Identity PingIDM (formerly ForgeRock Identity Management). New installs of 8.1.2, 8.0.3 and 7.5.4 are safe by default; servers upgraded to those versions also need the configuration change described in Ping’s advisory.</p>
+                    <p>The worse one, <code>CVE-2026-80325</code>, starts with a normal account and abuses a rule-checking feature (policy object validation) to slip in a script that the server then runs. NVD scores it 9.9 out of 10. The second one, <code>CVE-2026-80326</code>, exploits the fact that locked fields of a record lose their protection when someone copies it. CISA gave U.S. federal agencies until Dec 7 to fix them. Researcher Bruno Mendes of Ethiack is credited with finding the bugs.</p>
+                    <p><strong>What to do:</strong> Move to 8.1.2, 8.0.3 or 7.5.4, and do not stop at the upgrade. If you upgraded an existing server, apply the configuration change from Ping’s advisory, or you are still exposed. Then review recent role changes and any scripts you do not recognize.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" target="_blank" rel="noopener noreferrer">Ping Identity advisory PingIDM-SECADV202607</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-80325</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="azure-apim" class="cve-card">
+                    <h2>Azure API Management: crafted requests could reach admin controls and secrets</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-139934</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(Microsoft)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Azure API Management is a Microsoft cloud service that sits in front of company apps and looks after their keys, quotas and secrets. A broken permission check let strangers reach its admin controls.</p>
+                    <p><strong>What this means for you:</strong> Only if your company uses the Classic tier. Microsoft already fixed the service, so there is nothing to install, but the fix does not cancel secrets that may already have leaked.</p>
+                    <p><strong>Affected products / versions:</strong> Microsoft Azure API Management (APIM), Classic tier only. The v2 and Consumption tiers are not affected. Microsoft fixed the service on Nov 19, 2026; there is nothing to download.</p>
+                    <p>An attacker with no account could send specially crafted requests and the service treated them as allowed administrative operations, including the ones that manage secrets. Norway’s National Security Authority said the flaw was used against energy companies in the country. CISA added it to its exploited list on Dec 4, and Microsoft scores it 9.8.</p>
+                    <p><strong>What to do:</strong> If you ran an APIM Classic instance, Microsoft says to rotate the credentials and secrets stored in APIM, rotate the Azure Key Vault secrets APIM points to, and look for unexpected activity on every system those secrets open. If you need fresh random values, our <a href="/tools/password-generator/">password generator</a> creates them locally in your browser.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank" rel="noopener noreferrer">Microsoft advisory</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-139934</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="acronis" class="cve-card">
+                    <h2>Acronis Backup for cPanel, WHM and Plesk: a hosting plugin leaks data</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-87887</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 7.5, High" aria-label="CVSS 7.5, High">7.5</span>
+                                    <span class="cve-meta-source">(Acronis)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>The Acronis Backup plugin connects cPanel, WHM and Plesk, the control panels behind a huge number of shared hosting accounts, to Acronis’ cloud so websites, databases and mailboxes get backed up. A missing permission check lets a remote attacker pull sensitive information out of it.</p>
+                    <p><strong>What this means for you:</strong> If your website sits on a hosting server with this plugin, your host needs to patch. Acronis has seen limited, targeted attacks against the cPanel and WHM version, and CISA added it to its exploited list on Dec 3. It is the second exploited bug in this plugin this year, after <code>CVE-2026-87886</code> in September.</p>
+                    <p><strong>Affected products / versions:</strong> Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, plus version 1.9.4; Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p>
+                    <p><strong>What to do:</strong> On Plesk, update the extension to build 1.8.12.659. On cPanel and WHM, version 1.9.3 users should install the 1.9.3.1031 hotfix. If you are on 1.9.4, Acronis says to downgrade to 1.9.3 and install that fixed build, using the command in its advisory, while a fixed 1.9.4 is prepared. Then check your protection plans for changes you did not make and look for unknown pre or post commands in the backup options, which Acronis lists as signs of compromise. On shared hosting, ask your host.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://security-advisory.acronis.com/advisories/SEC-12645" target="_blank" rel="noopener noreferrer">Acronis advisory SEC-12645</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-87887</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
+                </section>
+                <section id="rejetto-hfs" class="cve-card">
+                    <h2>Rejetto HFS: guessable randomness lets attackers forge an admin login</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-61500</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(VulnCheck, via NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>HFS is a small free program that turns a computer into a file-sharing website, popular at home and in small offices, often straight on the internet. A weak randomness bug let attackers forge an admin login and then run code on the machine.</p>
+                    <p><strong>What this means for you:</strong> If you run HFS 3.0.0 to 3.2.0 and it is reachable from the internet, assume it can be taken over.</p>
+                    <p><strong>Affected products / versions:</strong> Rejetto HTTP File Server (HFS) 3.0.0 to 3.2.0. Fixed in 3.2.1 (July 2026).</p>
+                    <p>HFS signed its login cookies with a secret key built from <code>Math.random()</code>, a JavaScript function meant for games and animations, not security. An attacker collects a few login responses, works out the secret, and signs their own admin cookie. CISA added it to its exploited list on Nov 30. GreyNoise described a campaign where an attacker took over an HFS server this way and used it as a relay to go after Check Point Security Management servers with AI-driven tooling.</p>
+                    <p><strong>What to do:</strong> Update to the latest release (3.2.1 or newer). If an older version was reachable from the internet, assume someone may have been in: check the admin settings and the <code>server_code</code> section for anything you did not write, and change your passwords.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">HFS 3.2.1 release notes</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-61500</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="method" class="cve-card">
+                    <h2>How we put this list together</h2>
+                    <p>We start with the stories people are asking about (this week: encryption, iPhone, WhatsApp, browsers, Android and a big data breach), using official statements, vendor pages and reputable news. For server bugs we use CISA’s catalog of bugs that are already being exploited, NVD records scored 8.8 or higher, the security feeds of The Hacker News, BleepingComputer and CERT-FR, and a list of security researchers and news accounts we follow. A social media post is never enough on its own: we check each fact against an official source and a news report, drop anything we could not confirm, and write the summary ourselves. When something is a reading between the lines, such as which algorithm the AI labs found weaknesses in, we say so. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
+                    <p>To keep this page readable, we trimmed some server-only items this week. Admins may still want to check the vendor advisories for Veeam Service Provider Console (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer">CVE-2026-58073</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener noreferrer">CVE-2026-58072</a>), JetBrains TeamCity (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer">CVE-2026-136858</a>), TYPO3 forms (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" target="_blank" rel="noopener noreferrer">CVE-2026-125160</a>), vBulletin (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank" rel="noopener noreferrer">CVE-2026-137330</a>), PHP-FPM (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129289" target="_blank" rel="noopener noreferrer">CVE-2026-129289</a>) and the Linux kernel conntrack bug (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank" rel="noopener noreferrer">CVE-2026-139281</a>).</p>
+                    <p>That is it for this week. If one of these is on your phone, browser or stack, update first and read the details second, not the other way around.</p>
+                </section>
+
+                <aside class="newsletter-box" aria-labelledby="nl-title-article">
+                    <p class="newsletter-kicker">Free weekly email</p>
+                    <h3 class="newsletter-title" id="nl-title-article">Get the Security Watch in your inbox</h3>
+                    <p class="newsletter-lead">One short email per week: actively exploited flaws, critical CVEs and what to patch first, in plain English.</p>
+                    <form class="newsletter-form" action="/api/newsletter/subscribe.php" method="post">
+                        <div class="newsletter-fields">
+                            <div class="newsletter-row">
+                                <label for="nl-email-article" class="sr-only">Email address</label>
+                                <input type="email" id="nl-email-article" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                                <button type="submit">Subscribe</button>
+                            </div>
+                            <label class="newsletter-consent" for="nl-consent-article"><input type="checkbox" id="nl-consent-article" name="consent" value="1" required><span>Weekly Security Watch recap. Unsubscribe anytime. See our <a href="/privacy/#newsletter">privacy policy</a>.</span></label>
+                            <div class="newsletter-hp" aria-hidden="true"><label for="nl-website-article">Leave this field empty</label><input type="text" id="nl-website-article" name="website" tabindex="-1" autocomplete="off"></div>
+                            <input type="hidden" name="ts" value="">
+                            <noscript><p class="newsletter-noscript">Please enable JavaScript to subscribe.</p></noscript>
+                        </div>
+                        <p class="newsletter-status" role="status" aria-live="polite"></p>
+                    </form>
+                </aside>
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/tools/pgp-key-viewer/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="32" height="32" loading="lazy">PGP key viewer</a>
+                        <a href="/tools/pgp-key-revocation-certificate/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-revocation-certificate.webp" alt="" width="32" height="32" loading="lazy">PGP revocation certificate</a>
+                        <a href="/tools/password-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="32" height="32" loading="lazy">Password and passphrase generator</a>
+                    </div>
+                </aside>
+
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+    <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent">
+        <div class="consent-inner">
+            <p>We use cookies for Google Analytics and Google AdSense. Your PGP keys and messages are always processed locally in your browser. See our <a href="/privacy/">Privacy Policy</a>.</p>
+            <div class="consent-actions">
+                <button type="button" id="consent-reject" class="consent-reject">Reject</button>
+                <button type="button" id="consent-accept">Accept</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
