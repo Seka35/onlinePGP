@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261201a-0acbab4886';
+const CACHE_VERSION = '20261201a-963e35975a';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
