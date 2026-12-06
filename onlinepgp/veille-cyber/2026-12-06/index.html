@@ -15,20 +15,20 @@
         })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>Weekly CVE Roundup: PingIDM, Azure, TeamCity - OnlinePGP.com</title>
-    <meta name="description" content="Security roundup (Dec 6): exploited PingIDM, Azure APIM, Veeam, TeamCity and Acronis flaws, plus vBulletin, PHP-FPM, Linux and Chrome’s P-256 move.">
-    <meta name="keywords" content="weekly vulnerability roundup, cybersecurity news, CISA KEV, actively exploited vulnerabilities, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Rejetto HFS CVE-2026-61500, Veeam Service Provider Console CVE-2026-58073, JetBrains TeamCity CVE-2026-136858, Acronis Backup cPanel CVE-2026-87887, TYPO3 CVE-2026-125160, vBulletin2Shell CVE-2026-137330, PHP-FPM CVE-2026-129289, Linux netfilter CVE-2026-139281, Chrome P-256 distrust, post-quantum cryptography, patch now">
+    <title>RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com</title>
+    <meta name="description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
+    <meta name="keywords" content="RSA-2048, is RSA-2048 broken, AI breaks encryption, NSA post-quantum advisory, post-quantum cryptography, P-256, Curve25519, PGP keys, iPhone security update, DarkSword, Coruna, WhatsApp iOS update, Chrome 158, Android December 2026 security update, Woolworths data breach, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Acronis Backup CVE-2026-87887, Rejetto HFS CVE-2026-61500, weekly security roundup">
     <link rel="canonical" href="https://onlinepgp.com/veille-cyber/2026-12-06/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Weekly CVE Roundup: PingIDM, Azure, TeamCity - OnlinePGP.com">
-    <meta property="og:description" content="Security roundup (Dec 6): exploited PingIDM, Azure APIM, Veeam, TeamCity and Acronis flaws, plus vBulletin, PHP-FPM, Linux and Chrome’s P-256 move.">
+    <meta property="og:title" content="RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta property="og:description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
     <meta property="og:url" content="https://onlinepgp.com/veille-cyber/2026-12-06/">
     <meta property="og:image" content="https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Weekly CVE Roundup: PingIDM, Azure, TeamCity - OnlinePGP.com">
-    <meta name="twitter:description" content="Security roundup (Dec 6): exploited PingIDM, Azure APIM, Veeam, TeamCity and Acronis flaws, plus vBulletin, PHP-FPM, Linux and Chrome’s P-256 move.">
+    <meta name="twitter:title" content="RSA-2048, iPhone, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta name="twitter:description" content="Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.">
     <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -55,9 +55,9 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Weekly Vulnerability Roundup: PingIDM, Azure APIM, Veeam and 8 More",
-        "description": "Security roundup (Dec 6): exploited PingIDM, Azure APIM, Veeam, TeamCity and Acronis flaws, plus vBulletin, PHP-FPM, Linux and Chrome’s P-256 move.",
-        "keywords": "weekly vulnerability roundup, cybersecurity news, CISA KEV, actively exploited vulnerabilities, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Rejetto HFS CVE-2026-61500, Veeam Service Provider Console CVE-2026-58073, JetBrains TeamCity CVE-2026-136858, Acronis Backup cPanel CVE-2026-87887, TYPO3 CVE-2026-125160, vBulletin2Shell CVE-2026-137330, PHP-FPM CVE-2026-129289, Linux netfilter CVE-2026-139281, Chrome P-256 distrust, post-quantum cryptography, patch now",
+        "headline": "Security Watch: RSA-2048, iPhone, WhatsApp and 9 More",
+        "description": "Did AI break RSA-2048? Not that anyone has shown. Plus iPhone and WhatsApp update warnings, Chrome and Android fixes, a big breach and server flaws.",
+        "keywords": "RSA-2048, is RSA-2048 broken, AI breaks encryption, NSA post-quantum advisory, post-quantum cryptography, P-256, Curve25519, PGP keys, iPhone security update, DarkSword, Coruna, WhatsApp iOS update, Chrome 158, Android December 2026 security update, Woolworths data breach, PingIDM CVE-2026-80325, Azure API Management CVE-2026-139934, Acronis Backup CVE-2026-87887, Rejetto HFS CVE-2026-61500, weekly security roundup",
         "image": "https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp",
         "author": {
             "@type": "Person",
@@ -133,35 +133,279 @@
                 <details class="toc-box veille-toc" open>
                     <summary>Contents</summary>
                     <ul>
+                        <li><a href="#rsa-2048"><span class="toc-name">RSA-2048</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#p256-curve25519"><span class="toc-name">256-bit curves</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#browsers-p256"><span class="toc-name">Chrome and Firefox</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#iphone-darksword"><span class="toc-name">iPhone</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#whatsapp-ios"><span class="toc-name">WhatsApp</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#chrome-158"><span class="toc-name">Chrome 158</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#android-december"><span class="toc-name">Android</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#woolworths-breach"><span class="toc-name">Woolworths</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#admins"><span class="toc-name">Server flaws (admins)</span></a></li>
                         <li><a href="#pingidm"><span class="toc-name">PingIDM</span><span class="toc-badge toc-badge-critical" title="CVSS 9.9, Critical" aria-label="CVSS 9.9, Critical">9.9</span></a></li>
                         <li><a href="#azure-apim"><span class="toc-name">Azure APIM</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
-                        <li><a href="#rejetto-hfs"><span class="toc-name">Rejetto HFS</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
-                        <li><a href="#veeam"><span class="toc-name">Veeam Console</span><span class="toc-badge toc-badge-critical" title="CVSS 9.5, Critical" aria-label="CVSS 9.5, Critical">9.5</span></a></li>
-                        <li><a href="#teamcity"><span class="toc-name">JetBrains TeamCity</span><span class="toc-badge toc-badge-critical" title="CVSS 9.1, Critical" aria-label="CVSS 9.1, Critical">9.1</span></a></li>
                         <li><a href="#acronis"><span class="toc-name">Acronis Backup</span><span class="toc-badge toc-badge-high" title="CVSS 7.5, High" aria-label="CVSS 7.5, High">7.5</span></a></li>
-                        <li><a href="#typo3"><span class="toc-name">TYPO3 CMS</span><span class="toc-badge toc-badge-medium" title="CVSS 5.3, Medium" aria-label="CVSS 5.3, Medium">5.3</span></a></li>
-                        <li><a href="#vbulletin"><span class="toc-name">vBulletin</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
-                        <li><a href="#php-fpm"><span class="toc-name">PHP-FPM</span><span class="toc-badge toc-badge-critical" title="CVSS 9.2, Critical" aria-label="CVSS 9.2, Critical">9.2</span></a></li>
-                        <li><a href="#linux-conntrack"><span class="toc-name">Linux netfilter</span><span class="toc-badge toc-badge-critical" title="CVSS 9.1, Critical" aria-label="CVSS 9.1, Critical">9.1</span></a></li>
-                        <li><a href="#p256"><span class="toc-name">Chrome P-256</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#rejetto-hfs"><span class="toc-name">Rejetto HFS</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
                         <li><a href="#method"><span class="toc-name">How we put this list together</span></a></li>
                     </ul>
                 </details>
             </aside>
                         <article class="card article-content veille-article">
-                <h1>Weekly Vulnerability Roundup: PingIDM, Azure APIM, Veeam and 8 More</h1>
-                <div class="article-meta">Published <time datetime="2026-12-06">Dec 6, 2026</time> &bull; Weekly cybersecurity roundup</div>
-                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-12-06/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Dec 6, 2026, 7 actively exploited flaws, top CVSS 9.9 (PingIDM)" width="1200" height="630" loading="lazy">
-                <p>Busy week. Seven of the eleven items below are already being used by attackers, so start there: PingIDM, Azure API Management, Rejetto HFS, Veeam’s Service Provider Console, JetBrains TeamCity, the Acronis Backup plugin for cPanel and Plesk, and TYPO3.</p>
-                <p>After that come three serious bugs nobody has been caught using yet: vBulletin (with a public exploit), PHP-FPM, and a very old Linux firewall bug. We end with the story that had every security person talking: AI labs reporting weaknesses in today’s cryptography, and Chrome deciding to stop trusting P-256 certificate authorities.</p>
-                <p class="article-meta" style="border-bottom: none;">We looked at the week of Nov 29 to Dec 6, 2026. Bugs that are already being exploited come first, then the ones with the highest severity scores, then the ones that show up on lots of machines. Every CVE number, score, and version in this post comes from the vendor advisory, NVD, CISA, or the report linked under the item.</p>
+                <h1>Security Watch: RSA-2048, iPhone, WhatsApp and 9 More</h1>
+                <div class="article-meta">Published <time datetime="2026-12-06">Dec 6, 2026</time> &bull; Weekly security roundup</div>
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-12-06/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Dec 6, 2026, 5 actively exploited flaws, top CVSS 9.9 (PingIDM), 12 items covered" width="1200" height="630" loading="lazy">
+                <p>Big week for anyone who uses encryption, and that includes you if you have a PGP key, an iPhone or a WhatsApp account. We start with the story everyone was talking about: did AI crack RSA-2048? (Nobody has shown that.) Then come the iPhone and WhatsApp warnings, browsers, Chrome and Android updates and a huge supermarket data breach. We finish with four server flaws that attackers are already using.</p>
+                <p>Every story has a plain “what this means for you” line and one thing to do. Five of the twelve items are already being used in real attacks: the iPhone exploit kits, PingIDM, Azure API Management, the Acronis Backup plugin and Rejetto HFS.</p>
+                <p class="article-meta" style="border-bottom: none;">We looked at the week of Nov 29 to Dec 6, 2026. Every fact in this post comes from an official statement, vendor page, advisory or CISA, and we link a reputable news report too. Anything we could not confirm is labeled as unconfirmed or left out.</p>
 
                 <aside class="veille-cta" aria-label="Recommended tool">
-                    <h3>Check what your PGP key is made of</h3>
-                    <p>With all the talk about weak cryptography this week, see which algorithm your key uses. Our free PGP key viewer reads the algorithm, fingerprint, dates and subkeys of a public key locally in your browser. Your key never leaves your device.</p>
-                    <a href="/tools/pgp-key-viewer/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="28" height="28" loading="lazy">Open the PGP key viewer</a>
+                    <h3>Make a PGP key in your browser</h3>
+                    <p>Our free PGP key generator creates a 2048-bit RSA key pair locally in your browser. Your keys and passphrase never leave your device. Already have a key? The <a href="/tools/pgp-key-viewer/">PGP key viewer</a> shows which algorithm it uses.</p>
+                    <a href="/pgp-key-generator/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="28" height="28" loading="lazy">Open the PGP key generator</a>
                 </aside>
 
+                <section id="rsa-2048" class="cve-card" data-mail-rank="1">
+                    <h2>RSA-2048 news: nobody has shown it broken, and nobody named it as affected</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography news)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Short version: nobody has shown that RSA-2048, the key size behind a huge number of PGP keys and HTTPS certificates, has been broken. Not the NSA, not the AI labs, not any researcher. But four separate stories got mixed together this week, so here they are in order.</p>
+                    <p><strong>What this means for you:</strong> If you use an RSA-2048 PGP key, nothing in the public record says it stopped working this week. It is still a good moment to learn what your key is made of and to start thinking about post-quantum keys.</p>
+                    <ul><li><strong>The rumor.</strong> For days, people online claimed an AI lab had cracked RSA-2048. NPR reported that those fears proved unfounded once Anthropic published its work.</li><li><strong>Nov 30, Anthropic’s papers.</strong> Anthropic released four theoretical papers on lattice cryptography, the math behind the new post-quantum standards (ML-KEM and ML-DSA). NPR reports that they do not affect RSA, and that the attack would need a quantum computer far bigger than anything that can exist, so it has no practical effect today.</li><li><strong>Dec 2, the NSA warning.</strong> The NSA told operators of U.S. national security systems to move to post-quantum cryptography immediately, saying AI companies had disclosed discoveries that affect the security of some cryptography in use today. A joint statement from the White House cyber office, the NSA and CISA says this is not an immediate and widespread threat. Neither document names an algorithm, RSA included.</li><li><strong>Dec 3, the UK confirms.</strong> The UK’s National Cyber Security Centre said the discovery is new and valid, concerns “other algorithms in use, currently in use”, and is separate from Anthropic’s lattice research. Its chief technology officer said the public “should not worry about their bank account security”.</li><li><strong>Dec 5, the labs speak.</strong> Anthropic and OpenAI confirmed that their researchers, separately and while testing unreleased models, found weaknesses in some of the cryptography that protects the internet. They say it is not an immediate threat to the public, it does not affect NIST’s post-quantum standards, and they are not publishing details or naming the algorithms. NIST says it remains confident in its post-quantum standards and will soon publish a more aggressive timeline for retiring quantum-vulnerable algorithms.</li></ul>
+                    <p>So what about RSA-2048 itself? The Financial Times reported, as relayed by the Sydney Morning Herald, that the flaws did not affect RSA. Separately, an Anthropic engineer factored the 896-bit RSA-896 challenge number in September using Claude on a fleet of GPUs. He wrote that this does not impact deployed RSA-2048 keys, but that 1024-bit keys are within reach of actors with data-center GPU fleets. The NSA’s own advisory, as quoted by cryptographer Filippo Valsorda, points to RSA 3072 or the P-384 curve as the base size for roots of trust, and notes that 2048-bit RSA may still be needed for legacy support.</p>
+                    <p><strong>What to do:</strong> Do not panic and do not delete anything. First, find out what your key is: paste your public key into our <a href="/tools/pgp-key-viewer/">PGP key viewer</a> and read the algorithm. Second, if you are making a new key and want extra margin, pick a bigger RSA size (3072 or 4096 bits) in a tool that offers it, such as GnuPG. Our <a href="/pgp-key-generator/">PGP key generator</a> currently creates 2048-bit RSA keys only. Third, watch for NIST’s updated timeline.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic and OpenAI joint statement</a> &bull; <a class="cve-source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA press release</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">ONCD, NSA and CISA joint statement</a> &bull; <a class="cve-source-link" href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener noreferrer">NIST statement</a> &bull; <a class="cve-source-link" href="https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption" target="_blank" rel="noopener noreferrer">NPR on Anthropic’s papers</a> &bull; <a class="cve-source-link" href="https://therecord.media/uk-cryptography-cyber-encryption" target="_blank" rel="noopener noreferrer">The Record on the UK NCSC</a> &bull; <a class="cve-source-link" href="https://www.smh.com.au/technology/do-not-ignore-this-why-the-ai-alarm-bells-are-ringing-even-louder-20261204-p61jrv.html" target="_blank" rel="noopener noreferrer">Sydney Morning Herald explainer</a> &bull; <a class="cve-source-link" href="https://saweis.net/posts/rsa-896.html" target="_blank" rel="noopener noreferrer">RSA-896 write-up</a> &bull; <a class="cve-source-link" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer">Filippo Valsorda</a></p>
+                </section>
+                <section id="p256-curve25519" class="cve-card" data-mail-rank="2">
+                    <h2>256-bit elliptic curves: why experts think they are the real target</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography news)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Unconfirmed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>RSA is not where the clues point. The NSA’s advice tells organizations to list every use of “elliptic curves other than P-384 or P-521” and of EdDSA. That leaves out the popular 256-bit curves: P-256 and Curve25519 (used by X25519 and Ed25519). Cryptography engineer Filippo Valsorda reads this as “likely broken or significantly weaker than we thought”. Bruce Schneier wrote that a reliable source told him P-256 was broken, but he does not know the details and notes that cryptographers use “broken” to mean weaker than expected.</p>
+                    <p>None of this is confirmed. The NSA, the UK NCSC and the AI labs have not named any algorithm. Mozilla says it has not been told what was found, but understands there has been a substantial advance in classical cryptanalysis (attacks on ordinary computers) of at least one widely deployed public-key cryptosystem. Markets noticed too: Bitcoin, which signs transactions with elliptic curves, fell to a two-year low, according to the Sydney Morning Herald.</p>
+                    <p><strong>What this means for you:</strong> If you made your PGP key with GnuPG’s defaults, it uses Ed25519 for signing and Curve25519 for encryption, so it sits in the group experts are watching. Nothing has been shown broken, but this is where the worry is. RSA is not called out, and Valsorda reads RSA and P-384 as possible stopgaps for now.</p>
+                    <p><strong>What to do:</strong> Check which algorithm your key uses with the <a href="/tools/pgp-key-viewer/">PGP key viewer</a>. If you rely on an elliptic curve key for something important, plan a replacement: a new key using RSA 3072 or more (or P-384 where your software supports it) as a stopgap, then move to post-quantum keys once your PGP software offers them. When you switch, retire the old key with a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a>. For a calm voice from the PGP world: one regular on the GnuPG users mailing list, Robert J. Hansen, wrote that people should read the NSA advice “but not be frightened by it”, and make a calm migration plan. That is his personal view, not an official GnuPG statement.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer">Filippo Valsorda: What to Make of the NSA Advisory</a> &bull; <a class="cve-source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA press release</a> &bull; <a class="cve-source-link" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla blog</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank" rel="noopener noreferrer">BleepingComputer on the labs’ statement</a> &bull; <a class="cve-source-link" href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank" rel="noopener noreferrer">Ars Technica on the NSA advice</a> &bull; <a class="cve-source-link" href="https://lists.gnupg.org/pipermail/gnupg-users/2026-December/068587.html" target="_blank" rel="noopener noreferrer">GnuPG users list: NSA and PQC</a> &bull; <a class="cve-source-link" href="https://computingforgeeks.com/find-replace-p256-ecdsa-keys-linux/" target="_blank" rel="noopener noreferrer">ComputingForGeeks on GnuPG defaults</a></p>
+                </section>
+                <section id="browsers-p256" class="cve-card">
+                    <h2>Chrome and Firefox: browsers speed up their move to stronger encryption</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (browser policy change)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google says that from March 15, 2027, Chrome intends to stop trusting certificate authorities, the companies that vouch for websites, whose keys use ECDSA P-256. A site that relies on one will show visitors a full-page warning until it gets a new certificate. Ars Technica notes that an estimated 27.5 percent of new TLS certificates issued in November 2026 were signed directly by CAs using P-256 keys.</p>
+                    <p>Mozilla says Firefox is speeding up its own post-quantum plan. Where a post-quantum option is not available, Firefox will favor the stronger P-384 curve over X25519 and P-256. Mozilla also reports that 52 percent of Firefox’s secure connections already use post-quantum encryption.</p>
+                    <p><strong>What this means for you:</strong> As a visitor, nothing to do beyond keeping your browser updated. The pressure is on website owners and certificate providers.</p>
+                    <p><strong>What to do:</strong> Keep Chrome and Firefox up to date. If you run a website, look at the certificate chain in your browser and check each CA key. If one is ECDSA P-256 (also written secp256r1 or prime256v1), ask your certificate provider or host for a replacement before March 15, 2027. Google also recommends moving your own server keys off P-256 and turning on hybrid ML-KEM key exchange (X25519MLKEM768).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome announcement</a> &bull; <a class="cve-source-link" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla blog</a> &bull; <a class="cve-source-link" href="https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/" target="_blank" rel="noopener noreferrer">Ars Technica report</a></p>
+                </section>
+                <section id="iphone-darksword" class="cve-card" data-mail-rank="3">
+                    <h2>iPhone: older iOS versions can be hacked just by visiting a web page</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">Several flaws (Coruna and DarkSword exploit kits)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Telegram’s CEO Pavel Durov warned over the weekend that iPhones are being hacked “on a massive scale” and that “just opening a website can be enough”. WhatsApp followed on Nov 30. WhatsApp says the malware infects vulnerable iPhones simply by visiting an infected website, with nothing downloaded and nothing else to tap.</p>
+                    <p>Neither company named the exact bugs. A WhatsApp spokesperson told The Hacker News the main concern is two exploit kits, Coruna (aimed at iOS 13.0 to 17.2.1) and DarkSword (iOS 18.4 to 18.7), per BleepingComputer. They chain several iOS bugs to steal data, including cryptocurrency wallet information. State-backed groups, spyware vendors and criminals have all used them. The kits are spread through ads and hijacked third-party scripts: in November, an attacker abused Optimizely, a service many websites use, and potentially exposed visitors to sites run by at least 178 organizations, including Zoom, CNN and IKEA. Security firm iVerify says it has not seen successful attacks on iOS past 18.7.</p>
+                    <p><strong>What this means for you:</strong> If your iPhone is not on the latest iOS it can run, a booby-trapped web page or ad can take over the phone and every app on it.</p>
+                    <p><strong>What to do:</strong> Open Settings, General, Software Update and install the latest iOS. Apple’s security releases page shows the newest versions: iOS 27.2.1 and iOS 26.7.3 for iPhone 11 and later, and iOS 18.7.12 for iPhone XS, XS Max and XR (all released Nov 9). Apple’s page lists nothing newer than Nov 9 for iPhone. WhatsApp lists the vulnerable versions as iOS 15 to 15.8.6, 16.0 to 16.7.14, 17 to 17.4.4 and 18.4 to 18.7.6, with fixes in 15.8.7, 16.7.15, 17.5 and 18.7.7 or later. Help your parents and friends update theirs too.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener noreferrer">Apple security releases</a> &bull; <a class="cve-source-link" href="https://faq.whatsapp.com/239772381906374/?cms_platform=iphone&amp;helpref=platform_switcher" target="_blank" rel="noopener noreferrer">WhatsApp Help Center</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="whatsapp-ios" class="cve-card" data-mail-rank="4">
+                    <h2>WhatsApp: old iPhone software will soon mean no WhatsApp</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (app policy change)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Update required</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>WhatsApp says its security teams found malware infecting iPhones on older iOS versions. It now logs people out when it sees signs of compromise and makes them update iOS before signing back in. It shows an in-app warning, and over the coming weeks it will require everyone on a vulnerable iOS version to update, even with no sign of an attack. New accounts will need an updated iOS too. Since Nov 30, WhatsApp supports only iOS 15.5 or newer, according to SecurityWeek.</p>
+                    <p>WhatsApp stresses this is not a WhatsApp bug: the flaw is in older iPhone software, so every app on the phone is at risk. End-to-end encryption still protects messages in transit, WABetaInfo quotes WhatsApp as saying, but it cannot protect what an attacker has already captured on a compromised phone.</p>
+                    <p><strong>What this means for you:</strong> If you use WhatsApp on an older iOS, you may soon be logged out until you update.</p>
+                    <p><strong>What to do:</strong> Update iOS (Settings, General, Software Update), then sign back in. WhatsApp also advises using only the official app, removing untrusted apps, not using a jailbroken phone, and checking links and files from unknown senders. If you think your phone is already infected, WhatsApp says that as a last resort you can reset it to factory settings, which erases everything, so back up what you want to keep first.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://faq.whatsapp.com/239772381906374/?cms_platform=iphone&amp;helpref=platform_switcher" target="_blank" rel="noopener noreferrer">WhatsApp Help Center</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a> &bull; <a class="cve-source-link" href="https://9to5mac.com/2026/12/04/whatsapp-is-urging-iphone-users-to-update-ios-amid-ongoing-security-threats/" target="_blank" rel="noopener noreferrer">9to5Mac report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="chrome-158" class="cve-card">
+                    <h2>Chrome 158: 229 security fixes, none marked as exploited</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">229 fixes (full list in Google’s notes)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google released Chrome 158 on Dec 1 with 229 security fixes, 21 of them rated critical, according to SecurityWeek. Google’s notes do not mention any of them being used in attacks. SecurityWeek says nearly 80 of the bugs were reported by researchers at Anthropic and OpenAI, a sign that AI tools are now finding lots of flaws in everyday software.</p>
+                    <p><strong>What this means for you:</strong> Your browser is the app you use most, and this update closes holes that a booby-trapped page could try to use.</p>
+                    <p><strong>What to do:</strong> Open Chrome’s menu, then Help, then About Google Chrome, and let it update and restart. You want 158.0.8127.107 or newer (158.0.8127.107 or .108 on Windows and Mac, .107 on Linux).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" target="_blank" rel="noopener noreferrer">Chrome Releases notes</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="android-december" class="cve-card">
+                    <h2>Android December update: 85 fixes, no known attacks</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">85 fixes (1 critical, 84 high)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-patch">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Google’s Android security bulletin of Dec 1 covers Android 17 QPR2. SecurityWeek counts 85 vulnerabilities fixed, one critical and 84 high, including three that could allow remote code execution. Google says it has no reports of active exploitation of these issues. Phones with a security patch level of 2026-12-01 or later have the fixes. The December update also adds opt-in expert features to Advanced Protection, such as USB protection and the option to stop auto-reconnecting to unsecured Wi-Fi, and expands scam detection to India and Japan.</p>
+                    <p><strong>What this means for you:</strong> Nobody is known to be attacking these bugs yet, and updating is how you stay ahead of that.</p>
+                    <p><strong>What to do:</strong> Check your Android security patch level in Settings and install any pending update. You want 2026-12-01 or later. If you are at higher risk (journalist, activist, public figure), look at Advanced Protection.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://source.android.com/docs/security/bulletin/android-17-qpr2" target="_blank" rel="noopener noreferrer">Android Security Bulletin, Android 17 QPR2</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="woolworths-breach" class="cve-card" data-mail-rank="5">
+                    <h2>Woolworths: about 14 million customer records exposed</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (data breach)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Data breach</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Australia’s biggest supermarket group said on Dec 4 that criminals got into its customer database, which holds about 14 million Australian member and customer records. The data accessed includes first and last names, dates of birth, addresses, emails, phone numbers and Everyday Rewards card numbers. Woolworths says credit card information, bank details and passwords were not affected. It restricted the Everyday Rewards app and website, and the exact number of affected customers is still being assessed. According to ABC News, no ransom demand had been received at that point.</p>
+                    <p><strong>What this means for you:</strong> Even without passwords, a name, birthday, address and phone number are enough to make a scam message look real.</p>
+                    <p><strong>What to do:</strong> If you are a Woolworths or Everyday Rewards customer, be suspicious of texts, emails or calls that claim to come from them. Woolworths says it will never ask for your password or banking details. Do not click links in unexpected messages, and go to the official website instead. The same advice applies after any breach.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html" target="_blank" rel="noopener noreferrer">Woolworths Group statement</a> &bull; <a class="cve-source-link" href="https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078" target="_blank" rel="noopener noreferrer">ABC News report</a></p>
+                </section>
+                <section id="admins" class="cve-card">
+                    <h2>For admins and website owners: server flaws already used in attacks</h2>
+                    <p>The next four are for people who run company software, hosting or servers. If that is not you, you can skip to the end. If it is, attackers are using these right now.</p>
+                </section>
                 <section id="pingidm" class="cve-card">
                     <h2>PingIDM: a regular user can make the identity server run their own scripts</h2>
                     <div class="cve-meta-grid">
@@ -192,12 +436,11 @@
                             </div>
                         </div>
                     </div>
+                    <p>PingIDM is software that large organizations use to decide who has an account and what each person can reach. Two bugs in it were added to CISA’s list of actively exploited flaws on Dec 4.</p>
+                    <p><strong>What this means for you:</strong> This matters only if your company runs its own PingIDM, but then it is urgent: one bug turns an ordinary account into control of the server, the other lets a low-level user grant themselves more rights.</p>
                     <p><strong>Affected products / versions:</strong> Ping Identity PingIDM (formerly ForgeRock Identity Management). New installs of 8.1.2, 8.0.3 and 7.5.4 are safe by default; servers upgraded to those versions also need the configuration change described in Ping’s advisory.</p>
-                    <p>PingIDM is the software large organizations use to manage identities: who has an account, which apps they can reach, and what data sits in their profile. It is the kind of system that hands out the keys to everything else, which is why two bugs in it landed on CISA’s list of actively exploited flaws on Dec 4.</p>
-                    <p>The worse one, <code>CVE-2026-80325</code>, starts with someone who already has a normal account. PingIDM has a feature called policy object validation, which checks data against rules. The attacker abuses it to slip in their own script, and the server runs it. From there they can take control of the application. NVD scores it 9.9 out of 10.</p>
-                    <p>The second one, <code>CVE-2026-80326</code>, is sneakier. PingIDM can lock individual fields of a record, so a regular user cannot edit, say, their own role. When someone copies a managed object, those field rules are not carried over to the copy. A low-level user can use that gap to give themselves more rights.</p>
-                    <p>CISA added both on Dec 4 and gave U.S. federal agencies until Dec 7 to fix them. Nobody has published details about the attackers or their victims yet. Bruno Mendes, a researcher at Ethiack, is credited with finding the bugs.</p>
-                    <p>Who should worry: any company running its own PingIDM. What to do: move to 8.1.2, 8.0.3 or 7.5.4, and do not stop at the upgrade. If you upgraded an existing server, apply the configuration change from Ping’s advisory, or you are still exposed. Then review recent role changes and any scripts you do not recognize.</p>
+                    <p>The worse one, <code>CVE-2026-80325</code>, starts with a normal account and abuses a rule-checking feature (policy object validation) to slip in a script that the server then runs. NVD scores it 9.9 out of 10. The second one, <code>CVE-2026-80326</code>, exploits the fact that locked fields of a record lose their protection when someone copies it. CISA gave U.S. federal agencies until Dec 7 to fix them. Researcher Bruno Mendes of Ethiack is credited with finding the bugs.</p>
+                    <p><strong>What to do:</strong> Move to 8.1.2, 8.0.3 or 7.5.4, and do not stop at the upgrade. If you upgraded an existing server, apply the configuration change from Ping’s advisory, or you are still exposed. Then review recent role changes and any scripts you do not recognize.</p>
                     <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" target="_blank" rel="noopener noreferrer">Ping Identity advisory PingIDM-SECADV202607</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-80325</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
                 <section id="azure-apim" class="cve-card">
@@ -225,113 +468,12 @@
                             </div>
                         </div>
                     </div>
+                    <p>Azure API Management is a Microsoft cloud service that sits in front of company apps and looks after their keys, quotas and secrets. A broken permission check let strangers reach its admin controls.</p>
+                    <p><strong>What this means for you:</strong> Only if your company uses the Classic tier. Microsoft already fixed the service, so there is nothing to install, but the fix does not cancel secrets that may already have leaked.</p>
                     <p><strong>Affected products / versions:</strong> Microsoft Azure API Management (APIM), Classic tier only. The v2 and Consumption tiers are not affected. Microsoft fixed the service on Nov 19, 2026; there is nothing to download.</p>
-                    <p>Azure API Management is a Microsoft cloud service that sits in front of your APIs (the doors other apps use to talk to your app). It handles keys, quotas and secrets for you. That last part is what makes this bug painful.</p>
-                    <p>The problem is a broken permission check. An attacker with no account could send specially crafted requests to an APIM Classic instance, and the service would treat them as allowed administrative operations, including the ones that manage secrets. In plain words: a stranger could reach the control panel through a side door and read or change what is stored there.</p>
-                    <p>Norway’s National Security Authority said the flaw was used against energy companies in the country, and CISA added it to its exploited list on Dec 4. Microsoft scores it 9.8.</p>
-                    <p>Here is the catch. Microsoft patched the platform itself, so there is no update for you to install, but the fix does not cancel credentials that may already have leaked. If you ran an APIM Classic instance, Microsoft says to rotate the credentials and secrets stored in APIM, rotate the Azure Key Vault secrets APIM points to, and look for unexpected activity on every system those secrets open. If you need fresh random values, our <a href="/tools/password-generator/">password generator</a> creates them locally in your browser.</p>
+                    <p>An attacker with no account could send specially crafted requests and the service treated them as allowed administrative operations, including the ones that manage secrets. Norway’s National Security Authority said the flaw was used against energy companies in the country. CISA added it to its exploited list on Dec 4, and Microsoft scores it 9.8.</p>
+                    <p><strong>What to do:</strong> If you ran an APIM Classic instance, Microsoft says to rotate the credentials and secrets stored in APIM, rotate the Azure Key Vault secrets APIM points to, and look for unexpected activity on every system those secrets open. If you need fresh random values, our <a href="/tools/password-generator/">password generator</a> creates them locally in your browser.</p>
                     <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank" rel="noopener noreferrer">Microsoft advisory</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-139934</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
-                </section>
-                <section id="rejetto-hfs" class="cve-card">
-                    <h2>Rejetto HFS: guessable randomness lets attackers forge an admin login</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-61500</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
-                                    <span class="cve-meta-source">(VulnCheck, via NVD)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-exploited">Actively exploited</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> Rejetto HTTP File Server (HFS) 3.0.0 to 3.2.0. Fixed in 3.2.1 (July 2026).</p>
-                    <p>HFS is a small free program that turns a computer into a file sharing website. Plenty of people run it at home or in small offices, often straight on the internet.</p>
-                    <p>The bug is about randomness. HFS signs its login cookies with a secret key, and it built that key with <code>Math.random()</code>, a JavaScript function meant for games and animations, not security. Worse, the login page hands out other numbers from the same generator. An attacker collects a few login responses, works backwards to the generator’s internal state, rebuilds the secret key, and signs their own admin cookie. Once they are “admin”, a configuration feature called <code>server_code</code> lets them run code on the machine.</p>
-                    <p>CISA added it to its exploited list on Nov 30. GreyNoise described a campaign where an attacker took over an HFS server with this flaw and used it as a relay to go after Check Point Security Management servers with AI-driven tooling.</p>
-                    <p>If you run HFS 3.x, update to the latest release (3.2.1 or newer). If an older version was reachable from the internet, assume someone may have been in: check the admin settings and the <code>server_code</code> section for anything you did not write, and change your passwords.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">HFS 3.2.1 release notes</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-61500</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
-                </section>
-                <section id="veeam" class="cve-card">
-                    <h2>Veeam Service Provider Console: August bugs are now used in attacks</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-58073</code>
-                                <code>CVE-2026-58072</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.5, Critical" aria-label="CVSS 9.5, Critical">9.5</span>
-                                    <span class="cve-meta-source">(Veeam, CVSS v4)</span>
-                                </span>
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.0, Critical" aria-label="CVSS 9.0, Critical">9.0</span>
-                                    <span class="cve-meta-source">(Veeam, CVSS v4)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-exploited">Actively exploited</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds. Fixed in 9.3.0.35057.</p>
-                    <p>Veeam Service Provider Console is the dashboard that IT service companies use to run backups for many clients at once. It talks to the backup software installed on each client’s machines, which Veeam calls managed agents.</p>
-                    <p>Two bugs fixed back in August are now being used. With <code>CVE-2026-58073</code> (9.5), an attacker with no login pretends to be one of those managed agents, and the console hands over that agent’s credentials. With <code>CVE-2026-58072</code> (9.0), someone with a low-level account can write any file they want on the management server, which can lead to running their own code there.</p>
-                    <p>Canada’s Cyber Centre updated its alert on Dec 2 to say both are being exploited in the wild. Backup servers are a favorite ransomware target, because wiping the backups first makes the ransom much harder to refuse.</p>
-                    <p>If you run this console, upgrade to 9.3.0.35057 or later now. If an IT provider manages your backups, it is worth a quick email to ask whether they did.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.veeam.com/kb4893" target="_blank" rel="noopener noreferrer">Veeam KB4893</a> &bull; <a class="cve-source-link" href="https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security AV26-777</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
-                </section>
-                <section id="teamcity" class="cve-card">
-                    <h2>JetBrains TeamCity: guess an agent number, steal its builds and secrets</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-136858</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.1, Critical" aria-label="CVSS 9.1, Critical">9.1</span>
-                                    <span class="cve-meta-source">(JetBrains)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-exploited">Actively exploited</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> TeamCity On-Premises, all versions before 2026.1.7, 2026.2.3 and 2026.3. TeamCity Cloud is already fixed.</p>
-                    <p>TeamCity is a tool that builds, tests and ships code automatically. The server hands jobs to worker machines called build agents, and those jobs often carry secrets like deploy keys and cloud passwords.</p>
-                    <p>The flaw sits in the step where an agent registers with the server. An attacker who can reach the server over the web, with no account at all, can claim to be an agent the server already trusts. The only thing they need is the agent’s ID, and those usually start at 1, so guessing is easy. watchTowr says it takes as little as two web requests. After that, the fake agent receives real jobs, sees the secrets passed to them, and can send back tampered files that later builds will happily use.</p>
-                    <p>JetBrains published the fix on Dec 2 and said it knew of no attacks at that point. One day later, watchTowr reported attackers already trying it in the wild, guessing low agent numbers.</p>
-                    <p>What to do: update to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin JetBrains released for 2021.2 and later. Allow requests to <code>/app/agents</code> only from your agents’ IP addresses. Then search <code>teamcity-server.log</code> for “of the existing agent, but different authorization token” with a non-empty token. If you find one, rotate the secrets used in those builds and do not trust their output until you have checked it.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" target="_blank" rel="noopener noreferrer">JetBrains security bulletin</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-136858</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
                 </section>
                 <section id="acronis" class="cve-card">
                     <h2>Acronis Backup for cPanel, WHM and Plesk: a hosting plugin leaks data</h2>
@@ -358,51 +500,19 @@
                             </div>
                         </div>
                     </div>
+                    <p>The Acronis Backup plugin connects cPanel, WHM and Plesk, the control panels behind a huge number of shared hosting accounts, to Acronis’ cloud so websites, databases and mailboxes get backed up. A missing permission check lets a remote attacker pull sensitive information out of it.</p>
+                    <p><strong>What this means for you:</strong> If your website sits on a hosting server with this plugin, your host needs to patch. Acronis has seen limited, targeted attacks against the cPanel and WHM version, and CISA added it to its exploited list on Dec 3. It is the second exploited bug in this plugin this year, after <code>CVE-2026-87886</code> in September.</p>
                     <p><strong>Affected products / versions:</strong> Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, plus version 1.9.4; Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p>
-                    <p>This one is for anyone running a hosting server. The Acronis Backup plugin connects cPanel, WHM and Plesk (the control panels behind a huge number of shared hosting accounts) to Acronis’ cloud, so websites, databases and mailboxes get backed up.</p>
-                    <p>The flaw is an authorization mistake: the plugin does not properly check whether the person asking is allowed to see what they ask for. A remote attacker without special rights can use that to pull sensitive information out of it. Acronis says it has seen limited, targeted attacks against the cPanel and WHM version. CISA added it to its exploited list on Dec 3. It is the second exploited bug in this plugin this year, after <code>CVE-2026-87886</code> in September.</p>
-                    <p>What to do: on Plesk, update the extension to build 1.8.12.659. On cPanel and WHM, version 1.9.3 users should install the 1.9.3.1031 hotfix. If you are on 1.9.4, Acronis says to downgrade to 1.9.3 and install that fixed build, using the command in its advisory, while a fixed 1.9.4 is prepared. Then check your protection plans for changes you did not make and look for unknown pre or post commands in the backup options, which Acronis lists as signs of compromise. On shared hosting, ask your host.</p>
+                    <p><strong>What to do:</strong> On Plesk, update the extension to build 1.8.12.659. On cPanel and WHM, version 1.9.3 users should install the 1.9.3.1031 hotfix. If you are on 1.9.4, Acronis says to downgrade to 1.9.3 and install that fixed build, using the command in its advisory, while a fixed 1.9.4 is prepared. Then check your protection plans for changes you did not make and look for unknown pre or post commands in the backup options, which Acronis lists as signs of compromise. On shared hosting, ask your host.</p>
                     <p><strong>Sources:</strong> <a class="cve-source-link" href="https://security-advisory.acronis.com/advisories/SEC-12645" target="_blank" rel="noopener noreferrer">Acronis advisory SEC-12645</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-87887</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
                 </section>
-                <section id="typo3" class="cve-card">
-                    <h2>TYPO3 forms: a failed upload error reveals where your files live</h2>
+                <section id="rejetto-hfs" class="cve-card">
+                    <h2>Rejetto HFS: guessable randomness lets attackers forge an admin login</h2>
                     <div class="cve-meta-grid">
                         <div class="cve-meta-cell">
                             <span class="cve-meta-label">CVE</span>
                             <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-125160</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-medium" title="CVSS 5.3, Medium" aria-label="CVSS 5.3, Medium">5.3</span>
-                                    <span class="cve-meta-source">(NVD)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-exploited">Actively exploited</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> TYPO3 CMS Form Framework 10.0.0 to 10.4.62, 11.0.0 to 11.5.56, 12.0.0 to 12.4.51, 13.0.0 to 13.4.39 and 14.0.0 to 14.3.11. Fixed in 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS and 14.3.12 LTS.</p>
-                    <p>A medium score, but real attacks, so it makes the list. TYPO3 is a popular open source CMS, and its form builder lets visitors upload files. Those files go into a folder with an unguessable name, a bit like a hidden drawer.</p>
-                    <p>If saving a file fails, for example because its name is too long, TYPO3 used to show the raw error message to the visitor. That message included the full storage path, hidden folder name and all. An attacker can trigger the error on purpose, learn the folder name, and then know the public web address of anything they upload.</p>
-                    <p>Why does that matter? If the form accepts files that browsers will run, like HTML pages, the attacker can upload a page with their script and send people the link. That is cross-site scripting (XSS): the attacker’s code runs in a visitor’s browser as if it came from your site. TYPO3 says the bug is known to be actively exploited, and CISA added it to its list on Nov 30.</p>
-                    <p>What to do: update to the fixed release for your branch. Make sure the upload folder is served with the restrictive Content-Security-Policy TYPO3 recommends. On Apache the bundled <code>fileadmin/.htaccess</code> does it for the default storage, but on nginx you have to set it up yourself. And only allow the file types your forms really need.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029" target="_blank" rel="noopener noreferrer">TYPO3 advisory TYPO3-CORE-SA-2026-029</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-125160</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
-                </section>
-                <section id="vbulletin" class="cve-card">
-                    <h2>vBulletin2Shell: one request, no login, commands on your forum server</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-137330</code>
+                                <code>CVE-2026-61500</code>
                             </div>
                         </div>
                         <div class="cve-meta-cell">
@@ -417,117 +527,22 @@
                         <div class="cve-meta-cell">
                             <span class="cve-meta-label">Status</span>
                             <div class="cve-meta-value">
-                                <span class="status-badge status-badge-patch">Patch available</span>
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
                             </div>
                         </div>
                     </div>
-                    <p><strong>Affected products / versions:</strong> vBulletin before 6.2.2 Patch Level 1, 6.2.3 before its Patch Level 1, and 6.2.4 before its Patch Level 1 (self-hosted). vBulletin Cloud was patched automatically.</p>
-                    <p>vBulletin still runs tens of thousands of forums, and this week it got a nasty one with a public exploit.</p>
-                    <p>Here is how it works. Forum posts use BBCode tags, and an attachment tag can carry settings. vBulletin passed those settings to PHP’s <code>unserialize()</code>, a function that rebuilds full program objects from text. If you let a stranger choose that text, they can chain objects together so PHP calls functions it never should. Security researcher Duarte Santos showed that a single request from someone with no account is enough to run system commands as the web server user.</p>
-                    <p>From there the attacker can read the forum’s configuration file, which holds the database password, and then the database itself: private messages, email addresses and password hashes. The fix shipped on Nov 19 as Patch Level 1 updates, the details and proof of concept went public on Dec 1, and so far no confirmed attacks have been reported. The same update also fixed two bugs (<code>CVE-2026-137328</code> and <code>CVE-2026-137329</code>) that let strangers read private messages.</p>
-                    <p>What to do: install Patch Level 1 for your branch, or move to 6.2.4 Patch Level 1 if you are on an older release. If you truly cannot patch today, the researcher suggests a temporary firewall rule blocking POST requests to <code>/ajax/render/contententry_editor</code> (and the same route passed as <code>routestring</code>), but that rule has not been independently tested.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-137330</a> &bull; <a class="cve-source-link" href="https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2" target="_blank" rel="noopener noreferrer">vBulletin security announcement</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
-                </section>
-                <section id="php-fpm" class="cve-card">
-                    <h2>PHP-FPM: leftover request bytes can become a fake request that runs code</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-129289</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.2, Critical" aria-label="CVSS 9.2, Critical">9.2</span>
-                                    <span class="cve-meta-source">(PHP, CVSS v4)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-patch">Patch available</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> PHP before 8.2.36, 8.3.0 to 8.3.36, 8.4.0 to 8.4.27 and 8.5.0 to 8.5.12 (the code dates back to PHP 5.6.0). Fixed in 8.2.36, 8.3.37, 8.4.28 and 8.5.13.</p>
-                    <p>This one was fixed on Nov 19 and slipped past our last roundup. It touches so many PHP websites that it deserves a proper explanation.</p>
-                    <p>On most PHP sites, nginx or Apache receives the visitor’s request, checks it, and passes it to PHP-FPM over a private connection using a protocol called FastCGI. Some setups keep that private connection open and reuse it for the next request, because it is a bit faster. That is the condition for this bug: nginx with <code>fastcgi_keep_conn on</code>, Apache <code>mod_proxy_fcgi</code> with <code>enablereuse=on</code>, or similar. It is not the default in nginx or Apache, but some server management tools turn it on.</p>
-                    <p>The attacker sends one malformed file-upload request with a second, fake FastCGI request hidden inside. If the app opens the request body (<code>php://input</code>) without reading it to the end, PHP forgets to throw away the leftover bytes, and PHP-FPM reads the hidden part as a brand new request. The web server never checked it, and the attacker chooses its settings, including which script to run and PHP options that make it execute their own code. Wordfence reproduced this against a stock WordPress install, through the normal REST API, with connection reuse turned on.</p>
-                    <p>What to do: update PHP to 8.2.36, 8.3.37, 8.4.28 or 8.5.13 (your host may ship a backported fix under a different number) and restart PHP-FPM. Until then, turn connection reuse off. And never expose the PHP-FPM port itself to the internet.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6" target="_blank" rel="noopener noreferrer">PHP advisory GHSA-qc49-hpvq-g2w6</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-129289" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-129289</a> &bull; <a class="cve-source-link" href="https://www.wordfence.com/blog/2026/11/cve-2026-129289-wordpress-php-vulnerabilities/" target="_blank" rel="noopener noreferrer">Wordfence analysis</a></p>
-                </section>
-                <section id="linux-conntrack" class="cve-card">
-                    <h2>Linux kernel: a 21-year-old IPv6 bug can sneak traffic past your firewall</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <code>CVE-2026-139281</code>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.1, Critical" aria-label="CVSS 9.1, Critical">9.1</span>
-                                    <span class="cve-meta-source">(Red Hat, via NVD)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-patch">Patch available</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> Linux kernels since 2.6.15 (2006). Fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1.</p>
-                    <p>If your server’s firewall is iptables or nftables, it relies on a kernel part called conntrack, which remembers each connection so the rules know what is allowed.</p>
-                    <p>The bug is in how conntrack glues fragmented IPv6 packets back together. It stores the position of one header field in a tiny variable that can only count up to 255. An attacker sends a packet with a long chain of extra IPv6 headers, the position goes past 255, the counter wraps around, and the wrong byte gets overwritten. The result: conntrack writes down one destination while the kernel delivers the packet somewhere else. In the kernel developers’ example, the firewall thinks it is DNS traffic to port 53 while the data actually lands on port 9999. No password needed.</p>
-                    <p>Red Hat rates it 9.1 (Canonical is less worried and rates it medium). It was found by Jérémy Jean of ANSSI, France’s cyber agency, and no attacks have been confirmed. When the news broke on Dec 3, Debian’s stable releases were still waiting for fixed kernels and Ubuntu was still evaluating.</p>
-                    <p>What to do: install your distribution’s kernel update as soon as it lands, and reboot. If a server does not need IPv6, Red Hat suggests turning it off in the meantime. And as a general rule, do not let the host firewall be the only thing standing in front of a sensitive service.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-139281</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
-                </section>
-                <section id="p256" class="cve-card">
-                    <h2>Chrome drops P-256 certificate authorities as AI labs report crypto weaknesses</h2>
-                    <div class="cve-meta-grid">
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVE</span>
-                            <div class="cve-meta-value cve-meta-ids">
-                                <span class="cve-meta-note">No CVE (cryptography warning)</span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">CVSS</span>
-                            <div class="cve-meta-value">
-                                <span class="cve-cvss-item">
-                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cve-meta-cell">
-                            <span class="cve-meta-label">Status</span>
-                            <div class="cve-meta-value">
-                                <span class="status-badge status-badge-other">Heads-up</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p><strong>Affected products / versions:</strong> Websites whose TLS certificate chain includes a certificate authority (CA) with an ECDSA P-256 key. Chrome plans to stop trusting them on March 15, 2027.</p>
-                    <p>This is the story everyone in security talked about this week, and as a PGP site we could not skip it.</p>
-                    <p>On Dec 2, the White House cyber office, the NSA and CISA published a joint statement saying the newest AI models had solved hard math problems with real consequences for the cryptography that protects our communications. Their assessment: no immediate and widespread threat, but everyone should speed up the move to post-quantum cryptography (new algorithms built on different math). On Dec 5, Anthropic and OpenAI confirmed that their researchers separately found weaknesses in some of the cryptography that protects the internet, in the underlying math itself. They say it is not an immediate threat to the public, it does not affect NIST’s post-quantum standards, and they are keeping the details private. Neither the government nor the two labs has named the algorithms.</p>
-                    <p>In between, on Dec 3, Google announced that from March 15, 2027 Chrome intends to stop trusting certificate authorities that use ECDSA P-256 keys. P-256 is one of the most common elliptic curves on the web. Sites whose certificate chain goes through such a CA will show visitors a full-page warning. Google has not said whether this is linked to the AI findings.</p>
-                    <p>What to do if you run a website: open your site in a browser, click the padlock, view the certificate chain, and check the public key of each CA above your own certificate. If one says ECDSA P-256 (also written secp256r1 or prime256v1), talk to your certificate provider or host about a replacement before March. Google also recommends moving your own server keys off P-256 and turning on hybrid ML-KEM key exchange (X25519MLKEM768) where your server supports it.</p>
-                    <p>And for PGP users: nobody has said that the algorithm in your PGP key is broken. Still, it is a good week to know what your key actually uses. Paste your public key into our <a href="/tools/pgp-key-viewer/">PGP key viewer</a> and it shows the algorithm, fingerprint, dates and subkeys, locally in your browser.</p>
-                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome announcement</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">ONCD, NSA and CISA joint statement</a> &bull; <a class="cve-source-link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic and OpenAI joint statement</a> &bull; <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank" rel="noopener noreferrer">BleepingComputer report</a></p>
+                    <p>HFS is a small free program that turns a computer into a file-sharing website, popular at home and in small offices, often straight on the internet. A weak randomness bug let attackers forge an admin login and then run code on the machine.</p>
+                    <p><strong>What this means for you:</strong> If you run HFS 3.0.0 to 3.2.0 and it is reachable from the internet, assume it can be taken over.</p>
+                    <p><strong>Affected products / versions:</strong> Rejetto HTTP File Server (HFS) 3.0.0 to 3.2.0. Fixed in 3.2.1 (July 2026).</p>
+                    <p>HFS signed its login cookies with a secret key built from <code>Math.random()</code>, a JavaScript function meant for games and animations, not security. An attacker collects a few login responses, works out the secret, and signs their own admin cookie. CISA added it to its exploited list on Nov 30. GreyNoise described a campaign where an attacker took over an HFS server this way and used it as a relay to go after Check Point Security Management servers with AI-driven tooling.</p>
+                    <p><strong>What to do:</strong> Update to the latest release (3.2.1 or newer). If an older version was reachable from the internet, assume someone may have been in: check the admin settings and the <code>server_code</code> section for anything you did not write, and change your passwords.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">HFS 3.2.1 release notes</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-61500</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
                 </section>
                 <section id="method" class="cve-card">
                     <h2>How we put this list together</h2>
-                    <p>We build this list from CISA’s catalog of bugs that are already being exploited, from NVD records scored 8.8 or higher, from the security feeds of The Hacker News, BleepingComputer, and CERT-FR, and from a list of security researchers and news accounts we follow. A social media post is never enough on its own: we check each fact against the vendor advisory, NVD or CISA and a news report, drop duplicates and anything we could not confirm, and write the summary ourselves. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
-                    <p>That is it for this week. If one of these is on your stack, patch first and read the advisory second, not the other way around.</p>
+                    <p>We start with the stories people are asking about (this week: encryption, iPhone, WhatsApp, browsers, Android and a big data breach), using official statements, vendor pages and reputable news. For server bugs we use CISA’s catalog of bugs that are already being exploited, NVD records scored 8.8 or higher, the security feeds of The Hacker News, BleepingComputer and CERT-FR, and a list of security researchers and news accounts we follow. A social media post is never enough on its own: we check each fact against an official source and a news report, drop anything we could not confirm, and write the summary ourselves. When something is a reading between the lines, such as which algorithm the AI labs found weaknesses in, we say so. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
+                    <p>To keep this page readable, we trimmed some server-only items this week. Admins may still want to check the vendor advisories for Veeam Service Provider Console (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer">CVE-2026-58073</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener noreferrer">CVE-2026-58072</a>), JetBrains TeamCity (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer">CVE-2026-136858</a>), TYPO3 forms (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" target="_blank" rel="noopener noreferrer">CVE-2026-125160</a>), vBulletin (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank" rel="noopener noreferrer">CVE-2026-137330</a>), PHP-FPM (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129289" target="_blank" rel="noopener noreferrer">CVE-2026-129289</a>) and the Linux kernel conntrack bug (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank" rel="noopener noreferrer">CVE-2026-139281</a>).</p>
+                    <p>That is it for this week. If one of these is on your phone, browser or stack, update first and read the details second, not the other way around.</p>
                 </section>
 
                 <aside class="newsletter-box" aria-labelledby="nl-title-article">
@@ -554,9 +569,9 @@
                     <h3>Free tools to protect yourself</h3>
                     <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
                     <div class="veille-cta-links">
-                        <a href="/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-tool.webp" alt="" width="32" height="32" loading="lazy">PGP encryption</a>
+                        <a href="/tools/pgp-key-viewer/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="32" height="32" loading="lazy">PGP key viewer</a>
+                        <a href="/tools/pgp-key-revocation-certificate/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-revocation-certificate.webp" alt="" width="32" height="32" loading="lazy">PGP revocation certificate</a>
                         <a href="/tools/password-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="32" height="32" loading="lazy">Password and passphrase generator</a>
-                        <a href="/tools/hash-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/hash-generator.webp" alt="" width="32" height="32" loading="lazy">Hash and checksum verifier</a>
                     </div>
                 </aside>
 

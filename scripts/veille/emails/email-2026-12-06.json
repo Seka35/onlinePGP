@@ -1,27 +1,27 @@
 {
-  "subject": "Security Watch, Dec 6, 2026: PingIDM, Azure APIM, Rejetto HFS and more",
-  "preheader": "5 serious flaws to patch or watch, including PingIDM and Azure APIM. Full details on the site.",
+  "subject": "Security Watch, Dec 6, 2026: RSA-2048, 256-bit curves, iPhone and more",
+  "preheader": "5 stories to know, including RSA-2048 and 256-bit curves. Full details on the site.",
   "from": "OnlinePGP Security Watch <contact@onlinepgp.com>",
   "replyTo": "contact@onlinepgp.com",
   "segmentId": "59b5b070-e3db-4a56-a79d-f86ab375d9f8",
   "items": 5,
-  "itemsTotal": 11,
+  "itemsTotal": 12,
   "proton": {
-    "product": "pass",
-    "label": "Proton Pass",
+    "product": "mail",
+    "label": "Proton Mail",
     "overridden": true,
     "scores": {
-      "pass": 6,
-      "vpn": 10,
-      "mail": 3
+      "pass": 14,
+      "vpn": 3,
+      "mail": 7
     },
-    "url": "https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp"
+    "url": "https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp"
   },
   "selected": [
-    "pingidm",
-    "azure-apim",
-    "rejetto-hfs",
-    "veeam",
-    "teamcity"
+    "rsa-2048",
+    "p256-curve25519",
+    "iphone-darksword",
+    "whatsapp-ios",
+    "woolworths-breach"
   ]
 }

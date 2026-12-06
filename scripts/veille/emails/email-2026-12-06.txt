@@ -1,34 +1,34 @@
 OnlinePGP Security Watch, Dec 6, 2026
 
-The week's most serious flaws
+The week's key stories
 
-A short look at the 5 most serious flaws of the week, starting with those already used in the wild.
+A short look at the 5 stories that matter most this week, in plain language.
 
-1. PingIDM (CVSS 9.9), Actively exploited
-   A regular user can make the identity server run their own scripts. Patch now.
-   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#pingidm
+1. RSA-2048, Heads-up
+   Nobody has shown it broken, and nobody named it as affected. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#rsa-2048
 
-2. Azure APIM (CVSS 9.8), Actively exploited
-   Crafted requests could reach admin controls and secrets. Patch now.
-   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#azure-apim
+2. 256-bit curves, Unconfirmed
+   Why experts think they are the real target. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#p256-curve25519
 
-3. Rejetto HFS (CVSS 9.8), Actively exploited
-   Guessable randomness lets attackers forge an admin login. Patch now.
-   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#rejetto-hfs
+3. iPhone, Actively exploited
+   Older iOS versions can be hacked just by visiting a web page. Update now.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#iphone-darksword
 
-4. Veeam Console (CVSS 9.5), Actively exploited
-   August bugs are now used in attacks. Patch now.
-   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#veeam
+4. WhatsApp, Update required
+   Old iPhone software will soon mean no WhatsApp. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#whatsapp-ios
 
-5. JetBrains TeamCity (CVSS 9.1), Actively exploited
-   Guess an agent number, steal its builds and secrets. Patch now.
-   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#teamcity
+5. Woolworths, Data breach
+   About 14 million customer records exposed. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06#woolworths-breach
 
 Full roundup: https://onlinepgp.com/veille-cyber/2026-12-06/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-06
 
-Keep credentials in an encrypted vault
-This week includes login bypasses, credential theft or a password manager incident. Proton Pass keeps passwords in an end-to-end encrypted vault. A free plan is available.
-Try Proton Pass (affiliate link): https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp
+Encrypted email with built-in OpenPGP
+This week is about phishing, email or encryption. Proton Mail gives you encrypted email without managing keys by hand. A free plan is available.
+Try Proton Mail (affiliate link): https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp
 
 Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
 Privacy policy: https://onlinepgp.com/privacy/#newsletter
