@@ -43,6 +43,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Is Online PGP Safe?](https://onlinepgp.com/blog/is-online-pgp-safe/)
 - [Proton Review: Mail, VPN and Pass](https://onlinepgp.com/blog/proton-review/)
 - [Offshore Hosting for Privacy: Which Country to Choose](https://onlinepgp.com/blog/offshore-hosting-privacy/): Iceland, Romania, Netherlands, Finland and Switzerland compared, with a FlokiNET review.
+- [Is RSA-2048 Broken? The 0.1 BTC Windscribe Challenge Explained](https://onlinepgp.com/blog/is-rsa-2048-broken/): Why nobody will crack the Windscribe wallet, what AI and quantum computers can do to RSA, and what it means for PGP keys.
 - [Blog index](https://onlinepgp.com/blog/)
 - [Security Watch](https://onlinepgp.com/veille-cyber/): Weekly vulnerability recap.
 
