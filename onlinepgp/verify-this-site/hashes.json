@@ -136,9 +136,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7384,
-      "sha256": "c2050c72d69de2ee1a0847a7328f69fed1f5175d0fbac44d64bf79d1c9925f74",
-      "sri": "sha384-i7YOK/Bz3tevu+5PHQ8cywsXEZYtbzXR7pxiou4pBQ60E1ycGPG96Ipr4U+0o0q6"
+      "bytes": 7386,
+      "sha256": "2aca9b9c9cc3ea5eb4e153c0b20eaaabd4added4a33b7bdab2614280a23c5fcc",
+      "sri": "sha384-mJPzB95mlQc34sGX/90wbQsG0BOEmmjgx32ftD6I+mzlaDwQL0KLPNavcDwS4cKQ"
     },
     {
       "path": "/manifest.webmanifest",

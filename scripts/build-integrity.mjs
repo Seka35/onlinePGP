@@ -8,6 +8,11 @@
  *                                              Compare the live site with the published hashes
  *
  * What it does:
+ * 0. Keeps scripts/asset-version-lock.json (content SRI + ?v= version) for
+ *    every versioned /asset file. If a file's content changes and its ?v=
+ *    query does not, the write run bumps that query (and the matching
+ *    constants in scripts/veille/generate.mjs) so a CDN cannot keep serving
+ *    the old bytes under the same URL. --check fails until the bump is applied.
  * 1. Adds integrity="sha384-..." crossorigin="anonymous" to every same-origin
  *    <script src> and <link rel="stylesheet"> in every HTML page (and the
  *    Security Watch template).
@@ -25,6 +30,8 @@ import { applySri } from './lib/sri.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SITE = path.join(ROOT, 'onlinepgp');
+const LOCK_PATH = path.join(ROOT, 'scripts/asset-version-lock.json');
+const GENERATE_PATH = path.join(ROOT, 'scripts/veille/generate.mjs');
 const args = process.argv.slice(2);
 const CHECK = args.includes('--check');
 const LIVE = args.includes('--live');
@@ -36,6 +43,15 @@ const OFFLINE_PAGES = [
     '/', '/encrypt/', '/decrypt/', '/sign/', '/verify/', '/pgp-key-generator/', '/tools/',
     '/offline.html', '/verify-this-site/', '/demo/how-it-works.html',
 ];
+
+// generate.mjs constants that feed ?v= on newly generated pages.
+const GENERATOR_CONSTANTS = {
+    STYLE_ASSET_VERSION: ['/asset/styles.css', '/asset/consent.js', '/asset/file-dropzone.js', '/asset/pwa.js'],
+    SCRIPT_ASSET_VERSION: ['/asset/script.js'],
+    NEWSLETTER_ASSET_VERSION: ['/asset/newsletter.js'],
+};
+
+const VERSION_REF_RE = /\/asset\/[A-Za-z0-9._/-]+\?v=(?:[A-Za-z0-9._-]+|\$\{[A-Z_]+\})/g;
 
 function walk(dir, out = []) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -66,11 +82,92 @@ if (LIVE) {
     process.exit(process.exitCode || 0);
 }
 
+function todayStamp() {
+    const n = new Date();
+    return `${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, '0')}${String(n.getDate()).padStart(2, '0')}`;
+}
+
+function nextCacheVersion(used) {
+    const ymd = todayStamp();
+    for (let i = 0; i < 26; i++) {
+        const v = ymd + String.fromCharCode(97 + i);
+        if (!used.has(v)) return v;
+    }
+    throw new Error(`Ran out of cache-busting suffixes for ${ymd} (a-z already used)`);
+}
+
+function collectRefs(text) {
+    const refs = [];
+    for (const m of text.matchAll(VERSION_REF_RE)) {
+        const full = m[0];
+        const q = full.indexOf('?v=');
+        refs.push({
+            urlPath: full.slice(0, q),
+            version: full.slice(q + 3),
+        });
+    }
+    return refs;
+}
+
+function versionScanFiles() {
+    const files = walk(SITE).filter((f) => /\.(html|js)$/.test(f) && !SKIP_HTML.has(path.basename(f)));
+    files.push(GENERATE_PATH);
+    return [...new Set(files)];
+}
+
+// 0. Cache-busting versions
+const lock = fs.existsSync(LOCK_PATH) ? JSON.parse(fs.readFileSync(LOCK_PATH, 'utf8')) : {};
+const scanFiles = versionScanFiles();
+const usedVersions = new Set();
+const literalsByPath = new Map();
+for (const f of scanFiles) {
+    for (const ref of collectRefs(fs.readFileSync(f, 'utf8'))) {
+        if (ref.version.startsWith('${')) continue;
+        usedVersions.add(ref.version);
+        if (!literalsByPath.has(ref.urlPath)) literalsByPath.set(ref.urlPath, new Map());
+        const byVer = literalsByPath.get(ref.urlPath);
+        if (!byVer.has(ref.version)) byVer.set(ref.version, []);
+        byVer.get(ref.version).push(f);
+    }
+}
+
+const bumps = [];
+for (const [urlPath, byVer] of literalsByPath) {
+    const file = path.join(SITE, urlPath.replace(/^\//, ''));
+    if (!fs.existsSync(file)) continue;
+    const sri = sri384(fs.readFileSync(file));
+    const prev = lock[urlPath];
+    if (!prev || prev.sri === sri) continue;
+    if (![...byVer.keys()].includes(prev.version)) continue;
+    const to = nextCacheVersion(usedVersions);
+    usedVersions.add(to);
+    bumps.push({ urlPath, from: prev.version, to });
+}
+
+if (bumps.length) {
+    for (const f of scanFiles) {
+        let text = readStaged(f);
+        const original = text;
+        for (const b of bumps) {
+            text = text.split(`${b.urlPath}?v=${b.from}`).join(`${b.urlPath}?v=${b.to}`);
+        }
+        if (path.resolve(f) === path.resolve(GENERATE_PATH)) {
+            for (const [constName, paths] of Object.entries(GENERATOR_CONSTANTS)) {
+                const bump = bumps.find((b) => paths.includes(b.urlPath));
+                if (bump) {
+                    text = text.replace(new RegExp(`(const ${constName} = ')[^']+(')`), `$1${bump.to}$2`);
+                }
+            }
+        }
+        if (text !== original) stage(f, text);
+    }
+}
+
 // 1. SRI on every HTML page
 const toolPages = fs.readdirSync(path.join(SITE, 'tools'), { withFileTypes: true })
     .filter((d) => d.isDirectory()).map((d) => `/tools/${d.name}/`).sort();
 const htmlFiles = walk(SITE).filter((f) => f.endsWith('.html') && !SKIP_HTML.has(path.basename(f)));
-for (const f of htmlFiles) stage(f, applySri(fs.readFileSync(f, 'utf8'), SITE));
+for (const f of htmlFiles) stage(f, applySri(readStaged(f), SITE));
 
 // 2. Service worker precache list
 const pages = [...OFFLINE_PAGES, ...toolPages];
@@ -87,7 +184,7 @@ for (const page of pages) {
     for (const m of html.matchAll(/<img\b[^>]*\ssrc="(\/static\/[^"]+)"/g)) assetUrls.add(m[1]);
 }
 const assets = [...assetUrls].filter((u) => fs.existsSync(path.join(SITE, u.split('?')[0]))).sort();
-const genSrc = fs.readFileSync(path.join(ROOT, 'scripts/veille/generate.mjs'), 'utf8');
+const genSrc = readStaged(GENERATE_PATH);
 const styleVersion = (genSrc.match(/STYLE_ASSET_VERSION = '([^']+)'/) || [])[1] || 'dev';
 const contentHash = crypto.createHash('sha256');
 for (const u of assets) contentHash.update(u).update(fs.readFileSync(path.join(SITE, u.split('?')[0])));
@@ -95,7 +192,7 @@ for (const p of pages) contentHash.update(p);
 const cacheVersion = `${styleVersion}-${contentHash.digest('hex').slice(0, 10)}`;
 const swFile = path.join(SITE, 'sw.js');
 const swBlock = `// PRECACHE:START\nconst CACHE_VERSION = '${cacheVersion}';\nconst PRECACHE_URLS = ${JSON.stringify([...pages, ...assets], null, 4)};\n// PRECACHE:END`;
-stage(swFile, fs.readFileSync(swFile, 'utf8').replace(/\/\/ PRECACHE:START[\s\S]*?\/\/ PRECACHE:END/, swBlock));
+stage(swFile, readStaged(swFile).replace(/\/\/ PRECACHE:START[\s\S]*?\/\/ PRECACHE:END/, swBlock));
 
 // 3. Published hashes for /verify-this-site/
 const published = [];
@@ -125,16 +222,41 @@ if (fs.existsSync(verifyPage)) {
     stage(verifyPage, html);
 }
 
+// 4. Version lockfile (after bumps and SRI, so it records the published state)
+const finalVersions = new Map();
+for (const [urlPath, byVer] of literalsByPath) {
+    const bump = bumps.find((b) => b.urlPath === urlPath);
+    if (bump) finalVersions.set(urlPath, bump.to);
+    else if (byVer.size === 1) finalVersions.set(urlPath, [...byVer.keys()][0]);
+    else {
+        const versions = [...byVer.keys()].sort();
+        console.error(`[FAIL] ${urlPath} is referenced with several ?v= values: ${versions.join(', ')}`);
+        process.exit(1);
+    }
+}
+const newLock = {};
+for (const urlPath of [...finalVersions.keys()].sort()) {
+    const file = path.join(SITE, urlPath.replace(/^\//, ''));
+    if (!fs.existsSync(file)) continue;
+    newLock[urlPath] = { version: finalVersions.get(urlPath), sri: sri384(fs.readFileSync(file)) };
+}
+stage(LOCK_PATH, JSON.stringify(newLock, null, 2) + '\n');
+
 if (CHECK) {
     if (changes.size) {
         console.error('[FAIL] Integrity data is out of date. Run: node scripts/build-integrity.mjs');
+        if (bumps.length) {
+            console.error('Asset content changed without a new ?v= cache-busting version:');
+            for (const b of bumps) console.error(`  - ${b.urlPath} is still ?v=${b.from} (will become ?v=${b.to})`);
+        }
         for (const f of changes.keys()) console.error('  - ' + path.relative(ROOT, f));
         process.exit(1);
     }
     console.log(`[OK] SRI, service worker precache and published hashes are up to date (${htmlFiles.length} HTML files, ${assets.length} precached assets, cache ${cacheVersion}).`);
 } else {
     for (const [f, c] of changes) fs.writeFileSync(f, c);
-    console.log(`[DONE] Updated ${changes.size} file(s). Cache version ${cacheVersion}. ${published.length} published hashes.`);
+    const bumpNote = bumps.length ? ` Bumped ${bumps.map((b) => `${b.urlPath}?v=${b.to}`).join(', ')}.` : '';
+    console.log(`[DONE] Updated ${changes.size} file(s). Cache version ${cacheVersion}. ${published.length} published hashes.${bumpNote}`);
 }
 
 async function liveCheck(base) {

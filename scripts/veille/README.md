@@ -75,14 +75,14 @@ Sans `LLM_API_KEY`, le script :
 
 ## Cache des assets CSS et JS
 
-Les pages HTML lient les assets avec un paramètre `?v=...`. Deux familles de versions : `styles.css`, `consent.js`, `file-dropzone.js` et `pwa.js` utilisent `20261201a` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`) ; `script.js` utilise `6.3.3-7` (`SCRIPT_ASSET_VERSION`) pour tenir compte du libellé Security Watch tout en restant basé sur la migration OpenPGP.js 6.3.3. Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Dès que `styles.css`, `consent.js`, `file-dropzone.js` ou `pwa.js` change, augmenter `20261201a` (par exemple `20261201b`). Dès que `script.js` change, augmenter le suffixe de `6.3.3-7` (par exemple `6.3.3-8`). Sinon le cache Hostinger et les navigateurs peuvent servir l'ancien fichier pendant 7 jours.
+Les pages HTML lient les assets avec un paramètre `?v=...`. `styles.css` est en `20261207a` (`STYLE_ASSET_VERSION` dans `generate.mjs`, et le gabarit `_template.html`). `consent.js`, `file-dropzone.js` et `pwa.js` restent en `20261201a` sur les pages déjà publiées (les nouvelles pages Veille suivront `STYLE_ASSET_VERSION`). `script.js` est en `20261207b` (`SCRIPT_ASSET_VERSION`). Les fichiers OpenPGP (`openpgp.min.js`, `pgp-file-encryption.js`, `pgp-key-viewer.js`, `verify-signature.js`) restent en `6.3.3`. Le cache Hostinger et les navigateurs peuvent garder un fichier jusqu'à 7 jours pour une même URL : si le contenu change sans nouveau `?v=`, le navigateur refuse le fichier (SRI). `node scripts/build-integrity.mjs` détecte ce cas (via `scripts/asset-version-lock.json`), augmente automatiquement le `?v=` (tampon du jour, par exemple `20261207a`) et met à jour les constantes du générateur. `node scripts/build-integrity.mjs --check` échoue tant que ce n'est pas fait (c'est le garde-fou lancé par deploy.yml).
 
 ### Intégrité (SRI), service worker et hashes publiés
 
 Chaque `<script src>` et `<link rel="stylesheet">` local porte un attribut `integrity="sha384-..."` et `crossorigin="anonymous"`. `generate.mjs` le calcule lui même (via `scripts/lib/sri.mjs`) pour les pages qu'il écrit. **Après toute modification d'un fichier JS/CSS, d'une icône ou d'une page outil, lancer :**
 
 ```bash
-node scripts/build-integrity.mjs          # réécrit SRI, précache de onlinepgp/sw.js et hashes de /verify-this-site/
+node scripts/build-integrity.mjs          # réécrit SRI, ?v= si le contenu a changé, précache de onlinepgp/sw.js et hashes de /verify-this-site/
 node scripts/build-integrity.mjs --check  # échoue si quelque chose est périmé (lancé par deploy.yml avant le FTP)
 node scripts/build-integrity.mjs --live   # compare le site en ligne aux hashes publiés
 ```
