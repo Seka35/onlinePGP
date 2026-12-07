@@ -1,0 +1,90 @@
+{
+  "/asset/consent.js": {
+    "version": "20261201a",
+    "sri": "sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz"
+  },
+  "/asset/file-dropzone.js": {
+    "version": "20261201a",
+    "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
+  },
+  "/asset/newsletter.js": {
+    "version": "20261201a",
+    "sri": "sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3"
+  },
+  "/asset/openpgp.min.js": {
+    "version": "6.3.3",
+    "sri": "sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f"
+  },
+  "/asset/pwa.js": {
+    "version": "20261201a",
+    "sri": "sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0"
+  },
+  "/asset/script.js": {
+    "version": "20261207b",
+    "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
+  },
+  "/asset/styles.css": {
+    "version": "20261207a",
+    "sri": "sha384-XmOehIisEyVtXwT8ZnptmIWNHh6thcMwM2P9QbKY9AeEMRe/V9IGXQ4MLQEs8g5T"
+  },
+  "/asset/tools/base64.js": {
+    "version": "20261129c",
+    "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
+  },
+  "/asset/tools/fake-address-generator.js": {
+    "version": "20261201a",
+    "sri": "sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV"
+  },
+  "/asset/tools/fake-name-generator.js": {
+    "version": "20261201a",
+    "sri": "sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8"
+  },
+  "/asset/tools/hash-generator.js": {
+    "version": "20261129c",
+    "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
+  },
+  "/asset/tools/password-generator.js": {
+    "version": "20261129c",
+    "sri": "sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6"
+  },
+  "/asset/tools/pgp-file-encryption.js": {
+    "version": "6.3.3",
+    "sri": "sha384-08iQe04Q00se1yXBNH608YSakqvJ8/TgGU7FJPeowfbYHp5XwFPho2bjSENc+X5V"
+  },
+  "/asset/tools/pgp-key-revocation-certificate.js": {
+    "version": "20261201a",
+    "sri": "sha384-MeLfTZun3jzvjrwvGutaCmFMtWCUPtFgMHDYb0SHixHNVuJgcI12wm7a5aZ+bU5z"
+  },
+  "/asset/tools/pgp-key-viewer.js": {
+    "version": "6.3.3-1",
+    "sri": "sha384-jmIhzGS+//a+QYsWqqZI1HN780Ew/w8dRvDnh/Ys+s2tJFkN1SWo4yOMWNrSPN3P"
+  },
+  "/asset/tools/pgp-qr-code.js": {
+    "version": "20261129a",
+    "sri": "sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"
+  },
+  "/asset/tools/tax-id-generator.js": {
+    "version": "20261201a",
+    "sri": "sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f"
+  },
+  "/asset/tools/test-credit-card-generator.js": {
+    "version": "20261201a",
+    "sri": "sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x"
+  },
+  "/asset/tools/test-data-locales.js": {
+    "version": "20261201a",
+    "sri": "sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04"
+  },
+  "/asset/tools/verify-signature.js": {
+    "version": "6.3.3",
+    "sri": "sha384-omKkbO0xwxtXw5QTsu5UBGyBAJ/5/d4CcIpvWxok9DXCZIAveqUnt/gBSTNFLVqS"
+  },
+  "/asset/vendor/qrcode-generator.js": {
+    "version": "2.0.4",
+    "sri": "sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA"
+  },
+  "/asset/verify-site.js": {
+    "version": "20261201a",
+    "sri": "sha384-zIVh2ItbU5cGh8qYLJHKSTDCizayT/+XC8JITkld5D0dNFvJ1qfOh39TEnDGEdy3"
+  }
+}
