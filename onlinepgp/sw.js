@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261207a-e5897d5a86';
+const CACHE_VERSION = '20261207a-9b746d1e94';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -24,16 +24,12 @@ const PRECACHE_URLS = [
     "/verify-this-site/",
     "/demo/how-it-works.html",
     "/tools/base64/",
-    "/tools/fake-address-generator/",
-    "/tools/fake-name-generator/",
     "/tools/hash-generator/",
     "/tools/password-generator/",
     "/tools/pgp-file-encryption/",
     "/tools/pgp-key-revocation-certificate/",
     "/tools/pgp-key-viewer/",
     "/tools/pgp-qr-code/",
-    "/tools/tax-id-generator/",
-    "/tools/test-credit-card-generator/",
     "/tools/verify-signature/",
     "/asset/consent.js?v=20261201a",
     "/asset/file-dropzone.js?v=20261201a",
@@ -42,17 +38,12 @@ const PRECACHE_URLS = [
     "/asset/script.js?v=20261207b",
     "/asset/styles.css?v=20261207a",
     "/asset/tools/base64.js?v=20261129c",
-    "/asset/tools/fake-address-generator.js?v=20261201a",
-    "/asset/tools/fake-name-generator.js?v=20261201a",
     "/asset/tools/hash-generator.js?v=20261129c",
     "/asset/tools/password-generator.js?v=20261129c",
     "/asset/tools/pgp-file-encryption.js?v=6.3.3",
     "/asset/tools/pgp-key-revocation-certificate.js?v=20261201a",
     "/asset/tools/pgp-key-viewer.js?v=6.3.3-1",
     "/asset/tools/pgp-qr-code.js?v=20261129a",
-    "/asset/tools/tax-id-generator.js?v=20261201a",
-    "/asset/tools/test-credit-card-generator.js?v=20261201a",
-    "/asset/tools/test-data-locales.js?v=20261201a",
     "/asset/tools/verify-signature.js?v=6.3.3",
     "/asset/vendor/qrcode-generator.js?v=2.0.4",
     "/asset/verify-site.js?v=20261201a",
@@ -73,8 +64,6 @@ const PRECACHE_URLS = [
     "/static/icons/maskable-512.png",
     "/static/logo.webp",
     "/static/tools/base64.webp",
-    "/static/tools/fake-address-generator.webp",
-    "/static/tools/fake-name-generator.webp",
     "/static/tools/hash-generator.webp",
     "/static/tools/password-generator.webp",
     "/static/tools/pgp-decrypt.webp",
@@ -86,11 +75,7 @@ const PRECACHE_URLS = [
     "/static/tools/pgp-qr-code.webp",
     "/static/tools/pgp-sign.webp",
     "/static/tools/pgp-verify.webp",
-    "/static/tools/tax-id-generator.webp",
-    "/static/tools/test-credit-card-generator.webp",
     "/static/tools/thumbs/base64.webp",
-    "/static/tools/thumbs/fake-address-generator.webp",
-    "/static/tools/thumbs/fake-name-generator.webp",
     "/static/tools/thumbs/hash-generator.webp",
     "/static/tools/thumbs/password-generator.webp",
     "/static/tools/thumbs/pgp-decrypt.webp",
@@ -103,8 +88,6 @@ const PRECACHE_URLS = [
     "/static/tools/thumbs/pgp-sign.webp",
     "/static/tools/thumbs/pgp-tool.webp",
     "/static/tools/thumbs/pgp-verify.webp",
-    "/static/tools/thumbs/tax-id-generator.webp",
-    "/static/tools/thumbs/test-credit-card-generator.webp",
     "/static/tools/thumbs/verify-signature.webp",
     "/static/tools/verify-signature.webp"
 ];

@@ -51,18 +51,6 @@
       "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
     },
     {
-      "path": "/asset/tools/fake-address-generator.js",
-      "bytes": 3976,
-      "sha256": "8f8070fefb02d987d6db0583d9a1172441720430c0262c2f4d9c2ed78320e28b",
-      "sri": "sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV"
-    },
-    {
-      "path": "/asset/tools/fake-name-generator.js",
-      "bytes": 4624,
-      "sha256": "dc7a9edc8092acdd6fcf725e804a63a35f448edc6621c51c18e328abe9b6b399",
-      "sri": "sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8"
-    },
-    {
       "path": "/asset/tools/hash-generator.js",
       "bytes": 5337,
       "sha256": "82a20e29ee745a0711ffd3e4068336709a34007a83403097e0ec33a4a0bc7cc0",
@@ -99,24 +87,6 @@
       "sri": "sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"
     },
     {
-      "path": "/asset/tools/tax-id-generator.js",
-      "bytes": 58996,
-      "sha256": "7dcfe1904d05588be3d86cf11ea791ce56487fd6b40769dee5c999bfe1736de0",
-      "sri": "sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f"
-    },
-    {
-      "path": "/asset/tools/test-credit-card-generator.js",
-      "bytes": 12753,
-      "sha256": "18e0a94ff14a8fcf11c3a3ec01957cc0956985b7c670084ec9e570d753f0e3c6",
-      "sri": "sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x"
-    },
-    {
-      "path": "/asset/tools/test-data-locales.js",
-      "bytes": 48726,
-      "sha256": "1c670e1be0843b7e20b34f8440eff261c7bbdf7778d8fdc67d379f8e76c86ffc",
-      "sri": "sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04"
-    },
-    {
       "path": "/asset/tools/verify-signature.js",
       "bytes": 2842,
       "sha256": "09aae0d7b13e082d6a018ca001f5ba390c66ec67fb1b26d74be1feb9e14a4189",
@@ -136,9 +106,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7386,
-      "sha256": "2aca9b9c9cc3ea5eb4e153c0b20eaaabd4added4a33b7bdab2614280a23c5fcc",
-      "sri": "sha384-mJPzB95mlQc34sGX/90wbQsG0BOEmmjgx32ftD6I+mzlaDwQL0KLPNavcDwS4cKQ"
+      "bytes": 6549,
+      "sha256": "2ad2f1db81ce7edffc1c3f4067fc4273151610a95abe2c5e7f40a2ed43412044",
+      "sri": "sha384-vkxkH6dm8h3KCd72VJkOT7DYAM2rvcn83hUeKuuNN6ZYqruJ599IysDARhPt27Sz"
     },
     {
       "path": "/manifest.webmanifest",
