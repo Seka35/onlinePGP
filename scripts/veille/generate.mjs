@@ -781,7 +781,6 @@ function buildArticleHtml(dateStr, entries) {
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
-    <script src="/asset/consent.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/file-dropzone.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/pwa.js?v=${STYLE_ASSET_VERSION}" defer></script>
     <script src="/asset/newsletter.js?v=${NEWSLETTER_ASSET_VERSION}" defer></script>
