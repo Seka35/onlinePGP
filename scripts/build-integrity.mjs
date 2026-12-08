@@ -46,7 +46,7 @@ const OFFLINE_PAGES = [
 
 // generate.mjs constants that feed ?v= on newly generated pages.
 const GENERATOR_CONSTANTS = {
-    STYLE_ASSET_VERSION: ['/asset/styles.css', '/asset/consent.js', '/asset/file-dropzone.js', '/asset/pwa.js'],
+    STYLE_ASSET_VERSION: ['/asset/styles.css', '/asset/file-dropzone.js', '/asset/pwa.js'],
     SCRIPT_ASSET_VERSION: ['/asset/script.js'],
     NEWSLETTER_ASSET_VERSION: ['/asset/newsletter.js'],
 };

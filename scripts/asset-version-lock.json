@@ -1,8 +1,4 @@
 {
-  "/asset/consent.js": {
-    "version": "20261201a",
-    "sri": "sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz"
-  },
   "/asset/file-dropzone.js": {
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"

@@ -3,12 +3,6 @@
   "source": "https://github.com/Seka35/onlinePGP",
   "files": [
     {
-      "path": "/asset/consent.js",
-      "bytes": 1737,
-      "sha256": "6c63afeede018c50a1b5ba9beac86edf44e0223bf18514170b07e0ec3780b0d7",
-      "sri": "sha384-XLVhzsDWm/XCQeF2B2FjlKEqroA1KqcI5DYgA3k6xdtnBOA1ROau7+tEU0pFH4Yz"
-    },
-    {
       "path": "/asset/file-dropzone.js",
       "bytes": 5190,
       "sha256": "727b1d4b8f8c44aeef7902d18b1410d398b563b894604776394f06bd2a2a1883",
@@ -106,9 +100,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 6549,
-      "sha256": "2ad2f1db81ce7edffc1c3f4067fc4273151610a95abe2c5e7f40a2ed43412044",
-      "sri": "sha384-vkxkH6dm8h3KCd72VJkOT7DYAM2rvcn83hUeKuuNN6ZYqruJ599IysDARhPt27Sz"
+      "bytes": 6512,
+      "sha256": "444f6e49956f3ce3cc5fe848c8f16cf6702336593d82f95c99162645c515cc98",
+      "sri": "sha384-WQQRIXf8vidOqZ83N65hYVIlyZzFjJaCwawRSQPdxV+N0lWlxSKfkU8jOEtWvsos"
     },
     {
       "path": "/manifest.webmanifest",
