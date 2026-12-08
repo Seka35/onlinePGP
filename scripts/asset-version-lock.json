@@ -31,14 +31,6 @@
     "version": "20261129c",
     "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
   },
-  "/asset/tools/fake-address-generator.js": {
-    "version": "20261201a",
-    "sri": "sha384-NSa+QYNMP7NgDQm5wfehuCsqZHthyMOI5+bCAYWX/kn0w8cXhuQsdU9aKp27LoTV"
-  },
-  "/asset/tools/fake-name-generator.js": {
-    "version": "20261201a",
-    "sri": "sha384-WiKx/eE3pdLdw4r43faFPr1tDfp/S+tl5T/nSnXAP+gpQJXB1fpOOnSKoelL3Xu8"
-  },
   "/asset/tools/hash-generator.js": {
     "version": "20261129c",
     "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
@@ -62,18 +54,6 @@
   "/asset/tools/pgp-qr-code.js": {
     "version": "20261129a",
     "sri": "sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"
-  },
-  "/asset/tools/tax-id-generator.js": {
-    "version": "20261201a",
-    "sri": "sha384-shzH3G0x2CURckYKLbgbdZUQUljqbZNQFhIhX/rxtbgUzf7mwiM16+bmkOYDhe9f"
-  },
-  "/asset/tools/test-credit-card-generator.js": {
-    "version": "20261201a",
-    "sri": "sha384-ROKdlTcykPSNw9kIANjXmeJ3cky/v8zSezvB3GEJ+l8GjiAv6IHz5C/xFPJgme6x"
-  },
-  "/asset/tools/test-data-locales.js": {
-    "version": "20261201a",
-    "sri": "sha384-eIBJusRexvbadKUTGNfPyuxFEyFNDsMRndK5qP54XLQ0gE3y3QgcTq9bptIoAg04"
   },
   "/asset/tools/verify-signature.js": {
     "version": "6.3.3",

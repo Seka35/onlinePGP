@@ -20,10 +20,6 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
 - [Hash and Checksum Verifier](https://onlinepgp.com/tools/hash-generator/): SHA-2, SHA-1, and MD5 for text or files.
 - [Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/): UTF-8 and file Base64, with URL-safe mode.
-- [Test Credit Card Generator](https://onlinepgp.com/tools/test-credit-card-generator/): Luhn-valid test cards for checkout QA, with realistic previews. Not real payment cards.
-- [Fake Name Generator](https://onlinepgp.com/tools/fake-name-generator/): Fictional test identities (name, email, phone, address) for 24 countries. Emails use reserved .test domains.
-- [Fake Address Generator](https://onlinepgp.com/tools/fake-address-generator/): Fictional streets with real cities and correct postal formats.
-- [Tax ID Generator and Validator](https://onlinepgp.com/tools/tax-id-generator/): Random EIN generator with valid IRS campus prefixes, plus VAT, SSN and many national IDs, with a live validator. Test data only, not issued numbers.
 - [All tools](https://onlinepgp.com/tools/): Directory of client-side security tools.
 
 ## Guides
