@@ -93,6 +93,22 @@
                 "@type": "Answer",
                 "text": "A valid result only proves the matching private key signed this exact text. Confirm the public key fingerprint with the person you expect, using a channel you already trust."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "The signature is valid, so can I trust the message?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can trust that it was signed by that key and not changed. Whether the key belongs to the person you think depends on its fingerprint: confirm it with them once, through a channel you trust."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why is a message I copied from an email invalid?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mail apps often change signed text: they wrap long lines, add quote marks (>) when you reply, or change the character encoding. Copy the block from the original message, as plain text, and try again."
+            }
         }
     ]
 }
@@ -139,6 +155,7 @@
     ]
 }
     </script>
+    <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -405,6 +422,7 @@
 
         <div class="ad-slot" aria-label="Advertisement"></div>
                 <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; PGP Verify</div>
+        <section class="card learn-quick" aria-labelledby="learn-quick-heading"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Verifying a signed message in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>Reads GnuPG signatures</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>Checking that a clear-signed message (BEGIN PGP SIGNED MESSAGE) was really signed by the owner of a public key, and that nobody changed it.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Anyone can type a name in an email or a forum post. A valid PGP signature is the proof that the message comes from the key owner and is word for word the original.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>The <strong>signed message</strong>, complete from BEGIN to END, and the <strong>signer's public key</strong>. No private key is needed.</dd></div></dl></section>
         <section class="card">
             <h2>How do I verify a signed PGP message?</h2>
             <p>To verify a signed PGP message, paste the signer's public key, paste the full clear-signed block, and choose VERIFY TEXT. This page opens the Verify tab of the same client-side tool used on the homepage, and OpenPGP.js checks the signature in your browser without uploading the message or the key.</p>
@@ -456,6 +474,7 @@
             <p>3. <code>BEGIN PGP SIGNATURE</code> on its own, often as a <code>.asc</code> or <code>.sig</code> file next to a download: a detached signature. Use the <a href="/tools/verify-signature/">signature verifier</a>.</p>
             <p>For a longer look at these blocks, read <a href="/blog/what-is-a-pgp-message/">what a PGP message looks like</a>.</p>
         </section>
+        <section class="card learn-guide" aria-labelledby="learn-guide-heading"><h2 id="learn-guide-heading">What "valid" really means</h2><div class="learn-dodont"><div class="is-do"><h3>Valid proves</h3><ul><li>The text is <strong>exactly</strong> what was signed: not one character changed.</li><li>It was signed with the private key that matches the public key you pasted.</li></ul></div><div class="is-avoid"><h3>Valid does not prove</h3><ul><li>That the key belongs to the person named in it. Only a confirmed fingerprint proves that.</li><li>That what the message says is true, or that it is recent. Look for a date inside the text.</li></ul></div></div><ol class="learn-flow" aria-label="How signature verification works"><li><strong>Signed message</strong>text plus signature block</li><li><strong>Signer public key</strong>from their website or a keyserver</li><li><strong>Verification</strong>runs here, in your browser</li><li><strong>Result</strong>valid or invalid, with the signer's user ID</li></ol><aside class="callout callout--warn"><p class="callout-title">The classic trap</p><p>An attacker can sign a fake message with their own key, made in the name of someone you trust, and send you that key too. The tool will say "valid", because it is. Always compare the key fingerprint with the real person before you trust a signature.</p></aside><h2 id="verify-results">Reading the result</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">What it means</th><th scope="col" role="columnheader">What to do</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Signature is valid</th><td data-label="What it means" role="cell">The text is intact and signed by the key you pasted.</td><td data-label="What to do" role="cell">Confirm the key fingerprint once, then you can trust messages signed by it.</td></tr><tr role="row"><th scope="row" role="rowheader">Invalid signature</th><td data-label="What it means" role="cell">The text was changed, or it was signed by another key.</td><td data-label="What to do" role="cell">Copy the full block again. Check you have the right public key. If it still fails, do not trust the message.</td></tr><tr role="row"><th scope="row" role="rowheader">Verification failed: error</th><td data-label="What it means" role="cell">The block is incomplete, reformatted, or not a clear-signed message.</td><td data-label="What to do" role="cell">Paste it as plain text from BEGIN PGP SIGNED MESSAGE to END PGP SIGNATURE. For files, use the <a href="/tools/verify-signature/">Signature Verifier</a>.</td></tr></tbody></table></div><h2 id="verify-good-practices">Good practices</h2><ul class="learn-checklist"><li><strong>Get the public key from a second source</strong>: the person's website, keys.openpgp.org, or a fingerprint they gave you in person.</li><li><strong>Save keys you have confirmed</strong> in your PGP software, so you do not need to check them again each time.</li><li><strong>Copy the whole block</strong>, including the Hash line and the blank line under it.</li><li><strong>Watch for reformatting</strong>: some mail apps wrap long lines or turn quotes into curly quotes, which breaks the signature.</li></ul><h2 id="verify-glossary">Beginner glossary</h2><dl class="glossary"><div><dt>Public key</dt><dd>The half of a key pair you share freely. Others use it to encrypt to you and to check your signatures.</dd></div><div><dt>Private key</dt><dd>The secret half. It decrypts messages sent to you and creates your signatures. Never share it.</dd></div><div><dt>Passphrase</dt><dd>The password that protects your private key file, so a stolen copy is useless without it.</dd></div><div><dt>Plaintext / ciphertext</dt><dd>The readable message before encryption, and the scrambled result after.</dd></div><div><dt>ASCII armor</dt><dd>The text form of PGP data, between BEGIN and END lines, so it can be pasted anywhere.</dd></div><div><dt>Fingerprint</dt><dd>The unique ID of a key. Compare it with the owner to be sure a key is really theirs.</dd></div><div><dt>OpenPGP</dt><dd>The open standard behind PGP. GnuPG, Proton Mail, Thunderbird and OnlinePGP all speak it.</dd></div><div><dt>Clear-signed message</dt><dd>Readable text followed by its signature block.</dd></div><div><dt>Detached signature</dt><dd>A signature in a separate <code>.asc</code> or <code>.sig</code> file, used for downloads.</dd></div><div><dt>User ID</dt><dd>The name and email stored in a key, shown after a valid check. It is a claim, not a proof.</dd></div></dl><h2 id="verify-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: what happens when you press VERIFY TEXT</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Library</dt><dd>OpenPGP.js 6.3.3, running in your browser.</dd></div><div><dt>Steps</dt><dd><code>readKey()</code> parses the public key, <code>readCleartextMessage()</code> parses the signed block, and <code>verify()</code> checks every signature it contains.</dd></div><div><dt>Result rule</dt><dd>Valid if at least one signature in the message verifies against the pasted key. The user IDs of that key are then displayed.</dd></div><div><dt>Cleartext rules</dt><dd>Line endings are normalized and trailing whitespace is ignored, as the OpenPGP cleartext framework requires. Dash-escaped lines are restored.</dd></div><div><dt>Scope</dt><dd>Clear-signed text only. Detached file signatures are checked on the <a href="/tools/verify-signature/">PGP Signature Verifier</a>.</dd></div><div><dt>Network</dt><dd>None. The key and the message are not uploaded.</dd></div></dl></div></details><h2 id="verify-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/sign/"><strong>PGP Sign</strong><span>Create your own signed message.</span></a></li><li><a href="/tools/pgp-key-viewer/"><strong>PGP Key Reader</strong><span>Display the signer's fingerprint before you trust their key.</span></a></li><li><a href="/blog/how-to-share-public-key-verify-fingerprints/"><strong>Verify fingerprints</strong><span>How to confirm a key belongs to its owner.</span></a></li><li><a href="/verify-this-site/"><strong>Verify this site</strong><span>Practice on OnlinePGP's own signed security.txt file.</span></a></li></ul></section>
         <section class="card">
             <h2>Related Tools and Guides</h2>
             <p>These client-side tools and guides sit alongside this page. The main all-in-one tool remains on the <a href="/">OnlinePGP homepage</a>.</p>
@@ -503,6 +522,14 @@
                 <details class="faq-item">
                     <summary>Does a valid signature mean I can trust the sender?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer"><p>A valid result only proves the matching private key signed this exact text. Confirm the public key fingerprint with the person you expect, using a channel you already trust. The <a href="/tools/pgp-key-viewer/">key viewer</a> and the <a href="/blog/how-to-share-public-key-verify-fingerprints/">fingerprint guide</a> explain how.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>The signature is valid, so can I trust the message?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>You can trust that it was signed by that key and not changed. Whether the key belongs to the person you think depends on its fingerprint: confirm it with them once, through a channel you trust.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is a message I copied from an email invalid?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Mail apps often change signed text: they wrap long lines, add quote marks (&gt;) when you reply, or change the character encoding. Copy the block from the original message, as plain text, and try again.</p></div>
                 </details>
             </div>
         </section>

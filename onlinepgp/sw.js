@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261209e-af2f0383b1';
+const CACHE_VERSION = '20261209e-4eec59d7b6';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
     "/tools/verify-signature/",
     "/tools/video-metadata-remover/",
     "/asset/file-dropzone.js?v=20261201a",
+    "/asset/learn.css?v=20261209a",
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",

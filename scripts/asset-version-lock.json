@@ -3,6 +3,10 @@
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
   },
+  "/asset/learn.css": {
+    "version": "20261209a",
+    "sri": "sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV"
+  },
   "/asset/newsletter.js": {
     "version": "20261201a",
     "sri": "sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3"
