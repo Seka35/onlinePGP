@@ -57,6 +57,7 @@ Client-side tools, all running locally in your browser. Each icon and name opens
 | <a href="https://onlinepgp.com/tools/base64/"><img src="onlinepgp/static/tools/thumbs/base64.webp" width="64" height="64" alt=""></a> | **[Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/)** | UTF-8 safe Base64 encoding and decoding for text and files, with a URL-safe mode. |
 | <a href="https://onlinepgp.com/tools/image-steganography/"><img src="onlinepgp/static/tools/thumbs/image-steganography.webp" width="64" height="64" alt=""></a> | **[Image Steganography](https://onlinepgp.com/tools/image-steganography/)** | Hide a text or small file inside a PNG image, with optional AES-256-GCM password encryption, and reveal it later. |
 | <a href="https://onlinepgp.com/tools/exif-remover/"><img src="onlinepgp/static/tools/thumbs/exif-remover.webp" width="64" height="64" alt=""></a> | **[Metadata Remover and EXIF Viewer](https://onlinepgp.com/tools/exif-remover/)** | View and remove EXIF, GPS location, XMP and IPTC metadata from JPG, PNG and WebP photos, without re-encoding. |
+| <a href="https://onlinepgp.com/tools/video-metadata-remover/"><img src="onlinepgp/static/tools/thumbs/video-metadata-remover.webp" width="64" height="64" alt=""></a> | **[Video Metadata Remover and Viewer](https://onlinepgp.com/tools/video-metadata-remover/)** | View and remove GPS location, device, dates and software metadata from MP4, MOV, M4V and 3GP videos, without re-encoding. |
 
 The full list also lives on the [tools page](https://onlinepgp.com/tools/).
 

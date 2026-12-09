@@ -22,6 +22,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/): UTF-8 and file Base64, with URL-safe mode.
 - [Image Steganography](https://onlinepgp.com/tools/image-steganography/): Hide a text message or small file inside a PNG image, optionally encrypted with AES-256-GCM and a password, then reveal it. Runs in the browser.
 - [Metadata Remover and EXIF Viewer](https://onlinepgp.com/tools/exif-remover/): Free EXIF viewer that lists camera, date, GPS and software metadata in JPG, PNG and WebP photos, then removes everything, only the GPS location, or the groups you choose, without re-encoding. Optional edit of date, author and copyright on JPG. Batch ZIP download. Runs in the browser.
+- [Video Metadata Remover and Viewer](https://onlinepgp.com/tools/video-metadata-remover/): Free video metadata viewer that lists the GPS location, device, dates and software stored in MP4, MOV, M4V and 3GP videos, then removes everything or only the GPS location without re-encoding. Handles large files by reading only the metadata. Runs in the browser.
 - [All tools](https://onlinepgp.com/tools/): Directory of client-side security tools.
 
 ## Guides

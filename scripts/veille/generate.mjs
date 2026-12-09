@@ -16,7 +16,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261209c';
+const STYLE_ASSET_VERSION = '20261209e';
 const SCRIPT_ASSET_VERSION = '20261207b';
 const NEWSLETTER_ASSET_VERSION = '20261201a';
 
@@ -31,6 +31,7 @@ const TOOL_ICONS = {
     '/tools/pgp-qr-code/': '/static/tools/thumbs/pgp-qr-code.webp',
     '/tools/image-steganography/': '/static/tools/thumbs/image-steganography.webp',
     '/tools/exif-remover/': '/static/tools/thumbs/exif-remover.webp',
+    '/tools/video-metadata-remover/': '/static/tools/thumbs/video-metadata-remover.webp',
 };
 
 function toolIconImg(href, size = 32) {
@@ -825,9 +826,10 @@ ${jsonLd}
                                 <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
                             </div>
                             <div class="mega-group">
-                                <p class="mega-group-title" id="mega-group-images">Image privacy</p>
+                                <p class="mega-group-title" id="mega-group-images">Image &amp; video privacy</p>
                                 <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
                                 <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
+                                <a href="/tools/video-metadata-remover/" class="mega-item" role="menuitem"><img src="/static/tools/video-metadata-remover.webp" alt="" width="40" height="40"><div><strong>Video Metadata Remover</strong><span>See and remove GPS and device info from MP4 and MOV</span></div></a>
                             </div>
                         </div>
                     </li>
