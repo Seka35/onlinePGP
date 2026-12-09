@@ -126,11 +126,28 @@
                 "@type": "Answer",
                 "text": "Use 14 characters or more, random, or a passphrase of 5 or more random words, and never reuse it. Our free password generator does this in your browser, and a password manager remembers them for you."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "Does this tool work offline?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The hashing works offline, but the comparison needs the Pwned Passwords list, so it needs an internet connection to fetch the 5-character range."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why is SHA-1 used if it is considered broken?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SHA-1 is weak for signatures, but here it is only an index. The Pwned Passwords list is organized by SHA-1 hashes, so we use the same format to look up a range. It does not weaken the privacy of the check."
+            }
         }
     ]
 }
     </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Password Leak Checker", "item": "https://onlinepgp.com/tools/password-leak-checker/"}]}</script>
+    <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -222,6 +239,7 @@
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
+            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Leaked passwords in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Password stays on your device</li><li>Free, no account</li><li>Uses Pwned Passwords</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A check that tells you whether a password appears in the lists of passwords exposed in real data breaches.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Attackers try leaked passwords on other sites. If yours is in the list, it can already be tried on your email and bank.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>The password you want to test. It is hashed in your browser, and only the first 5 characters of the hash are sent.</dd></div></dl></div>
             <h2>What Is a Password Leak, and Why It Matters</h2>
             <p>Websites get hacked all the time. When that happens, the list of their users, often with their passwords, can end up published or sold online. This is called a <strong>data breach</strong>. Attackers collect these leaked passwords into huge lists and try them on other sites: email, banking, social media. If you used the same password somewhere else, they get in. This attack is called <strong>credential stuffing</strong>, and it works because many people reuse passwords.</p>
             <p>This free password leak checker tells you, in one click, whether a password appears in the <strong>Pwned Passwords</strong> list run by Have I Been Pwned, a public database of about two billion unique passwords exposed in real breaches. If your password is in it, attackers have it too, and you should stop using it everywhere.</p>
@@ -305,6 +323,7 @@
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
+            <div class="learn-guide"><h2 id="pw-result-table">Reading the result</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">What it means</th><th scope="col" role="columnheader">What to do</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Found many times</th><td data-label="What it means" role="cell">This exact password is in known leaks and in the lists attackers try first.</td><td data-label="What to do" role="cell">Stop using it everywhere and change it on every account that has it.</td></tr><tr role="row"><th scope="row" role="rowheader">Found a few times</th><td data-label="What it means" role="cell">It was exposed at least once. Someone else may have chosen the same one, but treat it as unsafe.</td><td data-label="What to do" role="cell">Change it. Use a new random password for each account.</td></tr><tr role="row"><th scope="row" role="rowheader">Not found</th><td data-label="What it means" role="cell">It is not in the known lists. That does not make it strong.</td><td data-label="What to do" role="cell">Check its length and randomness. Make sure it is unique to this account.</td></tr></tbody></table></div><ol class="learn-flow" aria-label="How the k-anonymity check works"><li><strong>You type</strong>a password, in your browser</li><li><strong>SHA-1 hash</strong>computed on your device</li><li><strong>5 characters</strong>the only part that is sent</li><li><strong>List of matches</strong>hundreds of hashes come back</li><li class="is-secret"><strong>Comparison</strong>done locally, on your device</li></ol><aside class="callout callout--warn"><p class="callout-title">Only check on a site you trust</p><p>A fake "password checker" could simply steal what you type. Here the code runs in your browser and you can read it. Never type a password in a tool you cannot inspect, and never send it by email or chat.</p></aside><h2 id="pw-after">After the check</h2><ul class="learn-checklist"><li><strong>Change leaked passwords first on your email account,</strong> because it can reset all the others.</li><li><strong>Make each password unique.</strong> Create strong ones with the <a href="/tools/password-generator/">Password and Passphrase Generator</a>: 16 or more random characters, or 7 or more words from its list.</li><li><strong>Turn on two-factor authentication</strong> on email, banking and social accounts.</li><li><strong>Check your email address</strong> with the <a href="/tools/data-breach-checker/">Data Breach Checker</a> to see which services leaked it.</li><li><strong>Recheck from time to time.</strong> New breaches are added to the list every week.</li></ul><div class="learn-dodont"><div class="is-do"><h3>Do</h3><ul><li>Test a password you use today, and one you used in the past.</li><li>Use a password manager so every account has its own password.</li><li>Prefer a long random passphrase for the few passwords you must remember.</li></ul></div><div class="is-avoid"><h3>Avoid</h3><ul><li>Testing the same password on several unknown websites.</li><li>Believing that "not found" means "safe".</li><li>Small changes to a leaked password, like adding a 1 at the end.</li></ul></div></div><h2 id="pw-glossary">More words explained</h2><dl class="glossary"><div><dt>Credential stuffing</dt><dd>Attackers automatically try leaked email and password pairs on many sites.</dd></div><div><dt>Password manager</dt><dd>An encrypted vault that creates and fills a different password for every account.</dd></div><div><dt>Two-factor authentication (2FA)</dt><dd>A second proof at login, such as a code from an app or a security key.</dd></div><div><dt>Passphrase</dt><dd>A password made of several random words, easier to remember and long.</dd></div></dl><h2 id="pw-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: request, privacy and the strength tips</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Hashing</dt><dd>SHA-1 of the UTF-8 password with the Web Crypto API. SHA-1 is used only because the Pwned Passwords dataset is indexed that way. It is not used for security here.</dd></div><div><dt>Request</dt><dd>A single GET to <code>api.pwnedpasswords.com/range/{first 5 hex characters}</code>, with the header <code>Add-Padding: true</code>, no referrer and no cache.</dd></div><div><dt>Matching</dt><dd>The response lists hash suffixes with counts. The remaining 35 characters of your hash are compared locally.</dd></div><div><dt>Padding</dt><dd>Fake entries with a count of zero are added, so the response size does not leak the real number of matches.</dd></div><div><dt>Strength tips</dt><dd>A simple local heuristic: length, character types, repeated characters, sequences, years and a short list of common words. It is advice, not a measure of entropy.</dd></div><div><dt>Server side</dt><dd>OnlinePGP has no server involved. Nothing is stored or logged on our side.</dd></div></dl></div></details><h2 id="pw-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/tools/password-generator/"><strong>Password Generator</strong><span>Replace leaked passwords with strong, unique ones.</span></a></li><li><a href="/tools/data-breach-checker/"><strong>Data Breach Checker</strong><span>See which breaches exposed your email address.</span></a></li><li><a href="/tools/hash-generator/"><strong>Hash Generator</strong><span>Compute a SHA-1 hash yourself and see how the check works.</span></a></li><li><a href="/blog/is-online-pgp-safe/"><strong>Is online PGP safe?</strong><span>How client-side tools protect what you type.</span></a></li></ul></div>
             <section class="faq-section" id="faq" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions</h2>
                 <div class="faq-list">
@@ -361,6 +380,14 @@
                     <div class="faq-answer">
                         <p>Use 14 characters or more, random, or a passphrase of 5 or more random words, and never reuse it. Our free password generator does this in your browser, and a password manager remembers them for you.</p>
                     </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Does this tool work offline?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>The hashing works offline, but the comparison needs the Pwned Passwords list, so it needs an internet connection to fetch the 5-character range.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is SHA-1 used if it is considered broken?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>SHA-1 is weak for signatures, but here it is only an index. The Pwned Passwords list is organized by SHA-1 hashes, so we use the same format to look up a range. It does not weaken the privacy of the check.</p></div>
                 </details>
                 </div>
             </section>

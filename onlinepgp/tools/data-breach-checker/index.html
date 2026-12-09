@@ -118,11 +118,28 @@
                 "@type": "Answer",
                 "text": "Yes, with our password leak checker. It uses k-anonymity, so your password never leaves your device."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "Why is my email in several breaches?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most people are. Every service where you signed up with that address can leak it. What matters is the data exposed, and that you changed the password and enabled two-factor authentication."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I get my data removed from a breach?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually not: leaked data is copied by many people. You can reduce the risk by changing passwords, deleting old accounts and using aliases for new ones."
+            }
         }
     ]
 }
     </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Data Breach Checker", "item": "https://onlinepgp.com/tools/data-breach-checker/"}]}</script>
+    <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -213,6 +230,7 @@
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
+            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Email breaches in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Free, no account</li><li>Lists each breach</li><li>Open source data</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A search that shows which known data breaches contain your email address, with the year and the type of data exposed.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Your email is your login almost everywhere. Knowing which services leaked it tells you which passwords to change first.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>An email address you own. Unlike the password checker, the address is sent to XposedOrNot to be searched.</dd></div></dl></div>
             <h2>What Is a Data Breach, and Why Check Your Email?</h2>
             <p>A <strong>data breach</strong> happens when a company gets hacked or leaves data exposed, and the information of its users ends up in the wrong hands. It can include your email address, your name, your phone number, your home address and sometimes your password. Your email address is the common thread: it is your login on most sites, so it tells you exactly which accounts were exposed.</p>
             <p>This free data breach checker answers the question "has my email been leaked?" in a few seconds. It searches the <a href="https://xposedornot.com/" target="_blank" rel="noopener">XposedOrNot</a> database, a free and open source collection of known breaches, and shows you which services leaked your address, when, and what other data was exposed.</p>
@@ -292,6 +310,7 @@
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
+            <div class="learn-guide"><h2 id="breach-data-types">What was exposed, and how serious is it?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Exposed data</th><th scope="col" role="columnheader">Why it matters</th><th scope="col" role="columnheader">What to do</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Passwords</th><td data-label="Why it matters" role="cell">Can be tried on your other accounts. Easy-to-crack or plain-text storage is the worst case.</td><td data-label="What to do" role="cell">Change that password everywhere it was used, and enable 2FA.</td></tr><tr role="row"><th scope="row" role="rowheader">Email address only</th><td data-label="Why it matters" role="cell">Makes phishing and spam more convincing.</td><td data-label="What to do" role="cell">Be careful with messages that mention the leaked service.</td></tr><tr role="row"><th scope="row" role="rowheader">Phone number, address, date of birth</th><td data-label="Why it matters" role="cell">Used for identity fraud and SIM swap attempts.</td><td data-label="What to do" role="cell">Add a PIN to your phone account and watch for unusual requests.</td></tr><tr role="row"><th scope="row" role="rowheader">Financial data or ID documents</th><td data-label="Why it matters" role="cell">Direct risk of fraud.</td><td data-label="What to do" role="cell">Contact your bank and monitor your statements.</td></tr></tbody></table></div><ol class="learn-flow" aria-label="How the email breach check works"><li><strong>You type</strong>your email address</li><li><strong>HTTPS request</strong>from your browser, direct to XposedOrNot</li><li><strong>Breach list</strong>year, size, data exposed</li><li class="is-secret"><strong>You act</strong>change passwords, enable 2FA</li></ol><aside class="callout callout--info"><p class="callout-title">What is sent, and to whom</p><p>Your address goes from your browser to XposedOrNot over HTTPS. OnlinePGP has no server in the middle and keeps nothing. XposedOrNot says it does not log searched addresses. For passwords, use the <a href="/tools/password-leak-checker/">Password Leak Checker</a>, where nothing sensitive leaves your device.</p></aside><h2 id="breach-after">After the check</h2><ul class="learn-checklist"><li><strong>Start with the services you still use</strong> and change their passwords, then do the same where you reused them.</li><li><strong>Check your passwords</strong> with the <a href="/tools/password-leak-checker/">Password Leak Checker</a>.</li><li><strong>Turn on two-factor authentication</strong> on your email first.</li><li><strong>Use aliases</strong> for new sign ups, so one leak does not expose your main address.</li><li><strong>Delete old accounts</strong> you no longer use. Data you do not store cannot leak.</li><li><strong>Beware of phishing.</strong> Open sites yourself instead of clicking links in emails, and never give an SMS code to anyone.</li></ul><div class="learn-dodont"><div class="is-do"><h3>Do</h3><ul><li>Check addresses that are yours, or that a relative asked you to check.</li><li>Recheck every few months, since new breaches appear every week.</li><li>Keep separate addresses for banking and for casual sign ups.</li></ul></div><div class="is-avoid"><h3>Avoid</h3><ul><li>Checking other people's addresses without their permission.</li><li>Panicking: being in a breach is common and fixable.</li><li>Reusing the leaked password with a small change.</li></ul></div></div><h2 id="breach-glossary">More words explained</h2><dl class="glossary"><div><dt>Phishing</dt><dd>Fake emails or texts that pretend to be a company to steal your login.</dd></div><div><dt>Alias</dt><dd>A second email address that forwards to your inbox, easy to switch off.</dd></div><div><dt>SIM swap</dt><dd>A fraud where someone moves your phone number to their SIM card to receive your codes.</dd></div><div><dt>Dark web monitoring</dt><dd>A service that alerts you when your data shows up in leaked datasets.</dd></div></dl><h2 id="breach-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: API, limits and caveats</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Source</dt><dd>XposedOrNot, a free and open source breach database, through its public API, no key and no account.</dd></div><div><dt>Request</dt><dd>One HTTPS GET to <code>api.xposedornot.com/v1/breach-analytics</code> with the address. It is made directly from the browser.</dd></div><div><dt>Limits</dt><dd>About 2 checks per second, 25 per hour and 100 per day from one connection. The tool tells you when the free limit is reached.</dd></div><div><dt>Coverage</dt><dd>No database knows every breach. A clean result is a good sign, not a guarantee.</dd></div><div><dt>Server side</dt><dd>OnlinePGP stores and receives nothing. The result is displayed from the API response.</dd></div></dl></div></details><h2 id="breach-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/tools/password-leak-checker/"><strong>Password Leak Checker</strong><span>Test whether a password was leaked, without sending it.</span></a></li><li><a href="/tools/password-generator/"><strong>Password Generator</strong><span>Create a strong, unique password for each account.</span></a></li><li><a href="/blog/pgp-for-email/"><strong>PGP for email</strong><span>Protect what you write in your emails.</span></a></li><li><a href="/blog/proton-review/"><strong>Proton review</strong><span>An encrypted mailbox with aliases and breach alerts.</span></a></li></ul></div>
             <section class="faq-section" id="faq" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions</h2>
                 <div class="faq-list">
@@ -342,6 +361,14 @@
                     <div class="faq-answer">
                         <p>Yes, with our password leak checker. It uses k-anonymity, so your password never leaves your device.</p>
                     </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is my email in several breaches?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Most people are. Every service where you signed up with that address can leak it. What matters is the data exposed, and that you changed the password and enabled two-factor authentication.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I get my data removed from a breach?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Usually not: leaked data is copied by many people. You can reduce the risk by changing passwords, deleting old accounts and using aliases for new ones.</p></div>
                 </details>
                 </div>
             </section>
