@@ -18,6 +18,8 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Verify a PGP Signature Online](https://onlinepgp.com/tools/verify-signature/): Verify clear-signed text and detached .asc/.sig file signatures. Use this tool for separate .asc or .sig files.
 - [PGP QR Code Generator](https://onlinepgp.com/tools/pgp-qr-code/): Turn a fingerprint or public key into a QR code.
 - [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
+- [Password Leak Checker](https://onlinepgp.com/tools/password-leak-checker/): Check if a password appears in the Have I Been Pwned Pwned Passwords list with k-anonymity. Only the first 5 characters of the SHA-1 hash leave the browser.
+- [Data Breach Checker](https://onlinepgp.com/tools/data-breach-checker/): Check if an email address appears in known data breaches, using the free XposedOrNot API. The email address is sent to XposedOrNot from the browser.
 - [Hash and Checksum Verifier](https://onlinepgp.com/tools/hash-generator/): SHA-2, SHA-1, and MD5 for text or files.
 - [Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/): UTF-8 and file Base64, with URL-safe mode.
 - [Image Steganography](https://onlinepgp.com/tools/image-steganography/): Hide a text message or small file inside a PNG image, optionally encrypted with AES-256-GCM and a password, then reveal it. Runs in the browser.

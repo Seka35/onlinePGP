@@ -34,15 +34,21 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 91545,
-      "sha256": "4215d96d02c41f17a79cf202150decc2339ebfc90c8e919a10426114097e9481",
-      "sri": "sha384-QCNkpbh1BvvB/dIaMjvtmnv+ryUY39yWqAnF0F5bDhu3MC294KW6Evk1ybCkOK3Y"
+      "bytes": 97368,
+      "sha256": "502e6a432c4be8047906f8fcd4163b7a13523d8c64ae5ddb9808fd0fdcb7f7d2",
+      "sri": "sha384-GASQj+itIoxvf+q6QXVT/BfkAlRqTpTHSIGUvMpR8efqP5ZSgosZ+ZZq3Oyow8lV"
     },
     {
       "path": "/asset/tools/base64.js",
       "bytes": 3945,
       "sha256": "f87284bb54007608815a93154fa8eac2cec25114ff3e19d138fca7c72d88f5e5",
       "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
+    },
+    {
+      "path": "/asset/tools/data-breach-checker.js",
+      "bytes": 11404,
+      "sha256": "66a5de8483c9bd292aeeaa8eeb1f6bec758e6f1996d71393f6c280f1ebcbbb5c",
+      "sri": "sha384-Jwhhp3+l1SGstV7JXJ61ZEuHJ5QsfG7PFfZGbdkxB6l8k4g5hWa1fN8fCrd4FCe8"
     },
     {
       "path": "/asset/tools/exif-remover.js",
@@ -67,6 +73,12 @@
       "bytes": 7704,
       "sha256": "d9a0bb9ec411df647b2bfa19a7bcec0d17f0b7205a16a4b36be37a4b03b82c3f",
       "sri": "sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6"
+    },
+    {
+      "path": "/asset/tools/password-leak-checker.js",
+      "bytes": 9731,
+      "sha256": "c80c168fa04a999e32c41689df4e3f10f6454e69449e58b61d6c430be611dc77",
+      "sri": "sha384-HMVr91q0jUBiYixttmzXczUtlS76WcAbWMl5cWn2J8xCSkLSccXma0W0cUU6BDEE"
     },
     {
       "path": "/asset/tools/pgp-file-encryption.js",
@@ -112,9 +124,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 6862,
-      "sha256": "8d0dfc328bc96c0b92d75289320b609c67004d0c65c43284d47f01f63a121b94",
-      "sri": "sha384-Rfb+1ghuEIMQ1uBLK3kvXo2aT4Uu4ks/6j6I0g+Fa8HOJYjScuIAxmVJ2N2DCoGw"
+      "bytes": 7248,
+      "sha256": "788085cafeb2806ebede53d793051aa182ab20c5d1062262cb96d143f581a4b1",
+      "sri": "sha384-SxG9ZMNTiMMYwYIGQyic5kkSGsQFlU/k7oBUhlYuNnSbEmz9itLYHIH/cfy57v3H"
     },
     {
       "path": "/manifest.webmanifest",
