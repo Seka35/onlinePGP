@@ -232,7 +232,7 @@
             <h2>Why Strong Passphrases Matter for PGP</h2>
             <p>Your PGP private key is only as strong as the passphrase protecting it. If an attacker obtains your <code>privateKey.txt</code> file, they can attempt to crack the passphrase offline. This generator uses your browser's cryptographically secure <code>crypto.getRandomValues()</code> API, and never <code>Math.random()</code>, to produce unpredictable passwords and Diceware-style passphrases.</p>
             <h2>Random Passwords vs. Diceware Passphrases</h2>
-            <p>Random character strings (16-24+ characters) are ideal for password managers and symmetric encryption in <a href="/tools/pgp-file-encryption/">PGP File Encryption</a>. Multi-word passphrases (6+ random words) are easier to type from memory when unlocking your PGP key in <a href="/">OnlinePGP.com</a> or GnuPG.</p>
+            <p>Random character strings (16-24+ characters) are ideal for password managers and symmetric encryption in <a href="/tools/pgp-file-encryption/">PGP File Encryption</a>. Multi-word passphrases (7 or more random words from this tool's list, 8 or 9 for a PGP key) are easier to type from memory when unlocking your PGP key in <a href="/">OnlinePGP.com</a> or GnuPG.</p>
             <h2>Best Practices</h2>
             <p>Never reuse a PGP passphrase on any website. Store it in a dedicated password manager, and aim for at least 60-80 bits of entropy. Read <a href="/blog/how-to-generate-pgp-key/">How to Generate a PGP Key Safely</a> and <a href="/blog/common-pgp-mistakes/">Common PGP Mistakes</a>, or browse <a href="/tools/">all security tools</a>.</p>
         
