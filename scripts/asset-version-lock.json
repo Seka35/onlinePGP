@@ -36,8 +36,8 @@
     "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
   },
   "/asset/tools/image-steganography.js": {
-    "version": "20261209a",
-    "sri": "sha384-Vh6LsWip4Tw6zoT8/gvEzm6donXPJYawtEpIZXB/e8m+S863+wzYytjs5Rp2GIoS"
+    "version": "20261209d",
+    "sri": "sha384-OYRAz9v8PkFK86xGu1fIMEzp+PimzgZzOOLubpaBfICA/RFvRNt+KP/8kOtechSM"
   },
   "/asset/tools/password-generator.js": {
     "version": "20261129c",

@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261209c-97566900e8';
+const CACHE_VERSION = '20261209c-a278b48324';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -41,7 +41,7 @@ const PRECACHE_URLS = [
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/exif-remover.js?v=20261209b",
     "/asset/tools/hash-generator.js?v=20261129c",
-    "/asset/tools/image-steganography.js?v=20261209a",
+    "/asset/tools/image-steganography.js?v=20261209d",
     "/asset/tools/password-generator.js?v=20261129c",
     "/asset/tools/pgp-file-encryption.js?v=6.3.3",
     "/asset/tools/pgp-key-revocation-certificate.js?v=20261201a",
