@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261207a-1ba4919672';
+const CACHE_VERSION = '20261209b-d97acf4355';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -24,7 +24,9 @@ const PRECACHE_URLS = [
     "/verify-this-site/",
     "/demo/how-it-works.html",
     "/tools/base64/",
+    "/tools/exif-remover/",
     "/tools/hash-generator/",
+    "/tools/image-steganography/",
     "/tools/password-generator/",
     "/tools/pgp-file-encryption/",
     "/tools/pgp-key-revocation-certificate/",
@@ -35,9 +37,11 @@ const PRECACHE_URLS = [
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",
-    "/asset/styles.css?v=20261207a",
+    "/asset/styles.css?v=20261209b",
     "/asset/tools/base64.js?v=20261129c",
+    "/asset/tools/exif-remover.js?v=20261209a",
     "/asset/tools/hash-generator.js?v=20261129c",
+    "/asset/tools/image-steganography.js?v=20261209a",
     "/asset/tools/password-generator.js?v=20261129c",
     "/asset/tools/pgp-file-encryption.js?v=6.3.3",
     "/asset/tools/pgp-key-revocation-certificate.js?v=20261201a",
@@ -63,7 +67,9 @@ const PRECACHE_URLS = [
     "/static/icons/maskable-512.png",
     "/static/logo.webp",
     "/static/tools/base64.webp",
+    "/static/tools/exif-remover.webp",
     "/static/tools/hash-generator.webp",
+    "/static/tools/image-steganography.webp",
     "/static/tools/password-generator.webp",
     "/static/tools/pgp-decrypt.webp",
     "/static/tools/pgp-encrypt.webp",
@@ -75,7 +81,9 @@ const PRECACHE_URLS = [
     "/static/tools/pgp-sign.webp",
     "/static/tools/pgp-verify.webp",
     "/static/tools/thumbs/base64.webp",
+    "/static/tools/thumbs/exif-remover.webp",
     "/static/tools/thumbs/hash-generator.webp",
+    "/static/tools/thumbs/image-steganography.webp",
     "/static/tools/thumbs/password-generator.webp",
     "/static/tools/thumbs/pgp-decrypt.webp",
     "/static/tools/thumbs/pgp-encrypt.webp",

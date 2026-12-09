@@ -36,7 +36,7 @@
     </script>
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261207a" integrity="sha384-XmOehIisEyVtXwT8ZnptmIWNHh6thcMwM2P9QbKY9AeEMRe/V9IGXQ4MLQEs8g5T" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209b" integrity="sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -89,6 +89,11 @@
                                 <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
                                 <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
                             </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-images">Image privacy</p>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
+                            </div>
                         </div>
                     </li>
                     <li><a href="/blog/" aria-current="page">Blog</a></li>
@@ -110,6 +115,17 @@
             <p>These guides are written for everyday users, developers, journalists, and privacy-conscious readers. Each tutorial pairs clear explanations with practical steps you can test immediately using our <a href="/">free client-side Online PGP tool</a>, where keys and messages stay in your browser.</p>
         </section>
         <div class="blog-grid">
+            <article class="blog-card">
+                <img src="/static/blog/how-to-hide-secret-in-image-hero.webp" alt="A framed landscape picture with a stream of emerald pixels forming a key and a padlock, illustrating a secret hidden inside an image" width="1200" height="630" loading="lazy">
+                <div class="blog-card-body">
+                    <div>
+                        <div class="blog-card-meta">Privacy Guide &bull; 8 min read</div>
+                        <h2><a href="/blog/how-to-hide-secret-in-image/">How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases</a></h2>
+                        <p>Hide a PGP private key, a passphrase or a seed phrase backup inside a PNG, step by step, and learn the limits that keep it working.</p>
+                    </div>
+                    <a href="/blog/how-to-hide-secret-in-image/" class="btn">Read Guide</a>
+                </div>
+            </article>
             <article class="blog-card">
                 <img src="/static/blog/is-rsa-2048-broken-hero.webp" alt="A shield with a padlock facing an AI chip on one side and a stack of coins on the other, illustrating the RSA-2048 crack challenge" width="1200" height="630" loading="lazy">
                 <div class="blog-card-body">

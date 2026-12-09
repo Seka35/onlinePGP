@@ -20,16 +20,24 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261207a",
-    "sri": "sha384-XmOehIisEyVtXwT8ZnptmIWNHh6thcMwM2P9QbKY9AeEMRe/V9IGXQ4MLQEs8g5T"
+    "version": "20261209b",
+    "sri": "sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
     "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
   },
+  "/asset/tools/exif-remover.js": {
+    "version": "20261209a",
+    "sri": "sha384-1t2VD6VJn89rXFvq7jzVteiTOAVTI4nfIfbB9Bp2xTeKXoVwwkp3PQza9C3OxpuY"
+  },
   "/asset/tools/hash-generator.js": {
     "version": "20261129c",
     "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
+  },
+  "/asset/tools/image-steganography.js": {
+    "version": "20261209a",
+    "sri": "sha384-Vh6LsWip4Tw6zoT8/gvEzm6donXPJYawtEpIZXB/e8m+S863+wzYytjs5Rp2GIoS"
   },
   "/asset/tools/password-generator.js": {
     "version": "20261129c",

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>How to Hide a Secret in an Image: Keys, Passphrases and Seed Phrases</title>
+    <meta name="description" content="Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG image, step by step and in your browser. Limits, password advice and safe storage.">
+    <link rel="canonical" href="https://onlinepgp.com/blog/how-to-hide-secret-in-image/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases">
+    <meta property="og:description" content="Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG image, step by step and in your browser. Limits, password advice and safe storage.">
+    <meta property="og:url" content="https://onlinepgp.com/blog/how-to-hide-secret-in-image/">
+    <meta property="og:image" content="https://onlinepgp.com/static/blog/how-to-hide-secret-in-image-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases">
+    <meta name="twitter:description" content="Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG image, step by step and in your browser. Limits, password advice and safe storage.">
+    <meta name="twitter:image" content="https://onlinepgp.com/static/blog/how-to-hide-secret-in-image-hero.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209b" integrity="sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* Consent Mode v2 defaults. Google's certified CMP (AdSense Privacy & messaging) updates them for EEA/UK/Switzerland visitors. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=20261207b" integrity="sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases",
+        "description": "Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG image, step by step and in your browser. Limits, password advice and safe storage.",
+        "image": "https://onlinepgp.com/static/blog/how-to-hide-secret-in-image-hero.webp",
+        "author": {
+                "@type": "Organization",
+                "name": "OnlinePGP Editorial Team"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "OnlinePGP.com",
+                "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://onlinepgp.com/static/logo.webp"
+                }
+        },
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": "https://onlinepgp.com/blog/how-to-hide-secret-in-image/"
+}
+    </script>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Can you really hide text inside an image?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. Steganography tools change the least significant bit of the red, green and blue values of pixels. A color moves by at most 1 out of 255, which the eye cannot see, and those bits carry your text or file."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Is it safe to hide a crypto seed phrase in a picture?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "It can be a useful extra copy if you add a strong password, because the phrase is then encrypted with AES-256-GCM. Never make it your only backup: keep another secure copy, since losing or editing the image, or forgetting the password, means losing the phrase."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Why did my hidden message disappear after sending the image?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "The image was probably sent as a photo. WhatsApp, Instagram, Facebook, Messenger and X recompress photos, which wipes the hidden bits. Send the PNG as a file or document, by email attachment or through a cloud drive."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "How much can I hide in one image?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "About width x height x 3 / 8 bytes. A 1920 x 1080 image holds about 750 KB, far more than a PGP private key (a few KB) or a 24 word seed phrase (under 200 bytes)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Can I store the image in Proton Pass?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes on paid plans. According to Proton, file attachments are available on Pass Plus, Pass Family, Proton Unlimited and other paid plans, with files up to 100 MB. The free plan does not include attachments."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Is steganography better than encryption?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No, they solve different problems. Encryption protects the content, steganography hides that a secret exists. The tool combines both when you set a password."
+                        }
+                }
+        ]
+}
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-images">Image privacy</p>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/" aria-current="page">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box" open>
+                    <summary>Table of Contents</summary>
+                    <ul><li><a href="#short-answer">The Short Answer</a></li><li><a href="#why-an-image">Why Hide a Secret in an Image?</a></li><li><a href="#what-to-hide">What You Can Hide</a></li><li><a href="#step-by-step">Step by Step: Hide Your Secret</a></li><li><a href="#get-it-back">How to Get Your Secret Back</a></li><li><a href="#limits">The Limits You Must Know</a></li><li><a href="#password">Why You Should Always Add a Password</a></li><li><a href="#store-password">Where to Keep the Password</a></li><li><a href="#seed-phrases">Crypto Seed Phrases: Extra Care</a></li><li><a href="#checklist">Quick Checklist</a></li><li><a href="#faq">Frequently Asked Questions</a></li><li><a href="#sources">Sources</a></li></ul>
+                </details>
+            </aside>
+            <article class="card article-content">
+                <h1>How to Hide a Secret in an Image: Back Up Keys, Passphrases and Seed Phrases</h1>
+                <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-12-09">December 9, 2026</time> &bull; 8 min read</div>
+                <img class="article-hero-img" src="/static/blog/how-to-hide-secret-in-image-hero.webp" alt="A framed landscape picture with a stream of emerald pixels forming a key and a padlock, illustrating a secret hidden inside an image" width="1200" height="630" loading="lazy">
+<aside class="affiliate-disclosure">
+                    <p>Disclosure: This article includes an affiliate link to Proton Pass. If you subscribe through it, OnlinePGP may earn a commission, at no extra cost to you. The tool described here is free and does not require any subscription. Every affiliate link is marked with an Affiliate link label.</p>
+                </aside>
+<h2 id="short-answer">The Short Answer</h2><p>You can hide a secret inside an ordinary picture with steganography. Our free <a href="/tools/image-steganography/">Image Steganography tool</a> takes a photo, a secret (a PGP private key, a passphrase, a seed phrase backup or a small file) and an optional password. It encrypts the secret with AES-256-GCM, writes it into the pixels, and gives you a PNG that looks exactly like the original. Everything runs in your browser, so nothing is uploaded.</p>
+<p>Three rules decide whether it works: keep the result as a <strong>PNG</strong>, share it as a <strong>file, never as a photo</strong>, and always set a <strong>password</strong>. The rest of this guide explains why, step by step.</p>
+<h2 id="why-an-image">Why Hide a Secret in an Image?</h2><p>A file called <code>seed-phrase.txt</code> or <code>private-key.asc</code> on a laptop or in a cloud drive is an obvious target. Anyone who gets access knows exactly what to look for. A holiday photo among thousands of others draws no attention. That is the idea of steganography: hide the <em>existence</em> of the secret, not only its content.</p>
+<p>It is useful for a discreet extra backup, for keeping recovery information somewhere that does not look like recovery information, or for passing a small encrypted note to someone through a channel where an armored PGP block would stand out. It does not replace encryption, it adds a layer of discretion on top of it.</p>
+<h2 id="what-to-hide">What You Can Hide</h2><p>The tool hides about 3 bits per pixel, so capacity grows with image size. A <strong>1920 x 1080 image holds about 750 KB</strong>. Most secrets are tiny compared with that:</p>
+<p class="compare-caption">Typical secrets and whether they fit in a Full HD image.</p>
+<div class="table-wrap">
+<table class="compare-table compare-table--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Secret</th><th scope="col" role="columnheader">Typical size</th><th scope="col" role="columnheader">Fits in a 1920 x 1080 PNG?</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">24 word crypto seed phrase</th><td data-label="Typical size" role="cell">about 150 to 200 bytes</td><td data-label="Fits in a 1920 x 1080 PNG?" role="cell">Yes, thousands of times over</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Strong passphrase or 2FA recovery codes</th><td data-label="Typical size" role="cell">under 1 KB</td><td data-label="Fits in a 1920 x 1080 PNG?" role="cell">Yes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Armored PGP private key (RSA 4096 or Ed25519)</th><td data-label="Typical size" role="cell">about 1 to 7 KB</td><td data-label="Fits in a 1920 x 1080 PNG?" role="cell">Yes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Password manager emergency kit (PDF)</th><td data-label="Typical size" role="cell">100 to 500 KB</td><td data-label="Fits in a 1920 x 1080 PNG?" role="cell">Usually yes, check the meter</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Scanned documents or photos</th><td data-label="Typical size" role="cell">several MB</td><td data-label="Fits in a 1920 x 1080 PNG?" role="cell">No, use a larger image or encrypt the file instead</td></tr>
+</tbody>
+</table>
+</div>
+<p>Good candidates are an armored <a href="/pgp-key-generator/">PGP private key</a> (already protected by its own passphrase), a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a>, the master passphrase of an offline vault, 2FA recovery codes, or a backup of a wallet recovery phrase. If you are not sure what a PGP key looks like, read <a href="/blog/how-to-read-a-pgp-key/">How to Read a PGP Key</a> first.</p>
+<h2 id="step-by-step">Step by Step: Hide Your Secret</h2><ol>
+<li><strong>Pick a cover image.</strong> Use a detailed photo (landscape, street, texture) rather than a flat logo. PNG, JPG and WebP are accepted, up to 20 MB and 16.7 megapixels.</li>
+<li><strong>Clean it first (optional).</strong> If it is your own photo, check it with the <a href="/tools/exif-remover/">EXIF Remover</a> so it does not also reveal where you live. The PNG exported by the steganography tool drops the cover photo's EXIF anyway, but it is a good habit for every photo you share.</li>
+<li><strong>Open the <a href="/tools/image-steganography/">Image Steganography tool</a></strong> and choose your cover image. A capacity bar shows how much it can hold.</li>
+<li><strong>Type or paste your secret,</strong> or switch to "A small file" and select it (up to 5 MB). The meter shows how much of the capacity you use.</li>
+<li><strong>Set a strong password</strong> and type it twice. A long passphrase from the <a href="/tools/password-generator/">Password &amp; Passphrase Generator</a> is ideal.</li>
+<li><strong>Click HIDE DATA AND CREATE PNG,</strong> then download the PNG. Rename it to something ordinary if you like, but keep the .png extension.</li>
+<li><strong>Test it right away.</strong> Switch to "Reveal data", load the PNG you just downloaded, type the password, and check that your secret comes back exactly. Only then store the image.</li>
+</ol>
+<h2 id="get-it-back">How to Get Your Secret Back</h2><p>Open the same tool, choose <strong>Reveal data</strong>, load the original PNG and type the password. A message appears with a copy button, a hidden file is offered for download with its original name. If the password is wrong or the image was modified, the tool tells you clearly. Because the tool runs offline once loaded, you can do this on a computer that is disconnected from the internet, which is a good idea for wallet seeds and private keys.</p>
+<h2 id="limits">The Limits You Must Know</h2><p>Hidden data lives in the least significant bits of the pixels. Anything that changes pixels destroys it. That gives a few hard rules:</p>
+<ul>
+<li><strong>PNG only.</strong> PNG is lossless. JPG compression rounds colors and erases the hidden bits, which is why the tool always exports PNG, even from a JPG cover.</li>
+<li><strong>Send it as a file, never as a photo.</strong> Messaging apps and social networks recompress photos. In WhatsApp or Telegram, attach the PNG as a document.</li>
+<li><strong>Do not edit it.</strong> Cropping, resizing, filters and screenshots all break the message.</li>
+<li><strong>Capacity is finite.</strong> Width x height x 3 / 8 bytes, minus a small header. Use a bigger image for bigger files.</li>
+<li><strong>It can be detected.</strong> Statistical analysis can spot that low bits were changed. It cannot read encrypted content, which is why the password matters.</li>
+</ul>
+<p class="compare-caption">What happens to the hidden data depending on how the PNG travels.</p>
+<div class="table-wrap">
+<table class="compare-table compare-table--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">How you move the PNG</th><th scope="col" role="columnheader">Hidden data survives?</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Email attachment, cloud drive, USB stick</th><td data-label="Hidden data survives?" role="cell">Yes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">WhatsApp, Telegram or Signal sent as a <strong>document</strong></th><td data-label="Hidden data survives?" role="cell">Yes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">WhatsApp, Instagram, Facebook, Messenger or X sent as a <strong>photo</strong></th><td data-label="Hidden data survives?" role="cell">No, the image is recompressed</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Screenshot, crop, resize, filter, conversion to JPG</th><td data-label="Hidden data survives?" role="cell">No</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Photo backup apps in "storage saver" or "optimize" mode</th><td data-label="Hidden data survives?" role="cell">No, they keep a compressed copy</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="password">Why You Should Always Add a Password</h2><p>Without a password, the secret is only hidden, not protected. Anyone who suspects the image and runs it through a steganography decoder, including ours, can read it. With a password, the tool derives a 256-bit key with PBKDF2-SHA256 (600,000 iterations and a random salt) and encrypts the secret with AES-256-GCM before hiding it. Even someone who finds the hidden data only sees random bytes. AES-GCM also detects tampering, so a damaged image or a wrong password produces a clear error rather than a corrupted secret.</p>
+<p>The password is the weak point. Use a long passphrase that you do not use anywhere else, and remember that there is no reset: if it is lost, the secret is lost. For secrets meant for one specific person, you can go further and <a href="/encrypt/">encrypt the message with their PGP public key</a> first, then hide the armored block in the image. Our guide <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt PGP Messages</a> shows how.</p>
+<h2 id="store-password">Where to Keep the Password</h2><p>A strong password you cannot remember needs a safe home. A password manager is the practical answer. <a href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22558&amp;url_id=1416&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Pass</a> <span class="affiliate-label">Affiliate link</span> stores logins and notes in an end-to-end encrypted vault, has a free plan, and lets you add a note explaining which image holds what, without writing the secret itself.</p>
+<p>According to Proton's documentation, paid plans (such as Pass Plus, Pass Family and Proton Unlimited) also support <strong>file attachments</strong> of up to 100 MB on logins, notes, identities and cards, so you can keep a copy of the PNG itself next to the entry. The free plan does not include attachments. Think about what you want, though: if the image and its password sit in the same vault, the image adds no extra protection beyond your Proton account. The strongest setup keeps the image in one place (a USB stick, a cloud drive, a photo album) and the password in another.</p>
+<aside class="proton-affiliate-card" aria-label="Proton Pass affiliate offer">
+    <div class="proton-affiliate-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="proton-affiliate-body">
+        <p class="proton-affiliate-title">Keep your steganography password safe</p>
+        <p>Proton Pass stores it in an end-to-end encrypted vault. A free plan is available, and paid plans add file attachments.</p>
+    </div>
+    <div class="proton-affiliate-actions">
+        <a class="btn proton-affiliate-btn" href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22558&amp;url_id=1416&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton Pass</a>
+        <span class="affiliate-label">Affiliate link</span>
+    </div>
+</aside>
+<h2 id="seed-phrases">Crypto Seed Phrases: Extra Care</h2><p>A wallet recovery phrase is the money itself. Whoever has it can empty the wallet, and if you lose it, nobody can give it back. Hiding it in an image can be a clever extra copy, but follow these rules:</p>
+<ul>
+<li><strong>Never make the image your only backup.</strong> Keep at least one other secure copy, for example on paper or a metal plate stored somewhere safe.</li>
+<li><strong>Always set a strong password.</strong> An unprotected seed in a picture is one decoder away from being stolen.</li>
+<li><strong>Work offline if you can.</strong> Load the tool, disconnect from the internet, hide or reveal the phrase, then close the tab before reconnecting.</li>
+<li><strong>Test recovery before you rely on it.</strong> Reveal the phrase from the stored PNG and compare it word by word.</li>
+<li><strong>Remember the image is fragile.</strong> A photo app that "optimizes" your library, or a well meaning edit, can silently destroy the data.</li>
+</ul>
+<h2 id="checklist">Quick Checklist</h2><ol>
+<li>Choose a detailed cover photo and remove its metadata with the <a href="/tools/exif-remover/">EXIF Remover</a>.</li>
+<li>Hide the secret with the <a href="/tools/image-steganography/">Image Steganography tool</a>, with a long unique password.</li>
+<li>Download the PNG and test that you can reveal it.</li>
+<li>Store the PNG and the password in two different places.</li>
+<li>Share it only as a file, never as a photo.</li>
+<li>Keep another independent backup of anything you cannot afford to lose.</li>
+</ol>
+<h2 id="faq">Frequently Asked Questions</h2><h3>Can you really hide text inside an image?</h3><p>Yes. Steganography tools change the least significant bit of the red, green and blue values of pixels. A color moves by at most 1 out of 255, which the eye cannot see, and those bits carry your text or file.</p><h3>Is it safe to hide a crypto seed phrase in a picture?</h3><p>It can be a useful extra copy if you add a strong password, because the phrase is then encrypted with AES-256-GCM. Never make it your only backup: keep another secure copy, since losing or editing the image, or forgetting the password, means losing the phrase.</p><h3>Why did my hidden message disappear after sending the image?</h3><p>The image was probably sent as a photo. WhatsApp, Instagram, Facebook, Messenger and X recompress photos, which wipes the hidden bits. Send the PNG as a file or document, by email attachment or through a cloud drive.</p><h3>How much can I hide in one image?</h3><p>About width x height x 3 / 8 bytes. A 1920 x 1080 image holds about 750 KB, far more than a PGP private key (a few KB) or a 24 word seed phrase (under 200 bytes).</p><h3>Can I store the image in Proton Pass?</h3><p>Yes on paid plans. According to Proton, file attachments are available on Pass Plus, Pass Family, Proton Unlimited and other paid plans, with files up to 100 MB. The free plan does not include attachments.</p><h3>Is steganography better than encryption?</h3><p>No, they solve different problems. Encryption protects the content, steganography hides that a secret exists. The tool combines both when you set a password.</p>
+<h2 id="sources">Sources</h2><ul><li><a href="https://proton.me/support/pass-file-attachments" target="_blank" rel="noopener noreferrer">Proton Support, File attachments in Proton Pass</a></li><li><a href="https://proton.me/pass/file-attachment" target="_blank" rel="noopener noreferrer">Proton, Proton Pass file attachments</a></li><li><a href="https://proton.me/pass/pricing" target="_blank" rel="noopener noreferrer">Proton, Proton Pass pricing and plans</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">NIST SP 800-38D, Galois/Counter Mode (GCM)</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Password Storage Cheat Sheet (PBKDF2-HMAC-SHA256 iteration guidance)</a></li></ul><p>Facts on this page were checked on December 9, 2026.</p>
+                <div class="cta-box">
+                    <h3>Hide Your First Secret in an Image</h3>
+                    <p>Free, private and 100% in your browser. Your image, your secret and your password never leave your device.</p>
+                    <a href="/tools/image-steganography/" class="btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Open the Image Steganography Tool
+                    </a>
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+        <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-current="page" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+</body>
+</html>
