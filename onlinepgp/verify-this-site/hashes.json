@@ -10,9 +10,9 @@
     },
     {
       "path": "/asset/guide.css",
-      "bytes": 11071,
-      "sha256": "459912040d146425a12aa22b228c041c5038b59e3d576077020a70a124b59e9d",
-      "sri": "sha384-3iUtqyGjYQ2igkCOswyj4MGFvemreA50QPdP7f7vGSZ8D0z73hWj0SL+xYdAU8fk"
+      "bytes": 16749,
+      "sha256": "af38c8cd52fb0cad0d9b92a7a4019dbaf2014ba2ff6420d2e1e04e7f84ab9f51",
+      "sri": "sha384-jK2X8oXx4Gu9RUQgz/Ov9FczImvj+FoSUF0jyV+u43PHrl+4kMUxJBJAGelVl+qi"
     },
     {
       "path": "/asset/learn.css",
