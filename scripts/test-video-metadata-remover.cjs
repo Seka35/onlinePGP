@@ -296,7 +296,7 @@ test('no em dash and no double hyphen in the tool or its page text', () => {
     for (const f of files) {
         const t = fs.readFileSync(f, 'utf8').replace(/compare-table--stack/g, '').replace(/<!--|-->/g, '');
         assert.ok(!/\u2014|\u2013/.test(t), f + ' has a long dash');
-        assert.ok(!/--/.test(t.replace(/[a-z]--[a-z]/g, '')), f + ' has a double hyphen');
+        assert.ok(!/-{2}/.test(t.replace(/[a-z]-{2}[a-z]/g, '')), f + ' has a double hyphen');
     }
 });
 
