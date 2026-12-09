@@ -42,6 +42,7 @@ Sans `LLM_API_KEY`, le script :
      - Inspection d'une clé publique : `/tools/pgp-key-viewer/`
      - Échange et vérification de clé en personne (QR code d'empreinte) : `/tools/pgp-qr-code/`
      - Fuite de photos, géolocalisation, doxxing, métadonnées : `/tools/exif-remover/`
+     - Fuite de vidéos, géolocalisation dans une vidéo, métadonnées MP4 ou MOV : `/tools/video-metadata-remover/`
      - Sauvegarde discrète d'un secret (clé privée, phrase de récupération) dans une image : `/tools/image-steganography/`
      Le texte du CTA doit reprendre uniquement les engagements du site (outil gratuit, 100 % côté client, clés, phrases secrètes et messages ne quittent pas l'appareil).
    - Optionnel, en fin d'article : un second bloc `.veille-cta-footer` avec 2 ou 3 liens internes vers d'autres outils existants. Chaque lien du bloc `.veille-cta-links` doit afficher l'icône de l'outil (miniature WebP 128x128 dans `/static/tools/thumbs/`, classe `.tool-link-icon`) à côté du libellé. Le générateur `generate.mjs` le fait via le tableau `TOOL_ICONS` (URL de l'outil vers le chemin de l'image) et les helpers `toolIconImg` / `toolChipHtml`. Si tu ajoutes un outil, mets aussi son entrée dans `TOOL_ICONS`. Maximum deux blocs CTA internes (sans lien d'affiliation). En plus, le générateur peut ajouter au plus un encadré d'affiliation Proton, décrit plus bas.

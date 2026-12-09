@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261209c-8ec4b11050';
+const CACHE_VERSION = '20261209e-af2f0383b1';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -33,11 +33,12 @@ const PRECACHE_URLS = [
     "/tools/pgp-key-viewer/",
     "/tools/pgp-qr-code/",
     "/tools/verify-signature/",
+    "/tools/video-metadata-remover/",
     "/asset/file-dropzone.js?v=20261201a",
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",
-    "/asset/styles.css?v=20261209d",
+    "/asset/styles.css?v=20261209e",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/exif-remover.js?v=20261209b",
     "/asset/tools/hash-generator.js?v=20261129c",
@@ -48,6 +49,7 @@ const PRECACHE_URLS = [
     "/asset/tools/pgp-key-viewer.js?v=6.3.3-1",
     "/asset/tools/pgp-qr-code.js?v=20261129a",
     "/asset/tools/verify-signature.js?v=6.3.3",
+    "/asset/tools/video-metadata-remover.js?v=20261209c",
     "/asset/vendor/qrcode-generator.js?v=2.0.4",
     "/asset/verify-site.js?v=20261201a",
     "/manifest.webmanifest",
@@ -96,7 +98,9 @@ const PRECACHE_URLS = [
     "/static/tools/thumbs/pgp-tool.webp",
     "/static/tools/thumbs/pgp-verify.webp",
     "/static/tools/thumbs/verify-signature.webp",
-    "/static/tools/verify-signature.webp"
+    "/static/tools/thumbs/video-metadata-remover.webp",
+    "/static/tools/verify-signature.webp",
+    "/static/tools/video-metadata-remover.webp"
 ];
 // PRECACHE:END
 

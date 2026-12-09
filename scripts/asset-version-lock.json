@@ -20,8 +20,8 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261209d",
-    "sri": "sha384-QCNkpbh1BvvB/dIaMjvtmnv+ryUY39yWqAnF0F5bDhu3MC294KW6Evk1ybCkOK3Y"
+    "version": "20261209e",
+    "sri": "sha384-ydG1Ifg9KtyoqNLLMYxRkrwRqqAKj/zLRTt0zO8s0+N5LSRZcdY+uH/GHAT/Jn4Y"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
@@ -62,6 +62,10 @@
   "/asset/tools/verify-signature.js": {
     "version": "6.3.3",
     "sri": "sha384-omKkbO0xwxtXw5QTsu5UBGyBAJ/5/d4CcIpvWxok9DXCZIAveqUnt/gBSTNFLVqS"
+  },
+  "/asset/tools/video-metadata-remover.js": {
+    "version": "20261209c",
+    "sri": "sha384-4r3Ma1RST4nVexkv5DYazuDyVNc+l8xCpb1hzeOrWZHoPd8CYfHzVvn4/uMx0Vv2"
   },
   "/asset/vendor/qrcode-generator.js": {
     "version": "2.0.4",

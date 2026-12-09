@@ -3104,3 +3104,12 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
     .exif-dl, .exif-batch button, .exif-card-actions button { width: 100%; justify-content: center; }
     .exif-tags-table th, .exif-tags-table td { word-break: break-word; }
 }
+
+/* Video metadata remover: progress bar and file badge */
+.vmr-progress-holder { margin: 0.75rem 0; }
+.vmr-progress-box { margin: 0; }
+.vmr-progress { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.vmr-progress-bar { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #34d399); transition: width 0.18s ease; }
+.vmr-progress-label { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--text-secondary); overflow-wrap: anywhere; }
+.vmr-icon { width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border-accent); color: var(--accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .vmr-progress-bar { transition: none; } }
