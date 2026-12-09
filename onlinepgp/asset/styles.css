@@ -3113,3 +3113,100 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
 .vmr-progress-label { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--text-secondary); overflow-wrap: anywhere; }
 .vmr-icon { width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border-accent); color: var(--accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; }
 @media (prefers-reduced-motion: reduce) { .vmr-progress-bar { transition: none; } }
+
+/* Password leak checker and data breach checker */
+.leak-form { margin: 0; }
+.leak-label { display: block; font-weight: 600; margin: 0 0 0.45rem; }
+.leak-input-row { display: flex; gap: 0.5rem; align-items: stretch; margin: 0 0 0.6rem; }
+.leak-input-row input { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; }
+.leak-tool .leak-show {
+    width: auto; flex: 0 0 auto; margin: 0; padding: 0 1rem;
+    background: var(--bg-elevated); color: var(--text-primary);
+    border: 1px solid var(--border-subtle); font-weight: 600;
+}
+.leak-tool .leak-submit { margin: 0.2rem 0 0.6rem; }
+.leak-tool .leak-submit:disabled { opacity: 0.7; cursor: progress; }
+.leak-status { min-height: 1.2rem; font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 0.4rem; }
+.leak-status:empty { min-height: 0; margin: 0; }
+.leak-output { margin: 0.4rem 0 0; }
+.leak-result {
+    border-radius: var(--radius-lg); padding: 1rem 1.1rem; border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated); overflow-wrap: anywhere; word-break: normal;
+}
+.leak-result p { margin: 0 0 0.6rem; }
+.leak-result p:last-child { margin-bottom: 0; }
+.leak-result.leak-bad { border-color: rgba(248, 113, 113, 0.6); background: rgba(248, 113, 113, 0.08); }
+.leak-result.leak-good { border-color: var(--border-accent); background: rgba(16, 185, 129, 0.08); }
+.leak-result.leak-error { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.08); }
+.leak-result-title { font-size: 1.12rem; font-weight: 700; }
+.leak-bad .leak-result-title { color: var(--danger); }
+.leak-good .leak-result-title { color: var(--accent-bright); }
+.leak-error .leak-result-title { color: var(--warning); }
+.leak-strength strong { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.85rem; }
+.leak-strength-weak { background: rgba(248, 113, 113, 0.18); color: var(--danger); }
+.leak-strength-fair { background: rgba(251, 191, 36, 0.18); color: var(--warning); }
+.leak-strength-strong { background: rgba(16, 185, 129, 0.18); color: var(--accent-bright); }
+.leak-hints { margin: 0 0 0.7rem; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.92rem; }
+.leak-hints li { margin: 0.2rem 0; }
+.leak-next { font-size: 0.95rem; }
+.leak-sent { font-size: 0.82rem; color: var(--text-secondary); }
+.leak-sent code { font-family: var(--font-mono); color: var(--accent-bright); }
+.breach-types-title { font-weight: 600; font-size: 0.92rem; }
+.breach-types { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; margin: 0 0 0.8rem; }
+.breach-types li {
+    font-size: 0.8rem; padding: 0.2rem 0.55rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-subtle); max-width: 100%;
+}
+.breach-list {
+    list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; display: grid; gap: 0.5rem;
+    max-height: 32rem; overflow-y: auto; overscroll-behavior: contain;
+}
+.breach-item {
+    padding: 0.7rem 0.8rem; border-radius: var(--radius-md); background: rgba(11, 17, 24, 0.6);
+    border: 1px solid var(--border-subtle); min-width: 0;
+}
+.breach-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.75rem; align-items: baseline; }
+.breach-item-head strong { color: var(--text-primary); }
+.breach-item-meta { font-size: 0.82rem; color: var(--text-secondary); }
+.breach-item p { margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-secondary); }
+.breach-item .breach-item-risk { font-weight: 600; }
+.breach-item .risk-plaintext, .breach-item .risk-easytocrack { color: var(--danger); }
+.breach-item .risk-hardtocrack { color: var(--accent-bright); }
+.breach-item-details summary { cursor: pointer; font-size: 0.84rem; color: var(--accent-bright); margin-top: 0.35rem; }
+.breach-item-details p { font-size: 0.85rem; }
+@media (max-width: 420px) {
+    .leak-result { padding: 0.85rem 0.8rem; }
+    .breach-list { max-height: 26rem; }
+}
+
+/* Tools mega menu: five categories (PGP encryption, PGP keys, passwords, image and video, encoding) */
+@media (min-width: 768px) {
+    .mega-menu { grid-template-rows: auto auto auto; }
+    .mega-menu .mega-group.mega-cat-pgp { grid-column: 1; grid-row: 1 / span 2; }
+    .mega-menu .mega-group.mega-cat-keys { grid-column: 2; grid-row: 1; }
+    .mega-menu .mega-group.mega-cat-utils { grid-column: 2; grid-row: 2; }
+    .mega-menu .mega-group.mega-cat-passwords { grid-column: 1; grid-row: 3; }
+    .mega-menu .mega-group.mega-cat-media { grid-column: 2; grid-row: 3; }
+}
+@media (min-width: 1100px) {
+    .mega-menu { grid-template-rows: auto auto; }
+    .mega-menu .mega-group.mega-cat-pgp { grid-column: 1; grid-row: 1 / span 2; }
+    .mega-menu .mega-group.mega-cat-keys { grid-column: 2; grid-row: 1; }
+    .mega-menu .mega-group.mega-cat-utils { grid-column: 2; grid-row: 2; }
+    .mega-menu .mega-group.mega-cat-passwords { grid-column: 3; grid-row: 1; }
+    .mega-menu .mega-group.mega-cat-media { grid-column: 3; grid-row: 2; }
+}
+
+/* Tools index: category jump links and short intros */
+.tools-cat-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.6rem; }
+.tools-cat-nav a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0.3rem 0.85rem;
+    border-radius: 999px; border: 1px solid var(--border-accent); background: rgba(16, 185, 129, 0.08);
+    color: var(--accent-bright); font-size: 0.88rem; font-weight: 600; text-decoration: none; max-width: 100%;
+}
+.tools-cat-nav a:hover, .tools-cat-nav a:focus-visible { background: rgba(16, 185, 129, 0.18); text-decoration: none; }
+.tools-group { scroll-margin-top: 5.5rem; }
+.tools-group-intro { margin: -0.35rem 0 0.9rem; color: var(--text-secondary); font-size: 0.95rem; }
+
+/* Long inline code (hashes, URLs) wraps instead of running off narrow screens */
+main p code, main li code { overflow-wrap: anywhere; }

@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-12-06/cover.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261209e" integrity="sha384-ydG1Ifg9KtyoqNLLMYxRkrwRqqAKj/zLRTt0zO8s0+N5LSRZcdY+uH/GHAT/Jn4Y" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209g" integrity="sha384-knVS4VGgsLz6eWEPU22D/+ZQzryITPwYxmxhWbKBfFaSQoqvVfMmiNAN0U0bpjEp" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -89,33 +89,38 @@
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                         <div id="tools-mega-menu" class="mega-menu" role="menu">
-                            <div class="mega-group">
-                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                            <div class="mega-group mega-cat-pgp">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP encryption</p>
                                 <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
-                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
                                 <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
                                 <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
                                 <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
                                 <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
                                 <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
                             </div>
-                            <div class="mega-group">
-                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                            <div class="mega-group mega-cat-keys">
+                                <p class="mega-group-title" id="mega-group-keys">PGP keys &amp; signatures</p>
                                 <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
                                 <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
                                 <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
                             </div>
-                            <div class="mega-group">
-                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                            <div class="mega-group mega-cat-passwords">
+                                <p class="mega-group-title" id="mega-group-passwords">Passwords &amp; leaks</p>
                                 <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/password-leak-checker/" class="mega-item" role="menuitem"><img src="/static/tools/password-leak-checker.webp" alt="" width="40" height="40"><div><strong>Password Leak Checker</strong><span>Check if a password was leaked, without sending it</span></div></a>
+                                <a href="/tools/data-breach-checker/" class="mega-item" role="menuitem"><img src="/static/tools/data-breach-checker.webp" alt="" width="40" height="40"><div><strong>Data Breach Checker</strong><span>See if your email appears in known data breaches</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-media">
+                                <p class="mega-group-title" id="mega-group-media">Image &amp; video privacy</p>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/video-metadata-remover/" class="mega-item" role="menuitem"><img src="/static/tools/video-metadata-remover.webp" alt="" width="40" height="40"><div><strong>Video Metadata Remover</strong><span>See and remove GPS and device info from MP4 and MOV</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-utils">
+                                <p class="mega-group-title" id="mega-group-utils">Encoding &amp; hashing</p>
                                 <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
                                 <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
-                            </div>
-                            <div class="mega-group">
-                                <p class="mega-group-title" id="mega-group-images">Image &amp; video privacy</p>
-                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
-                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
-                                <a href="/tools/video-metadata-remover/" class="mega-item" role="menuitem"><img src="/static/tools/video-metadata-remover.webp" alt="" width="40" height="40"><div><strong>Video Metadata Remover</strong><span>See and remove GPS and device info from MP4 and MOV</span></div></a>
                             </div>
                         </div>
                     </li>
