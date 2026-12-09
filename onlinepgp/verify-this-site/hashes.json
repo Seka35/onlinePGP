@@ -82,9 +82,9 @@
     },
     {
       "path": "/asset/tools/password-leak-checker.js",
-      "bytes": 9731,
-      "sha256": "c80c168fa04a999e32c41689df4e3f10f6454e69449e58b61d6c430be611dc77",
-      "sri": "sha384-HMVr91q0jUBiYixttmzXczUtlS76WcAbWMl5cWn2J8xCSkLSccXma0W0cUU6BDEE"
+      "bytes": 9828,
+      "sha256": "1a47d5f1fbe72e55076da369d67f65f365816c51ee2cb10a6c582b46311a8b8d",
+      "sri": "sha384-+alOZS2sbtX2g8Z1OLV4/C1SLxCPxnHiyfzGVPDYUn1LHKK3YJ347WhIpk4dOpMA"
     },
     {
       "path": "/asset/tools/pgp-file-encryption.js",
@@ -137,8 +137,8 @@
     {
       "path": "/sw.js",
       "bytes": 7485,
-      "sha256": "155acfffd7c4da573091149dd0c40fd6007c830db64e39f9ad5c6217ef09bc56",
-      "sri": "sha384-6errODB37fK8PcU64iYdB9lPP1uMIlwRNPxv3+bf/cay0hh1k/LwMC+ba9uih1uB"
+      "sha256": "298af151cd4b9d8ddf7c84124a334f13ed8f92a45380f1bb88e328751bcbb09b",
+      "sri": "sha384-+hwjUbzzhjKTgi46MAzFCP08L+B6vulGRD6ohOHrJVWwBSf1nF2d+1KaYjFLMzdh"
     },
     {
       "path": "/manifest.webmanifest",

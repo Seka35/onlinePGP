@@ -64,7 +64,7 @@
         if (/[0-9]/.test(pw)) sets++;
         if (/[^A-Za-z0-9]/.test(pw)) sets++;
         var lower = pw.toLowerCase();
-        if (len < 12) hints.push('It is short (' + len + ' characters). Aim for at least 14, or a passphrase of 5 or more random words.');
+        if (len < 12) hints.push('It is short (' + len + ' characters). Aim for at least 14, or a passphrase of at least 7 random words from the 560-word list of the password generator (about 64 bits), or 8 to 9 words for a PGP key.');
         if (sets < 3 && len < 20) hints.push('It uses few kinds of characters. Mixing lowercase, uppercase, digits and symbols, or simply making it longer, helps.');
         if (/(.)\1{2,}/.test(pw)) hints.push('It repeats the same character several times in a row.');
         if (/(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwer|wert|asdf|azer|zxcv)/i.test(pw)) hints.push('It contains a keyboard or number sequence that attackers try first.');
