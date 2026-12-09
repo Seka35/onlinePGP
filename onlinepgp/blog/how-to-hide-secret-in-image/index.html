@@ -283,6 +283,10 @@
 </ol>
 <h2 id="faq">Frequently Asked Questions</h2><h3>Can you really hide text inside an image?</h3><p>Yes. Steganography tools change the least significant bit of the red, green and blue values of pixels. A color moves by at most 1 out of 255, which the eye cannot see, and those bits carry your text or file.</p><h3>Is it safe to hide a crypto seed phrase in a picture?</h3><p>It can be a useful extra copy if you add a strong password, because the phrase is then encrypted with AES-256-GCM. Never make it your only backup: keep another secure copy, since losing or editing the image, or forgetting the password, means losing the phrase.</p><h3>Why did my hidden message disappear after sending the image?</h3><p>The image was probably sent as a photo. WhatsApp, Instagram, Facebook, Messenger and X recompress photos, which wipes the hidden bits. Send the PNG as a file or document, by email attachment or through a cloud drive.</p><h3>How much can I hide in one image?</h3><p>About width x height x 3 / 8 bytes. A 1920 x 1080 image holds about 750 KB, far more than a PGP private key (a few KB) or a 24 word seed phrase (under 200 bytes).</p><h3>Can I store the image in Proton Pass?</h3><p>Yes on paid plans. According to Proton, file attachments are available on Pass Plus, Pass Family, Proton Unlimited and other paid plans, with files up to 100 MB. The free plan does not include attachments.</p><h3>Is steganography better than encryption?</h3><p>No, they solve different problems. Encryption protects the content, steganography hides that a secret exists. The tool combines both when you set a password.</p>
 <h2 id="sources">Sources</h2><ul><li><a href="https://proton.me/support/pass-file-attachments" target="_blank" rel="noopener noreferrer">Proton Support, File attachments in Proton Pass</a></li><li><a href="https://proton.me/pass/file-attachment" target="_blank" rel="noopener noreferrer">Proton, Proton Pass file attachments</a></li><li><a href="https://proton.me/pass/pricing" target="_blank" rel="noopener noreferrer">Proton, Proton Pass pricing and plans</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">NIST SP 800-38D, Galois/Counter Mode (GCM)</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Password Storage Cheat Sheet (PBKDF2-HMAC-SHA256 iteration guidance)</a></li></ul><p>Facts on this page were checked on December 9, 2026.</p>
+                <aside class="recommended-box" aria-label="Related guide">
+    <h3>Clean the photo, not only hide the secret</h3>
+    <p>Photos carry hidden location and device data too. The <a href="/guide/">Traceless privacy guide</a> has a full chapter on photos, videos and metadata, and a free 1 page privacy checklist.</p>
+</aside>
                 <div class="cta-box">
                     <h3>Hide Your First Secret in an Image</h3>
                     <p>Free, private and 100% in your browser. Your image, your secret and your password never leave your device.</p>
@@ -305,6 +309,7 @@
                 <li><a href="/verify/">Verify</a></li>
                 <li><a href="/tools/">Tools</a></li>
                 <li><a href="/blog/">Blog</a></li>
+                <li><a href="/guide/">Guide</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>

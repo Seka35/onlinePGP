@@ -29,6 +29,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 
 ## Guides
 
+- [Traceless: The Practical Privacy & Security Playbook](https://onlinepgp.com/guide/): An 88 page illustrated PDF guide on online privacy and security, with a 30 day action plan and printable checklists. Includes a free 1 page checklist.
 - [What Is PGP and How Does It Work?](https://onlinepgp.com/blog/what-is-pgp/)
 - [How to Generate a PGP Key Safely](https://onlinepgp.com/blog/how-to-generate-pgp-key/)
 - [How to Encrypt and Decrypt a Message with PGP](https://onlinepgp.com/blog/how-to-encrypt-decrypt-pgp/)
