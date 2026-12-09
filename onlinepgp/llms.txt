@@ -20,6 +20,8 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Password and Passphrase Generator](https://onlinepgp.com/tools/password-generator/): High-entropy passwords and Diceware passphrases.
 - [Hash and Checksum Verifier](https://onlinepgp.com/tools/hash-generator/): SHA-2, SHA-1, and MD5 for text or files.
 - [Base64 Encoder / Decoder](https://onlinepgp.com/tools/base64/): UTF-8 and file Base64, with URL-safe mode.
+- [Image Steganography](https://onlinepgp.com/tools/image-steganography/): Hide a text message or small file inside a PNG image, optionally encrypted with AES-256-GCM and a password, then reveal it. Runs in the browser.
+- [EXIF Remover and Image Metadata Viewer](https://onlinepgp.com/tools/exif-remover/): View camera, date and GPS metadata in JPG, PNG and WebP photos, then remove it without re-encoding. Batch download as ZIP.
 - [All tools](https://onlinepgp.com/tools/): Directory of client-side security tools.
 
 ## Guides
@@ -40,6 +42,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Proton Review: Mail, VPN and Pass](https://onlinepgp.com/blog/proton-review/)
 - [Offshore Hosting for Privacy: Which Country to Choose](https://onlinepgp.com/blog/offshore-hosting-privacy/): Iceland, Romania, Netherlands, Finland and Switzerland compared, with a FlokiNET review.
 - [Is RSA-2048 Broken? The 0.1 BTC Windscribe Challenge Explained](https://onlinepgp.com/blog/is-rsa-2048-broken/): Why nobody will crack the Windscribe wallet, what AI and quantum computers can do to RSA, and what it means for PGP keys.
+- [How to Hide a Secret in an Image](https://onlinepgp.com/blog/how-to-hide-secret-in-image/): Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG with steganography, step by step, with limits and password advice.
 - [Blog index](https://onlinepgp.com/blog/)
 - [Security Watch](https://onlinepgp.com/veille-cyber/): Weekly vulnerability recap.
 

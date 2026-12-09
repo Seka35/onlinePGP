@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>Image Steganography Tool: Hide Text or Files in an Image</title>
+    <meta name="description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <link rel="canonical" href="https://onlinepgp.com/tools/image-steganography/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Image Steganography Tool: Hide Text or Files in an Image">
+    <meta property="og:description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <meta property="og:url" content="https://onlinepgp.com/tools/image-steganography/">
+    <meta property="og:image" content="https://onlinepgp.com/static/tools/image-steganography.webp">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Image Steganography Tool: Hide Text or Files in an Image">
+    <meta name="twitter:description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209b" integrity="sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* Consent Mode v2 defaults. Google's certified CMP (AdSense Privacy & messaging) updates them for EEA/UK/Switzerland visitors. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    
+    <script src="/asset/script.js?v=20261207b" integrity="sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/image-steganography.js?v=20261209a" integrity="sha384-Vh6LsWip4Tw6zoT8/gvEzm6donXPJYawtEpIZXB/e8m+S863+wzYytjs5Rp2GIoS" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Steganography", "url": "https://onlinepgp.com/tools/image-steganography/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Is my image uploaded to a server?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The image, the hidden message or file and the password are processed locally in your browser with the Canvas and Web Crypto APIs. Nothing is sent to OnlinePGP or anyone else."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does the result have to stay a PNG?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PNG is lossless, so every pixel is kept exactly. JPG and most social apps recompress images, which erases the least significant bits that carry your data. Keep the PNG file unchanged."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I send the image on WhatsApp or Instagram?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only as a file. WhatsApp, Instagram, Facebook, Messenger and X recompress photos and destroy the hidden data. In WhatsApp or Telegram, send it as a document. Email attachments and cloud drives also keep the file intact."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much data can I hide in an image?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 3 bits per pixel: width x height x 3 / 8 bytes. A 1920 x 1080 image holds about 750 KB. Cover images are limited to 20 MB and 16.7 megapixels, and hidden files to 5 MB."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is steganography the same as encryption?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Steganography hides that a message exists, but anyone who checks the image with a decoder can read unprotected data. Set a password so the data is encrypted with AES-256-GCM before it is hidden."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens if I forget the password?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The data cannot be recovered. The key is derived from your password with PBKDF2-SHA256 and 600,000 iterations, and there is no backdoor or reset. Store the password safely and keep another backup of anything important."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I hide a PGP private key or a crypto seed phrase?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, it works well as a discreet extra backup. Always use a strong password, and never rely on the image as your only copy: keep another secure backup, because losing or editing the image means losing the data."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does decoding say no hidden data was found?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The image was probably recompressed, resized, converted to JPG or screenshotted, or it was not made with this tool. Some privacy settings that randomize canvas data (Brave shields, Firefox resistFingerprinting) can also interfere. Try the original PNG in another browser."
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Image Steganography", "item": "https://onlinepgp.com/tools/image-steganography/"}]}</script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/" aria-current="page">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP tools</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-keys">Keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-utils">Security utilities</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-images">Image privacy</p>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <img class="tool-hero-icon" src="/static/tools/image-steganography.webp" alt="" width="72" height="72">
+            <h1>Image Steganography: Hide a Message in an Image</h1>
+            <p>Hide a secret text or a small file inside the pixels of a picture, protect it with a password, and reveal it later. Free and 100% client-side: nothing is uploaded.</p>
+        </div>
+    </section>
+    <main class="container">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Image Steganography</div>
+        <section class="tool-panel stego-tool" aria-label="Image Steganography">
+            <div class="qr-modes stego-modes" role="tablist" aria-label="Choose an action">
+                <button type="button" class="qr-mode-btn stego-mode-btn active" role="tab" aria-selected="true" data-mode="encode">Hide data</button>
+                <button type="button" class="qr-mode-btn stego-mode-btn" role="tab" aria-selected="false" data-mode="decode">Reveal data</button>
+            </div>
+            <div id="stegoEncodePane">
+                <div id="stegoEncStatus" class="tool-status" role="status"></div>
+                <label for="stegoCoverInput" class="stego-step-label">1. Cover image</label>
+                <p class="qr-hint">PNG, JPG or WebP. Maximum 20 MB and 16.7 megapixels (4096 x 4096). The result is always saved as a PNG.</p>
+                <input type="file" id="stegoCoverInput" accept="image/png,image/jpeg,image/webp" aria-label="PNG, JPG or WebP, up to 20 MB">
+                <div id="stegoCapacity" class="stego-capacity" hidden>
+                    <div class="stego-capacity-track"><div id="stegoCapacityBar" class="stego-capacity-bar"></div></div>
+                    <p id="stegoCapacityText" class="stego-capacity-text" aria-live="polite"></p>
+                </div>
+                <p class="stego-step-label" id="stegoKindLabel">2. What do you want to hide?</p>
+                <div class="stego-kind" role="radiogroup" aria-labelledby="stegoKindLabel">
+                    <label><input type="radio" name="stegoKind" value="text" checked> A text message</label>
+                    <label><input type="radio" name="stegoKind" value="file"> A small file</label>
+                </div>
+                <div id="stegoTextRow">
+                    <textarea id="stegoText" spellcheck="false" autocomplete="off" placeholder="Type or paste your secret message, a passphrase or an armored PGP key block" aria-label="Secret message to hide"></textarea>
+                </div>
+                <div id="stegoFileRow" hidden>
+                    <input type="file" id="stegoHiddenFile" aria-label="Any file type, up to 5 MB, and it must fit in the image">
+                </div>
+                <p class="stego-step-label">3. Password (optional, strongly recommended)</p>
+                <div class="stego-pass-grid">
+                    <input type="password" id="stegoEncPassword" autocomplete="new-password" placeholder="Password" aria-label="Password to encrypt the hidden data">
+                    <input type="password" id="stegoEncPassword2" autocomplete="new-password" placeholder="Repeat password" aria-label="Repeat the password">
+                </div>
+                <p class="qr-hint">With a password, the data is encrypted with AES-256-GCM before it is hidden. Without the password nobody can read it, not even us. There is no way to recover a forgotten password.</p>
+                <button type="button" id="stegoEncodeBtn">HIDE DATA AND CREATE PNG</button>
+                <div id="stegoEncResult" class="qr-result stego-result" hidden>
+                    <div class="stego-preview"><img id="stegoOutPreview" alt="Preview of the image with hidden data"></div>
+                    <div class="qr-details">
+                        <div id="stegoOutStats" class="qr-stats"></div>
+                        <p class="qr-note">The image looks the same, but it now carries your data. Keep it as a PNG and send it as a file or document, never as a photo.</p>
+                        <button type="button" id="stegoDownloadBtn" class="downloadButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>DOWNLOAD PNG</button>
+                    </div>
+                </div>
+            </div>
+            <div id="stegoDecodePane" hidden>
+                <div id="stegoDecStatus" class="tool-status" role="status"></div>
+                <label for="stegoDecInput" class="stego-step-label">1. Image with hidden data</label>
+                <p class="qr-hint">Use the original PNG file created by this tool. Screenshots, photos sent through a messaging app or JPG copies do not keep the data.</p>
+                <input type="file" id="stegoDecInput" accept="image/png,image/webp,image/bmp,image/jpeg,.png" aria-label="PNG created by this tool, up to 20 MB">
+                <label for="stegoDecPassword" class="stego-step-label">2. Password (only if one was used)</label>
+                <input type="password" id="stegoDecPassword" autocomplete="off" placeholder="Leave empty if no password was set" aria-label="Password used to hide the data">
+                <button type="button" id="stegoDecodeBtn">REVEAL HIDDEN DATA</button>
+                <div id="stegoDecResult" class="stego-dec-result" hidden>
+                    <div id="stegoDecTextRow">
+                        <label for="stegoDecText">Hidden message</label>
+                        <textarea id="stegoDecText" readonly spellcheck="false"></textarea>
+                        <button type="button" id="stegoCopyBtn" class="downloadButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>COPY MESSAGE</button>
+                    </div>
+                    <div id="stegoDecFileRow" hidden>
+                        <p class="stego-file-found">Hidden file: <strong id="stegoDecFileName"></strong></p>
+                        <button type="button" id="stegoSaveFileBtn" class="downloadButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>DOWNLOAD HIDDEN FILE</button>
+                    </div>
+                </div>
+            </div>
+            <p class="qr-privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Runs 100% in your browser. Your images, messages, files and passwords are never uploaded.</p>
+        </section>
+        <div class="ad-slot" aria-label="Advertisement"></div>
+        <article class="card">
+            <h2>What Is Image Steganography?</h2>
+            <p>Steganography is the art of hiding a message inside something that looks ordinary. This tool hides text or a small file inside the pixels of a picture. Each pixel has a red, a green and a blue value from 0 to 255. The tool only changes the last bit of those values (the least significant bit, or LSB), so a color moves by at most 1 out of 255. The difference is invisible to the eye, but the bits spell out your hidden data.</p>
+            <p>Everything happens locally in your browser with the Canvas and Web Crypto APIs. Your image, your secret and your password never leave your device, and the page keeps working offline once loaded.</p>
+            <h2>How to Hide a Message in an Image</h2>
+            <ol class="howto-steps" data-cols="4">
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">1</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>Choose a cover image</h3>
+                        <p>Pick a PNG, JPG or WebP picture. A photo with lots of detail works best. The tool shows how much data it can hold.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">2</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5z"/><path d="M14 3.5V8.5h5"/></svg></span>Type a message or pick a file</h3>
+                        <p>Write a secret message, paste a passphrase or a PGP key block, or select a small file (up to 5 MB).</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">3</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/></svg></span>Add a password</h3>
+                        <p>Optional but recommended. The data is encrypted with AES-256-GCM before it is hidden in the pixels.</p>
+                    </div>
+                </li>
+                <li class="howto-step">
+                    <span class="howto-badge" aria-hidden="true">4</span>
+                    <div class="howto-body">
+                        <h3 class="howto-title"><span class="howto-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download the PNG</h3>
+                        <p>Click HIDE DATA AND CREATE PNG, then download the result. Keep it as a PNG and share it as a file.</p>
+                    </div>
+                </li>
+            </ol>
+            <h2>How to Reveal Hidden Data</h2>
+            <p>Switch to <strong>Reveal data</strong>, choose the PNG created by this tool, type the password if one was used, and click REVEAL HIDDEN DATA. A hidden message appears with a copy button. A hidden file is offered for download with its original name. If the password is wrong, or if the image was modified, the tool says so clearly instead of showing garbage.</p>
+            <h2>Keep the Image as a PNG: What Destroys Hidden Data</h2>
+            <aside class="stego-warning">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <p><strong>Never send the image as a photo.</strong> WhatsApp, Instagram, Facebook, Messenger, X and most social networks recompress photos, which destroys the hidden data. Always send it as a <strong>file or document</strong> (in WhatsApp: attach, then Document), by email attachment, or through a cloud drive.</p>
+            </aside>
+            <p>PNG is a lossless format: every pixel is saved exactly. JPG is lossy: it rounds colors to make files smaller, and that rounding erases the least significant bits where your data lives. For the same reason, editing, cropping, resizing, applying a filter or taking a screenshot of the image will break the message. That is why the tool always exports a PNG, even when your cover image is a JPG or WebP. Transparent areas are flattened onto white, because fully transparent pixels cannot carry data reliably. The exported PNG also drops the EXIF metadata of your cover photo (camera, date, GPS location). To check or clean other photos before you share them, use our <a href="/tools/exif-remover/">EXIF Remover and Metadata Viewer</a>.</p>
+                <div class="table-wrap">
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">How you share the image</th><th scope="col" role="columnheader">Hidden data survives?</th><th scope="col" role="columnheader">Why</th></tr></thead>
+                        <tbody role="rowgroup">
+                            <tr role="row"><th scope="row" role="rowheader">WhatsApp, Telegram or Signal sent as a <strong>document / file</strong></th><td data-label="Hidden data survives?" role="cell">Yes</td><td data-label="Why" role="cell">The file is delivered byte for byte, without recompression.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">WhatsApp, Instagram, Facebook, Messenger, X, Snapchat sent as a <strong>photo</strong></th><td data-label="Hidden data survives?" role="cell">No</td><td data-label="Why" role="cell">The app resizes the image and recompresses it as JPG, which wipes the hidden bits.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Email attachment</th><td data-label="Hidden data survives?" role="cell">Yes</td><td data-label="Why" role="cell">Attachments are not modified. Do not paste the image inline in the message body.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Cloud drive (Google Drive, Dropbox, Proton Drive), USB stick</th><td data-label="Hidden data survives?" role="cell">Yes</td><td data-label="Why" role="cell">The original file is stored as is. Avoid "storage saver" photo modes that compress images.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Screenshot, crop, resize, filter, convert to JPG</th><td data-label="Hidden data survives?" role="cell">No</td><td data-label="Why" role="cell">Every pixel change damages the hidden data. Keep the exact PNG file.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            <h2>How Much Data Can an Image Hold?</h2>
+            <p>The tool uses 3 bits per pixel (one in red, one in green, one in blue). The capacity in bytes is therefore <code>width x height x 3 / 8</code>, minus a small header of 10 bytes (plus 48 bytes when a password is used, and the file name when you hide a file). For example, a <strong>1920 x 1080 image holds about 750 KB</strong>, which is plenty for a long text, a PGP private key (about 5 KB) or a small PDF.</p>
+                <div class="table-wrap">
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Image size</th><th scope="col" role="columnheader">Pixels</th><th scope="col" role="columnheader">Hidden data capacity</th></tr></thead>
+                        <tbody role="rowgroup">
+                            <tr role="row"><th scope="row" role="rowheader">800 x 600</th><td data-label="Pixels" role="cell">480,000</td><td data-label="Hidden data capacity" role="cell">about 175 KB</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">1280 x 720 (HD)</th><td data-label="Pixels" role="cell">921,600</td><td data-label="Hidden data capacity" role="cell">about 337 KB</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">1920 x 1080 (Full HD)</th><td data-label="Pixels" role="cell">2,073,600</td><td data-label="Hidden data capacity" role="cell">about 750 KB</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">3840 x 2160 (4K)</th><td data-label="Pixels" role="cell">8,294,400</td><td data-label="Hidden data capacity" role="cell">about 3 MB</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">4096 x 4096 (tool maximum)</th><td data-label="Pixels" role="cell">16,777,216</td><td data-label="Hidden data capacity" role="cell">about 6 MB</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            <p><strong>Upload limits:</strong> cover images up to 20 MB and 16.7 megapixels (4096 x 4096), and hidden files up to 5 MB. These limits keep the tool fast and avoid crashing the browser tab, especially on phones. If you need more room, use a larger image, or compress the file into a ZIP archive first.</p>
+            <h2>Steganography Is Not Encryption: Use a Password</h2>
+            <p>Steganography hides the <em>existence</em> of a message. It does not protect its content on its own: anyone who suspects an image and runs a steganography decoder can read unprotected data. Statistical analysis can also detect that the least significant bits were modified. That is why the tool offers a password.</p>
+            <p>When you set a password, the tool derives a 256-bit key with PBKDF2-SHA256 (600,000 iterations and a random salt), then encrypts your data with AES-256-GCM and a random IV before hiding it. AES-GCM also authenticates the data, so a wrong password or a modified image is detected. Use a long, unique passphrase, for example one made with our <a href="/tools/password-generator/">Password &amp; Passphrase Generator</a>. For messages meant for a specific person, the strongest option is still public key encryption: <a href="/encrypt/">encrypt the message with PGP</a> first, then hide the armored block in an image.</p>
+            <h2>Use Cases: Hidden Backups of Keys and Passphrases</h2>
+            <ul>
+                <li><strong>Backup of a PGP private key.</strong> <a href="/pgp-key-generator/">Generate a PGP key pair</a>, then hide the armored private key (it is already protected by its own passphrase) inside a family photo. Pair it with a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a> stored somewhere else.</li>
+                <li><strong>Passphrase or recovery codes.</strong> Store a password manager emergency kit or 2FA recovery codes in an image that does not look like a backup.</li>
+                <li><strong>Crypto wallet seed phrase backup.</strong> Hide a 12 or 24 word recovery phrase, always with a strong password, as an extra discreet copy.</li>
+                <li><strong>Private notes and files.</strong> Share a small encrypted file with a friend inside an innocent looking picture, sent as a document.</li>
+            </ul>
+            <p>For a complete walkthrough, read our guide <a href="/blog/how-to-hide-secret-in-image/">How to Hide a Secret in an Image</a>.</p>
+            <aside class="stego-warning">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <p><strong>Never make this image your only backup.</strong> Keep at least one other secure copy of any seed phrase or private key (for example on paper or a metal plate in a safe place). If the image is lost, recompressed or edited, or if you forget the password, the data is gone for good. Nobody, including OnlinePGP, can recover it.</p>
+            </aside>
+            <aside class="howto-tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>Runs locally.</strong> Hiding, encryption and decoding run in your browser. Nothing is uploaded, and you can check the open source code on GitHub. To learn more about how the site keeps your data on your device, read <a href="/blog/is-online-pgp-safe/">Is Online PGP Safe?</a> and <a href="/blog/common-pgp-mistakes/">Common PGP Mistakes</a>.</p>
+            </aside>
+
+            <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Is my image uploaded to a server?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. The image, the hidden message or file and the password are processed locally in your browser with the Canvas and Web Crypto APIs. Nothing is sent to OnlinePGP or anyone else.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does the result have to stay a PNG?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>PNG is lossless, so every pixel is kept exactly. JPG and most social apps recompress images, which erases the least significant bits that carry your data. Keep the PNG file unchanged.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I send the image on WhatsApp or Instagram?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Only as a file. WhatsApp, Instagram, Facebook, Messenger and X recompress photos and destroy the hidden data. In WhatsApp or Telegram, send it as a document. Email attachments and cloud drives also keep the file intact.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How much data can I hide in an image?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>About 3 bits per pixel: width x height x 3 / 8 bytes. A 1920 x 1080 image holds about 750 KB. Cover images are limited to 20 MB and 16.7 megapixels, and hidden files to 5 MB.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is steganography the same as encryption?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. Steganography hides that a message exists, but anyone who checks the image with a decoder can read unprotected data. Set a password so the data is encrypted with AES-256-GCM before it is hidden.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What happens if I forget the password?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The data cannot be recovered. The key is derived from your password with PBKDF2-SHA256 and 600,000 iterations, and there is no backdoor or reset. Store the password safely and keep another backup of anything important.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I hide a PGP private key or a crypto seed phrase?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes, it works well as a discreet extra backup. Always use a strong password, and never rely on the image as your only copy: keep another secure backup, because losing or editing the image means losing the data.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does decoding say no hidden data was found?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The image was probably recompressed, resized, converted to JPG or screenshotted, or it was not made with this tool. Some privacy settings that randomize canvas data (Brave shields, Firefox resistFingerprinting) can also interfere. Try the original PNG in another browser.</p>
+                    </div>
+                </details>
+                </div>
+            </section>
+        </article>
+        <section>
+            <h2>Related Tools</h2>
+            <div class="steps-grid">
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-file-encryption.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/pgp-file-encryption/">PGP File Encryption</a></h3>
+                        <p>Encrypt or decrypt files locally with a key or a password.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/pgp-key-generator/">PGP Key Generator</a></h3>
+                        <p>Create a PGP key pair in your browser.</p>
+                    </div>
+                </article>
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/password-generator/">Password &amp; Passphrase Generator</a></h3>
+                        <p>Make a strong password for your hidden data.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+        <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-current="page" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+    </nav>
+</body>
+</html>

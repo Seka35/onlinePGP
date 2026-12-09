@@ -16,7 +16,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261207a';
+const STYLE_ASSET_VERSION = '20261209b';
 const SCRIPT_ASSET_VERSION = '20261207b';
 const NEWSLETTER_ASSET_VERSION = '20261201a';
 
@@ -29,6 +29,8 @@ const TOOL_ICONS = {
     '/tools/base64/': '/static/tools/thumbs/base64.webp',
     '/tools/verify-signature/': '/static/tools/thumbs/verify-signature.webp',
     '/tools/pgp-qr-code/': '/static/tools/thumbs/pgp-qr-code.webp',
+    '/tools/image-steganography/': '/static/tools/thumbs/image-steganography.webp',
+    '/tools/exif-remover/': '/static/tools/thumbs/exif-remover.webp',
 };
 
 function toolIconImg(href, size = 32) {
@@ -821,6 +823,11 @@ ${jsonLd}
                                 <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
                                 <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
                                 <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                            <div class="mega-group">
+                                <p class="mega-group-title" id="mega-group-images">Image privacy</p>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
                             </div>
                         </div>
                     </li>

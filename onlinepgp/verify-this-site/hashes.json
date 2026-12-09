@@ -34,9 +34,9 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 82347,
-      "sha256": "01d308bb934b8eda180737ffac7ee8bfb50ae2f53648200b2dd1a29373d1642d",
-      "sri": "sha384-XmOehIisEyVtXwT8ZnptmIWNHh6thcMwM2P9QbKY9AeEMRe/V9IGXQ4MLQEs8g5T"
+      "bytes": 87698,
+      "sha256": "53778ab79e1f6488462c1dfcc4a26b8954702f99eed6b0d97edfa6d8f6dfc9c8",
+      "sri": "sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -45,10 +45,22 @@
       "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
     },
     {
+      "path": "/asset/tools/exif-remover.js",
+      "bytes": 28312,
+      "sha256": "ed14ff05076e50487f09d82de27986680f8bc3df9391442d781cd1ae88ae6ff4",
+      "sri": "sha384-1t2VD6VJn89rXFvq7jzVteiTOAVTI4nfIfbB9Bp2xTeKXoVwwkp3PQza9C3OxpuY"
+    },
+    {
       "path": "/asset/tools/hash-generator.js",
       "bytes": 5337,
       "sha256": "82a20e29ee745a0711ffd3e4068336709a34007a83403097e0ec33a4a0bc7cc0",
       "sri": "sha384-TX5ncHxMNAPotMaDOqJ3RDUTGodpyxNPYoBLo7aHNai31OhF2fFD6koa4+VRphr1"
+    },
+    {
+      "path": "/asset/tools/image-steganography.js",
+      "bytes": 26028,
+      "sha256": "beca25a765c483295bdcd29a5dad9444bc23d84df40569d2dc73f3563af5f51f",
+      "sri": "sha384-Vh6LsWip4Tw6zoT8/gvEzm6donXPJYawtEpIZXB/e8m+S863+wzYytjs5Rp2GIoS"
     },
     {
       "path": "/asset/tools/password-generator.js",
@@ -100,9 +112,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 6512,
-      "sha256": "444f6e49956f3ce3cc5fe848c8f16cf6702336593d82f95c99162645c515cc98",
-      "sri": "sha384-WQQRIXf8vidOqZ83N65hYVIlyZzFjJaCwawRSQPdxV+N0lWlxSKfkU8jOEtWvsos"
+      "bytes": 6862,
+      "sha256": "c8ea3631afc097f1f6d85aeb3022b80986ba64a4501179ce5f91ed7ca351ff00",
+      "sri": "sha384-ni1Ll2yYaiHCkL+2hFCvHCzP6VXJQn/d8DizXzdyAK8ilOyXF31l4Y/WNmhgnjlx"
     },
     {
       "path": "/manifest.webmanifest",
