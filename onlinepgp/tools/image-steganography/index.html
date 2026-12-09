@@ -15,22 +15,22 @@
         })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
-    <title>Image Steganography Tool: Hide Text or Files in an Image</title>
-    <meta name="description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <title>Steganography Online: Hide Text in an Image, Free Encoder and Decoder</title>
+    <meta name="description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
     <link rel="canonical" href="https://onlinepgp.com/tools/image-steganography/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Image Steganography Tool: Hide Text or Files in an Image">
-    <meta property="og:description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <meta property="og:title" content="Steganography Online: Hide Text in an Image, Free Encoder and Decoder">
+    <meta property="og:description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
     <meta property="og:url" content="https://onlinepgp.com/tools/image-steganography/">
     <meta property="og:image" content="https://onlinepgp.com/static/tools/image-steganography.webp">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Image Steganography Tool: Hide Text or Files in an Image">
-    <meta name="twitter:description" content="Hide a secret message or file inside a PNG image, with optional AES-256 password encryption. Free, 100% in your browser, nothing is uploaded. Encode and decode.">
+    <meta name="twitter:title" content="Steganography Online: Hide Text in an Image, Free Encoder and Decoder">
+    <meta name="twitter:description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261209b" integrity="sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209c" integrity="sha384-BKRaHvkhT+7zBvxVeTda9AJY9znW3p7NI9+Uy+t5j9ZdFYy/My3rPwSyHAr1gLzB" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -118,6 +118,30 @@
                 "@type": "Answer",
                 "text": "The image was probably recompressed, resized, converted to JPG or screenshotted, or it was not made with this tool. Some privacy settings that randomize canvas data (Brave shields, Firefox resistFingerprinting) can also interfere. Try the original PNG in another browser."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I decode steganography online?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser and only works on images made with this tool, saved as PNG without any edit."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I hide text in an image for free?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Choose a cover image, type your text or add a small file, set a password and download the PNG. It is free, needs no account, and nothing is uploaded. For a step by step example, read How to Hide a Secret in an Image."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Should I remove the metadata of the cover photo first?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is a good idea. A photo can carry its GPS location and camera details even if you hide a message inside it. Check it with our metadata remover and EXIF viewer before you use it as a cover. The PNG created by this tool does not copy the original EXIF data."
+            }
         }
     ]
 }
@@ -162,7 +186,7 @@
                             <div class="mega-group">
                                 <p class="mega-group-title" id="mega-group-images">Image privacy</p>
                                 <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
-                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
                             </div>
                         </div>
                     </li>
@@ -174,8 +198,8 @@
     <section class="hero">
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/image-steganography.webp" alt="" width="72" height="72">
-            <h1>Image Steganography: Hide a Message in an Image</h1>
-            <p>Hide a secret text or a small file inside the pixels of a picture, protect it with a password, and reveal it later. Free and 100% client-side: nothing is uploaded.</p>
+            <h1>Steganography Online: Hide Text or a Message in an Image</h1>
+            <p>Hide text in an image, or hide a message or a small file in an image, protect it with a password, then use the steganography decoder to reveal it. Free and 100% client-side: nothing is uploaded.</p>
         </div>
     </section>
     <main class="container">
@@ -246,7 +270,7 @@
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
             <h2>What Is Image Steganography?</h2>
-            <p>Steganography is the art of hiding a message inside something that looks ordinary. This tool hides text or a small file inside the pixels of a picture. Each pixel has a red, a green and a blue value from 0 to 255. The tool only changes the last bit of those values (the least significant bit, or LSB), so a color moves by at most 1 out of 255. The difference is invisible to the eye, but the bits spell out your hidden data.</p>
+            <p>Steganography is the art of hiding a message inside something that looks ordinary. This steganography online tool lets you hide text in an image, or hide a message or a small file in an image, and it includes the steganography decoder to get it back. It works on the pixels of a picture. Each pixel has a red, a green and a blue value from 0 to 255. The tool only changes the last bit of those values (the least significant bit, or LSB), so a color moves by at most 1 out of 255. The difference is invisible to the eye, but the bits spell out your hidden data.</p>
             <p>Everything happens locally in your browser with the Canvas and Web Crypto APIs. Your image, your secret and your password never leave your device, and the page keeps working offline once loaded.</p>
             <h2>How to Hide a Message in an Image</h2>
             <ol class="howto-steps" data-cols="4">
@@ -279,8 +303,8 @@
                     </div>
                 </li>
             </ol>
-            <h2>How to Reveal Hidden Data</h2>
-            <p>Switch to <strong>Reveal data</strong>, choose the PNG created by this tool, type the password if one was used, and click REVEAL HIDDEN DATA. A hidden message appears with a copy button. A hidden file is offered for download with its original name. If the password is wrong, or if the image was modified, the tool says so clearly instead of showing garbage.</p>
+            <h2>Steganography Decoder: Decode Steganography Online</h2>
+            <p>To decode steganography online, switch to <strong>Reveal data</strong>, choose the PNG created by this tool, type the password if one was used, and click REVEAL HIDDEN DATA. A hidden message appears with a copy button. A hidden file is offered for download with its original name. If the password is wrong, or if the image was modified, the tool says so clearly instead of showing garbage.</p>
             <h2>Keep the Image as a PNG: What Destroys Hidden Data</h2>
             <aside class="stego-warning">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -324,7 +348,7 @@
                 <li><strong>Crypto wallet seed phrase backup.</strong> Hide a 12 or 24 word recovery phrase, always with a strong password, as an extra discreet copy.</li>
                 <li><strong>Private notes and files.</strong> Share a small encrypted file with a friend inside an innocent looking picture, sent as a document.</li>
             </ul>
-            <p>For a complete walkthrough, read our guide <a href="/blog/how-to-hide-secret-in-image/">How to Hide a Secret in an Image</a>.</p>
+            <p>For a complete walkthrough, read our guide <a href="/blog/how-to-hide-secret-in-image/">How to Hide a Secret in an Image</a>. Using one of your own photos as a cover? Check it first with the <a href="/tools/exif-remover/">metadata remover and EXIF viewer</a>, because a photo can reveal its GPS location even when the hidden message is encrypted.</p>
             <aside class="stego-warning">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                 <p><strong>Never make this image your only backup.</strong> Keep at least one other secure copy of any seed phrase or private key (for example on paper or a metal plate in a safe place). If the image is lost, recompressed or edited, or if you forget the password, the data is gone for good. Nobody, including OnlinePGP, can recover it.</p>
@@ -385,12 +409,37 @@
                         <p>The image was probably recompressed, resized, converted to JPG or screenshotted, or it was not made with this tool. Some privacy settings that randomize canvas data (Brave shields, Firefox resistFingerprinting) can also interfere. Try the original PNG in another browser.</p>
                     </div>
                 </details>
+                <details class="faq-item">
+                    <summary>How do I decode steganography online?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser and only works on images made with this tool, saved as PNG without any edit.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I hide text in an image for free?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. Choose a cover image, type your text or add a small file, set a password and download the PNG. It is free, needs no account, and nothing is uploaded. For a step by step example, read <a href="/blog/how-to-hide-secret-in-image/">How to Hide a Secret in an Image</a>.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Should I remove the metadata of the cover photo first?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>It is a good idea. A photo can carry its GPS location and camera details even if you hide a message inside it. Check it with our <a href="/tools/exif-remover/">metadata remover and EXIF viewer</a> before you use it as a cover. The PNG created by this tool does not copy the original EXIF data.</p>
+                    </div>
+                </details>
                 </div>
             </section>
         </article>
         <section>
             <h2>Related Tools</h2>
             <div class="steps-grid">
+                <article class="step-card tool-related-card">
+                    <img class="tool-link-icon" src="/static/tools/thumbs/exif-remover.webp" alt="" width="64" height="64" loading="lazy">
+                    <div>
+                        <h3><a href="/tools/exif-remover/">Metadata Remover &amp; EXIF Viewer</a></h3>
+                        <p>See and remove the GPS location and camera data hidden in a photo.</p>
+                    </div>
+                </article>
                 <article class="step-card tool-related-card">
                     <img class="tool-link-icon" src="/static/tools/thumbs/pgp-file-encryption.webp" alt="" width="64" height="64" loading="lazy">
                     <div>

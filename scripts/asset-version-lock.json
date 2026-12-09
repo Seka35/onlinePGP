@@ -20,16 +20,16 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261209b",
-    "sri": "sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd"
+    "version": "20261209c",
+    "sri": "sha384-BKRaHvkhT+7zBvxVeTda9AJY9znW3p7NI9+Uy+t5j9ZdFYy/My3rPwSyHAr1gLzB"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
     "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
   },
   "/asset/tools/exif-remover.js": {
-    "version": "20261209a",
-    "sri": "sha384-1t2VD6VJn89rXFvq7jzVteiTOAVTI4nfIfbB9Bp2xTeKXoVwwkp3PQza9C3OxpuY"
+    "version": "20261209b",
+    "sri": "sha384-cMLfxXW5zl5TTVBh+EaYHGVSV418y1v/W/AlpSY/p8n/P7jahjuWU2qLGOWfTS7U"
   },
   "/asset/tools/hash-generator.js": {
     "version": "20261129c",

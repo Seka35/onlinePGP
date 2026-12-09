@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://onlinepgp.com/static/blog/how-to-hide-secret-in-image-hero.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261209b" integrity="sha384-+gEgcqxbbMKXiNASan30UGESo8pVrNkeL8exJsp/4hKPnHK8wSrgysgwLSzP16Jd" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209c" integrity="sha384-BKRaHvkhT+7zBvxVeTda9AJY9znW3p7NI9+Uy+t5j9ZdFYy/My3rPwSyHAr1gLzB" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -167,7 +167,7 @@
                             <div class="mega-group">
                                 <p class="mega-group-title" id="mega-group-images">Image privacy</p>
                                 <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
-                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>EXIF Remover</strong><span>View and remove photo metadata and GPS location</span></div></a>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
                             </div>
                         </div>
                     </li>
@@ -213,7 +213,7 @@
 <p>Good candidates are an armored <a href="/pgp-key-generator/">PGP private key</a> (already protected by its own passphrase), a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a>, the master passphrase of an offline vault, 2FA recovery codes, or a backup of a wallet recovery phrase. If you are not sure what a PGP key looks like, read <a href="/blog/how-to-read-a-pgp-key/">How to Read a PGP Key</a> first.</p>
 <h2 id="step-by-step">Step by Step: Hide Your Secret</h2><ol>
 <li><strong>Pick a cover image.</strong> Use a detailed photo (landscape, street, texture) rather than a flat logo. PNG, JPG and WebP are accepted, up to 20 MB and 16.7 megapixels.</li>
-<li><strong>Clean it first (optional).</strong> If it is your own photo, check it with the <a href="/tools/exif-remover/">EXIF Remover</a> so it does not also reveal where you live. The PNG exported by the steganography tool drops the cover photo's EXIF anyway, but it is a good habit for every photo you share.</li>
+<li><strong>Clean it first (optional).</strong> If it is your own photo, check it with the <a href="/tools/exif-remover/">metadata remover and EXIF viewer</a> so it does not also reveal where you live. The PNG exported by the steganography tool drops the cover photo's EXIF anyway, but it is a good habit for every photo you share.</li>
 <li><strong>Open the <a href="/tools/image-steganography/">Image Steganography tool</a></strong> and choose your cover image. A capacity bar shows how much it can hold.</li>
 <li><strong>Type or paste your secret,</strong> or switch to "A small file" and select it (up to 5 MB). The meter shows how much of the capacity you use.</li>
 <li><strong>Set a strong password</strong> and type it twice. A long passphrase from the <a href="/tools/password-generator/">Password &amp; Passphrase Generator</a> is ideal.</li>
@@ -268,7 +268,7 @@
 <li><strong>Remember the image is fragile.</strong> A photo app that "optimizes" your library, or a well meaning edit, can silently destroy the data.</li>
 </ul>
 <h2 id="checklist">Quick Checklist</h2><ol>
-<li>Choose a detailed cover photo and remove its metadata with the <a href="/tools/exif-remover/">EXIF Remover</a>.</li>
+<li>Choose a detailed cover photo and remove its metadata with the <a href="/tools/exif-remover/">metadata remover and EXIF viewer</a>.</li>
 <li>Hide the secret with the <a href="/tools/image-steganography/">Image Steganography tool</a>, with a long unique password.</li>
 <li>Download the PNG and test that you can reveal it.</li>
 <li>Store the PNG and the password in two different places.</li>
