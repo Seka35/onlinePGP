@@ -58,9 +58,9 @@
     },
     {
       "path": "/asset/tools/image-steganography.js",
-      "bytes": 26028,
-      "sha256": "beca25a765c483295bdcd29a5dad9444bc23d84df40569d2dc73f3563af5f51f",
-      "sri": "sha384-Vh6LsWip4Tw6zoT8/gvEzm6donXPJYawtEpIZXB/e8m+S863+wzYytjs5Rp2GIoS"
+      "bytes": 50083,
+      "sha256": "4d4f22b8069c2b0883b0045bb8490182a50a3dd6cd08d55c2bca861208a34c73",
+      "sri": "sha384-OYRAz9v8PkFK86xGu1fIMEzp+PimzgZzOOLubpaBfICA/RFvRNt+KP/8kOtechSM"
     },
     {
       "path": "/asset/tools/password-generator.js",
@@ -113,8 +113,8 @@
     {
       "path": "/sw.js",
       "bytes": 6862,
-      "sha256": "ea11e9bbbaa4a1263fa3640079325c0a5e433327298acbd93804447f714ae1a8",
-      "sri": "sha384-kfqpVpkiRdNh9BliBIc1yQeR7d7OlBprHcAI0bLpcE7z9i26zlHKHvSBtC841kRV"
+      "sha256": "e304dfec7cdeca2449f89a86b2d605c245174b70346ac1e85f0a5708c3d4eac5",
+      "sri": "sha384-KBk0eyG5QqDBSkJ0rpCdQrSwod1nmC5WclpdcP7hoVPzKLHpK0mTjhr0Ot62HYT/"
     },
     {
       "path": "/manifest.webmanifest",
