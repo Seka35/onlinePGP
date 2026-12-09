@@ -28,7 +28,7 @@ Sans `LLM_API_KEY`, le script :
    - Copier `onlinepgp/veille-cyber/_template.html` vers `onlinepgp/veille-cyber/AAAA-MM-JJ/index.html`.
    - Remplacer tous les placeholders (`{{DATE}}`, `{{TITLE}}`, `{{META_DESCRIPTION}}`, `{{META_KEYWORDS}}`, `{{COVER_ALT}}`, et les blocs `<h2>` par faille).
    - Rédiger un texte **original en français** pour chaque faille (pas de copier-coller des sources) : CVE, CVSS, produits/versions touchés, statut d'exploitation, action recommandée, lien vers la source officielle.
-   - Rédiger dans un langage simple, familier et clair (expliquer le jargon au premier usage). Pas de bloc « avis de Tony ».
+   - Rédiger dans un langage simple, familier et clair (expliquer le jargon au premier usage). Pas de bloc d’« avis personnel ».
    - Ne jamais utiliser de tiret cadratin (—), de tiret demi-cadratin (–) ni de double tiret (--) dans le texte de l'article, les CTA, les balises meta, les titres, le JSON-LD, la page index ou le gabarit. Reformuler avec une virgule, un point, deux-points ou des parenthèses. Les plages de versions s'écrivent « 11.0 to 11.2 » (pas 11.0–11.2).
    - Sommaire compact (classe `.veille-toc` sur le `<details>`) : chaque entrée affiche uniquement le nom court du produit ou de la faille (pas le titre H2 long), plus une pastille CVSS (classes `.toc-badge` et `.toc-badge-critical`, `.toc-badge-high`, `.toc-badge-medium`, `.toc-badge-low` ou `.toc-badge-na`). Couleurs selon les seuils CVSS v3 : Critical 9.0 à 10.0 en rouge, High 7.0 à 8.9 en orange, Medium 4.0 à 6.9 en ambre, Low 0.1 à 3.9 en vert-gris. Prendre le score le plus élevé déjà indiqué sur la carte (plusieurs CVE : le max ; pour Traefik, le score CVSS v3 s'il y a aussi un v4). Ne jamais inventer un score. Sans score : pastille grise « N/A », ou « 0-day » si aucun CVE n'est encore attribué. Les liens de méthode n'ont pas de pastille. Une ligne par entrée, éventuellement deux colonnes entre 640px et 959px.
    - Carte meta sous chaque titre de faille (classe `.cve-meta-grid`) : un panneau bordé, fond légèrement plus clair que l'article, coins arrondis, avec trois cellules et un libellé en petites capitales (CVE, CVSS, Status). Les identifiants CVE sont des puces `<code>` qui passent à la ligne proprement. Le score CVSS reprend les mêmes pastilles que le sommaire (`.toc-badge` et `.toc-badge-critical`, `.toc-badge-high`, `.toc-badge-medium`, `.toc-badge-low` ou `.toc-badge-na`) ; la source, par exemple « (NVD) », reste en petit texte atténué (`.cve-meta-source`). Le statut est une pastille `.status-badge` : `.status-badge-exploited` (rouge, Actively exploited), `.status-badge-patch` (vert, Patch available), `.status-badge-nopatch` (ambre, No patch yet), `.status-badge-other` (gris, Incident ou autre). Trois colonnes à partir de 640px, empilées sur mobile. Ne jamais inventer une valeur : n'utiliser que ce qui figure déjà sur la carte. Le bloc méthodologique n'a pas de carte meta.
@@ -72,7 +72,7 @@ Sans `LLM_API_KEY`, le script :
 
 6. **Ouvrir une Pull Request vers `main`** :
    - Créer une branche `veille/AAAA-MM-JJ`, commiter les fichiers (`index.html` de la semaine, `cover.webp`, `veille-cyber/index.html`, `onlinepgp/index.html`, `sitemap.xml`), et ouvrir une **Pull Request vers `main`** (jamais de push direct sur `main`).
-   - Tony relit puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
+   - Le propriétaire du site relit puis merge la PR, ce qui déclenche automatiquement le déploiement FTPS via `.github/workflows/deploy.yml`.
 
 ---
 
@@ -172,5 +172,5 @@ Le mail est court, en anglais, sur le thème sombre du site : une phrase d'intro
    - `subject` : celui du `.json` (format « Security Watch, Nov 29, 2026: Mitel MiCollab, Danfoss AK-SM 800A, Drupal core and more », sans tiret cadratin ni double tiret)
    - `html` / `text` : les fichiers générés. Ils contiennent `{{{RESEND_UNSUBSCRIBE_URL}}}`, que Resend remplace par le lien de désinscription en un clic de chaque destinataire. Ne jamais l'enlever.
    - `name` : `Security Watch AAAA-MM-JJ`
-4. Toujours envoyer d'abord un aperçu à une seule adresse (`send-email` avec le même HTML, sujet préfixé `[Preview]`), puis `send-broadcast` seulement après le go explicite de Tony.
+4. Toujours envoyer d'abord un aperçu à une seule adresse (`send-email` avec le même HTML, sujet préfixé `[Preview]`), puis `send-broadcast` seulement après le go explicite du propriétaire du site.
 5. Avant le premier vrai envoi : retirer du segment les contacts de test.
