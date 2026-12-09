@@ -727,7 +727,7 @@ function buildArticleHtml(dateStr, entries) {
             headline: plainTitle,
             description,
             image: 'https://onlinepgp.com/static/logo.webp',
-            author: { '@type': 'Person', name: 'Tony (OnlinePGP.com)' },
+            author: { '@type': 'Organization', name: 'onlinePGP', url: 'https://onlinepgp.com' },
             publisher: {
                 '@type': 'Organization',
                 name: 'OnlinePGP.com',
