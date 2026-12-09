@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Free steganography online: hide text in an image with AES-256, decode it, or scan any image for CTF like zsteg and Stegsolve, all in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261209g" integrity="sha384-knVS4VGgsLz6eWEPU22D/+ZQzryITPwYxmxhWbKBfFaSQoqvVfMmiNAN0U0bpjEp" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261209g" integrity="sha384-uhzMUHWKuKkNVSU0jidXJpDr4Q8fOk7eMQek5fmlA08zYSbfpkykVyl4xg5Dyg1G" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -301,7 +301,7 @@
                             <option value="1" selected>1 bit (invisible, default)</option>
                             <option value="2">2 bits (twice the room)</option>
                             <option value="3">3 bits (may be visible)</option>
-                            <option value="4">4 bits (visible on flat areas)</option>
+                            <option value="4">4 bits (often visible)</option>
                         </select></label>
                         <label for="stegoEncChannels">Color channels, in order
                         <select id="stegoEncChannels">
@@ -321,13 +321,13 @@
                         </select></label>
                         <label for="stegoEncOrder">Pixel order
                         <select id="stegoEncOrder">
-                            <option value="rows" selected>Rows: left to right, top to bottom (xy)</option>
-                            <option value="cols">Columns: top to bottom, left to right (yx)</option>
+                            <option value="rows" selected>Rows, left to right (xy)</option>
+                            <option value="cols">Columns, top to bottom (yx)</option>
                         </select></label>
                         <label for="stegoEncBitOrder">Bit order in each byte
                         <select id="stegoEncBitOrder">
-                            <option value="msb" selected>Highest bit first (default, zsteg "lsb")</option>
-                            <option value="lsb">Lowest bit first (zsteg "msb")</option>
+                            <option value="msb" selected>High bit first (zsteg lsb)</option>
+                            <option value="lsb">Low bit first (zsteg msb)</option>
                         </select></label>
                     </div>
                     <label class="stego-check"><input type="checkbox" id="stegoEncScramble"> Scramble the pixel order with the password (PBKDF2 seed). The data is spread over random looking pixels, so a zsteg style scan cannot read it, even before the AES-256 encryption.</label>
@@ -365,7 +365,7 @@
                                 <option value="1" selected>1 bit (invisible, default)</option>
                                 <option value="2">2 bits (twice the room)</option>
                                 <option value="3">3 bits (may be visible)</option>
-                                <option value="4">4 bits (visible on flat areas)</option>
+                                <option value="4">4 bits (often visible)</option>
                             </select></label>
                             <label for="stegoDecChannels">Color channels, in order
                             <select id="stegoDecChannels">
@@ -385,13 +385,13 @@
                             </select></label>
                             <label for="stegoDecOrder">Pixel order
                             <select id="stegoDecOrder">
-                                <option value="rows" selected>Rows: left to right, top to bottom (xy)</option>
-                                <option value="cols">Columns: top to bottom, left to right (yx)</option>
+                                <option value="rows" selected>Rows, left to right (xy)</option>
+                                <option value="cols">Columns, top to bottom (yx)</option>
                             </select></label>
                             <label for="stegoDecBitOrder">Bit order in each byte
                             <select id="stegoDecBitOrder">
-                                <option value="msb" selected>Highest bit first (default, zsteg "lsb")</option>
-                                <option value="lsb">Lowest bit first (zsteg "msb")</option>
+                                <option value="msb" selected>High bit first (zsteg lsb)</option>
+                                <option value="lsb">Low bit first (zsteg msb)</option>
                             </select></label>
                         </div>
                         <label class="stego-check"><input type="checkbox" id="stegoDecScramble"> Scramble the pixel order with the password (PBKDF2 seed). The data is spread over random looking pixels, so a zsteg style scan cannot read it, even before the AES-256 encryption.</label>
