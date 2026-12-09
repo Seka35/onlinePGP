@@ -3067,7 +3067,33 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
 .exif-field dd { margin: 0.1rem 0 0; font-size: 0.9rem; color: var(--text-primary); overflow-wrap: anywhere; }
 .exif-field.is-sensitive dd { color: var(--warning); }
 .exif-dl { display: inline-flex; width: auto; margin: 0; }
+.exif-controls { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border-accent); border-radius: var(--radius-lg); background: rgba(16, 185, 129, 0.05); }
+.exif-controls-title { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.exif-mode { border: 0; margin: 0 0 0.5rem; padding: 0; min-width: 0; }
+.exif-radio { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 0.55rem; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); cursor: pointer; }
+.exif-radio input { margin: 0.3rem 0 0; flex-shrink: 0; accent-color: var(--accent); }
+.exif-keep-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin: 0 0 0.5rem 1.6rem; }
+.exif-batch { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.exif-batch button { width: auto; margin: 0; }
+.exif-section { margin: 0 0 0.6rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.02); }
+.exif-section > summary { cursor: pointer; padding: 0.6rem 0.85rem; font-weight: 700; font-size: 0.92rem; color: var(--text-primary); }
+.exif-section > .exif-fields, .exif-section > .table-wrap, .exif-section > .exif-edit-grid, .exif-section > .exif-edit-hint { margin-left: 0.7rem; margin-right: 0.7rem; }
+.exif-section.is-gps { border-color: var(--danger); }
+.exif-none { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-secondary); }
+.exif-tags-wrap { max-height: 420px; overflow: auto; margin-bottom: 0.7rem; }
+.exif-tags-table .exif-val { overflow-wrap: anywhere; word-break: break-word; }
+.exif-edit-hint { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0; }
+.exif-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; margin-bottom: 0.85rem; }
+.exif-edit-field { display: flex; flex-direction: column; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; }
+.exif-edit-field input { margin: 0.25rem 0 0; text-transform: none; letter-spacing: 0; font-weight: 400; width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-input); color: var(--text-primary); font-family: inherit; font-size: 0.92rem; color-scheme: dark; }
+.exif-card-actions { margin-top: 0.75rem; }
+.exif-card-actions button { width: auto; margin: 0; }
+.exif-result { margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--border-accent); background: rgba(16, 185, 129, 0.08); }
+.exif-result.is-error { border-color: var(--danger); background: rgba(248, 113, 113, 0.1); }
+.exif-result-title { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--text-primary); }
 @media (max-width: 640px) {
-    .exif-fields { grid-template-columns: 1fr; }
-    .exif-dl { width: 100%; justify-content: center; }
+    .exif-fields, .exif-edit-grid, .exif-keep-groups { grid-template-columns: 1fr; }
+    .exif-keep-groups { margin-left: 0; }
+    .exif-dl, .exif-batch button, .exif-card-actions button { width: 100%; justify-content: center; }
+    .exif-tags-table th, .exif-tags-table td { word-break: break-word; }
 }
