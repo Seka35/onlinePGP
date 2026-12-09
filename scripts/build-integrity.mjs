@@ -87,11 +87,15 @@ function todayStamp() {
     return `${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, '0')}${String(n.getDate()).padStart(2, '0')}`;
 }
 
-function nextCacheVersion(used) {
+// Next free version for today, always strictly higher than the previous one of the same asset:
+// an older suffix (a, b...) may no longer appear anywhere but can still sit in browser and CDN caches.
+function nextCacheVersion(used, previous) {
     const ymd = todayStamp();
     for (let i = 0; i < 26; i++) {
         const v = ymd + String.fromCharCode(97 + i);
-        if (!used.has(v)) return v;
+        if (used.has(v)) continue;
+        if (previous && /^\d{8}[a-z]$/.test(previous) && v <= previous) continue;
+        return v;
     }
     throw new Error(`Ran out of cache-busting suffixes for ${ymd} (a-z already used)`);
 }
@@ -139,7 +143,7 @@ for (const [urlPath, byVer] of literalsByPath) {
     const prev = lock[urlPath];
     if (!prev || prev.sri === sri) continue;
     if (![...byVer.keys()].includes(prev.version)) continue;
-    const to = nextCacheVersion(usedVersions);
+    const to = nextCacheVersion(usedVersions, prev.version);
     usedVersions.add(to);
     bumps.push({ urlPath, from: prev.version, to });
 }

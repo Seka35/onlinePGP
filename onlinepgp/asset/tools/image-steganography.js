@@ -29,7 +29,9 @@
     var PBKDF2_ITERATIONS = 600000;
     var MAX_ITERATIONS = 5000000;
 
-    var MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+    var MAX_IMAGE_BYTES = 20 * 1024 * 1024; // cover image
+    // A PNG made from a large photo can be bigger than the photo itself (up to about 4 bytes per pixel).
+    var MAX_REVEAL_BYTES = 100 * 1024 * 1024;
     var MAX_PIXELS = 4096 * 4096;
     var MAX_HIDDEN_FILE_BYTES = 5 * 1024 * 1024;
 
@@ -510,31 +512,21 @@
         return out;
     }
 
-    /* Filter scanlines (adaptive, minimum sum of absolute values) to keep the file small. */
-    function filterRows(rgba, w, h) {
-        var stride = w * 4;
-        var out = new Uint8Array(h * (stride + 1));
-        var cand = [new Uint8Array(stride), new Uint8Array(stride), new Uint8Array(stride), new Uint8Array(stride), new Uint8Array(stride)];
+    /* Filter scanlines for compression: Sub on the first row, Up on the others.
+     * On photos, Up is nearly as small as trying every filter on every row, and much faster. */
+    function filterRows(rgba, w, h, onProgress) {
+        var stride = w * 4, out = new Uint8Array(h * (stride + 1));
+        var every = Math.max(1, Math.floor(h / 40));
         for (var y = 0; y < h; y++) {
-            var ro = y * stride, po = ro - stride, x, sums = [0, 0, 0, 0, 0];
-            for (x = 0; x < stride; x++) {
-                var cur = rgba[ro + x];
-                var a = x >= 4 ? rgba[ro + x - 4] : 0;
-                var b = y > 0 ? rgba[po + x] : 0;
-                var c = (x >= 4 && y > 0) ? rgba[po + x - 4] : 0;
-                var v0 = cur, v1 = (cur - a) & 255, v2 = (cur - b) & 255, v3 = (cur - ((a + b) >> 1)) & 255, v4 = (cur - paeth(a, b, c)) & 255;
-                cand[0][x] = v0; cand[1][x] = v1; cand[2][x] = v2; cand[3][x] = v3; cand[4][x] = v4;
-                sums[0] += v0 < 128 ? v0 : 256 - v0;
-                sums[1] += v1 < 128 ? v1 : 256 - v1;
-                sums[2] += v2 < 128 ? v2 : 256 - v2;
-                sums[3] += v3 < 128 ? v3 : 256 - v3;
-                sums[4] += v4 < 128 ? v4 : 256 - v4;
+            var ro = y * stride, oo = y * (stride + 1) + 1, x;
+            if (y === 0) {
+                out[oo - 1] = 1;
+                for (x = 0; x < stride; x++) out[oo + x] = (rgba[x] - (x >= 4 ? rgba[x - 4] : 0)) & 255;
+            } else {
+                out[oo - 1] = 2;
+                for (x = 0; x < stride; x++) out[oo + x] = (rgba[ro + x] - rgba[ro - stride + x]) & 255;
             }
-            var best = 0;
-            for (var f = 1; f < 5; f++) if (sums[f] < sums[best]) best = f;
-            var oo = y * (stride + 1);
-            out[oo] = best;
-            out.set(cand[best], oo + 1);
+            if (onProgress && y % every === 0) onProgress(y / h);
         }
         return out;
     }
@@ -543,13 +535,15 @@
      * Write an 8 bit RGBA PNG with only the IHDR, IDAT and IEND chunks: no colour profile, no gamma,
      * no text. Resolves a Uint8Array, or rejects with NO_STREAMS when the browser cannot compress.
      */
-    function encodePng(rgba, w, h) {
-        var raw = filterRows(rgba, w, h);
+    function encodePng(rgba, w, h, onProgress) {
+        var raw = filterRows(rgba, w, h, onProgress ? function (f) { onProgress(f * 0.3); } : null);
+        if (onProgress) onProgress(0.3);
         return streamBytes('CompressionStream', raw).then(function (z) {
+            if (onProgress) onProgress(1);
             var ihdr = new Uint8Array(13);
             writeU32(ihdr, 0, w);
             writeU32(ihdr, 4, h);
-            ihdr[8] = 8; ihdr[9] = 6; // 8 bit RGBA, deflate, adaptive filter, no interlace
+            ihdr[8] = 8; ihdr[9] = 6; // 8 bit RGBA, deflate, standard filters, no interlace
             var parts = [new Uint8Array(PNG_SIG), pngChunk('IHDR', ihdr), pngChunk('IDAT', z), pngChunk('IEND', new Uint8Array(0))];
             var total = 0, i;
             for (i = 0; i < parts.length; i++) total += parts[i].length;
@@ -559,8 +553,216 @@
         });
     }
 
+    /* Image decoding shared by the page and the background worker. */
+
+    function formatBytes(n) {
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function logDetail(label, info) {
+        try { if (root.console && console.info) console.info('[stego] ' + label, info); } catch (e) { /* ignore */ }
+    }
+
+    function logFailure(label, e, info) {
+        try { if (root.console && console.error) console.error('[stego] ' + label + ' failed', { code: e && e.code, name: e && e.name, message: e && e.message, info: info }, e); } catch (x) { /* ignore */ }
+    }
+
+    var MIME_BY_FORMAT = { png: 'image/png', jpeg: 'image/jpeg', webp: 'image/webp', bmp: 'image/bmp', gif: 'image/gif' };
+
+    function tooManyPixels(w, h) {
+        return stegoError('IMAGE_TOO_LARGE', 'This image is ' + w + ' x ' + h + ' pixels. The maximum is 16.7 megapixels (4096 x 4096). Resize it first, then hide your data.');
+    }
+
+    /*
+     * Decoder for formats other than a plain 8 bit PNG (JPG, WebP, interlaced PNG...).
+     * Uses a page canvas, or an OffscreenCanvas inside the worker. Rejects with NEED_PAGE when the
+     * worker cannot decode images (old browsers), so the page does it instead.
+     */
+    function canvasPixels(bytes, format, flattenWhite) {
+        var inPage = typeof document !== 'undefined';
+        if (!inPage && (typeof OffscreenCanvas !== 'function' || typeof createImageBitmap !== 'function')) {
+            return Promise.reject(stegoError('NEED_PAGE', 'This browser cannot decode images in a worker.'));
+        }
+        var blob = new Blob([bytes], { type: MIME_BY_FORMAT[format] || '' });
+        var opts = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+        var viaImage = function () {
+            if (!inPage) return Promise.reject(stegoError('NEED_PAGE', 'createImageBitmap failed in the worker.'));
+            return new Promise(function (resolve, reject) {
+                var img = new Image();
+                var url = URL.createObjectURL(blob);
+                img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Image() failed')); };
+                img.src = url;
+            });
+        };
+        var p = typeof createImageBitmap === 'function'
+            ? createImageBitmap(blob, opts).catch(function () { return createImageBitmap(blob); }).catch(viaImage)
+            : viaImage();
+        return p.then(function (src) {
+            var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+            if (!w || !h) throw stegoError('BAD_IMAGE', 'This file could not be read as an image.');
+            if (w * h > MAX_PIXELS) { if (src.close) src.close(); throw tooManyPixels(w, h); }
+            var canvas;
+            if (inPage) { canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; }
+            else canvas = new OffscreenCanvas(w, h);
+            var ctx = canvas.getContext('2d', { willReadFrequently: true });
+            if (!ctx) throw stegoError(inPage ? 'BAD_IMAGE' : 'NEED_PAGE', 'Your browser could not create a drawing surface for this image.');
+            if (flattenWhite) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+            ctx.drawImage(src, 0, 0);
+            if (src.close) src.close();
+            return { width: w, height: h, rgba: ctx.getImageData(0, 0, w, h).data, method: inPage ? 'canvas' : 'offscreen-canvas' };
+        }, function (e) {
+            if (e && e.stego) throw e;
+            logFailure('canvas decode', e, { format: format });
+            throw stegoError('BAD_IMAGE', 'This file could not be decoded as an image (' + ((e && (e.message || e.name)) || 'unknown error') + '). Use a PNG, JPG or WebP file.');
+        });
+    }
+
+    function flattenOnWhite(rgba) {
+        for (var i = 0; i < rgba.length; i += 4) {
+            var a = rgba[i + 3];
+            if (a === 255) continue;
+            var inv = 255 - a;
+            rgba[i] = (rgba[i] * a + 255 * inv + 127) / 255;
+            rgba[i + 1] = (rgba[i + 1] * a + 255 * inv + 127) / 255;
+            rgba[i + 2] = (rgba[i + 2] * a + 255 * inv + 127) / 255;
+            rgba[i + 3] = 255;
+        }
+    }
+
+    /*
+     * Turn file bytes into exact RGBA pixels. PNG files are parsed directly (no canvas).
+     * Resolves { width, height, rgba, format, method, parseError }.
+     */
+    function decodeBytes(bytes, flattenWhite, fileType) {
+        var format = sniffFormat(bytes);
+        logDetail('file', { type: fileType, size: bytes.length, format: format });
+        if (format === 'empty') return Promise.reject(stegoError('BAD_IMAGE', 'This file is empty (0 bytes). Select it again, or download it again.'));
+        var finish = function (img) {
+            img.format = format;
+            if (flattenWhite && img.method === 'png') flattenOnWhite(img.rgba);
+            logDetail('decoded', { width: img.width, height: img.height, method: img.method });
+            return img;
+        };
+        if (format === 'png') {
+            return parsePng(bytes).then(function (img) {
+                img.method = 'png';
+                return finish(img);
+            }, function (e) {
+                if (e && e.code === 'IMAGE_TOO_LARGE') throw e;
+                logFailure('png parser', e);
+                return canvasPixels(bytes, format, flattenWhite).then(function (img) {
+                    img.parseError = e; // lets the caller explain a damaged file if nothing is found in it
+                    return finish(img);
+                }, function (e2) {
+                    // Prefer the precise message from our own parser (truncated file, for example).
+                    if (e && e.code === 'PNG_DATA' && e2.code !== 'NEED_PAGE') throw e;
+                    throw e2;
+                });
+            });
+        }
+        if (format === 'heic') return Promise.reject(stegoError('BAD_IMAGE', 'This is a HEIC photo, which most browsers cannot open. Convert it to JPG or PNG first.'));
+        if (format === 'unknown') {
+            return Promise.reject(stegoError('BAD_IMAGE', 'This file does not look like an image (unknown format' + (fileType ? ', declared as ' + fileType : '') + '). Use a PNG, JPG or WebP file.'));
+        }
+        return canvasPixels(bytes, format, flattenWhite).then(finish);
+    }
+
+    /* Find and decode the hidden data of decoded pixels, with clear messages. */
+    function revealImage(img, password) {
+        if (img.format === 'jpeg') {
+            return Promise.reject(stegoError('IS_JPEG', 'This file is a JPEG image, not a PNG (check the file name and the app that saved it). JPG compression destroys hidden pixel data, so there is nothing to recover. You need the original PNG, sent as a file or document.'));
+        }
+        return extract(img.rgba, password).catch(function (e) {
+            if (e && e.code === 'NO_DATA' && img.parseError && img.parseError.code === 'PNG_DATA') {
+                throw stegoError('PNG_DATA', img.parseError.message + ' No hidden data could be recovered from the part that was readable. Download or copy the file again.');
+            }
+            if (e && e.code === 'NO_DATA') {
+                throw stegoError('NO_DATA', 'The file was read correctly (' + img.width + ' x ' + img.height + ' ' + img.format.toUpperCase() + '), but no hidden data was found in it. Either this image was not made with this tool, or it was resized, converted, screenshotted or recompressed after the data was hidden (WhatsApp, Instagram and Messenger do this to photos).');
+            }
+            throw e;
+        });
+    }
+
+    /*
+     * Heavy work (decoding, encryption, embedding, PNG writing) runs in these task handlers.
+     * The page runs them in a Web Worker (this same file) so the screen never freezes, or directly
+     * when workers are not available. progress(step, fraction) reports what is going on.
+     */
+    var workerCover = null;
+
+    var tasks = {
+        cover: function (msg, progress) {
+            progress('read', null);
+            return decodeBytes(msg.bytes, true, msg.fileType).then(function (img) {
+                workerCover = img;
+                return { width: img.width, height: img.height, format: img.format, method: img.method };
+            });
+        },
+        coverPixels: function (msg) {
+            workerCover = { width: msg.width, height: msg.height, rgba: msg.rgba, format: msg.format, method: 'canvas' };
+            return Promise.resolve({ width: msg.width, height: msg.height, format: msg.format, method: 'canvas' });
+        },
+        hide: function (msg, progress) {
+            var cv = workerCover;
+            if (!cv) return Promise.reject(stegoError('NO_COVER', 'Choose the cover image again.'));
+            var cap = capacityBytes(cv.width, cv.height);
+            if (msg.password) progress('encrypt', null);
+            return buildPayload(msg.item, msg.password).then(function (stream) {
+                if (stream.length > cap) {
+                    throw stegoError('TOO_BIG', 'Too big: your data needs ' + formatBytes(stream.length) + ' but this image can hold ' + formatBytes(cap) + '. Use a larger image or hide less data.');
+                }
+                progress('embed', null);
+                var px = new Uint8ClampedArray(cv.rgba);
+                for (var i = 3; i < px.length; i += 4) px[i] = 255;
+                embed(px, stream);
+                return encodePng(px, cv.width, cv.height, function (f) { progress('png', f); }).then(function (png) {
+                    return { png: png, used: stream.length, cap: cap, transfer: [png.buffer] };
+                }, function (e) {
+                    // No CompressionStream: give the pixels back so the page can export with a canvas.
+                    if (e && e.code === 'NO_STREAMS') return { pixels: px, width: cv.width, height: cv.height, used: stream.length, cap: cap, transfer: [px.buffer] };
+                    throw e;
+                });
+            });
+        },
+        reveal: function (msg, progress) {
+            progress('read', null);
+            var decoded = msg.rgba
+                ? Promise.resolve({ width: msg.width, height: msg.height, rgba: msg.rgba, format: msg.format, method: 'canvas', parseError: msg.parseError })
+                : decodeBytes(msg.bytes, false, msg.fileType);
+            return decoded.then(function (img) {
+                progress('search', null);
+                return revealImage(img, msg.password).then(function (res) {
+                    var out = { kind: res.kind, encrypted: res.encrypted, text: res.text, name: res.name, mime: res.mime, bytes: res.bytes, transfer: [] };
+                    if (res.bytes) out.transfer.push(res.bytes.buffer);
+                    return out;
+                });
+            });
+        }
+    };
+
+    function runInWorkerScope() {
+        self.onmessage = function (ev) {
+            var msg = ev.data || {};
+            var progress = function (step, fraction) { self.postMessage({ id: msg.id, progress: { step: step, fraction: fraction } }); };
+            var task = tasks[msg.op];
+            if (!task) { self.postMessage({ id: msg.id, error: { code: 'BAD_TASK', message: 'Unknown task.' } }); return; }
+            task(msg, progress).then(function (result) {
+                var transfer = result.transfer || [];
+                delete result.transfer;
+                self.postMessage({ id: msg.id, result: result }, transfer);
+            }, function (e) {
+                logFailure('worker task ' + msg.op, e);
+                self.postMessage({ id: msg.id, error: { code: (e && e.code) || 'ERROR', message: (e && e.message) || 'Something went wrong.' } });
+            });
+        };
+    }
+
     var Core = {
         MAX_IMAGE_BYTES: MAX_IMAGE_BYTES,
+        MAX_REVEAL_BYTES: MAX_REVEAL_BYTES,
         MAX_PIXELS: MAX_PIXELS,
         MAX_HIDDEN_FILE_BYTES: MAX_HIDDEN_FILE_BYTES,
         PBKDF2_ITERATIONS: PBKDF2_ITERATIONS,
@@ -572,23 +774,25 @@
         parsePng: parsePng,
         encodePng: encodePng,
         inflateZlib: inflateZlib,
-        sniffFormat: sniffFormat
+        sniffFormat: sniffFormat,
+        decodeBytes: decodeBytes,
+        tasks: tasks
     };
 
     if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     root.OnlinePgpStego = Core;
 
-    if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined') {
+        if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) runInWorkerScope();
+        return;
+    }
+
+    // Address of this script, used to start it again as a Web Worker.
+    var SCRIPT_URL = document.currentScript && document.currentScript.src;
 
     /* Browser UI */
 
     function $(id) { return document.getElementById(id); }
-
-    function formatBytes(n) {
-        if (n < 1024) return n + ' B';
-        if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
-        return (n / (1024 * 1024)).toFixed(1) + ' MB';
-    }
 
     function setStatus(id, type, msg) {
         var el = $(id);
@@ -597,12 +801,92 @@
         el.textContent = msg || '';
     }
 
-    function logDetail(label, info) {
-        try { if (root.console && console.info) console.info('[stego] ' + label, info); } catch (e) { /* ignore */ }
+    /* Background worker. Falls back to the page itself when workers are not available. */
+
+    var worker = null;
+    var workerBroken = false;
+    var pending = {};
+    var nextTaskId = 1;
+
+    function failAllPending(reason) {
+        Object.keys(pending).forEach(function (id) {
+            var t = pending[id];
+            delete pending[id];
+            t.reject(stegoError('WORKER_FAILED', reason));
+        });
     }
 
-    function logFailure(label, e, info) {
-        try { if (root.console && console.error) console.error('[stego] ' + label + ' failed', { code: e && e.code, name: e && e.name, message: e && e.message, info: info }, e); } catch (x) { /* ignore */ }
+    function getWorker() {
+        if (workerBroken || typeof Worker !== 'function' || !SCRIPT_URL) return null;
+        if (worker) return worker;
+        try {
+            worker = new Worker(SCRIPT_URL);
+        } catch (e) {
+            logFailure('start worker', e);
+            workerBroken = true;
+            return null;
+        }
+        worker.onmessage = function (ev) {
+            var m = ev.data || {};
+            var t = pending[m.id];
+            if (!t) return;
+            if (m.progress) { if (t.onProgress) t.onProgress(m.progress.step, m.progress.fraction); return; }
+            delete pending[m.id];
+            if (m.error) t.reject(stegoError(m.error.code, m.error.message));
+            else t.resolve(m.result);
+        };
+        worker.onerror = function (ev) {
+            logFailure('worker', ev && ev.message ? new Error(ev.message) : ev);
+            workerBroken = true;
+            worker = null;
+            failAllPending('The background worker stopped.');
+        };
+        return worker;
+    }
+
+    /* Run a heavy task in the worker, or in the page when there is no worker. */
+    function runTask(op, msg, transfer, onProgress) {
+        var w = getWorker();
+        var inPage = function () {
+            var progress = function (step, fraction) { if (onProgress) onProgress(step, fraction); };
+            return tasks[op](msg, progress).then(function (r) { delete r.transfer; return r; });
+        };
+        if (!w) return inPage();
+        return new Promise(function (resolve, reject) {
+            var id = nextTaskId++;
+            pending[id] = { resolve: resolve, reject: reject, onProgress: onProgress };
+            msg.op = op;
+            msg.id = id;
+            try { w.postMessage(msg, transfer || []); }
+            catch (e) { delete pending[id]; reject(stegoError('WORKER_FAILED', 'Could not send data to the worker.')); }
+        });
+    }
+
+    /* Progress line under a button: step text, percentage when known, elapsed seconds. */
+    function makeProgress(afterId) {
+        var anchor = $(afterId);
+        var box = document.createElement('div');
+        box.className = 'stego-capacity';
+        box.hidden = true;
+        box.setAttribute('aria-live', 'polite');
+        box.innerHTML = '<div class="stego-capacity-track"><div class="stego-capacity-bar"></div></div><p class="stego-capacity-text"></p>';
+        anchor.parentNode.insertBefore(box, anchor.nextSibling);
+        var bar = box.firstChild.firstChild, text = box.lastChild;
+        var started = 0, label = '', timer = null, fraction = null;
+        function render() {
+            var secs = Math.round((Date.now() - started) / 1000);
+            text.textContent = label + (fraction !== null ? ' ' + Math.round(fraction * 100) + '%' : '...') + (secs >= 2 ? ' (' + secs + ' s)' : '');
+        }
+        return {
+            start: function () { started = Date.now(); box.hidden = false; bar.style.width = '0%'; clearInterval(timer); timer = setInterval(render, 500); },
+            set: function (stepLabel, done, f) {
+                label = stepLabel;
+                fraction = typeof f === 'number' ? f : null;
+                bar.style.width = Math.round(Math.min(1, done) * 100) + '%';
+                render();
+            },
+            stop: function () { clearInterval(timer); box.hidden = true; }
+        };
     }
 
     function readFile(file) {
@@ -624,102 +908,9 @@
         });
     }
 
-    var MIME_BY_FORMAT = { png: 'image/png', jpeg: 'image/jpeg', webp: 'image/webp', bmp: 'image/bmp', gif: 'image/gif' };
-
-    /* Fallback decoder for formats other than a plain 8 bit PNG (JPG, WebP, interlaced PNG...). */
-    function canvasPixels(bytes, format, flattenWhite) {
-        var blob = new Blob([bytes], { type: MIME_BY_FORMAT[format] || '' });
-        var opts = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
-        var viaImage = function () {
-            return new Promise(function (resolve, reject) {
-                var img = new Image();
-                var url = URL.createObjectURL(blob);
-                img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
-                img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Image() failed')); };
-                img.src = url;
-            });
-        };
-        var p;
-        if (typeof createImageBitmap === 'function') {
-            p = createImageBitmap(blob, opts).catch(function () { return createImageBitmap(blob); }).catch(viaImage);
-        } else {
-            p = viaImage();
-        }
-        return p.then(function (src) {
-            var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
-            if (!w || !h) throw stegoError('BAD_IMAGE', 'This file could not be read as an image.');
-            if (w * h > MAX_PIXELS) {
-                throw stegoError('IMAGE_TOO_LARGE', 'This image is ' + w + ' x ' + h + ' pixels. The maximum is 16.7 megapixels (4096 x 4096). Resize it first, then hide your data.');
-            }
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d', { willReadFrequently: true });
-            if (!ctx) throw stegoError('BAD_IMAGE', 'Your browser could not create a drawing surface for this image.');
-            if (flattenWhite) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
-            ctx.drawImage(src, 0, 0);
-            if (src.close) src.close();
-            return { width: w, height: h, rgba: ctx.getImageData(0, 0, w, h).data, method: 'canvas' };
-        }, function (e) {
-            if (e && e.stego) throw e;
-            logFailure('canvas decode', e, { format: format });
-            throw stegoError('BAD_IMAGE', 'This file could not be decoded as an image (' + ((e && (e.message || e.name)) || 'unknown error') + '). Use a PNG, JPG or WebP file.');
-        });
-    }
-
-    function flattenOnWhite(rgba) {
-        for (var i = 0; i < rgba.length; i += 4) {
-            var a = rgba[i + 3];
-            if (a === 255) continue;
-            var inv = 255 - a;
-            rgba[i] = (rgba[i] * a + 255 * inv + 127) / 255;
-            rgba[i + 1] = (rgba[i + 1] * a + 255 * inv + 127) / 255;
-            rgba[i + 2] = (rgba[i + 2] * a + 255 * inv + 127) / 255;
-            rgba[i + 3] = 255;
-        }
-    }
-
-    /*
-     * Read a file into exact RGBA pixels. PNG files are parsed directly (no canvas).
-     * Resolves { width, height, rgba, format, method, bytes }.
-     */
-    function loadPixels(file, flattenWhite) {
-        if (file.size > MAX_IMAGE_BYTES) {
-            return Promise.reject(stegoError('IMAGE_TOO_LARGE', 'This image is ' + formatBytes(file.size) + '. The maximum is 20 MB.'));
-        }
-        return readFile(file).then(function (bytes) {
-            var format = sniffFormat(bytes);
-            logDetail('file', { name: file.name, type: file.type, size: file.size, bytesRead: bytes.length, format: format });
-            if (format === 'empty') throw stegoError('BAD_IMAGE', 'This file is empty (0 bytes). Select it again, or download it again.');
-            var finish = function (img) { img.format = format; img.bytes = bytes; if (flattenWhite && img.method === 'png') flattenOnWhite(img.rgba); logDetail('decoded', { width: img.width, height: img.height, method: img.method }); return img; };
-            if (format === 'png') {
-                return parsePng(bytes).then(function (img) {
-                    img.method = 'png';
-                    return finish(img);
-                }, function (e) {
-                    if (e && e.code === 'IMAGE_TOO_LARGE') throw e;
-                    logFailure('png parser', e, { file: file.name });
-                    return canvasPixels(bytes, format, flattenWhite).then(function (img) {
-                        img.parseError = e; // lets the caller explain a damaged file if nothing is found in it
-                        return finish(img);
-                    }, function (e2) {
-                        // Prefer the precise message from our own parser (truncated file, for example).
-                        if (e && e.code === 'PNG_DATA') throw e;
-                        throw e2;
-                    });
-                });
-            }
-            if (format === 'heic') {
-                throw stegoError('BAD_IMAGE', 'This is a HEIC photo, which most browsers cannot open. Convert it to JPG or PNG first.');
-            }
-            if (format === 'unknown') {
-                throw stegoError('BAD_IMAGE', 'This file does not look like an image (unknown format' + (file.type ? ', declared as ' + file.type : '') + '). Use a PNG, JPG or WebP file.');
-            }
-            return canvasPixels(bytes, format, flattenWhite).then(finish);
-        });
-    }
-
-    var state = { cover: null, coverName: 'image', hiddenFile: null, result: null, decoded: null };
+    var state = { cover: null, coverBytes: null, coverToken: null, coverName: 'image', hiddenFile: null, result: null, decoded: null };
+    var encProgress = null;
+    var decProgress = null;
 
     function encodeKind() {
         return document.querySelector('input[name="stegoKind"]:checked').value;
@@ -760,21 +951,57 @@
     function onCoverChange() {
         var file = $('stegoCoverInput').files[0];
         state.cover = null;
+        state.coverBytes = null;
         $('stegoEncResult').hidden = true;
         if (!file) { updateCapacity(); return; }
         setStatus('stegoEncStatus', '', '');
         state.coverName = (file.name || 'image').replace(/\.[^.]+$/, '') || 'image';
-        loadPixels(file, true).then(function (decoded) {
-            state.cover = decoded;
-            if (decoded.format === 'jpeg') {
+        if (file.size > MAX_IMAGE_BYTES) {
+            setStatus('stegoEncStatus', 'error', 'This image is ' + formatBytes(file.size) + '. The maximum is 20 MB.');
+            updateCapacity();
+            return;
+        }
+        var token = state.coverToken = {};
+        encProgress.start();
+        encProgress.set('Reading the image', 0.05);
+        readFile(file).then(function (bytes) {
+            state.coverBytes = bytes;
+            return loadCover(bytes, file.type);
+        }).then(function (info) {
+            if (token !== state.coverToken) return;
+            state.cover = info;
+            encProgress.stop();
+            var mp = info.width * info.height / 1e6;
+            if (mp >= 8) {
+                setStatus('stegoEncStatus', 'warn', 'Large photo (' + mp.toFixed(1) + ' megapixels). The PNG will be large (roughly ' + Math.max(5, Math.round(mp)) + ' MB or more) and hiding can take up to a minute on a phone. A smaller image is easier to send.');
+            } else if (info.format === 'jpeg') {
                 setStatus('stegoEncStatus', 'warn', 'JPG image loaded. That is fine as a cover: the result will be saved as a lossless PNG, which is required to keep the hidden data.');
             }
             updateCapacity();
         }, function (e) {
+            if (token !== state.coverToken) return;
+            encProgress.stop();
             logFailure('cover image', e, { name: file.name, type: file.type, size: file.size });
             setStatus('stegoEncStatus', 'error', e.message || 'This file could not be read.');
             updateCapacity();
         });
+    }
+
+    /* Decode the cover in the worker (kept there for the hide step). */
+    function loadCover(bytes, fileType) {
+        return runTask('cover', { bytes: bytes.slice(), fileType: fileType }, null).catch(function (e) {
+            if (!e || (e.code !== 'NEED_PAGE' && e.code !== 'WORKER_FAILED')) throw e;
+            // The worker cannot decode this format here: decode in the page, then hand the pixels over.
+            return decodeBytes(bytes, true, fileType).then(function (img) {
+                var w = getWorker();
+                if (!w) { workerCoverFromPage(img); return { width: img.width, height: img.height, format: img.format }; }
+                return runTask('coverPixels', { rgba: img.rgba, width: img.width, height: img.height, format: img.format }, [img.rgba.buffer]);
+            });
+        });
+    }
+
+    function workerCoverFromPage(img) {
+        tasks.coverPixels({ rgba: img.rgba, width: img.width, height: img.height, format: img.format });
     }
 
     function onHiddenFileChange() {
@@ -801,42 +1028,29 @@
         else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
     }
 
-    /* Write the PNG ourselves (exact pixels, no colour profile). Fall back to the canvas only when needed. */
-    function makePng(px, w, h, checkBytes) {
-        function verify(bytes) {
-            return parsePng(bytes, MAX_PIXELS).then(function (back) {
-                var n = Math.min(px.length, checkBytes);
-                for (var j = 0; j < n; j++) {
-                    if (back.rgba[j] !== px[j]) throw stegoError('CANVAS', 'The PNG written by your browser does not match the pixels that were prepared (some privacy extensions or fingerprinting protection alter image data). Disable it for this site or use another browser.');
-                }
-            });
-        }
-        return encodePng(px, w, h).then(function (bytes) {
-            return verify(bytes).then(function () {
-                logDetail('encoded', { method: 'own-png', width: w, height: h, size: bytes.length });
-                return new Blob([bytes], { type: 'image/png' });
-            });
-        }, function (e) {
-            if (e && e.stego && e.code !== 'NO_STREAMS') throw e;
-            logFailure('own png writer', e, { width: w, height: h });
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d', { willReadFrequently: true });
-            if (!ctx) throw stegoError('CANVAS', 'Your browser could not create a drawing surface for this image.');
-            ctx.putImageData(new ImageData(new Uint8ClampedArray(px), w, h), 0, 0);
-            return new Promise(function (resolve, reject) {
-                canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(stegoError('PNG_EXPORT', 'Your browser could not export the PNG.')); }, 'image/png');
-            }).then(function (blob) {
-                return readFile(blob).then(function (bytes) {
-                    return verify(bytes).then(function () {
-                        logDetail('encoded', { method: 'canvas', width: w, height: h, size: bytes.length });
-                        return blob;
-                    });
+    /* Canvas export, only for browsers without CompressionStream. */
+    function canvasPng(px, w, h) {
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return Promise.reject(stegoError('CANVAS', 'Your browser could not create a drawing surface for this image.'));
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(px.buffer), w, h), 0, 0);
+        return new Promise(function (resolve, reject) {
+            canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(stegoError('PNG_EXPORT', 'Your browser could not export the PNG.')); }, 'image/png');
+        }).then(function (blob) {
+            return readFile(blob).then(function (bytes) {
+                return parsePng(bytes, MAX_PIXELS).then(function (back) {
+                    for (var j = 0; j < px.length; j++) {
+                        if (back.rgba[j] !== px[j]) throw stegoError('CANVAS', 'The PNG written by your browser does not match the pixels that were prepared (some privacy extensions or fingerprinting protection alter image data). Disable it for this site or use another browser.');
+                    }
+                    return blob;
                 });
             });
         });
     }
+
+    var HIDE_STEPS = { encrypt: 'Encrypting the data', embed: 'Hiding the data in the pixels', png: 'Writing the PNG file' };
 
     function doEncode() {
         var btn = $('stegoEncodeBtn');
@@ -856,23 +1070,34 @@
             if (f.size > MAX_HIDDEN_FILE_BYTES) { setStatus('stegoEncStatus', 'error', 'The file to hide is larger than 5 MB.'); return; }
             itemPromise = readFile(f).then(function (bytes) { return { kind: 'file', name: f.name, mime: f.type, bytes: bytes }; });
         }
+        // Capacity check before any heavy work.
         var cap = capacityBytes(state.cover.width, state.cover.height);
+        var preview = payloadPreview();
+        if (preview.data + preview.overhead > cap) {
+            setStatus('stegoEncStatus', 'error', 'Too big: your data needs ' + formatBytes(preview.data + preview.overhead) + ' but this image can hold ' + formatBytes(cap) + '. Use a larger image or hide less data.');
+            return;
+        }
+        var steps = password ? ['encrypt', 'embed', 'png'] : ['embed', 'png'];
+        var onProgress = function (step, fraction) {
+            var i = steps.indexOf(step);
+            if (i < 0) return;
+            var f = typeof fraction === 'number' ? fraction : 0;
+            encProgress.set(HIDE_STEPS[step] + ' (step ' + (i + 1) + ' of ' + steps.length + ')', (i + f) / steps.length, fraction);
+        };
         setBusy(btn, true, password ? 'ENCRYPTING AND HIDING...' : 'HIDING...');
         setStatus('stegoEncStatus', '', '');
+        encProgress.start();
+        onProgress(steps[0], null);
         itemPromise.then(function (item) {
-            return buildPayload(item, password);
-        }).then(function (stream) {
-            if (stream.length > cap) {
-                throw stegoError('TOO_BIG', 'Too big: your data needs ' + formatBytes(stream.length) + ' but this image can hold ' + formatBytes(cap) + '. Use a larger image or hide less data.');
-            }
-            var cv = state.cover;
-            var px = new Uint8ClampedArray(cv.rgba);
-            for (var i = 3; i < px.length; i += 4) px[i] = 255;
-            embed(px, stream);
-            var usedBytes = Math.ceil(stream.length * 8 / 3) * 4;
-            return makePng(px, cv.width, cv.height, usedBytes).then(function (blob) {
-                return { blob: blob, used: stream.length, cap: cap };
+            var run = function () { return runTask('hide', { item: item, password: password }, null, onProgress); };
+            return run().catch(function (e) {
+                // The worker died (memory, for example): load the cover again in the page and retry once.
+                if (!e || (e.code !== 'WORKER_FAILED' && e.code !== 'NO_COVER') || !state.coverBytes) throw e;
+                return decodeBytes(state.coverBytes, true, '').then(function (img) { workerCoverFromPage(img); return run(); });
             });
+        }).then(function (res) {
+            if (res.png) return { blob: new Blob([res.png], { type: 'image/png' }), used: res.used, cap: res.cap };
+            return canvasPng(res.pixels, res.width, res.height).then(function (blob) { return { blob: blob, used: res.used, cap: res.cap }; });
         }).then(function (res) {
             if (state.result && state.result.url) URL.revokeObjectURL(state.result.url);
             var url = URL.createObjectURL(res.blob);
@@ -890,8 +1115,9 @@
             $('stegoEncResult').hidden = false;
             setStatus('stegoEncStatus', 'success', 'Done. Download the PNG and keep it as a PNG. Send it as a file or document, never as a photo, or the hidden data will be destroyed.');
         }).catch(function (e) {
+            logFailure('hide', e);
             setStatus('stegoEncStatus', 'error', e.message || 'Something went wrong.');
-        }).then(function () { setBusy(btn, false); });
+        }).then(function () { encProgress.stop(); setBusy(btn, false); });
     }
 
     function downloadUrl(url, name) {
@@ -903,28 +1129,33 @@
         a.remove();
     }
 
+    var REVEAL_STEPS = { read: 'Reading the image', search: 'Looking for hidden data' };
+
     function doDecode() {
         var btn = $('stegoDecodeBtn');
         var file = $('stegoDecInput').files[0];
         $('stegoDecResult').hidden = true;
         if (!file) { setStatus('stegoDecStatus', 'error', 'Choose the PNG image that contains the hidden data.'); return; }
+        if (file.size > MAX_REVEAL_BYTES) { setStatus('stegoDecStatus', 'error', 'This file is ' + formatBytes(file.size) + '. The maximum is 100 MB.'); return; }
         var password = $('stegoDecPassword').value;
+        var info = { name: file.name, type: file.type, size: file.size };
+        var onProgress = function (step) {
+            if (REVEAL_STEPS[step]) decProgress.set(REVEAL_STEPS[step] + (step === 'search' && password ? ' and decrypting' : ''), step === 'read' ? 0.3 : 0.7, null);
+        };
         setBusy(btn, true, 'READING...');
         setStatus('stegoDecStatus', '', '');
-        var info = null;
-        loadPixels(file, false).then(function (img) {
-            info = { name: file.name, type: file.type, size: file.size, format: img.format, method: img.method, width: img.width, height: img.height };
-            if (img.format === 'jpeg') {
-                throw stegoError('IS_JPEG', 'This file is a JPEG image, not a PNG (check the file name and the app that saved it). JPG compression destroys hidden pixel data, so there is nothing to recover. You need the original PNG, sent as a file or document.');
-            }
-            return extract(img.rgba, password).catch(function (e) {
-                if (e && e.code === 'NO_DATA' && img.parseError && img.parseError.code === 'PNG_DATA') {
-                    throw stegoError('PNG_DATA', img.parseError.message + ' No hidden data could be recovered from the part that was readable. Download or copy the file again.');
-                }
-                if (e && e.code === 'NO_DATA') {
-                    throw stegoError('NO_DATA', 'The file was read correctly (' + img.width + ' x ' + img.height + ' ' + img.format.toUpperCase() + '), but no hidden data was found in it. Either this image was not made with this tool, or it was resized, converted, screenshotted or recompressed after the data was hidden (WhatsApp, Instagram and Messenger do this to photos).');
-                }
-                throw e;
+        decProgress.start();
+        onProgress('read');
+        readFile(file).then(function (bytes) {
+            // The bytes are moved to the worker (no copy). They are read again if the page must decode.
+            return runTask('reveal', { bytes: bytes, fileType: file.type, password: password }, [bytes.buffer], onProgress).catch(function (e) {
+                if (!e || (e.code !== 'NEED_PAGE' && e.code !== 'WORKER_FAILED')) throw e;
+                // Decode in the page (old browser, or the worker stopped), then search in the worker or here.
+                return readFile(file).then(function (again) { return decodeBytes(again, false, file.type); }).then(function (img) {
+                    if (e.code === 'WORKER_FAILED' || !getWorker()) return revealImage(img, password);
+                    var parseError = img.parseError ? { code: img.parseError.code, message: img.parseError.message } : null;
+                    return runTask('reveal', { rgba: img.rgba, width: img.width, height: img.height, format: img.format, parseError: parseError, password: password }, [img.rgba.buffer], onProgress);
+                });
             });
         }).then(function (res) {
             state.decoded = res;
@@ -946,7 +1177,7 @@
             var type = e.code === 'NEED_PASSWORD' ? 'warn' : 'error';
             setStatus('stegoDecStatus', type, e.message || 'Something went wrong.');
             if (e.code === 'NEED_PASSWORD') $('stegoDecPassword').focus();
-        }).then(function () { setBusy(btn, false); });
+        }).then(function () { decProgress.stop(); setBusy(btn, false); });
     }
 
     function switchMode(mode) {
@@ -961,6 +1192,8 @@
 
     function init() {
         if (!$('stegoEncodePane')) return;
+        encProgress = makeProgress('stegoEncodeBtn');
+        decProgress = makeProgress('stegoDecodeBtn');
         document.querySelectorAll('.stego-mode-btn').forEach(function (b) {
             b.addEventListener('click', function () { switchMode(b.dataset.mode); });
         });

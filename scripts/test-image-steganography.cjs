@@ -274,6 +274,23 @@ test('large image (4096 x 4096) round trip stays fast enough', async () => {
     assert.equal(r.text, 'big one');
 });
 
+test('background tasks (worker code path): cover, hide with progress, reveal', async () => {
+    const steps = [];
+    const progress = (step, f) => steps.push(step + (typeof f === 'number' ? ':' + f.toFixed(2) : ''));
+    const info = await Stego.tasks.cover({ bytes: fixture('cover-rgb.png') }, progress);
+    assert.deepEqual([info.width, info.height, info.format], [320, 240, 'png']);
+    const hidden = await Stego.tasks.hide({ item: { kind: 'text', text: 'from the worker' }, password: 'pw' }, progress);
+    assert.ok(hidden.png instanceof Uint8Array && hidden.transfer[0] === hidden.png.buffer);
+    assert.ok(steps.includes('encrypt') && steps.includes('embed') && steps.some((s) => s.startsWith('png:')));
+    assert.ok(steps.includes('png:1.00'), 'the PNG step reaches 100%');
+    const r = await Stego.tasks.reveal({ bytes: hidden.png, password: 'pw' }, progress);
+    assert.equal(r.text, 'from the worker');
+    assert.equal(r.encrypted, true);
+    await expectError(Stego.tasks.reveal({ bytes: hidden.png, password: 'nope' }, progress), 'BAD_PASSWORD');
+    await expectError(Stego.tasks.reveal({ bytes: fixture('cover.jpg') }, progress), 'NEED_PAGE'); // JPEG needs a canvas
+    await expectError(Stego.tasks.hide({ item: { kind: 'text', text: 'x'.repeat(40000) } }, progress), 'TOO_BIG');
+});
+
 (async () => {
     let failed = 0;
     for (const [name, fn] of tests) {
