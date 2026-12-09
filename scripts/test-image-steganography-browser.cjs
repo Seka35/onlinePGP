@@ -21,7 +21,7 @@ const os = require('node:os');
 const assert = require('node:assert/strict');
 let pw;
 try { pw = require('playwright'); } catch (e) { try { pw = require('/workspace/pgptest/node_modules/playwright'); } catch (e2) { console.log('Playwright is not installed, skipping the browser test.'); process.exit(0); } }
-const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/image-steganography.js'));
+const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/stego-core.js'));
 
 const SITE = path.join(__dirname, '../onlinepgp');
 const FIX = path.join(__dirname, 'fixtures/stego');

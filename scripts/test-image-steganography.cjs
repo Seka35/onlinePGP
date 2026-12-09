@@ -9,7 +9,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const zlib = require('node:zlib');
 const path = require('node:path');
-const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/image-steganography.js'));
+const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/stego-core.js'));
 
 function fakeImage(w, h) {
     const px = new Uint8ClampedArray(w * h * 4);
