@@ -16,18 +16,18 @@
     </script>
     <meta name="google-adsense-account" content="ca-pub-7594412359714045">
     <title>Steganography Online: Hide Text in an Image, Free Encoder and Decoder</title>
-    <meta name="description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
+    <meta name="description" content="Free steganography online: hide text in an image with AES-256, decode it, or scan any image for CTF like zsteg and Stegsolve, all in your browser.">
     <link rel="canonical" href="https://onlinepgp.com/tools/image-steganography/">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/static/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Steganography Online: Hide Text in an Image, Free Encoder and Decoder">
-    <meta property="og:description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
+    <meta property="og:description" content="Free steganography online: hide text in an image with AES-256, decode it, or scan any image for CTF like zsteg and Stegsolve, all in your browser.">
     <meta property="og:url" content="https://onlinepgp.com/tools/image-steganography/">
     <meta property="og:image" content="https://onlinepgp.com/static/tools/image-steganography.webp">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Steganography Online: Hide Text in an Image, Free Encoder and Decoder">
-    <meta name="twitter:description" content="Free steganography online: hide text in an image, add an AES-256 password, then decode steganography online with the built-in decoder. 100% in your browser.">
+    <meta name="twitter:description" content="Free steganography online: hide text in an image with AES-256, decode it, or scan any image for CTF like zsteg and Stegsolve, all in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/asset/styles.css?v=20261209g" integrity="sha384-knVS4VGgsLz6eWEPU22D/+ZQzryITPwYxmxhWbKBfFaSQoqvVfMmiNAN0U0bpjEp" crossorigin="anonymous">
@@ -46,7 +46,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     
     <script src="/asset/script.js?v=20261207b" integrity="sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko" crossorigin="anonymous" defer></script>
-    <script src="/asset/tools/image-steganography.js?v=20261209e" integrity="sha384-RhnZJpwhsklrf55C1Mji0d261OHqXEu7YzihJsuYp7uSLpt0E/l16jRE1G4c8HB2" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/stego-core.js?v=20261209a" integrity="sha384-tgJe9ClXhjK+df4xiiNx4Op5Ta64BPeLoClQAqf06younTLOFqSmiyC/diIjdogS" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/image-steganography.js?v=20261209e" integrity="sha384-PGXgUYFs3HEsgj/4JYh6Z5XZSWIP0se+Ww/u3t2aBwewOivqGAMzhtotMaL76sjf" crossorigin="anonymous" defer></script>
+    <script src="/asset/tools/stego-analyze.js?v=20261209a" integrity="sha384-eMnbLWKIsQlSQihtjZNu4llcBDTZal7qmlNHZ0A7Uhg2+py9RfKuootVbj4gOuP6" crossorigin="anonymous" defer></script>
     <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
     <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Steganography", "url": "https://onlinepgp.com/tools/image-steganography/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -124,7 +126,7 @@
             "name": "How do I decode steganography online?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser and only works on images made with this tool, saved as PNG without any edit."
+                "text": "Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser. It needs the PNG made with this tool, without any edit. For images made with other tools, use the Analyze (CTF) tab."
             }
         },
         {
@@ -141,6 +143,54 @@
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "It is a good idea. A photo can carry its GPS location and camera details even if you hide a message inside it. Check it with our metadata remover and EXIF viewer before you use it as a cover. The PNG created by this tool does not copy the original EXIF data."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is LSB steganography?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "LSB steganography hides data in the least significant bit of each color value of the pixels. Changing that last bit moves a color by 1 out of 255, which is invisible, but 3 bits per pixel add up to a lot of room. It is the method used by this tool and by most CTF challenges."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is this a zsteg online alternative?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The Analyze (CTF) tab runs a zsteg style LSB scan in your browser: bits 1 to 4, the common channel orders, rows or columns and both bit orders, with flags, known file types and text ranked first. Results use the zsteg notation, such as b1,rgb,lsb,xy, and can be downloaded."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is a bit plane viewer, like Stegsolve online?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A bit plane viewer shows one bit of one color of every pixel as a black and white image. Hidden text or shapes often appear clearly in the low planes. The Analyze (CTF) tab lets you step through all 32 planes of red, green, blue and alpha, like Stegsolve, and download each one as a PNG."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can this steganography decoder read images made with other tools?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Reveal data tab reads images made here automatically. For images made elsewhere, use the Analyze (CTF) tab, which finds plain LSB payloads in many layouts, or the Raw bits option of Reveal data if you know the exact method. Data encrypted by another tool still needs that tool and its password."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What does the scrambled pixel order option do?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It uses your password to choose the order of the pixels that carry the data. Without the password, the bits look like random noise to any scanner, including zsteg. Your data is also encrypted with AES-256, so the scramble is an extra layer that makes the hidden data harder to detect."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do the advanced options break older images?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. With the default settings the tool writes exactly the same format as before, and every image made with an older version still decodes. When you change a setting, it is saved in the header so the decoder finds it automatically."
             }
         }
     ]
@@ -205,7 +255,7 @@
         <div class="hero-inner">
             <img class="tool-hero-icon" src="/static/tools/image-steganography.webp" alt="" width="72" height="72">
             <h1>Steganography Online: Hide Text or a Message in an Image</h1>
-            <p>Hide text in an image, or hide a message or a small file in an image, protect it with a password, then use the steganography decoder to reveal it. Free and 100% client-side: nothing is uploaded.</p>
+            <p>Hide text in an image, or hide a message or a small file in an image, protect it with a password, then use the steganography decoder to reveal it. Experts get a CTF analyzer too. Free and 100% client-side: nothing is uploaded.</p>
         </div>
     </section>
     <main class="container">
@@ -214,6 +264,7 @@
             <div class="qr-modes stego-modes" role="tablist" aria-label="Choose an action">
                 <button type="button" class="qr-mode-btn stego-mode-btn active" role="tab" aria-selected="true" data-mode="encode">Hide data</button>
                 <button type="button" class="qr-mode-btn stego-mode-btn" role="tab" aria-selected="false" data-mode="decode">Reveal data</button>
+                <button type="button" class="qr-mode-btn stego-mode-btn" role="tab" aria-selected="false" data-mode="analyze">Analyze (CTF)</button>
             </div>
             <div id="stegoEncodePane">
                 <div id="stegoEncStatus" class="tool-status" role="status"></div>
@@ -241,6 +292,47 @@
                     <input type="password" id="stegoEncPassword2" autocomplete="new-password" placeholder="Repeat password" aria-label="Repeat the password">
                 </div>
                 <p class="qr-hint">With a password, the data is encrypted with AES-256-GCM before it is hidden. Without the password nobody can read it, not even us. There is no way to recover a forgotten password.</p>
+                <details class="stego-advanced" id="stegoEncAdvanced">
+                    <summary>Advanced options (experts and CTF)</summary>
+                    <p class="qr-hint">Not needed for normal use: leave everything as it is and your image works exactly like before. The method you choose is written in the small header of the hidden data, so the Reveal data tab finds it on its own (except in raw mode).</p>
+                    <div class="stego-adv-grid">
+                        <label for="stegoEncBits">Bits per channel
+                        <select id="stegoEncBits">
+                            <option value="1" selected>1 bit (invisible, default)</option>
+                            <option value="2">2 bits (twice the room)</option>
+                            <option value="3">3 bits (may be visible)</option>
+                            <option value="4">4 bits (visible on flat areas)</option>
+                        </select></label>
+                        <label for="stegoEncChannels">Color channels, in order
+                        <select id="stegoEncChannels">
+                            <option value="rgb" selected>Red, green, blue (default)</option>
+                            <option value="r">Red only</option>
+                            <option value="g">Green only</option>
+                            <option value="b">Blue only</option>
+                            <option value="a">Alpha (transparency) only</option>
+                            <option value="rg">Red, green</option>
+                            <option value="rb">Red, blue</option>
+                            <option value="gb">Green, blue</option>
+                            <option value="bgr">Blue, green, red</option>
+                            <option value="rgba">Red, green, blue, alpha</option>
+                            <option value="bgra">Blue, green, red, alpha</option>
+                            <option value="argb">Alpha, red, green, blue</option>
+                            <option value="abgr">Alpha, blue, green, red</option>
+                        </select></label>
+                        <label for="stegoEncOrder">Pixel order
+                        <select id="stegoEncOrder">
+                            <option value="rows" selected>Rows: left to right, top to bottom (xy)</option>
+                            <option value="cols">Columns: top to bottom, left to right (yx)</option>
+                        </select></label>
+                        <label for="stegoEncBitOrder">Bit order in each byte
+                        <select id="stegoEncBitOrder">
+                            <option value="msb" selected>Highest bit first (default, zsteg "lsb")</option>
+                            <option value="lsb">Lowest bit first (zsteg "msb")</option>
+                        </select></label>
+                    </div>
+                    <label class="stego-check"><input type="checkbox" id="stegoEncScramble"> Scramble the pixel order with the password (PBKDF2 seed). The data is spread over random looking pixels, so a zsteg style scan cannot read it, even before the AES-256 encryption.</label>
+                    <label class="stego-check"><input type="checkbox" id="stegoEncRaw"> Raw CTF mode: write only the bits of your text or file, with no header, no length and no password, like a CTF challenge. To read it back, use the same settings and Raw mode in the Reveal data tab, or the Analyze (CTF) tab.</label>
+                </details>
                 <button type="button" id="stegoEncodeBtn">HIDE DATA AND CREATE PNG</button>
                 <div id="stegoEncResult" class="qr-result stego-result" hidden>
                     <div class="stego-preview"><img id="stegoOutPreview" alt="Preview of the image with hidden data"></div>
@@ -258,16 +350,134 @@
                 <input type="file" id="stegoDecInput" accept="image/png,image/webp,image/bmp,image/jpeg,.png" aria-label="PNG created by this tool, up to 100 MB">
                 <label for="stegoDecPassword" class="stego-step-label">2. Password (only if one was used)</label>
                 <input type="password" id="stegoDecPassword" autocomplete="off" placeholder="Leave empty if no password was set" aria-label="Password used to hide the data">
+                <details class="stego-advanced" id="stegoDecAdvanced">
+                    <summary>Advanced options (experts and CTF)</summary>
+                    <div class="stego-kind" role="radiogroup" aria-label="How to read the image">
+                        <label><input type="radio" name="stegoDecMode" value="auto" checked> Automatic (recommended)</label>
+                        <label><input type="radio" name="stegoDecMode" value="manual"> Choose the method</label>
+                        <label><input type="radio" name="stegoDecMode" value="raw"> Raw bits (CTF)</label>
+                    </div>
+                    <p class="qr-hint">Automatic finds the method stored in the header, including the scrambled order when you type the password. Choose the method if you know it. Raw bits reads the pixels with the settings below and shows whatever comes out, which is how most CTF images are solved.</p>
+                    <div id="stegoDecManual" hidden>
+                        <div class="stego-adv-grid">
+                            <label for="stegoDecBits">Bits per channel
+                            <select id="stegoDecBits">
+                                <option value="1" selected>1 bit (invisible, default)</option>
+                                <option value="2">2 bits (twice the room)</option>
+                                <option value="3">3 bits (may be visible)</option>
+                                <option value="4">4 bits (visible on flat areas)</option>
+                            </select></label>
+                            <label for="stegoDecChannels">Color channels, in order
+                            <select id="stegoDecChannels">
+                                <option value="rgb" selected>Red, green, blue (default)</option>
+                                <option value="r">Red only</option>
+                                <option value="g">Green only</option>
+                                <option value="b">Blue only</option>
+                                <option value="a">Alpha (transparency) only</option>
+                                <option value="rg">Red, green</option>
+                                <option value="rb">Red, blue</option>
+                                <option value="gb">Green, blue</option>
+                                <option value="bgr">Blue, green, red</option>
+                                <option value="rgba">Red, green, blue, alpha</option>
+                                <option value="bgra">Blue, green, red, alpha</option>
+                                <option value="argb">Alpha, red, green, blue</option>
+                                <option value="abgr">Alpha, blue, green, red</option>
+                            </select></label>
+                            <label for="stegoDecOrder">Pixel order
+                            <select id="stegoDecOrder">
+                                <option value="rows" selected>Rows: left to right, top to bottom (xy)</option>
+                                <option value="cols">Columns: top to bottom, left to right (yx)</option>
+                            </select></label>
+                            <label for="stegoDecBitOrder">Bit order in each byte
+                            <select id="stegoDecBitOrder">
+                                <option value="msb" selected>Highest bit first (default, zsteg "lsb")</option>
+                                <option value="lsb">Lowest bit first (zsteg "msb")</option>
+                            </select></label>
+                        </div>
+                        <label class="stego-check"><input type="checkbox" id="stegoDecScramble"> Scramble the pixel order with the password (PBKDF2 seed). The data is spread over random looking pixels, so a zsteg style scan cannot read it, even before the AES-256 encryption.</label>
+                    </div>
+                </details>
                 <button type="button" id="stegoDecodeBtn">REVEAL HIDDEN DATA</button>
                 <div id="stegoDecResult" class="stego-dec-result" hidden>
                     <div id="stegoDecTextRow">
-                        <label for="stegoDecText">Hidden message</label>
+                        <label for="stegoDecText" id="stegoDecTextLabel">Hidden message</label>
                         <textarea id="stegoDecText" readonly spellcheck="false"></textarea>
                         <button type="button" id="stegoCopyBtn" class="downloadButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>COPY MESSAGE</button>
                     </div>
                     <div id="stegoDecFileRow" hidden>
                         <p class="stego-file-found">Hidden file: <strong id="stegoDecFileName"></strong></p>
                         <button type="button" id="stegoSaveFileBtn" class="downloadButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>DOWNLOAD HIDDEN FILE</button>
+                    </div>
+                </div>
+            </div>
+            <div id="stegoAnalyzePane" hidden>
+                <div id="stegoAnaStatus" class="tool-status" role="status"></div>
+                <p class="qr-hint">Got a suspicious image, or a CTF challenge? This analyzer looks for data hidden by any tool, not only this one: an automatic LSB scan like zsteg, a bit plane viewer like Stegsolve, data glued after the end of the file, readable strings and the PNG chunk list.</p>
+                <label for="stegoAnaInput" class="stego-step-label">Image or file to analyze</label>
+                <input type="file" id="stegoAnaInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.bmp,.gif,.webp" aria-label="Image to analyze, up to 100 MB">
+                <button type="button" id="stegoAnaBtn">ANALYZE IMAGE</button>
+                <div id="stegoAnaResult" class="stego-ana" hidden>
+                    <dl id="stegoAnaInfo" class="stego-ana-info"></dl>
+                    <div id="stegoAnaAppended" class="stego-ana-box stego-ana-alert" hidden>
+                        <h3>Data after the end of the image</h3>
+                        <p id="stegoAnaAppendedText"></p>
+                        <button type="button" id="stegoAppendedDownload" class="downloadButton stego-hit-btn">DOWNLOAD APPENDED DATA</button>
+                    </div>
+                    <div id="stegoAnaScan" class="stego-ana-box">
+                        <h3>LSB scan (zsteg style)</h3>
+                        <p class="qr-hint">Each finding shows how the bits were read, written the zsteg way: <code>b1,rgb,lsb,xy</code> means 1 bit per channel, red then green then blue, rows. Flags, known file types and readable text come first.</p>
+                        <p id="stegoAnaNoHits" class="stego-ana-empty" hidden>Nothing obvious in the LSB layouts. That does not prove the image is clean: the data may be encrypted, scrambled, or hidden another way. Look at the bit planes below.</p>
+                        <div id="stegoAnaHits" class="stego-hits"></div>
+                    </div>
+                    <div id="stegoAnaPlanes" class="stego-ana-box">
+                        <h3>Bit plane viewer (Stegsolve style)</h3>
+                        <p class="qr-hint">Shows one bit of one color as black and white. In a normal photo the low planes look like noise and the high planes show the picture. Text, shapes or a band of different noise in a low plane is a strong sign of hidden data.</p>
+                        <div class="stego-plane-controls">
+                            <button type="button" id="stegoPlanePrev" class="downloadButton" aria-label="Previous bit plane">&lsaquo; PREV</button>
+                            <select id="stegoPlaneChannel" aria-label="Color channel">
+                                <option value="r">Red</option>
+                                <option value="g">Green</option>
+                                <option value="b">Blue</option>
+                                <option value="a">Alpha</option>
+                            </select>
+                            <select id="stegoPlaneBit" aria-label="Bit">
+                                <option value="0">Bit 0 (LSB)</option>
+                                <option value="1">Bit 1</option>
+                                <option value="2">Bit 2</option>
+                                <option value="3">Bit 3</option>
+                                <option value="4">Bit 4</option>
+                                <option value="5">Bit 5</option>
+                                <option value="6">Bit 6</option>
+                                <option value="7">Bit 7 (MSB)</option>
+                            </select>
+                            <button type="button" id="stegoPlaneNext" class="downloadButton" aria-label="Next bit plane">NEXT &rsaquo;</button>
+                            <button type="button" id="stegoPlaneDownload" class="downloadButton">DOWNLOAD PNG</button>
+                        </div>
+                        <div class="stego-plane-view"><canvas id="stegoPlaneCanvas" width="1" height="1" aria-label="Selected bit plane"></canvas></div>
+                        <p id="stegoPlaneCaption" class="stego-capacity-text" aria-live="polite"></p>
+                    </div>
+                    <div id="stegoAnaChunks" class="stego-ana-box" hidden>
+                        <h3>PNG chunks</h3>
+                        <div class="table-wrap">
+                            <table class="compare-table compare-table--stack stego-chunk-table" role="table">
+                                <thead role="rowgroup"><tr role="row"><th scope="col">Chunk</th><th scope="col">Offset</th><th scope="col">Length</th><th scope="col">CRC</th><th scope="col">Details</th></tr></thead>
+                                <tbody id="stegoAnaChunkRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="stego-ana-box">
+                        <h3>Strings</h3>
+                        <p class="qr-hint">Lists every run of readable characters in the whole file, with its offset, like the <code>strings</code> command.</p>
+                        <div class="stego-strings-row">
+                            <label for="stegoStrMin">Minimum length</label>
+                            <input type="number" id="stegoStrMin" value="6" min="3" max="64" inputmode="numeric">
+                            <button type="button" id="stegoStrBtn" class="downloadButton">EXTRACT STRINGS</button>
+                        </div>
+                        <div id="stegoAnaStringsOut" hidden>
+                            <p id="stegoStrCount" class="stego-capacity-text"></p>
+                            <textarea id="stegoStrText" readonly spellcheck="false" aria-label="Strings found in the file"></textarea>
+                            <button type="button" id="stegoStrDownload" class="downloadButton stego-hit-btn">DOWNLOAD STRINGS</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -291,6 +501,14 @@
             <h2>What Is Image Steganography?</h2>
             <p>Steganography is the art of hiding a message inside something that looks ordinary. This steganography online tool lets you hide text in an image, or hide a message or a small file in an image, and it includes the steganography decoder to get it back. It works on the pixels of a picture. Each pixel has a red, a green and a blue value from 0 to 255. The tool only changes the last bit of those values (the least significant bit, or LSB), so a color moves by at most 1 out of 255. The difference is invisible to the eye, but the bits spell out your hidden data.</p>
             <p>Everything happens locally in your browser with the Canvas and Web Crypto APIs. Your image, your secret and your password never leave your device, and the page keeps working offline once loaded.</p>
+            <h3>Words You Will See on This Page</h3>
+            <dl class="stego-glossary">
+                <div><dt>Cover image</dt><dd>The ordinary picture that carries the secret. It looks the same before and after.</dd></div>
+                <div><dt>Payload</dt><dd>The thing you hide: a text message or a small file.</dd></div>
+                <div><dt>LSB (least significant bit)</dt><dd>The last, smallest bit of a color value. Changing it moves the color by 1 out of 255, which nobody can see. LSB steganography stores the payload in these bits.</dd></div>
+                <div><dt>Bit plane</dt><dd>One bit of one color, taken from every pixel and shown as a black and white picture. Bit plane 0 is the LSB. Looking at bit planes is how experts spot hidden data.</dd></div>
+                <div><dt>Steganography decoder</dt><dd>A tool that reads the hidden bits back. The Reveal data tab is the decoder for images made here, and the Analyze (CTF) tab searches images made with other tools.</dd></div>
+            </dl>
             <h2>How to Hide a Message in an Image</h2>
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
@@ -390,6 +608,42 @@
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
+            <h2>Advanced Options: Choose Your LSB Steganography Method</h2>
+            <p>Most people never need this part. The default method (1 bit in red, green and blue, pixels read row by row) hides your data invisibly and is what every older image made with this tool uses. If you want more room, want to match a CTF challenge, or want to make detection harder, open <strong>Advanced options</strong> in the Hide data tab.</p>
+                <div class="table-wrap">
+                    <table class="compare-table compare-table--stack" role="table">
+                        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Option</th><th scope="col" role="columnheader">Choices</th><th scope="col" role="columnheader">What it changes</th></tr></thead>
+                        <tbody role="rowgroup">
+                            <tr role="row"><th scope="row" role="rowheader">Bits per channel</th><td data-label="Choices" role="cell">1 (default), 2, 3 or 4</td><td data-label="What it changes" role="cell">More bits give 2 to 4 times more room, but from 3 bits the changes can become visible on smooth areas like a blue sky.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Color channels</th><td data-label="Choices" role="cell">RGB (default), one color, two colors, BGR, or with alpha (transparency)</td><td data-label="What it changes" role="cell">Which colors carry the bits, and in which order. Fewer channels hold less data.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Pixel order</th><td data-label="Choices" role="cell">Rows (default) or columns</td><td data-label="What it changes" role="cell">The path through the image: left to right then down, or top to bottom then right.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Bit order</th><td data-label="Choices" role="cell">Highest bit first (default) or lowest bit first</td><td data-label="What it changes" role="cell">How the bits of each byte are lined up. Some CTF tools use the other order.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Scrambled pixel order</th><td data-label="Choices" role="cell">Off (default) or on, needs a password</td><td data-label="What it changes" role="cell">Spreads the bits over pixels picked by your password, so an automatic scan finds nothing to read.</td></tr>
+                            <tr role="row"><th scope="row" role="rowheader">Raw CTF mode</th><td data-label="Choices" role="cell">Off (default) or on</td><td data-label="What it changes" role="cell">Writes only your bytes, with no header and no password, exactly like a CTF challenge image.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            <p>The method is saved in the header of the hidden data, so you do not need to remember it: the Reveal data tab detects it automatically. The only exceptions are raw mode (there is no header) and the scrambled order, which is found only when you type the right password.</p>
+            <h2>Analyze an Image for CTF: zsteg Online and Stegsolve Online</h2>
+            <p>The <strong>Analyze (CTF)</strong> tab is for images that were not made with this tool, for example a Capture The Flag challenge or a picture you find suspicious. It works like two well known command line tools, right in your browser, with nothing to install:</p>
+            <ol class="stego-plain-steps">
+                <li><strong>Choose the image</strong> and click ANALYZE IMAGE. The heavy work runs in the background with a progress bar, so the page stays responsive even on a phone.</li>
+                <li><strong>Read the LSB scan.</strong> Like <em>zsteg online</em>, the tool reads the hidden bits in many different ways (1 to 4 bits, every common channel order, rows or columns, both bit orders) and lists the results that look like a flag, a known file or readable text. Each result can be downloaded.</li>
+                <li><strong>Look at the bit planes.</strong> The <em>bit plane viewer</em> works like <em>Stegsolve online</em>: step through the 32 planes (8 bits of red, green, blue and alpha) with PREV and NEXT, and download any plane as a PNG.</li>
+                <li><strong>Check the end of the file and the strings.</strong> Data glued after the end of a PNG or JPEG is detected and offered for download, and you can list every readable string with your own minimum length.</li>
+            </ol>
+            <details class="stego-expert">
+                <summary>Technical details for experts</summary>
+                <ul>
+                    <li><strong>Scan coverage:</strong> bits 1 to 4, channels r, g, b, a, rgb, bgr and rgba (alpha only when the image really uses it), xy and yx, lsb and msb, which is 80 to 112 layouts. Each layout is decoded on its first 4096 bytes and scored: flag patterns such as <code>flag{</code> or <code>CTF{</code> first, then magic numbers (PNG, JPEG, GIF, ZIP, PDF, GZIP, 7z, RAR, BZIP2, ELF, PGP armor), then printable runs.</li>
+                    <li><strong>Notation:</strong> results use the zsteg labels, for example <code>b2,bgr,msb,yx</code>. Like zsteg, <code>lsb</code> means the first extracted bit becomes the highest bit of each byte, so this tool's default method is <code>b1,rgb,lsb,xy</code>.</li>
+                    <li><strong>Header format:</strong> magic <code>OPGS</code>, a version byte, a flags byte, then for non default methods two layout bytes, then the length and, with a password, a 16 byte salt, a 12 byte IV and the PBKDF2 iteration count. The data is encrypted with AES-256-GCM (PBKDF2-SHA256, 600,000 iterations) and the header is authenticated as additional data. Images made before these options keep the version 1 header and still decode the same way.</li>
+                    <li><strong>Scrambled order:</strong> a key is derived from the password with PBKDF2-SHA256 (100,000 iterations, fixed salt), and drives a 4 round Feistel permutation over the pixel indexes. This is extra obscurity on top of the encryption, not a replacement for it.</li>
+                    <li><strong>Appended data:</strong> the file structure is walked (PNG chunks up to IEND, JPEG markers up to EOI, GIF trailer, RIFF size for WebP) and anything after the end is reported with its offset, size and file type. PNG chunks are listed with their CRC check and tEXt and iTXt content.</li>
+                    <li><strong>Privacy:</strong> the image is decoded with a built in PNG decoder or the browser canvas and never leaves your device. You can check the code on GitHub.</li>
+                </ul>
+            </details>
+
             <section class="faq-section" id="faq" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions</h2>
                 <div class="faq-list">
@@ -444,7 +698,7 @@
                 <details class="faq-item">
                     <summary>How do I decode steganography online?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser and only works on images made with this tool, saved as PNG without any edit.</p>
+                        <p>Open the Reveal data tab of this steganography decoder, choose the PNG that contains the hidden data, enter the password if one was set, and click Reveal hidden data. Decoding runs in your browser. It needs the PNG made with this tool, without any edit. For images made with other tools, use the Analyze (CTF) tab.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -457,6 +711,42 @@
                     <summary>Should I remove the metadata of the cover photo first?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
                         <p>It is a good idea. A photo can carry its GPS location and camera details even if you hide a message inside it. Check it with our <a href="/tools/exif-remover/">metadata remover and EXIF viewer</a> before you use it as a cover. The PNG created by this tool does not copy the original EXIF data.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is LSB steganography?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>LSB steganography hides data in the least significant bit of each color value of the pixels. Changing that last bit moves a color by 1 out of 255, which is invisible, but 3 bits per pixel add up to a lot of room. It is the method used by this tool and by most CTF challenges.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is this a zsteg online alternative?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>Yes. The Analyze (CTF) tab runs a zsteg style LSB scan in your browser: bits 1 to 4, the common channel orders, rows or columns and both bit orders, with flags, known file types and text ranked first. Results use the zsteg notation, such as b1,rgb,lsb,xy, and can be downloaded.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is a bit plane viewer, like Stegsolve online?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>A bit plane viewer shows one bit of one color of every pixel as a black and white image. Hidden text or shapes often appear clearly in the low planes. The Analyze (CTF) tab lets you step through all 32 planes of red, green, blue and alpha, like Stegsolve, and download each one as a PNG.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can this steganography decoder read images made with other tools?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>The Reveal data tab reads images made here automatically. For images made elsewhere, use the Analyze (CTF) tab, which finds plain LSB payloads in many layouts, or the Raw bits option of Reveal data if you know the exact method. Data encrypted by another tool still needs that tool and its password.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What does the scrambled pixel order option do?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>It uses your password to choose the order of the pixels that carry the data. Without the password, the bits look like random noise to any scanner, including zsteg. Your data is also encrypted with AES-256, so the scramble is an extra layer that makes the hidden data harder to detect.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Do the advanced options break older images?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer">
+                        <p>No. With the default settings the tool writes exactly the same format as before, and every image made with an older version still decodes. When you change a setting, it is saved in the header so the decoder finds it automatically.</p>
                     </div>
                 </details>
                 </div>
