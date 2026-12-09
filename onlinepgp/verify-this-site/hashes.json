@@ -40,9 +40,9 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 98280,
-      "sha256": "fb3cfe33b910d7f511647893d4c754d11bec80d6d95093fdb5261a504374af73",
-      "sri": "sha384-knVS4VGgsLz6eWEPU22D/+ZQzryITPwYxmxhWbKBfFaSQoqvVfMmiNAN0U0bpjEp"
+      "bytes": 103746,
+      "sha256": "93708b121c1ca80bf7a777b75f7dae4f06e9d807b805bbf84e9fc96360a661b0",
+      "sri": "sha384-QIqdNirhkkdiSyeh04giSRtJQwtV/s/GfuVXpeVcvLhuz9myY5rqOcKFJjQvE7XC"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -70,9 +70,9 @@
     },
     {
       "path": "/asset/tools/image-steganography.js",
-      "bytes": 62667,
-      "sha256": "642c910ce8c853808d1c11d09eaf8f946b50efcad068141f1fd42dcbb87b37b7",
-      "sri": "sha384-RhnZJpwhsklrf55C1Mji0d261OHqXEu7YzihJsuYp7uSLpt0E/l16jRE1G4c8HB2"
+      "bytes": 29704,
+      "sha256": "73ba368549b52337c8b652f7dd87d2a59f62ec2f98024600619c0306828dbcb8",
+      "sri": "sha384-PGXgUYFs3HEsgj/4JYh6Z5XZSWIP0se+Ww/u3t2aBwewOivqGAMzhtotMaL76sjf"
     },
     {
       "path": "/asset/tools/password-generator.js",
@@ -111,6 +111,18 @@
       "sri": "sha384-ckluwzyWAqKxPUhFCg1YHDI4/9qM1saJW0A9hW4nzKGNIJZE6A3kFbJi7JVhZP0o"
     },
     {
+      "path": "/asset/tools/stego-analyze.js",
+      "bytes": 27879,
+      "sha256": "50e1e52be804b826938109c320b7c9a2b4a0f4f36c994a51db1f2fb1345a5f9b",
+      "sri": "sha384-eMnbLWKIsQlSQihtjZNu4llcBDTZal7qmlNHZ0A7Uhg2+py9RfKuootVbj4gOuP6"
+    },
+    {
+      "path": "/asset/tools/stego-core.js",
+      "bytes": 58517,
+      "sha256": "af9f73a654e29c97ddd94459036e6d1748d3120fb9858fb652fcc6964b31d332",
+      "sri": "sha384-tgJe9ClXhjK+df4xiiNx4Op5Ta64BPeLoClQAqf06younTLOFqSmiyC/diIjdogS"
+    },
+    {
       "path": "/asset/tools/verify-signature.js",
       "bytes": 2842,
       "sha256": "09aae0d7b13e082d6a018ca001f5ba390c66ec67fb1b26d74be1feb9e14a4189",
@@ -136,9 +148,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7485,
-      "sha256": "298af151cd4b9d8ddf7c84124a334f13ed8f92a45380f1bb88e328751bcbb09b",
-      "sri": "sha384-+hwjUbzzhjKTgi46MAzFCP08L+B6vulGRD6ohOHrJVWwBSf1nF2d+1KaYjFLMzdh"
+      "bytes": 7580,
+      "sha256": "1d5219cd7a26d19ffff3fc5b3e0466db5a5c758962639909a78ffec3a00059f3",
+      "sri": "sha384-2E0HUNa2TQqBsj58uvH/tkwHBVN5KRlg8XlMv5WVAShmassdPgcfD3f1xVfLqP5g"
     },
     {
       "path": "/manifest.webmanifest",
