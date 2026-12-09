@@ -76,7 +76,7 @@
             "name": "How many words should a PGP passphrase have?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "At least 5 to 6 random words, or a 16+ character random password."
+                "text": "With this generator's 560-word list, use at least 7 random words (about 64 bits), and 8 to 9 words for a long-term key. A random password of 16 or more characters with all character types is also a strong choice."
             }
         },
         {
@@ -86,11 +86,36 @@
                 "@type": "Answer",
                 "text": "Entropy measures how hard a password is to guess; each extra bit doubles the number of possible combinations."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "Is a long password better than a complex one?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually yes. Each extra character multiplies the number of possibilities, while adding symbols only enlarges the set a little. A 20 character password with letters and digits beats a 10 character password with every symbol."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I trust a website to generate my password?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if the generation happens on your device. Here the password is created by JavaScript in your browser with crypto.getRandomValues() and is never sent anywhere. You can check the open source code on GitHub, or disconnect from the internet after the page loads and it still works."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How often should I change my passwords?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Change a password when the site has been breached, when you shared it, or when you suspect it leaked. Changing strong, unique passwords on a schedule is no longer recommended, because it pushes people toward weaker patterns."
+            }
         }
     ]
 }
     </script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://onlinepgp.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Password &amp; Passphrase Generator", "item": "https://onlinepgp.com/tools/password-generator/"}]}</script>
+    <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -202,6 +227,7 @@
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
+            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Strong passwords in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>Crypto-grade randomness</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A generator that picks characters or words at random using your device's secure random source. No human pattern, no birthday, no keyboard walk.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Most account takeovers start with a reused or guessable password. A long random password, unique to each site, stops guessing and password reuse attacks.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Just a decision: a <strong>password</strong> for a password manager, or a <strong>passphrase</strong> you can type from memory, like the one that protects your PGP key.</dd></div></dl></div>
             
             <h2>Why Strong Passphrases Matter for PGP</h2>
             <p>Your PGP private key is only as strong as the passphrase protecting it. If an attacker obtains your <code>privateKey.txt</code> file, they can attempt to crack the passphrase offline. This generator uses your browser's cryptographically secure <code>crypto.getRandomValues()</code> API, and never <code>Math.random()</code>, to produce unpredictable passwords and Diceware-style passphrases.</p>
@@ -246,6 +272,8 @@
                 <p><strong>Runs locally.</strong> Randomness comes from crypto.getRandomValues(), never Math.random(). Nothing is logged or sent to a server.</p>
             </aside>
             
+                        <div class="learn-guide"><h2 id="password-or-passphrase">Password or passphrase: which one?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">Random password</th><th scope="col" role="columnheader">Passphrase (random words)</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Looks like</th><td data-label="Random password" role="cell"><code>q7M!vR2x#Lp9wT4z&amp;Kd8</code></td><td data-label="Passphrase (random words)" role="cell"><code>Bison-Cedar-Coral-Ankle-Drama-Bloom-Cider</code></td></tr><tr role="row"><th scope="row" role="rowheader">Best for</th><td data-label="Random password" role="cell">Website and app accounts saved in a password manager.</td><td data-label="Passphrase (random words)" role="cell">Things you type by hand: your PGP key, your password manager, your computer login.</td></tr><tr role="row"><th scope="row" role="rowheader">Strength (this generator)</th><td data-label="Random password" role="cell">About 6.4 bits per character with all four character types, so 20 characters give about 128 bits.</td><td data-label="Passphrase (random words)" role="cell">About 9.1 bits per word (list of 560 words), so 7 words give about 64 bits and 9 words about 82 bits.</td></tr><tr role="row"><th scope="row" role="rowheader">Easy to remember?</th><td data-label="Random password" role="cell">No. Let the manager remember it.</td><td data-label="Passphrase (random words)" role="cell">Yes, with a little practice.</td></tr></tbody></table></div><aside class="callout callout--info"><p class="callout-title">What do "bits of entropy" mean?</p><p>Entropy counts how many guesses an attacker needs in the worst case. Each extra bit <strong>doubles</strong> the work. 40 bits is about one trillion possibilities, 60 bits about one billion billion, 80 bits about a million times more again.</p><p>The meter under the buttons computes it from the real settings: length multiplied by log2 of the number of possible characters or words.</p></aside><h2 id="how-long">How long should it be?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you protect</th><th scope="col" role="columnheader">Suggested setting</th><th scope="col" role="columnheader">Why</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">A normal website account</th><td data-label="Suggested setting" role="cell">Password, 16 to 20 characters, all types</td><td data-label="Why" role="cell">The site limits login attempts, and your manager stores it.</td></tr><tr role="row"><th scope="row" role="rowheader">Your email or password manager</th><td data-label="Suggested setting" role="cell">Passphrase, 7 or more words, or a 20+ character password</td><td data-label="Why" role="cell">This account can reset all the others.</td></tr><tr role="row"><th scope="row" role="rowheader">Your PGP private key</th><td data-label="Suggested setting" role="cell">Passphrase, 8 to 9 words (about 73 to 82 bits)</td><td data-label="Why" role="cell">If someone copies your key file, they can try passphrases offline, without any limit.</td></tr><tr role="row"><th scope="row" role="rowheader">Wi-Fi network</th><td data-label="Suggested setting" role="cell">Password, 20+ characters, exclude ambiguous characters</td><td data-label="Why" role="cell">Easy to type on a TV or a printer, and hard to crack.</td></tr></tbody></table></div><h2 id="password-next-steps">After you generate it</h2><ul class="learn-checklist"><li><strong>Save it right away</strong> in a password manager, for example <a href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22558&amp;url_id=1416&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Pass</a> <span class="affiliate-label">Affiliate link</span>, before you close the page. The generator keeps no history.</li><li><strong>Use it once.</strong> One password per site, so one leak does not open your other accounts.</li><li><strong>Turn on two-factor authentication</strong> (an app or a security key) on important accounts.</li><li><strong>Write down only your master passphrase</strong>, on paper, at home, if you fear forgetting it.</li><li><strong>Change it if a site is breached</strong>, and never reuse the old one.</li></ul><div class="learn-dodont"><div class="is-do"><h3>Do</h3><ul><li>Generate a new password for every account.</li><li>Tick "Exclude ambiguous" when you will read or type it by hand.</li><li>Prefer more length over more symbols: length adds the most strength.</li></ul></div><div class="is-avoid"><h3>Avoid</h3><ul><li>Picking the words of your passphrase yourself: humans are not random.</li><li>Small tweaks of an old password (Summer2025! then Summer2026!).</li><li>Sending passwords by email or chat. Share them through your manager instead.</li></ul></div></div><h2 id="password-glossary">Beginner glossary</h2><dl class="glossary"><div><dt>Entropy</dt><dd>How unpredictable a password is, measured in bits. More is better.</dd></div><div><dt>Brute force</dt><dd>Trying every possible combination until one works.</dd></div><div><dt>Dictionary attack</dt><dd>Trying common passwords and leaked lists first. Random generation defeats it.</dd></div><div><dt>Diceware</dt><dd>A method that builds passphrases from random words. Classic Diceware uses dice and a 7,776 word list; this tool uses a 560 word list and your device's random generator.</dd></div><div><dt>CSPRNG</dt><dd>Cryptographically secure random number generator: randomness good enough for keys and passwords.</dd></div><div><dt>Password manager</dt><dd>An encrypted vault that stores and fills your passwords, so you only remember one.</dd></div><div><dt>Two-factor authentication (2FA)</dt><dd>A second proof at login, such as a code app or a security key.</dd></div></dl><h2 id="password-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: randomness, character sets and entropy</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Random source</dt><dd><code>crypto.getRandomValues()</code> on a <code>Uint32Array</code>, backed by the operating system CSPRNG. <code>Math.random()</code> is never used.</dd></div><div><dt>No modulo bias</dt><dd>Each draw uses rejection sampling: values above the largest multiple of the set size are discarded, so every character or word has exactly the same chance.</dd></div><div><dt>Character sets</dt><dd>Uppercase 26 letters, lowercase 26, digits 10, symbols 23 (<code>!@#$%^&amp;*()-_=+[]{};:,.?</code>), 85 in total. "Exclude ambiguous" removes I, O, l, 0 and 1, leaving 80.</dd></div><div><dt>Word list</dt><dd>560 short English words. Each word adds log2(560), about 9.13 bits.</dd></div><div><dt>Entropy shown</dt><dd>Length times log2(set size), rounded. It assumes the attacker knows your settings, which is the safe assumption.</dd></div><div><dt>Limits</dt><dd>Passwords 8 to 128 characters, passphrases 4 to 12 words, up to 10 results at once.</dd></div><div><dt>Storage and network</dt><dd>Nothing is stored, logged or sent. Results live only in the output box until you leave the page.</dd></div></dl></div></details><h2 id="password-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/pgp-key-generator/"><strong>PGP Key Generator</strong><span>Use your new passphrase to protect a fresh PGP key pair.</span></a></li><li><a href="/tools/pgp-file-encryption/"><strong>PGP File Encryption</strong><span>Lock a file with a strong password before you store or send it.</span></a></li><li><a href="/blog/how-to-generate-pgp-key/"><strong>How to generate a PGP key safely</strong><span>Passphrase advice and backup tips for your private key.</span></a></li><li><a href="/blog/common-pgp-mistakes/"><strong>Common PGP mistakes</strong><span>Weak passphrases are one of them. See the others.</span></a></li></ul></div>
+            
                         <section class="faq-section" id="faq" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions</h2>
                 <div class="faq-list">
@@ -264,7 +292,7 @@
                 <details class="faq-item">
                     <summary>How many words should a PGP passphrase have?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
                     <div class="faq-answer">
-                        <p>At least 5 to 6 random words, or a 16+ character random password.</p>
+                        <p>With this generator's 560-word list, use at least 7 random words (about 64 bits), and 8 to 9 words for a long-term key. A random password of 16 or more characters with all character types is also a strong choice.</p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -272,6 +300,18 @@
                     <div class="faq-answer">
                         <p>Entropy measures how hard a password is to guess; each extra bit doubles the number of possible combinations.</p>
                     </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is a long password better than a complex one?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Usually yes. Each extra character multiplies the number of possibilities, while adding symbols only enlarges the set a little. A 20 character password with letters and digits beats a 10 character password with every symbol.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I trust a website to generate my password?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Only if the generation happens on your device. Here the password is created by JavaScript in your browser with crypto.getRandomValues() and is never sent anywhere. You can check the open source code on GitHub, or disconnect from the internet after the page loads and it still works.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>How often should I change my passwords?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Change a password when the site has been breached, when you shared it, or when you suspect it leaked. Changing strong, unique passwords on a schedule is no longer recommended, because it pushes people toward weaker patterns.</p></div>
                 </details>
                 </div>
             </section>

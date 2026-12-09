@@ -105,6 +105,22 @@
                 "@type": "Answer",
                 "text": "Use this signature verifier when you have a detached .asc or .sig file, or when you want one page that also checks clear-signed text under the query verify pgp signature online. Use the PGP Verify page to check a pasted clear-signed message in the main tool's Verify tab."
             }
+        },
+        {
+            "@type": "Question",
+            "name": "Is a valid signature enough to trust a download?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is strong evidence that the file is the original from the key owner. Trust it fully only after you have confirmed that the key belongs to the publisher, ideally from a source other than the download page."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why is my signature valid in GnuPG but invalid here?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most often the wrong file was selected, the signature belongs to a different key (check the key ID), or the signature is binary rather than armored text. Paste the armored .asc version and select the exact file that was signed."
+            }
         }
     ]
 }
@@ -135,6 +151,7 @@
     ]
 }
     </script>
+    <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -225,6 +242,7 @@
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
         <article class="card">
+            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Signature checks in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>Detached and clear-signed</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A checker that confirms a file or a message was signed by the owner of a given PGP key, and was not changed by even one byte since.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Fake downloads and forged announcements are a classic attack. A valid signature from the right key is strong proof that what you hold is the original.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>The signer's public key, and either the signed text (BEGIN PGP SIGNED MESSAGE) or the original file plus its <code>.asc</code> or <code>.sig</code> signature.</dd></div></dl></div>
             
             <h2>Can I verify a PGP signature online?</h2>
             <p>Yes. You can verify a PGP signature in your browser with the signer&#x27;s public key, without installing GnuPG. This page is the tool for checking clear-signed text and detached .asc or .sig files (the usual intent of &quot;verify pgp signature online&quot;). To verify a clear-signed message in the main OnlinePGP tool, use the <a href="/verify/">PGP Verify</a> page instead. When you download software, security advisories, or important announcements, a valid PGP signature proves two things: the file or text came from the holder of the matching private key, and it has not been altered since it was signed.</p>
@@ -265,6 +283,8 @@
             </aside>
             <p>For creating signatures, use our <a href="/">Online PGP Tool</a>. Learn more in <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Verify Fingerprints</a> and <a href="/blog/what-is-pgp/">What Is PGP?</a>, or check <a href="/tools/hash-generator/">Hash &amp; Checksum Verifier</a>.</p>
         
+                        <div class="learn-guide"><h2 id="what-a-signature-proves">What a valid signature proves, and what it does not</h2><ol class="learn-flow" aria-label="How signature verification works"><li class="is-secret"><strong>Publisher</strong>signs the file with their private key</li><li><strong>You download</strong>the file and its .asc or .sig</li><li><strong>This page</strong>checks both with the public key</li><li><strong>Result</strong>valid means untouched and signed by that key</li></ol><div class="learn-dodont"><div class="is-do"><h3>A valid signature proves</h3><ul><li>The file or text is <strong>exactly</strong> the one that was signed.</li><li>It was signed by whoever holds the private key that matches the public key you pasted.</li></ul></div><div class="is-avoid"><h3>It does not prove</h3><ul><li>That the key really belongs to the person or company named in it. You must check the fingerprint.</li><li>That the file is safe. A real publisher can still ship a bug, or sign by mistake.</li></ul></div></div><aside class="callout callout--warn"><p class="callout-title">Get the key from a different place than the file</p><p>If an attacker controls the download page, they can replace the file, the signature <strong>and</strong> the key shown next to them. Take the publisher's key from a keyserver, their official documentation or a fingerprint you already trust, then compare it with the <a href="/tools/pgp-key-viewer/">PGP Key Reader</a>.</p></aside><h2 id="which-signature">Which kind of signature do I have?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you have</th><th scope="col" role="columnheader">How to recognize it</th><th scope="col" role="columnheader">Use it here?</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Clear-signed text</th><td data-label="How to recognize it" role="cell">Readable text between BEGIN PGP SIGNED MESSAGE and BEGIN PGP SIGNATURE lines.</td><td data-label="Use it here?" role="cell">Yes. Paste the whole block in the signed message box.</td></tr><tr role="row"><th scope="row" role="rowheader">Detached signature</th><td data-label="How to recognize it" role="cell">A separate small file, <code>name.asc</code> or <code>name.sig</code>, next to the download.</td><td data-label="Use it here?" role="cell">Yes. Select the original file and paste the signature text.</td></tr><tr role="row"><th scope="row" role="rowheader">Binary <code>.sig</code> file</th><td data-label="How to recognize it" role="cell">The signature file shows unreadable characters when opened in a text editor.</td><td data-label="Use it here?" role="cell">Not directly. Ask for the <code>.asc</code> version, or convert it to armored form with GnuPG first.</td></tr><tr role="row"><th scope="row" role="rowheader">One combined signed file</th><td data-label="How to recognize it" role="cell">A single <code>.gpg</code> file that contains both the data and the signature.</td><td data-label="Use it here?" role="cell">No. Use GnuPG to verify and extract it, or ask for a detached signature.</td></tr></tbody></table></div><h2 id="if-invalid">If the result is invalid</h2><ul class="learn-checklist"><li><strong>Do not open or install the file</strong> until you understand why.</li><li><strong>Check you used the right key.</strong> Many projects sign with a dedicated release key, not a personal one.</li><li><strong>Download the file and the signature again</strong> from the official source. A cut-off download breaks the signature.</li><li><strong>For pasted text,</strong> copy the block again without changes. Email clients sometimes rewrap lines or alter spaces.</li><li><strong>Still invalid?</strong> Contact the publisher through an official channel, and treat the file as untrusted.</li></ul><h2 id="verifysig-glossary">Beginner glossary</h2><dl class="glossary"><div><dt>Digital signature</dt><dd>A code made with a private key that anyone can check with the matching public key.</dd></div><div><dt>Detached signature</dt><dd>A signature stored in its own file, separate from the data it signs.</dd></div><div><dt>Clear-signed message</dt><dd>Readable text with the signature attached below it.</dd></div><div><dt>Public key</dt><dd>The key you use to check signatures. It cannot create them.</dd></div><div><dt>Fingerprint</dt><dd>The unique ID of a key. Confirm it before you trust a signature.</dd></div><div><dt>Release key</dt><dd>A key a project uses only to sign its downloads.</dd></div><div><dt>Checksum</dt><dd>A hash that proves a file is intact, but not who made it. See the <a href="/tools/hash-generator/">Hash Generator</a>.</dd></div></dl><h2 id="verifysig-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: how verification runs</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Library</dt><dd>OpenPGP.js 6.3.3, entirely in your browser.</dd></div><div><dt>Detached mode</dt><dd>The file is read as bytes into a binary message with <code>createMessage({ binary })</code>, the signature with <code>readSignature()</code>, then <code>verify()</code> checks them against the key.</dd></div><div><dt>Clear-signed mode</dt><dd><code>readCleartextMessage()</code> then <code>verify()</code>. Trailing spaces at line ends are ignored by the OpenPGP cleartext rules, other changes break the signature.</dd></div><div><dt>Result</dt><dd>Valid if at least one signature in the block verifies against the pasted key. The result shows the signer key ID and the fingerprint of the key you pasted.</dd></div><div><dt>Key input</dt><dd>One ASCII-armored public key. If a project publishes several signing keys, paste the one whose key ID matches the signature.</dd></div><div><dt>Network</dt><dd>None. Files, signatures and keys never leave your device.</dd></div></dl></div></details><h2 id="verifysig-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/sign/"><strong>PGP Sign</strong><span>Create your own clear-signed message with your private key.</span></a></li><li><a href="/verify/"><strong>PGP Verify</strong><span>Check a pasted clear-signed message in the main tool.</span></a></li><li><a href="/blog/how-to-share-public-key-verify-fingerprints/"><strong>Verify fingerprints</strong><span>How to be sure a key belongs to its owner.</span></a></li><li><a href="/verify-this-site/"><strong>Verify this site</strong><span>Check the signatures and hashes OnlinePGP publishes for its own files.</span></a></li></ul></div>
+        
                         <section class="faq-section" id="faq" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions</h2>
                 <div class="faq-list">
@@ -297,6 +317,14 @@
                     <div class="faq-answer">
                         <p>Yes. Use the <a href="/sign/">PGP Sign</a> page, or the Sign tab on the homepage, to clear-sign a message with your private key.</p>
                     </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is a valid signature enough to trust a download?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>It is strong evidence that the file is the original from the key owner. Trust it fully only after you have confirmed that the key belongs to the publisher, ideally from a source other than the download page.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is my signature valid in GnuPG but invalid here?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+                    <div class="faq-answer"><p>Most often the wrong file was selected, the signature belongs to a different key (check the key ID), or the signature is binary rather than armored text. Paste the armored .asc version and select the exact file that was signed.</p></div>
                 </details>
                 </div>
             </section>
