@@ -20,12 +20,16 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261209e",
-    "sri": "sha384-ydG1Ifg9KtyoqNLLMYxRkrwRqqAKj/zLRTt0zO8s0+N5LSRZcdY+uH/GHAT/Jn4Y"
+    "version": "20261209g",
+    "sri": "sha384-knVS4VGgsLz6eWEPU22D/+ZQzryITPwYxmxhWbKBfFaSQoqvVfMmiNAN0U0bpjEp"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
     "sri": "sha384-g/RE6snCXk8b9y+m56uaMLKZyfVwhYBfP31Yd2ifsR7k54XtgnyvMUhsEkPCPuUK"
+  },
+  "/asset/tools/data-breach-checker.js": {
+    "version": "20261209a",
+    "sri": "sha384-Jwhhp3+l1SGstV7JXJ61ZEuHJ5QsfG7PFfZGbdkxB6l8k4g5hWa1fN8fCrd4FCe8"
   },
   "/asset/tools/exif-remover.js": {
     "version": "20261209b",
@@ -42,6 +46,10 @@
   "/asset/tools/password-generator.js": {
     "version": "20261129c",
     "sri": "sha384-0yDNc5H8ZsbKKzMOnqtC5zU6YR0QNnvl2ywkpPb5pB8VW4drWxgh7NVjXHVzD+r6"
+  },
+  "/asset/tools/password-leak-checker.js": {
+    "version": "20261209a",
+    "sri": "sha384-HMVr91q0jUBiYixttmzXczUtlS76WcAbWMl5cWn2J8xCSkLSccXma0W0cUU6BDEE"
   },
   "/asset/tools/pgp-file-encryption.js": {
     "version": "6.3.3",
