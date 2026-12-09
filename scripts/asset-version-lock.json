@@ -3,6 +3,10 @@
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
   },
+  "/asset/guide.css": {
+    "version": "20261209a",
+    "sri": "sha384-3iUtqyGjYQ2igkCOswyj4MGFvemreA50QPdP7f7vGSZ8D0z73hWj0SL+xYdAU8fk"
+  },
   "/asset/learn.css": {
     "version": "20261209a",
     "sri": "sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV"

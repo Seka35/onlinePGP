@@ -840,6 +840,7 @@ ${jsonLd}
                         </div>
                     </li>
                     <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/guide/">Guide</a></li>
                 </ul>
             </nav>
         </div>
@@ -892,6 +893,7 @@ ${protonBoxHtml}
                 <li><a href="/verify/">Verify</a></li>
                 <li><a href="/tools/">Tools</a></li>
                 <li><a href="/blog/">Blog</a></li>
+                <li><a href="/guide/">Guide</a></li>
                 <li><a href="/privacy/">Privacy</a></li>
                 <li><a href="/terms/">Terms</a></li>
                 <li><a href="/disclaimer/">Disclaimer</a></li>
