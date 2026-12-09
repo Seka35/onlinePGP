@@ -21,7 +21,7 @@ const os = require('node:os');
 const assert = require('node:assert/strict');
 let pw;
 try { pw = require('playwright'); } catch (e) { try { pw = require('/workspace/pgptest/node_modules/playwright'); } catch (e2) { console.log('Playwright is not installed, skipping the browser test.'); process.exit(0); } }
-const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/image-steganography.js'));
+const Stego = require(path.join(__dirname, '../onlinepgp/asset/tools/stego-core.js'));
 
 const SITE = path.join(__dirname, '../onlinepgp');
 const FIX = path.join(__dirname, 'fixtures/stego');
@@ -50,7 +50,7 @@ const envs = [
     { name: 'ios-iphone14-webkit', browser: 'webkit', device: 'iPhone 14' }
 ].filter((e) => !only.length || only.some((o) => e.name.includes(o)));
 
-const images = fs.readdirSync(IMG_DIR).filter((n) => /\.(jpe?g|png|webp)$/i.test(n) && !/^live-/.test(n) && !/^cover-alpha/.test(n) || IMG_DIR === FIX && /^cover/.test(n)).sort();
+const images = fs.readdirSync(IMG_DIR).filter((n) => /\.(jpe?g|png|webp)$/i.test(n) && !/^live-/.test(n) && !/^ctf-/.test(n) && !/^cover-alpha/.test(n) || IMG_DIR === FIX && /^cover/.test(n)).sort();
 const fileToHide = fs.readFileSync(path.join(FIX, 'hidden.txt'));
 
 const results = [];
@@ -72,6 +72,7 @@ async function hide(page, coverPath, scenario) {
         await page.setInputFiles('#stegoHiddenFile', { name: 'key.asc', mimeType: 'application/pgp-keys', buffer: fileToHide });
     }
     if (scenario.pw) { await page.fill('#stegoEncPassword', scenario.pw); await page.fill('#stegoEncPassword2', scenario.pw); }
+    if (scenario.layout || scenario.raw) await setAdvanced(page, 'stegoEnc', scenario.layout || {}, scenario.raw);
     await page.click('#stegoEncodeBtn');
     await page.waitForFunction(() => {
         const r = document.getElementById('stegoEncResult');
@@ -86,11 +87,26 @@ async function hide(page, coverPath, scenario) {
     return fs.readFileSync(out);
 }
 
-async function reveal(page, png, name, password) {
+/* Opens the collapsed Advanced options and sets the method. */
+async function setAdvanced(page, prefix, layout, raw) {
+    const details = prefix === 'stegoEnc' ? '#stegoEncAdvanced' : '#stegoDecAdvanced';
+    assert.equal(await page.$eval(details, (d) => d.open), false, 'advanced options must be collapsed by default');
+    await page.click(details + ' > summary');
+    if (prefix === 'stegoDec') await page.check('input[name=stegoDecMode][value=' + (raw ? 'raw' : 'manual') + ']');
+    if (layout.bits) await page.selectOption('#' + prefix + 'Bits', String(layout.bits));
+    if (layout.channels) await page.selectOption('#' + prefix + 'Channels', layout.channels);
+    if (layout.order) await page.selectOption('#' + prefix + 'Order', layout.order);
+    if (layout.bitOrder) await page.selectOption('#' + prefix + 'BitOrder', layout.bitOrder);
+    if (layout.scramble) await page.check('#' + prefix + 'Scramble');
+    if (raw && prefix === 'stegoEnc') await page.check('#stegoEncRaw');
+}
+
+async function reveal(page, png, name, password, adv) {
     await page.goto(page.__base + '/tools/image-steganography/', { waitUntil: 'load' });
     await page.click('.stego-mode-btn[data-mode=decode]');
     await page.setInputFiles('#stegoDecInput', { name, mimeType: '', buffer: png });
     if (password) await page.fill('#stegoDecPassword', password);
+    if (adv) await setAdvanced(page, 'stegoDec', adv.layout || {}, adv.raw);
     await page.click('#stegoDecodeBtn');
     await page.waitForFunction(() => {
         const st = document.getElementById('stegoDecStatus');
@@ -105,6 +121,31 @@ async function reveal(page, png, name, password) {
             fileName: document.getElementById('stegoDecFileRow').hidden ? null : document.getElementById('stegoDecFileName').textContent
         };
     });
+}
+
+async function analyze(page, buf, name) {
+    await page.goto(page.__base + '/tools/image-steganography/', { waitUntil: 'load' });
+    await page.click('.stego-mode-btn[data-mode=analyze]');
+    await page.setInputFiles('#stegoAnaInput', { name, mimeType: '', buffer: buf });
+    await page.click('#stegoAnaBtn');
+    await page.waitForFunction(() => {
+        const st = document.getElementById('stegoAnaStatus');
+        return st && /success|error|warn/.test(st.className) || !document.getElementById('stegoAnaResult').hidden;
+    }, null, { timeout: 180000 });
+    return page.evaluate(() => ({
+        status: document.getElementById('stegoAnaStatus').className.replace('tool-status', '').trim(),
+        message: document.getElementById('stegoAnaStatus').textContent,
+        hits: Array.from(document.querySelectorAll('#stegoAnaHits .stego-hit')).map((h) => ({ label: h.querySelector('.stego-hit-label').textContent, title: h.querySelector('.stego-hit-title').textContent, badge: h.querySelector('.stego-badge').textContent })),
+        appended: document.getElementById('stegoAnaAppended').hidden ? null : document.getElementById('stegoAnaAppendedText').textContent,
+        chunks: document.getElementById('stegoAnaChunks').hidden ? [] : Array.from(document.querySelectorAll('#stegoAnaChunkRows tr')).map((r) => r.firstChild.textContent)
+    }));
+}
+
+async function download(page, selector) {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click(selector)]);
+    const out = path.join(os.tmpdir(), `stego-dl-${process.pid}-${Math.random().toString(36).slice(2)}`);
+    await dl.saveAs(out);
+    return { name: dl.suggestedFilename(), bytes: fs.readFileSync(out) };
 }
 
 async function checkPng(png, coverName) {
@@ -182,6 +223,81 @@ async function run() {
                 assert.equal(r.text, expect);
                 console.log(`ok   ${label}`);
             } catch (e) { failures++; console.log(`FAIL ${label}: ${e.message}`); }
+        }
+        // Advanced methods (first image only, they all share the same code path)
+        const advImg = path.join(IMG_DIR, images[0]);
+        const advanced = [
+            { id: 'b2,bgr,msb,yx + password, auto detected', kind: 'text', text: 'advanced \u00e9 method', pw: 'adv pw', layout: { bits: 2, channels: 'bgr', order: 'cols', bitOrder: 'lsb' }, expectLabel: 'b2,bgr,msb,yx' },
+            { id: 'scrambled order + password', kind: 'text', text: 'scrambled secret', pw: 'scramble pw', layout: { scramble: true }, wrongPw: 'not it' },
+            { id: 'file, b4,r', kind: 'file', layout: { bits: 4, channels: 'r' } },
+            { id: 'raw CTF b1,g,msb,xy', kind: 'text', text: 'flag{raw_' + env.name + '}', raw: true, layout: { channels: 'g', bitOrder: 'lsb' } }
+        ];
+        let rawPng = null;
+        for (const sc of advanced) {
+            const label = `${env.name} | ${images[0]} | advanced: ${sc.id}`;
+            try {
+                const page = await newPage();
+                const png = await hide(page, advImg, sc);
+                await page.close();
+                if (sc.raw) rawPng = png;
+                const page2 = await newPage();
+                const r = await reveal(page2, png, 'adv.png', sc.pw || '', sc.raw ? { raw: true, layout: sc.layout } : null);
+                if (sc.wrongPw) {
+                    const w = await reveal(page2, png, 'adv.png', sc.wrongPw);
+                    assert.notEqual(w.status, 'success', 'wrong password must fail');
+                }
+                await page2.close();
+                assert.equal(r.status, 'success', 'reveal failed: ' + r.message);
+                if (sc.raw) assert.ok(r.text.startsWith(sc.text), 'raw text: ' + r.text.slice(0, 40));
+                else if (sc.kind === 'text') assert.equal(r.text, sc.text);
+                else assert.match(r.fileName, /^key\.asc \(/);
+                if (sc.expectLabel) assert.match(r.message, new RegExp(sc.expectLabel));
+                results.push({ label, ok: true });
+                console.log(`ok   ${label}  -> "${r.message.slice(0, 90)}"`);
+            } catch (e) { failures++; results.push({ label, ok: false }); console.log(`FAIL ${label}: ${e.message}`); }
+        }
+        // Analyze (CTF) tab
+        const anaCases = [];
+        if (rawPng) anaCases.push(['raw CTF image made here', rawPng, (r) => { assert.equal(r.hits[0].label, 'b1,g,msb,xy'); assert.equal(r.hits[0].badge, 'FLAG'); }]);
+        for (const f of fs.readdirSync(FIX).filter((n) => /^ctf-.*\.png$/.test(n))) {
+            const want = f.replace(/^ctf-|\.png$/g, '');
+            anaCases.push(['third party ' + f, fs.readFileSync(path.join(FIX, f)), (r) => {
+                assert.ok(r.hits.length, 'no hit');
+                assert.equal(r.hits[0].label, want.split('_')[1].replace(/-/g, ','));
+            }]);
+        }
+        const zip = Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.alloc(300, 7)]);
+        anaCases.push(['PNG with a ZIP after IEND', Buffer.concat([fs.readFileSync(path.join(FIX, 'cover-rgb.png')), zip]), (r) => { assert.match(r.appended, /ZIP/); assert.ok(r.chunks.includes('IHDR')); }]);
+        anaCases.push(['JPEG with data after EOI', Buffer.concat([fs.readFileSync(path.join(FIX, 'cover.jpg')), Buffer.from('flag{after_the_jpeg_end}')]), (r) => { assert.match(r.appended, /after the end of the JPEG/); }]);
+        for (const [what, buf, check] of anaCases) {
+            const label = `${env.name} | analyze: ${what}`;
+            try {
+                const page = await newPage();
+                const r = await analyze(page, buf, 'suspect.png');
+                assert.notEqual(r.status, 'error', r.message);
+                check(r);
+                // bit plane viewer: next plane, then download it
+                await page.waitForFunction(() => /% of the pixels/.test(document.getElementById('stegoPlaneCaption').textContent), null, { timeout: 60000 });
+                await page.click('#stegoPlaneNext');
+                await page.waitForFunction(() => /Red plane, bit 1\..*% of the pixels/.test(document.getElementById('stegoPlaneCaption').textContent), null, { timeout: 60000 });
+                const plane = await download(page, '#stegoPlaneDownload');
+                assert.equal(plane.name, 'bitplane-r1.png');
+                assert.equal(plane.bytes.toString('latin1', 1, 4), 'PNG');
+                await page.fill('#stegoStrMin', '8');
+                await page.click('#stegoStrBtn');
+                await page.waitForFunction(() => !document.getElementById('stegoAnaStringsOut').hidden, null, { timeout: 60000 });
+                if (r.hits.length) {
+                    const hit = await download(page, '#stegoAnaHits .stego-hit-btn');
+                    assert.ok(hit.bytes.length > 0);
+                }
+                if (r.appended) {
+                    const ap = await download(page, '#stegoAppendedDownload');
+                    assert.ok(ap.bytes.length >= 24);
+                }
+                await page.close();
+                results.push({ label, ok: true });
+                console.log(`ok   ${label}  -> ${r.hits.length} hit(s)${r.hits[0] ? ', top ' + r.hits[0].label + ' ' + r.hits[0].badge : ''}${r.appended ? ', appended data' : ''}`);
+            } catch (e) { failures++; results.push({ label, ok: false }); console.log(`FAIL ${label}: ${e.message}`); }
         }
         // Error messages
         const msgCases = [

@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261209g-8c29e63641';
+const CACHE_VERSION = '20261209h-cba704881e';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -41,18 +41,20 @@ const PRECACHE_URLS = [
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",
-    "/asset/styles.css?v=20261209g",
+    "/asset/styles.css?v=20261209h",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/data-breach-checker.js?v=20261209a",
     "/asset/tools/exif-remover.js?v=20261209b",
     "/asset/tools/hash-generator.js?v=20261129c",
-    "/asset/tools/image-steganography.js?v=20261209e",
+    "/asset/tools/image-steganography.js?v=20261209i",
     "/asset/tools/password-generator.js?v=20261129c",
     "/asset/tools/password-leak-checker.js?v=20261209f",
     "/asset/tools/pgp-file-encryption.js?v=6.3.3",
     "/asset/tools/pgp-key-revocation-certificate.js?v=20261201a",
     "/asset/tools/pgp-key-viewer.js?v=6.3.3-1",
     "/asset/tools/pgp-qr-code.js?v=20261129a",
+    "/asset/tools/stego-analyze.js?v=20261209a",
+    "/asset/tools/stego-core.js?v=20261209a",
     "/asset/tools/verify-signature.js?v=6.3.3",
     "/asset/tools/video-metadata-remover.js?v=20261209c",
     "/asset/vendor/qrcode-generator.js?v=2.0.4",

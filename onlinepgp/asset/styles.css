@@ -3001,7 +3001,7 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
 .newsletter-page-card .btn { width: auto; }
 
 /* Image Steganography */
-.stego-modes { grid-template-columns: repeat(2, 1fr); }
+.stego-modes { grid-template-columns: repeat(3, 1fr); }
 .stego-step-label { display: block; margin: 1.1rem 0 0.35rem; font-weight: 700; color: var(--text-primary); font-size: 0.98rem; }
 .stego-tool .qr-hint { margin-bottom: 0.6rem; }
 .stego-tool [hidden] { display: none !important; }
@@ -3037,9 +3037,59 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
 .stego-warning svg { flex-shrink: 0; color: var(--warning); margin-top: 0.12rem; }
 .stego-warning p { margin: 0; }
 .stego-warning strong { color: var(--text-primary); }
+.stego-advanced { margin: 1rem 0 0.5rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: rgba(13, 21, 30, 0.55); }
+.stego-advanced > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 700; color: var(--text-secondary); font-size: 0.92rem; list-style-position: inside; }
+.stego-advanced[open] > summary { color: var(--text-primary); border-bottom: 1px solid var(--border-subtle); }
+.stego-advanced > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.stego-advanced > :last-child { margin-bottom: 1rem; }
+.stego-advanced > .qr-hint, .stego-advanced > .stego-kind { margin-top: 0.85rem; }
+.stego-adv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.85rem 0 0.5rem; }
+.stego-adv-grid label { display: flex; flex-direction: column; gap: 0.3rem; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); min-width: 0; }
+.stego-adv-grid select { width: 100%; min-width: 0; padding: 0.6rem 0.7rem; font-size: 0.9rem; }
+.stego-check { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0.6rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); cursor: pointer; }
+.stego-check input { flex-shrink: 0; margin: 0.2rem 0 0; width: 1.05rem; height: 1.05rem; }
+.stego-adv-grid select:disabled, .stego-check:has(input:disabled) { opacity: 0.5; }
+.stego-ana { margin-top: 1rem; display: grid; gap: 1rem; min-width: 0; }
+.stego-ana-box { min-width: 0; padding: 1rem 1.1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: rgba(13, 21, 30, 0.6); }
+.stego-ana-box h3 { margin: 0 0 0.5rem; font-size: 1.02rem; }
+.stego-ana-alert { border-color: rgba(251, 191, 36, 0.6); background: rgba(251, 191, 36, 0.08); }
+.stego-ana-box p { overflow-wrap: anywhere; }
+.stego-ana-empty { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
+.stego-ana-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 0; }
+.stego-ana-info div { min-width: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-input); }
+.stego-ana-info dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+.stego-ana-info dd { margin: 0.15rem 0 0; color: var(--text-primary); overflow-wrap: anywhere; font-size: 0.92rem; }
+.stego-hits { display: grid; gap: 0.75rem; }
+.stego-hit { min-width: 0; padding: 0.8rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-input); }
+.stego-hit-flag { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); }
+.stego-hit-file { border-color: rgba(96, 165, 250, 0.6); }
+.stego-hit-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.stego-hit-label { font-family: var(--font-mono); font-size: 0.88rem; color: var(--accent-bright); overflow-wrap: anywhere; }
+.stego-badge { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+.stego-hit-flag .stego-badge { background: var(--accent); color: #052218; }
+.stego-hit-title { margin: 0.45rem 0; font-size: 0.9rem; color: var(--text-primary); }
+.stego-hit-preview { margin: 0 0 0.6rem; padding: 0.55rem 0.7rem; max-height: 9rem; overflow: auto; white-space: pre-wrap; word-break: break-all; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; border-radius: var(--radius-sm, 6px); background: rgba(0, 0, 0, 0.35); color: var(--text-secondary); }
+.stego-tool .stego-hit-btn { display: inline-flex; width: auto; min-height: 38px; margin: 0; padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+.stego-plane-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.stego-plane-controls .downloadButton { width: auto; margin: 0; min-height: 40px; padding: 0.5rem 0.85rem; font-size: 0.85rem; }
+.stego-plane-controls select { padding: 0.55rem 0.7rem; font-size: 0.9rem; min-width: 0; }
+.stego-plane-view { display: flex; justify-content: center; padding: 0.5rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: #000; }
+.stego-plane-view canvas { display: block; max-width: 100%; height: auto; max-height: 70vh; image-rendering: pixelated; }
+.stego-chunk-table td.is-bad { color: var(--danger); font-weight: 700; }
+.stego-chunk-table td, .stego-chunk-table th { overflow-wrap: anywhere; }
+.stego-strings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.stego-strings-row label { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+.stego-strings-row input[type="number"] { width: 6rem; padding: 0.55rem 0.7rem; }
+.stego-strings-row .downloadButton { width: auto; margin: 0; min-height: 40px; padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+#stegoStrText { min-height: 12rem; font-family: var(--font-mono); font-size: 0.8rem; white-space: pre; overflow: auto; }
+.stego-plain-steps { padding-left: 1.3rem; }
+.stego-plain-steps li { margin-bottom: 0.55rem; line-height: 1.6; }
 @media (max-width: 767px) {
-    .stego-modes { grid-template-columns: 1fr 1fr; }
-    .stego-modes .qr-mode-btn { font-size: 0.82rem; padding: 0.5rem 0.4rem; }
+    .stego-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stego-modes .qr-mode-btn { font-size: 0.8rem; padding: 0.5rem 0.3rem; white-space: normal; line-height: 1.2; }
+    .stego-adv-grid { grid-template-columns: 1fr; }
+    .stego-ana-box { padding: 0.85rem 0.8rem; }
+    .stego-plane-controls select { flex: 1 1 7rem; }
     .stego-pass-grid { grid-template-columns: 1fr; gap: 0; }
     .stego-result { grid-template-columns: 1fr; }
     .stego-preview { max-width: 280px; margin: 0 auto; }
