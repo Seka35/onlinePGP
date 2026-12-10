@@ -46,6 +46,8 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 - [Offshore Hosting for Privacy: Which Country to Choose](https://onlinepgp.com/blog/offshore-hosting-privacy/): Iceland, Romania, Netherlands, Finland and Switzerland compared, with a FlokiNET review.
 - [Is RSA-2048 Broken? The 0.1 BTC Windscribe Challenge Explained](https://onlinepgp.com/blog/is-rsa-2048-broken/): Why nobody will crack the Windscribe wallet, what AI and quantum computers can do to RSA, and what it means for PGP keys.
 - [How to Hide a Secret in an Image](https://onlinepgp.com/blog/how-to-hide-secret-in-image/): Hide a PGP private key, a passphrase or a crypto seed phrase backup inside a PNG with steganography, step by step, with limits and password advice.
+- [Proton Drive vs Google Drive: Privacy, Pricing and Limits Compared](https://onlinepgp.com/blog/proton-drive-vs-google-drive/): End-to-end encrypted vs provider-readable cloud storage, Swiss vs US jurisdiction, pricing, features, limits and how to migrate
+- [Private AI Chatbots: ChatGPT Alternatives That Don't Train on Your Data](https://onlinepgp.com/blog/private-ai-chatbots/): What ChatGPT, Gemini and Copilot keep, how Proton Lumo, Duck.ai and local models protect chats, with a comparison table and safe-use tips
 - [Blog index](https://onlinepgp.com/blog/)
 - [Security Watch](https://onlinepgp.com/veille-cyber/): Weekly vulnerability recap.
 
