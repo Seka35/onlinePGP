@@ -3,6 +3,12 @@
   "source": "https://github.com/Seka35/onlinePGP",
   "files": [
     {
+      "path": "/asset/checklist.js",
+      "bytes": 4275,
+      "sha256": "8af4e3e6e4b222c3d9173ce15ffa2d40cbae6b14713f75ffa8e9e5322ecc419c",
+      "sri": "sha384-B6Sz1AH4fDofHy15mvGfdBVhqhobz04rbzOzAZ10LxE5DeC9tzXRFVRfT2uPfS8O"
+    },
+    {
       "path": "/asset/file-dropzone.js",
       "bytes": 5190,
       "sha256": "727b1d4b8f8c44aeef7902d18b1410d398b563b894604776394f06bd2a2a1883",
@@ -46,9 +52,9 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 103746,
-      "sha256": "93708b121c1ca80bf7a777b75f7dae4f06e9d807b805bbf84e9fc96360a661b0",
-      "sri": "sha384-QIqdNirhkkdiSyeh04giSRtJQwtV/s/GfuVXpeVcvLhuz9myY5rqOcKFJjQvE7XC"
+      "bytes": 106435,
+      "sha256": "63b2e1e61871b03292347d2745a2c8db8dfe357b5aa0ee618aae7144051b1b88",
+      "sri": "sha384-rWr1lQdFqb2KbmclPuXGBcPDDpBn0PPr7Gj/5qkxKgvaNePbj1FkO1WwUHEkunw3"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -154,9 +160,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7580,
-      "sha256": "1d5219cd7a26d19ffff3fc5b3e0466db5a5c758962639909a78ffec3a00059f3",
-      "sri": "sha384-2E0HUNa2TQqBsj58uvH/tkwHBVN5KRlg8XlMv5WVAShmassdPgcfD3f1xVfLqP5g"
+      "bytes": 7619,
+      "sha256": "c5140e73b016e26516105aee73915a40133208551b08c4276ee007e2d7c2918b",
+      "sri": "sha384-UMgkGrv9bWKBmDru0yhEZGO8aLBAVhji7Kp1jr89ZL9HXYMOwoAOrtcDS0eVfpOH"
     },
     {
       "path": "/manifest.webmanifest",
