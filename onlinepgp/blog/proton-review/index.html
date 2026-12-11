@@ -68,7 +68,7 @@
                 }
         },
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-10",
         "mainEntityOfPage": "https://onlinepgp.com/blog/proton-review/"
 }
     </script>
@@ -115,6 +115,22 @@
                         "acceptedAnswer": {
                                 "@type": "Answer",
                                 "text": "Subject lines are not end-to-end encrypted, because they sit in the OpenPGP header. Mail to a non-Proton address is not end-to-end encrypted unless you use OpenPGP keys or Proton's password-protected email feature."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Does Proton have a private cloud storage option?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. Proton Drive encrypts files, file names and folder metadata end to end, and its free plan includes 5 GB. Read the Proton Drive vs Google Drive comparison for limits and pricing."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Does Proton have an AI assistant?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes, Proton Lumo. Proton says it keeps no logs of chats, does not train on them and encrypts saved history so only you can read it. See Private AI Chatbots for how it compares."
                         }
                 }
         ]
@@ -185,7 +201,7 @@
                         <li><a href="#proton-mail">Proton Mail</a></li>
                         <li><a href="#proton-vpn">Proton VPN</a></li>
                         <li><a href="#proton-pass">Proton Pass</a></li>
-                        <li><a href="#other-proton-apps">Drive and other apps</a></li>
+                        <li><a href="#other-proton-apps">Drive, Lumo and other apps</a></li>
                         <li><a href="#comparisons">Comparisons</a></li>
                         <li><a href="#limits">Honest limits</a></li>
                         <li><a href="#using-proton-with-onlinepgp">Using Proton with OnlinePGP</a></li>
@@ -199,7 +215,7 @@
                 <div class="article-meta">By <strong>OnlinePGP Editorial Team</strong> &bull; Published <time datetime="2026-12-01">December 1, 2026</time> &bull; 13 min read</div>
                 <img class="article-hero-img" src="/static/blog/proton-review-hero.webp" alt="A locked envelope inside a shield beside a key, illustrating encrypted email and privacy tools" width="1200" height="630">
                 <aside class="affiliate-disclosure">
-                    <p>Disclosure: This article includes affiliate links to Proton Mail, Proton VPN and Proton Pass. If you subscribe through those links, OnlinePGP may earn a commission, at no extra cost to you. We still checked the claims below against official documentation and public security notices. Every affiliate link is marked with an Affiliate link label.</p>
+                    <p>Disclosure: This article includes affiliate links to Proton Mail, Proton VPN, Proton Pass, Proton Drive and Proton Lumo. If you subscribe through those links, OnlinePGP may earn a commission, at no extra cost to you. We still checked the claims below against official documentation and public security notices. Every affiliate link is marked with an Affiliate link label.</p>
                 </aside>
                 <p>If you want an encrypted inbox that still speaks OpenPGP, a VPN with a real free plan, and a password manager under the same account, Proton is one of the few companies that offers all three. This Proton Mail review also covers Proton VPN and Proton Pass, then compares them with Gmail, Outlook, Tuta, NordVPN, ExpressVPN, Mullvad, 1Password, Bitwarden and LastPass.</p>
                 <p>The short version is simple. Proton is not the only serious privacy option, and some rivals beat it on a single feature. Taken together, Swiss jurisdiction, zero-access encryption, built-in OpenPGP, open-source apps, and a nonprofit foundation as primary shareholder make it a strong default, especially if you already care about PGP.</p>
@@ -229,8 +245,13 @@
                 <p>Bitwarden remains an excellent open-source manager with a genuine free plan and an optional self-hosted server. 1Password is polished and adds a Secret Key on top of the master password, but it is not open source and does not offer a lasting free plan (its Canadian parent, AgileBits Inc., documents a paid product). LastPass still exists, but its <a href="https://blog.lastpass.com/posts/notice-of-recent-security-incident" target="_blank" rel="noopener">December 2022 security notice</a> is a fact you should know: an attacker copied a backup of customer vault data. LastPass said website URLs were stored unencrypted, while usernames, passwords and secure notes remained encrypted with AES-256 and could be decrypted only with each user's master password.</p>
                 <p>If you want a Swiss-hosted, open-source vault next to Proton Mail, try <a href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22558&amp;url_id=1416&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Pass</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
 
-                <h2 id="other-proton-apps">Drive and other apps</h2>
-                <p>Proton also offers Proton Drive for end-to-end encrypted file storage in the same account, and it lists other apps such as Calendar on its site. We do not have affiliate offers for those products, so this is only context. If you already use Mail, VPN or Pass, Drive is the obvious place for backups you do not want a conventional cloud host to read.</p>
+                <h2 id="other-proton-apps">Drive, Lumo and other apps</h2>
+                <p>Proton also offers <strong>Proton Drive</strong> for end-to-end encrypted file storage in the same account, and <strong>Proton Lumo</strong>, a private AI assistant. If you already use Mail, VPN or Pass, these are the natural next steps.</p>
+                <ul>
+                    <li><strong>Proton Drive:</strong> files, file names and folder metadata are encrypted on your device, and Proton says it cannot read them. The free plan includes 5 GB. See our full <a href="/blog/proton-drive-vs-google-drive/">Proton Drive vs Google Drive</a> comparison for pricing, limits and how to migrate, or <a href="https://go.getproton.me/aff_c?offer_id=43&amp;aff_id=22558&amp;url_id=1401&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">try Proton Drive</a> <span class="affiliate-label">Affiliate link</span>.</li>
+                    <li><strong>Proton Lumo:</strong> an AI assistant that, according to Proton, keeps no logs of your chats, does not train on them and stores your history with zero-access encryption. We compare it with ChatGPT, Gemini, Copilot, Duck.ai and local models in <a href="/blog/private-ai-chatbots/">Private AI Chatbots</a>, or you can <a href="https://go.getproton.me/aff_c?offer_id=68&amp;aff_id=22558&amp;url_id=1567&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">try Lumo</a> <span class="affiliate-label">Affiliate link</span>.</li>
+                    <li><strong>Calendar and other apps</strong> exist as well, but we do not have affiliate offers for them, so this is only context.</li>
+                </ul>
 
                 <h2 id="comparisons">Comparisons</h2>
                 <p>The tables below use public documentation, not lab benchmarks or unpublished subscriber counts. A "Yes" means the official documentation supports the claim. Competitors are named in plain text, without promotional links. Where a rival is genuinely strong, the cell says so.</p>
@@ -464,6 +485,8 @@
                         <li><a href="https://go.getproton.me/aff_c?offer_id=76&amp;aff_id=22558&amp;url_id=1714&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Mail</a> <span class="affiliate-label">Affiliate link</span>: Encrypted email with built-in OpenPGP. A free plan is available.</li>
                         <li><a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton VPN</a> <span class="affiliate-label">Affiliate link</span>: A no-logs VPN with a free plan, limited to one device and 10 countries.</li>
                         <li><a href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22558&amp;url_id=1416&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Pass</a> <span class="affiliate-label">Affiliate link</span>: An encrypted, open-source password vault in the same account.</li>
+                        <li><a href="https://go.getproton.me/aff_c?offer_id=43&amp;aff_id=22558&amp;url_id=1401&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Drive</a> <span class="affiliate-label">Affiliate link</span>: End-to-end encrypted cloud storage. A free plan with 5 GB is available. <a href="/blog/proton-drive-vs-google-drive/">Compare it with Google Drive</a>.</li>
+                        <li><a href="https://go.getproton.me/aff_c?offer_id=68&amp;aff_id=22558&amp;url_id=1567&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Proton Lumo</a> <span class="affiliate-label">Affiliate link</span>: A private AI assistant. You can try it as a guest. <a href="/blog/private-ai-chatbots/">Read the private AI guide</a>.</li>
                     </ul>
                 </div>
 
@@ -478,6 +501,11 @@
                 <p>Proton says all of its apps are open source and independently audited, and it publishes audit reports. Proton also maintains OpenPGP.js, the open-source library this site uses in the browser.</p>
                 <h3>What are the main limits of Proton Mail?</h3>
                 <p>Subject lines are not end-to-end encrypted, because they sit in the OpenPGP header. Mail to a non-Proton address is not end-to-end encrypted unless you use OpenPGP keys or Proton's password-protected email feature.</p>
+
+                <h3>Does Proton have a private cloud storage option?</h3>
+                <p>Yes. Proton Drive encrypts files, file names and folder metadata end to end, and its free plan includes 5 GB. Read the <a href="/blog/proton-drive-vs-google-drive/">Proton Drive vs Google Drive</a> comparison for limits and pricing.</p>
+                <h3>Does Proton have an AI assistant?</h3>
+                <p>Yes, Proton Lumo. Proton says it keeps no logs of chats, does not train on them and encrypts saved history so only you can read it. See <a href="/blog/private-ai-chatbots/">Private AI Chatbots</a> for how it compares.</p>
 
                 <div class="cta-box">
                     <h3>Try It Now with OnlinePGP.com</h3>
