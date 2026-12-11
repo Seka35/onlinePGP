@@ -1,4 +1,8 @@
 {
+  "/asset/checklist.js": {
+    "version": "20261211a",
+    "sri": "sha384-B6Sz1AH4fDofHy15mvGfdBVhqhobz04rbzOzAZ10LxE5DeC9tzXRFVRfT2uPfS8O"
+  },
   "/asset/file-dropzone.js": {
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
@@ -28,8 +32,8 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261209h",
-    "sri": "sha384-QIqdNirhkkdiSyeh04giSRtJQwtV/s/GfuVXpeVcvLhuz9myY5rqOcKFJjQvE7XC"
+    "version": "20261211b",
+    "sri": "sha384-rWr1lQdFqb2KbmclPuXGBcPDDpBn0PPr7Gj/5qkxKgvaNePbj1FkO1WwUHEkunw3"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",

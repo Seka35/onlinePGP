@@ -1,0 +1,3 @@
+# The free checklist is no longer a public file. It is sent by email after the
+# visitor asks for it on /guide/. Old links land on the request form.
+RedirectMatch 302 ^/static/guide/onlinepgp-privacy-quick-checklist\.pdf$ https://onlinepgp.com/guide/#free-checklist
