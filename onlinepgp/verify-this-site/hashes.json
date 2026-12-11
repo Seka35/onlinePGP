@@ -9,6 +9,12 @@
       "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
     },
     {
+      "path": "/asset/guide.css",
+      "bytes": 16749,
+      "sha256": "af38c8cd52fb0cad0d9b92a7a4019dbaf2014ba2ff6420d2e1e04e7f84ab9f51",
+      "sri": "sha384-jK2X8oXx4Gu9RUQgz/Ov9FczImvj+FoSUF0jyV+u43PHrl+4kMUxJBJAGelVl+qi"
+    },
+    {
       "path": "/asset/learn.css",
       "bytes": 9574,
       "sha256": "62419f2667d2f9352e8d4e7c8f0249c4bbfc27a6c55b148f31a1a1da8edeeb69",
