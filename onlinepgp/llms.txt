@@ -31,6 +31,7 @@ OnlinePGP (https://onlinepgp.com/) is a browser-based PGP toolkit. Cryptographic
 
 - [Traceless: The Practical Privacy & Security Playbook](https://onlinepgp.com/guide/): An 88 page illustrated PDF guide on online privacy and security, with a 30 day action plan and printable checklists. Includes a free 1 page checklist.
 - [Traceless Advanced: The Expert Privacy & OPSEC Field Manual](https://onlinepgp.com/guide/advanced/): A 121 page illustrated PDF manual for readers who know the basics, with real commands, configs and verification steps, written by Seka Tbisla
+- [Traceless AI: Use AI Without Leaking Your Data](https://onlinepgp.com/guide/ai/): An 83 page illustrated PDF guide on using AI safely, comparing what ten AI services keep, with settings, local models, prompt injection and deepfake scam defenses, written by Seka Tbisla
 - [What Is PGP and How Does It Work?](https://onlinepgp.com/blog/what-is-pgp/)
 - [How to Generate a PGP Key Safely](https://onlinepgp.com/blog/how-to-generate-pgp-key/)
 - [How to Encrypt and Decrypt a Message with PGP](https://onlinepgp.com/blog/how-to-encrypt-decrypt-pgp/)
