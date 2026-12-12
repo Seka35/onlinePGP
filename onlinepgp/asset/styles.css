@@ -3321,3 +3321,40 @@ html.is-offline img[src^="https://"] { visibility: hidden; }
 
 /* Long inline code (hashes, URLs) wraps instead of running off narrow screens */
 main p code, main li code { overflow-wrap: anywhere; }
+
+/* Guide highlight in the desktop header and the mobile tab bar */
+@media (min-width: 768px) {
+    .nav-links > li:has(> a[href="/guide/"]) { order: 1; }
+    .nav-links a[href="/guide/"] {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.38rem 0.95rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--accent-gradient);
+        color: #052218;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25), 0 4px 14px rgba(16, 185, 129, 0.22);
+        transition: filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-links a[href="/guide/"]:hover {
+        color: #052218;
+        filter: brightness(1.08);
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 6px 18px rgba(16, 185, 129, 0.32);
+    }
+    .nav-links a[href="/guide/"]:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+    .nav-links a[href="/guide/"][aria-current="page"] {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: var(--accent-bright);
+        color: var(--accent-bright);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .nav-links a[href="/guide/"][aria-current="page"]:hover { color: var(--accent-bright); filter: none; }
+}
+@media (max-width: 767px) {
+    .mobile-tabbar a[href="/guide/"] { color: #f2fff9; }
+    .mobile-tabbar a[href="/guide/"] svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+    .mobile-tabbar a[href="/guide/"][aria-current="page"] { color: #ffffff; background: rgba(5, 34, 24, 0.22); }
+}
