@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Turn a PGP fingerprint, public key, openpgp4fpr: URI or keys.openpgp.org link into a scannable QR code for business cards and key signing. 100% client-side.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261212d" integrity="sha384-/kWkaJ3Ia1yIOiialr/dH4sPHLNcIZSoUWM+XgNnPBYQpWZFJUKUftRL1VHVevzL" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -189,7 +189,7 @@
     </section>
     <main class="container">
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; PGP QR Code Generator</div>
-        <section class="tool-panel qr-tool" aria-label="PGP QR Code Generator">
+                <section class="tool-panel qr-tool" aria-label="PGP QR Code Generator">
             <div class="qr-modes" role="tablist" aria-label="QR code content type">
                 <button type="button" class="qr-mode-btn active" role="tab" aria-selected="true" data-mode="fingerprint">Fingerprint</button>
                 <button type="button" class="qr-mode-btn" role="tab" aria-selected="false" data-mode="pubkey">Public key</button>
@@ -259,12 +259,27 @@
             </aside>
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
+        <aside class="checklist-card" id="free-checklist" aria-labelledby="checklist-card-title-pgp-qr-code">
+            <div class="checklist-card-head">
+                <svg class="checklist-card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <div>
+                    <p class="checklist-kicker">Free PDF</p>
+                    <p class="checklist-title" id="checklist-card-title-pgp-qr-code">24 privacy actions on one page</p>
+                </div>
+            </div>
+            <p class="checklist-lead">Get the Privacy Quick Checklist by email. Tick one box a day. <a href="/#free-checklist">Get the free checklist</a> or read about the <a href="/guide/">Traceless guide</a>.</p>
+        </aside>
         <article class="card">
-            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">PGP QR codes in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>PNG and SVG export</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A generator that turns your key fingerprint, your public key or a keyserver link into a QR code that a phone can scan.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Checking a key means comparing a long fingerprint. A QR code makes it instant and typo-free, on a business card, a slide or a screen.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Your fingerprint or public key (never the private key). You can get both from the <a href="/tools/pgp-key-viewer/">PGP Key Reader</a>.</dd></div></dl></div>
-            <h2>What the PGP QR Code Generator Does</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="learn-quick-heading">PGP QR codes in 30 seconds</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>PNG and SVG export</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A generator that turns your key fingerprint, your public key or a keyserver link into a QR code that a phone can scan.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>Checking a key means comparing a long fingerprint. A QR code makes it instant and typo-free, on a business card, a slide or a screen.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Your fingerprint or public key (never the private key). You can get both from the <a href="/tools/pgp-key-viewer/">PGP Key Reader</a>.</dd></div></dl></div>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>What the PGP QR Code Generator Does</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>Verifying a PGP key means checking its full fingerprint, and reading 40 hexadecimal characters out loud is slow and error prone. A QR code removes that friction: the other person scans it and gets your exact fingerprint, your full public key, or a link to it, with no typo possible.</p>
             <p>This tool encodes a fingerprint as an <code>openpgp4fpr:</code> URI, the format used by <a href="https://www.openkeychain.org/" target="_blank" rel="noopener noreferrer">OpenKeychain</a> and other OpenPGP apps, a complete ASCII-armored public key for offline import, a <a href="https://keys.openpgp.org/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> lookup link, or any short text such as a signed message. It runs entirely in your browser with a small open source QR library hosted on this site, and refuses private keys.</p>
-            <h2>How to Create a PGP QR Code</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>How to Create a PGP QR Code</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -299,7 +314,9 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <p><strong>Runs locally.</strong> The QR code is drawn in your browser. No fingerprint, key or text is uploaded, and private keys are blocked.</p>
             </aside>
-            <h2>Where to Use Your PGP QR Code</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Where to Use Your PGP QR Code</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ul>
                 <li><strong>Business cards and CVs:</strong> print your fingerprint QR next to your email so recruiters, clients and journalists can verify your key in seconds.</li>
                 <li><strong>Conference talks:</strong> show the code on your last slide so the audience can fetch and verify your key on the spot.</li>
@@ -307,11 +324,14 @@
                 <li><strong>In-person verification with OpenKeychain:</strong> scan an <code>openpgp4fpr:</code> code to import the key and mark it as confirmed in one step.</li>
                 <li><strong>Email signatures and contact pages:</strong> link the code to your keys.openpgp.org entry so anyone can download your current public key.</li>
             </ul>
-            <h2>Security Notes</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Security Notes</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>A QR code only proves something when it reaches the other person through a channel they trust, such as a card you hand over or a slide you present yourself. A fingerprint QR posted next to an unverified key on the same website adds little. Never encode a private key, and remember that anyone who can see the code can read it: a QR code is an encoding, not encryption. To check what a key contains before you share it, open it in the <a href="/tools/pgp-key-viewer/">PGP Key Viewer</a>.</p>
             <p>Learn more in <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Share Your Public Key and Verify Fingerprints</a> and <a href="/blog/common-pgp-mistakes/">Common PGP Mistakes</a>, or explore <a href="/tools/">all security tools</a>.</p>
 
             <div class="learn-guide"><h2 id="qr-which-mode">Which mode should I choose?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Mode</th><th scope="col" role="columnheader">What the QR contains</th><th scope="col" role="columnheader">Best for</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Fingerprint</th><td data-label="What the QR contains" role="cell"><code>openpgp4fpr:</code> followed by your 40 or 64 character fingerprint, about 52 bytes.</td><td data-label="Best for" role="cell">Business cards, CVs, slides, key signing parties. Small and easy to scan.</td></tr><tr role="row"><th scope="row" role="rowheader">Public key</th><td data-label="What the QR contains" role="cell">Your full armored public key.</td><td data-label="Best for" role="cell">Offline import when the other person has no internet. Large, so RSA keys may not fit.</td></tr><tr role="row"><th scope="row" role="rowheader">Link</th><td data-label="What the QR contains" role="cell">A keys.openpgp.org lookup link built from your email or fingerprint.</td><td data-label="Best for" role="cell">Email signatures and contact pages, so people always fetch your current key.</td></tr><tr role="row"><th scope="row" role="rowheader">Free text</th><td data-label="What the QR contains" role="cell">Any short text you type.</td><td data-label="Best for" role="cell">A short signed statement, a Wi-Fi note, a URL.</td></tr></tbody></table></div><aside class="callout callout--tip"><p class="callout-title">The safest pattern</p><p>Put the <strong>fingerprint</strong> QR on something you hand over yourself, like a printed card. The other person downloads your key from a keyserver, then scans your card to confirm the fingerprint. Two separate channels must agree.</p></aside><h2 id="qr-print">Printing and sharing tips</h2><ul class="learn-checklist"><li><strong>Scan before you print.</strong> Test with OpenKeychain or your phone camera at the final size.</li><li><strong>Use SVG for print</strong> so the code stays sharp at any size, and PNG for screens and messages.</li><li><strong>Keep the white border.</strong> The generator adds the standard quiet zone of 4 modules around the code. Do not crop it.</li><li><strong>Dark on light.</strong> Keep black on white or a strong contrast. Inverted or low-contrast codes often fail.</li><li><strong>Write the fingerprint as text too</strong>, in groups of four, for people who cannot scan.</li></ul><p class="compare-caption">Higher correction survives scratches and logos better, but holds less data. Auto picks Q for fingerprints and L for large keys.</p><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Error correction</th><th scope="col" role="columnheader">Damage it survives</th><th scope="col" role="columnheader">Max data (bytes)</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">L (Low)</th><td data-label="Damage it survives" role="cell">About 7%</td><td data-label="Max data (bytes)" role="cell">2,953</td></tr><tr role="row"><th scope="row" role="rowheader">M (Medium)</th><td data-label="Damage it survives" role="cell">About 15%</td><td data-label="Max data (bytes)" role="cell">2,331</td></tr><tr role="row"><th scope="row" role="rowheader">Q (Quartile)</th><td data-label="Damage it survives" role="cell">About 25%</td><td data-label="Max data (bytes)" role="cell">1,663</td></tr><tr role="row"><th scope="row" role="rowheader">H (High)</th><td data-label="Damage it survives" role="cell">About 30%</td><td data-label="Max data (bytes)" role="cell">1,273</td></tr></tbody></table></div><aside class="callout callout--danger"><p class="callout-title">Never encode a private key</p><p>A photo of a QR code is a copy of its content. The tool blocks any PRIVATE KEY BLOCK, and you should never print or photograph one.</p></aside><h2 id="qr-glossary">Beginner glossary</h2><dl class="glossary"><div><dt>Fingerprint</dt><dd>The unique ID of a PGP key, 40 hexadecimal characters for most keys.</dd></div><div><dt><code>openpgp4fpr:</code></dt><dd>A URI format for fingerprints that OpenPGP apps such as OpenKeychain understand.</dd></div><div><dt>Error correction</dt><dd>Extra data inside the QR code that lets it scan even when part of it is damaged.</dd></div><div><dt>QR version</dt><dd>The size of the grid, from 1 (21 by 21 modules) to 40 (177 by 177). More data needs a higher version.</dd></div><div><dt>Module</dt><dd>One black or white square of the code.</dd></div><div><dt>Quiet zone</dt><dd>The empty white margin around the code that scanners need to find it.</dd></div></dl><h2 id="qr-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: library, encoding and output</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Library</dt><dd>qrcode-generator by Kazuhiko Arase (MIT license), served from this site. No external API.</dd></div><div><dt>Encoding</dt><dd>Byte mode. The version is chosen automatically as the smallest one that fits the payload and the error correction level.</dd></div><div><dt>Fingerprint mode</dt><dd>Spaces are removed and a fingerprint is extracted from a pasted public key with OpenPGP.js. The payload is upper-case hexadecimal after <code>openpgp4fpr:</code>.</dd></div><div><dt>Safety check</dt><dd>Any input containing PRIVATE KEY BLOCK is refused before encoding.</dd></div><div><dt>Output</dt><dd>PNG drawn on a canvas at 256 to 2048 pixels, or a vector SVG, both with a 4 module quiet zone.</dd></div><div><dt>Network</dt><dd>None. Works offline once the page is loaded.</dd></div></dl></div></details><h2 id="qr-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/tools/pgp-key-viewer/"><strong>PGP Key Reader</strong><span>Find and check your fingerprint before you make the code.</span></a></li><li><a href="/blog/how-to-share-public-key-verify-fingerprints/"><strong>Share your key and verify fingerprints</strong><span>Why two channels beat one.</span></a></li><li><a href="/pgp-key-generator/"><strong>PGP Key Generator</strong><span>No key yet? Create one in your browser.</span></a></li><li><a href="/verify-this-site/"><strong>Verify this site</strong><span>See OnlinePGP's own fingerprint and how to check it.</span></a></li></ul></div>
+</div></details>
 
             <aside class="proton-affiliate-card proton-affiliate-inline" data-proton-placement="content" aria-label="Proton Mail affiliate offer">
                 <div class="proton-affiliate-icon" aria-hidden="true">
@@ -326,8 +346,9 @@
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
-            <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-                <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="faq-heading">Frequently Asked Questions</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                
                 <div class="faq-list">
                 <details class="faq-item">
                     <summary>What is an openpgp4fpr: QR code?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -375,6 +396,7 @@
                 </details>
                 </div>
             </section>
+</div></details>
         </article>
         <section>
             <h2>Related Tools</h2>

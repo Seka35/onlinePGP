@@ -3358,3 +3358,65 @@ main p code, main li code { overflow-wrap: anywhere; }
     .mobile-tabbar a[href="/guide/"] svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
     .mobile-tabbar a[href="/guide/"][aria-current="page"] { color: #ffffff; background: rgba(5, 34, 24, 0.22); }
 }
+
+/* Collapsible secondary sections (mobile accordions, open on desktop) */
+details.fold {
+    margin: 0 0 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--bg-card, rgba(13, 21, 30, 0.7));
+}
+details.fold > summary.fold-summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0.7rem 1rem;
+    color: var(--text-primary);
+}
+details.fold > summary.fold-summary::-webkit-details-marker { display: none; }
+details.fold > summary.fold-summary::marker { content: ""; }
+details.fold > summary.fold-summary > h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    text-align: left;
+}
+details.fold .fold-chevron {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--border-accent);
+    border-radius: 6px;
+    color: var(--accent-bright);
+    transition: transform 0.15s ease;
+}
+details.fold[open] > summary .fold-chevron { transform: rotate(180deg); }
+details.fold > summary.fold-summary:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -2px; border-radius: 8px; }
+details.fold > .fold-body { padding: 0 1rem 1rem; }
+details.fold > .fold-body > :first-child { margin-top: 0; }
+details.fold > .fold-body > section,
+details.fold > .fold-body > aside { margin-bottom: 0; }
+.guide-tip {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: rgba(13, 21, 30, 0.6);
+}
+.guide-tip p { margin: 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.55; }
+.guide-tip strong { color: var(--text-primary); }
+@media (min-width: 768px) {
+    details.fold:not([open])::details-content { content-visibility: visible; display: block; }
+    details.fold > summary.fold-summary { cursor: default; min-height: 0; padding: 1.25rem 1.25rem 0.25rem; }
+    details.fold > summary.fold-summary > h2 { font-size: 1.35rem; }
+    details.fold .fold-chevron { display: none; }
+    details.fold > .fold-body { padding: 0.25rem 1.25rem 1.25rem; }
+}

@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Create a PGP revocation certificate in your browser with OpenPGP.js. Signed with your private key, never uploaded. Download revoke.asc and learn how to publish it.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261212d" integrity="sha384-/kWkaJ3Ia1yIOiialr/dH4sPHLNcIZSoUWM+XgNnPBYQpWZFJUKUftRL1VHVevzL" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -198,7 +198,7 @@
     </section>
     <main class="container">
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; PGP Revocation Certificate</div>
-        <section class="tool-panel" aria-label="PGP Key Revocation Certificate">
+                <section class="tool-panel" aria-label="PGP Key Revocation Certificate">
             <aside class="tool-status warn" style="display:block;">
                 Never paste a private key on a website you do not trust. This tool runs locally in your browser and does not upload the key. For higher assurance, install the OnlinePGP app and generate the certificate offline, or use GnuPG on an offline computer.
             </aside>
@@ -259,12 +259,27 @@
             </div>
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
+        <aside class="checklist-card" id="free-checklist" aria-labelledby="checklist-card-title-pgp-key-revocation-certificate">
+            <div class="checklist-card-head">
+                <svg class="checklist-card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <div>
+                    <p class="checklist-kicker">Free PDF</p>
+                    <p class="checklist-title" id="checklist-card-title-pgp-key-revocation-certificate">24 privacy actions on one page</p>
+                </div>
+            </div>
+            <p class="checklist-lead">Get the Privacy Quick Checklist by email. Tick one box a day. <a href="/#free-checklist">Get the free checklist</a> or read about the <a href="/guide/">Traceless guide</a>.</p>
+        </aside>
         <article class="card">
-            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Revocation certificates in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>Works offline</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A small signed file that says "this PGP key must no longer be used". You create it now and keep it hidden until you need it.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>If your private key is stolen, or you lose it or forget its passphrase, this file is the only way to warn everyone to stop encrypting to that key.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Your private key and its passphrase, ideally on a device you trust, offline. Creating the certificate publishes nothing.</dd></div></dl></div>
-            <h2>What is a PGP revocation certificate?</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="learn-quick-heading">Revocation certificates in 30 seconds</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>Works offline</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>A small signed file that says "this PGP key must no longer be used". You create it now and keep it hidden until you need it.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>If your private key is stolen, or you lose it or forget its passphrase, this file is the only way to warn everyone to stop encrypting to that key.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Your private key and its passphrase, ideally on a device you trust, offline. Creating the certificate publishes nothing.</dd></div></dl></div>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>What is a PGP revocation certificate?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>A revocation certificate is a small file signed with your private key. Once it is imported and published, OpenPGP software treats the key as revoked. People should stop encrypting to it, and they can still use the key to verify old signatures or, if they have the matching private key, to decrypt old messages.</p>
             <p>Only the owner of the private key can create this certificate, unless you previously designated another key as a revoker. Generating the certificate does not revoke the key by itself. Nothing leaves this page, and nothing is sent to a keyserver, until you publish the result.</p>
-            <h2>How do I revoke a PGP key?</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>How do I revoke a PGP key?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -299,7 +314,9 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <p><strong>Keep revoke.asc offline.</strong> Anyone who has the certificate can publish it and revoke the key. They still cannot decrypt your messages or sign in your name.</p>
             </aside>
-            <h2>How to apply the certificate</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>How to apply the certificate</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>In GnuPG, import the certificate, export the now-revoked public key, and send it to a keyserver:</p>
             <pre class="command-block"><code>gpg --import revoke.asc
 gpg --armor --export YOUR_FINGERPRINT &gt; revoked-public-key.asc
@@ -308,6 +325,7 @@ gpg --keyserver hkps://keys.openpgp.org --send-keys YOUR_FINGERPRINT</code></pre
             <p>You can generate a certificate in advance, even if the key is still fine. That is useful if you later lose the passphrase or the private key. Create the file while you still have access, store it offline, and publish it only if the key must be retired.</p>
             <p>Learn more in <a href="/blog/how-to-generate-pgp-key/">How to Generate a PGP Key Safely</a> and <a href="/blog/how-to-read-a-pgp-key/">How to Read a PGP Key</a>, or explore <a href="/tools/">all security tools</a>.</p>
             <div class="learn-guide"><h2 id="revoke-when">When do you need it?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Situation</th><th scope="col" role="columnheader">Reason to choose</th><th scope="col" role="columnheader">What happens next</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Your laptop or key file was stolen, or you think someone copied it</th><td data-label="Reason to choose" role="cell">Key material has been compromised</td><td data-label="What happens next" role="cell">Publish the revocation at once and create a new key. Old signatures made after the theft should not be trusted.</td></tr><tr role="row"><th scope="row" role="rowheader">You made a new key and want contacts to move to it</th><td data-label="Reason to choose" role="cell">Key is superseded</td><td data-label="What happens next" role="cell">Publish the revocation together with your new public key, and sign the announcement with the new key.</td></tr><tr role="row"><th scope="row" role="rowheader">You stopped using PGP or this email address</th><td data-label="Reason to choose" role="cell">Key is retired and no longer used</td><td data-label="What happens next" role="cell">Publish it so nobody keeps sending you messages you cannot read.</td></tr><tr role="row"><th scope="row" role="rowheader">You lost the private key or forgot the passphrase</th><td data-label="Reason to choose" role="cell">Use the certificate you prepared earlier</td><td data-label="What happens next" role="cell">You can no longer create a new certificate, so the one you stored in advance is your only option.</td></tr></tbody></table></div><aside class="callout callout--tip"><p class="callout-title">The best time is right after creating your key</p><p>Generate the certificate the same day you create a key pair, while you still have the key and remember the passphrase. Then store it offline. You hope you never need it.</p></aside><h2 id="revoke-storage">Where to keep revoke.asc</h2><div class="learn-dodont"><div class="is-do"><h3>Do</h3><ul><li>A USB stick in a drawer or a safe at home.</li><li>A printed copy on paper (it is short text), stored with your important documents.</li><li>An encrypted vault, such as a password manager attachment, separate from the key itself.</li></ul></div><div class="is-avoid"><h3>Avoid</h3><ul><li>Your downloads folder or desktop, where malware or other people can find it.</li><li>Email, chat or a public Git repository.</li><li>Exactly the same place as your private key: if both are stolen, you lose control of both at once.</li></ul></div></div><aside class="callout callout--info"><p class="callout-title">What a revocation does and does not do</p><ul><li>It <strong>does</strong> tell OpenPGP software to stop encrypting to the key and to flag it as revoked.</li><li>It <strong>does not</strong> delete the key from keyservers or from the computers of people who already have it. They see it as revoked once they refresh it.</li><li>It <strong>does not</strong> stop anyone from decrypting old messages if they have the private key. Revocation is a warning, not a remote wipe.</li></ul></aside><h2 id="revoke-glossary">Beginner glossary</h2><dl class="glossary"><div><dt>Revocation</dt><dd>Officially marking a key as no longer valid.</dd></div><div><dt>Revocation certificate</dt><dd>The signed file that carries that statement, often named <code>revoke.asc</code>.</dd></div><div><dt>Keyserver</dt><dd>A public directory of PGP keys, such as keys.openpgp.org.</dd></div><div><dt>WKD</dt><dd>Web Key Directory: publishing your key on your own email domain so mail apps find it automatically.</dd></div><div><dt>Designated revoker</dt><dd>Another key that you authorized in advance to revoke yours.</dd></div><div><dt>Fingerprint</dt><dd>The unique 40-character ID of a key. Check it to be sure you revoke the right one.</dd></div></dl><h2 id="revoke-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: what OpenPGP.js produces</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Library</dt><dd>OpenPGP.js 6.3.3, running in your browser. The key is unlocked with <code>decryptKey()</code>, then revoked with <code>revokeKey()</code>.</dd></div><div><dt>Output 1</dt><dd>The revocation certificate: a key revocation signature (signature type 0x20) over the primary key, exported in ASCII armor.</dd></div><div><dt>Output 2</dt><dd>The revoked public key: your public key with that signature attached, ready to replace the published copy.</dd></div><div><dt>Reason codes</dt><dd>0 no reason, 1 superseded, 2 compromised, 3 retired, stored in the Reason for Revocation subpacket with your optional comment.</dd></div><div><dt>Scope</dt><dd>The whole primary key is revoked, so all its subkeys and user IDs stop being valid. Revoking only one subkey or one user ID needs desktop GnuPG.</dd></div><div><dt>Network</dt><dd>None. Nothing is uploaded or sent to a keyserver. Publishing is a manual step you control.</dd></div></dl></div></details><h2 id="revoke-learn-more">Keep learning</h2><ul class="learn-links"><li><a href="/tools/pgp-key-viewer/"><strong>PGP Key Reader</strong><span>Paste the revoked public key to confirm it shows as revoked, with its reason.</span></a></li><li><a href="/pgp-key-generator/"><strong>PGP Key Generator</strong><span>Create the replacement key pair.</span></a></li><li><a href="/blog/how-to-share-public-key-verify-fingerprints/"><strong>Share your public key and verify fingerprints</strong><span>How to announce a new key to your contacts.</span></a></li><li><a href="/blog/common-pgp-mistakes/"><strong>Common PGP mistakes</strong><span>Not having a revocation certificate is one of them.</span></a></li></ul></div>
+</div></details>
             <aside class="proton-affiliate-card proton-affiliate-inline" data-proton-placement="content" aria-label="Proton Pass affiliate offer">
                 <div class="proton-affiliate-icon" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -334,8 +352,9 @@ gpg --keyserver hkps://keys.openpgp.org --send-keys YOUR_FINGERPRINT</code></pre
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
-            <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-                <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="faq-heading">Frequently Asked Questions</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                
                 <div class="faq-list">
                 <details class="faq-item">
                     <summary>Can anyone revoke my PGP key?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -383,6 +402,7 @@ gpg --keyserver hkps://keys.openpgp.org --send-keys YOUR_FINGERPRINT</code></pre
                 </details>
                 </div>
             </section>
+</div></details>
         </article>
         <section>
             <h2>Related Tools</h2>
