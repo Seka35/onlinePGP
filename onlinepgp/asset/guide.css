@@ -298,3 +298,28 @@
 .guide-audit-steps li::before { content: counter(audit); position: absolute; left: 0; top: 0.05rem; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--border-accent); background: rgba(16, 185, 129, 0.14); color: var(--accent-bright); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; }
 .guide-audit-steps strong { color: var(--text-primary); }
 @media (min-width: 860px) { .guide-audit-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; padding: 1.75rem; } }
+
+/* Payment methods shown under the buy buttons */
+.guide-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0.85rem 0 0; }
+.guide-pay-label { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
+.guide-pay-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.guide-pay-list li { margin: 0; padding: 0; }
+.guide-pay-list li::before { content: none; }
+.guide-pay-chip { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; height: 26px; min-width: 40px; padding: 0 0.45rem; border: 1px solid var(--border-subtle); border-radius: 6px; background: rgba(255, 255, 255, 0.05); }
+.guide-pay-chip svg { display: block; flex: 0 0 auto; }
+.guide-pay-crypto-text { color: var(--text-secondary); font-size: 0.76rem; font-weight: 600; }
+.guide-pay-center { justify-content: center; }
+.guide-tier .guide-pay { margin-top: 0.7rem; }
+.guide-tier .guide-pay-label { display: none; }
+.guide-cta-action { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; }
+.guide-cta-action .guide-pay { margin-top: 0; }
+.guide-cta-action .guide-pay-label { display: none; }
+@media (min-width: 760px) {
+    .guide-cta-inner .guide-cta-action { flex: 0 0 auto; align-items: center; }
+    .guide-cta-inner .guide-cta-action .btn { width: auto; }
+}
+
+/* Link to the advanced manual in the /guide/ hero */
+.guide-advanced-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; margin: 0.95rem 0 0; padding: 0.6rem 0.85rem; border: 1px solid var(--border-accent); border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.08); font-size: 0.93rem; line-height: 1.45; }
+.guide-advanced-link span { color: var(--text-secondary); }
+.guide-advanced-link a { color: var(--accent-bright); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
