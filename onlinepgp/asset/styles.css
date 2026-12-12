@@ -3330,7 +3330,7 @@ main p code, main li code { overflow-wrap: anywhere; }
         align-items: center;
         padding: 0.38rem 0.95rem;
         border: 1px solid transparent;
-        border-radius: 999px;
+        border-radius: 8px;
         background: var(--accent-gradient);
         color: #052218;
         font-weight: 700;
