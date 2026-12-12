@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Free steganography online: hide text in an image with AES-256, decode it, or scan any image for CTF like zsteg and Stegsolve, all in your browser.">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261212d" integrity="sha384-/kWkaJ3Ia1yIOiialr/dH4sPHLNcIZSoUWM+XgNnPBYQpWZFJUKUftRL1VHVevzL" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
     <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -262,7 +262,7 @@
     </section>
     <main class="container">
         <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Image Steganography</div>
-        <section class="tool-panel stego-tool" aria-label="Image Steganography">
+                <section class="tool-panel stego-tool" aria-label="Image Steganography">
             <div class="qr-modes stego-modes" role="tablist" aria-label="Choose an action">
                 <button type="button" class="qr-mode-btn stego-mode-btn active" role="tab" aria-selected="true" data-mode="encode">Hide data</button>
                 <button type="button" class="qr-mode-btn stego-mode-btn" role="tab" aria-selected="false" data-mode="decode">Reveal data</button>
@@ -499,9 +499,22 @@
             </aside>
         </section>
         <div class="ad-slot" aria-label="Advertisement"></div>
+        <aside class="checklist-card" id="free-checklist" aria-labelledby="checklist-card-title-image-steganography">
+            <div class="checklist-card-head">
+                <svg class="checklist-card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <div>
+                    <p class="checklist-kicker">Free PDF</p>
+                    <p class="checklist-title" id="checklist-card-title-image-steganography">24 privacy actions on one page</p>
+                </div>
+            </div>
+            <p class="checklist-lead">Get the Privacy Quick Checklist by email. Tick one box a day. <a href="/#free-checklist">Get the free checklist</a> or read about the <a href="/guide/">Traceless guide</a>.</p>
+        </aside>
         <article class="card">
-            <div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><h2 id="learn-quick-heading">Steganography in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>CTF analyzer included</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>Steganography hides a message or a small file inside the pixels of an ordinary picture. The picture looks exactly the same.</dd></div><div class="learn-fact"><dt>Why use it</dt><dd>Nobody even knows there is a secret. With a password, the hidden data is also encrypted, so finding it is not enough to read it.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>A photo, your message, and ideally a password. You get a PNG to keep or send as a file. Nothing is uploaded.</dd></div></dl></div>
-            <h2>What Is Image Steganography?</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="learn-quick-heading">Steganography in 30 seconds</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<div class="learn-quick"><p class="learn-quick-title">Beginner guide</p><ul class="learn-badges"><li>Beginner friendly</li><li>Runs in your browser</li><li>Free, no account</li><li>CTF analyzer included</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>Steganography hides a message or a small file inside the pixels of an ordinary picture. The picture looks exactly the same.</dd></div><div class="learn-fact"><dt>Why use it</dt><dd>Nobody even knows there is a secret. With a password, the hidden data is also encrypted, so finding it is not enough to read it.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>A photo, your message, and ideally a password. You get a PNG to keep or send as a file. Nothing is uploaded.</dd></div></dl></div>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>What Is Image Steganography?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>Steganography is the art of hiding a message inside something that looks ordinary. This steganography online tool lets you hide text in an image, or hide a message or a small file in an image, and it includes the steganography decoder to get it back. It works on the pixels of a picture. Each pixel has a red, a green and a blue value from 0 to 255. The tool only changes the last bit of those values (the least significant bit, or LSB), so a color moves by at most 1 out of 255. The difference is invisible to the eye, but the bits spell out your hidden data.</p>
             <p>Everything happens locally in your browser with the Canvas and Web Crypto APIs. Your image, your secret and your password never leave your device, and the page keeps working offline once loaded.</p>
             <div class="learn-guide"><ol class="learn-flow" aria-label="How hidden data travels"><li class="is-secret"><strong>Your secret</strong>a message or a small file</li><li><strong>Password</strong>encrypts it with AES-256</li><li><strong>Cover image</strong>hides it in the pixels</li><li><strong>PNG file</strong>looks like the same picture</li><li><strong>Send as a file</strong>never as a photo</li><li><strong>Reveal data</strong>the recipient reads it back</li></ol>
@@ -513,7 +526,9 @@
                 <div><dt>Bit plane</dt><dd>One bit of one color, taken from every pixel and shown as a black and white picture. Bit plane 0 is the LSB. Looking at bit planes is how experts spot hidden data.</dd></div>
                 <div><dt>Steganography decoder</dt><dd>A tool that reads the hidden bits back. The Reveal data tab is the decoder for images made here, and the Analyze (CTF) tab searches images made with other tools.</dd></div>
             </dl></div>
-            <h2>How to Hide a Message in an Image</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>How to Hide a Message in an Image</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ol class="howto-steps" data-cols="4">
                 <li class="howto-step">
                     <span class="howto-badge" aria-hidden="true">1</span>
@@ -544,9 +559,13 @@
                     </div>
                 </li>
             </ol>
-            <h2>Steganography Decoder: Decode Steganography Online</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Steganography Decoder: Decode Steganography Online</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>To decode steganography online, switch to <strong>Reveal data</strong>, choose the PNG created by this tool, type the password if one was used, and click REVEAL HIDDEN DATA. A hidden message appears with a copy button. A hidden file is offered for download with its original name. If the password is wrong, or if the image was modified, the tool says so clearly instead of showing garbage.</p>
-            <h2>Keep the Image as a PNG: What Destroys Hidden Data</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Keep the Image as a PNG: What Destroys Hidden Data</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <aside class="stego-warning">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                 <p><strong>Never send the image as a photo.</strong> WhatsApp, Instagram, Facebook, Messenger, X and most social networks recompress photos, which destroys the hidden data. Always send it as a <strong>file or document</strong> (in WhatsApp: attach, then Document), by email attachment, or through a cloud drive.</p>
@@ -564,7 +583,9 @@
                         </tbody>
                     </table>
                 </div>
-            <h2>How Much Data Can an Image Hold?</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>How Much Data Can an Image Hold?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>The tool uses 3 bits per pixel (one in red, one in green, one in blue). The capacity in bytes is therefore <code>width x height x 3 / 8</code>, minus a small header of 10 bytes (plus 48 bytes when a password is used, and the file name when you hide a file). For example, a <strong>1920 x 1080 image holds about 750 KB</strong>, which is plenty for a long text, a PGP private key (about 5 KB) or a small PDF.</p>
                 <div class="table-wrap">
                     <table class="compare-table compare-table--stack" role="table">
@@ -579,10 +600,14 @@
                     </table>
                 </div>
             <p><strong>Upload limits:</strong> cover images up to 20 MB and 16.7 megapixels (4096 x 4096), and hidden files up to 5 MB. These limits keep the tool fast and avoid crashing the browser tab, especially on phones. If you need more room, use a larger image, or compress the file into a ZIP archive first.</p>
-            <h2>Steganography Is Not Encryption: Use a Password</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Steganography Is Not Encryption: Use a Password</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>Steganography hides the <em>existence</em> of a message. It does not protect its content on its own: anyone who suspects an image and runs a steganography decoder can read unprotected data. Statistical analysis can also detect that the least significant bits were modified. That is why the tool offers a password.</p>
             <p>When you set a password, the tool derives a 256-bit key with PBKDF2-SHA256 (600,000 iterations and a random salt), then encrypts your data with AES-256-GCM and a random IV before hiding it. AES-GCM also authenticates the data, so a wrong password or a modified image is detected. Use a long, unique passphrase, for example one made with our <a href="/tools/password-generator/">Password &amp; Passphrase Generator</a>. For messages meant for a specific person, the strongest option is still public key encryption: <a href="/encrypt/">encrypt the message with PGP</a> first, then hide the armored block in an image.</p>
-            <h2>Use Cases: Hidden Backups of Keys and Passphrases</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Use Cases: Hidden Backups of Keys and Passphrases</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ul>
                 <li><strong>Backup of a PGP private key.</strong> <a href="/pgp-key-generator/">Generate a PGP key pair</a>, then hide the armored private key (it is already protected by its own passphrase) inside a family photo. Pair it with a <a href="/tools/pgp-key-revocation-certificate/">revocation certificate</a> stored somewhere else.</li>
                 <li><strong>Passphrase or recovery codes.</strong> Store a password manager emergency kit or 2FA recovery codes in an image that does not look like a backup.</li>
@@ -598,6 +623,7 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <p><strong>Runs locally.</strong> Hiding, encryption and decoding run in your browser. Nothing is uploaded, and you can check the open source code on GitHub. To learn more about how the site keeps your data on your device, read <a href="/blog/is-online-pgp-safe/">Is Online PGP Safe?</a> and <a href="/blog/common-pgp-mistakes/">Common PGP Mistakes</a>.</p>
             </aside>
+</div></details>
 
             <aside class="proton-affiliate-card proton-affiliate-inline" data-proton-placement="content" aria-label="Proton Mail affiliate offer">
                 <div class="proton-affiliate-icon" aria-hidden="true">
@@ -625,7 +651,8 @@
                     <span class="affiliate-label">Affiliate link</span>
                 </div>
             </aside>
-            <h2>Advanced Options: Choose Your LSB Steganography Method</h2>
+            <details class="fold"><summary class="fold-summary"><h2>Advanced Options: Choose Your LSB Steganography Method</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>Most people never need this part. The default method (1 bit in red, green and blue, pixels read row by row) hides your data invisibly and is what every older image made with this tool uses. If you want more room, want to match a CTF challenge, or want to make detection harder, open <strong>Advanced options</strong> in the Hide data tab.</p>
                 <div class="table-wrap">
                     <table class="compare-table compare-table--stack" role="table">
@@ -641,7 +668,9 @@
                     </table>
                 </div>
             <p>The method is saved in the header of the hidden data, so you do not need to remember it: the Reveal data tab detects it automatically. The only exceptions are raw mode (there is no header) and the scrambled order, which is found only when you type the right password.</p>
-            <h2>Analyze an Image for CTF: zsteg Online and Stegsolve Online</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2>Analyze an Image for CTF: zsteg Online and Stegsolve Online</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <p>The <strong>Analyze (CTF)</strong> tab is for images that were not made with this tool, for example a Capture The Flag challenge or a picture you find suspicious. It works like two well known command line tools, right in your browser, with nothing to install:</p>
             <ol class="stego-plain-steps">
                 <li><strong>Choose the image</strong> and click ANALYZE IMAGE. The heavy work runs in the background with a progress bar, so the page stays responsive even on a phone.</li>
@@ -649,14 +678,20 @@
                 <li><strong>Look at the bit planes.</strong> The <em>bit plane viewer</em> works like <em>Stegsolve online</em>: step through the 32 planes (8 bits of red, green, blue and alpha) with PREV and NEXT, and download any plane as a PNG.</li>
                 <li><strong>Check the end of the file and the strings.</strong> Data glued after the end of a PNG or JPEG is detected and offered for download, and you can list every readable string with your own minimum length.</li>
             </ol>
-            <h2 id="stego-under-the-hood">Under the hood, for experts</h2>
+</div></details>
+            <details class="fold"><summary class="fold-summary"><h2 id="stego-under-the-hood">Under the hood, for experts</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <details class="learn-hood"><summary>Technical details: scan coverage, notation, header format, scrambled order</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Scan coverage</dt><dd>bits 1 to 4, channels r, g, b, a, rgb, bgr and rgba (alpha only when the image really uses it), xy and yx, lsb and msb, which is 80 to 112 layouts. Each layout is decoded on its first 4096 bytes and scored: flag patterns such as <code>flag{</code> or <code>CTF{</code> first, then magic numbers (PNG, JPEG, GIF, ZIP, PDF, GZIP, 7z, RAR, BZIP2, ELF, PGP armor), then printable runs.</dd></div><div><dt>Notation</dt><dd>results use the zsteg labels, for example <code>b2,bgr,msb,yx</code>. Like zsteg, <code>lsb</code> means the first extracted bit becomes the highest bit of each byte, so this tool's default method is <code>b1,rgb,lsb,xy</code>.</dd></div><div><dt>Header format</dt><dd>magic <code>OPGS</code>, a version byte, a flags byte, then for non default methods two layout bytes, then the length and, with a password, a 16 byte salt, a 12 byte IV and the PBKDF2 iteration count. The data is encrypted with AES-256-GCM (PBKDF2-SHA256, 600,000 iterations) and the header is authenticated as additional data. Images made before these options keep the version 1 header and still decode the same way.</dd></div><div><dt>Scrambled order</dt><dd>a key is derived from the password with PBKDF2-SHA256 (100,000 iterations, fixed salt), and drives a 4 round Feistel permutation over the pixel indexes. This is extra obscurity on top of the encryption, not a replacement for it.</dd></div><div><dt>Appended data</dt><dd>the file structure is walked (PNG chunks up to IEND, JPEG markers up to EOI, GIF trailer, RIFF size for WebP) and anything after the end is reported with its offset, size and file type. PNG chunks are listed with their CRC check and tEXt and iTXt content.</dd></div><div><dt>Privacy</dt><dd>the image is decoded with a built in PNG decoder or the browser canvas and never leaves your device. You can check the code on GitHub.</dd></div></dl></div></details>
+</div></details>
 
-            <h2 id="stego-learn-more">Keep learning</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="stego-learn-more">Keep learning</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+
             <ul class="learn-links"><li><a href="/blog/how-to-hide-secret-in-image/"><strong>How to hide a secret in an image</strong><span>A step by step example with a real photo and a password.</span></a></li><li><a href="/tools/exif-remover/"><strong>Metadata Remover and EXIF Viewer</strong><span>Clean the GPS and camera data of your cover photo first.</span></a></li><li><a href="/tools/pgp-file-encryption/"><strong>PGP File Encryption</strong><span>Encrypt a file for one person before you hide it.</span></a></li></ul>
+</div></details>
 
-            <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-                <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <details class="fold"><summary class="fold-summary"><h2 id="faq-heading">Frequently Asked Questions</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+                
                 <div class="faq-list">
                 <details class="faq-item">
                     <summary>Is my image uploaded to a server?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -762,6 +797,7 @@
                 </details>
                 </div>
             </section>
+</div></details>
         </article>
         <section>
             <h2>Related Tools</h2>

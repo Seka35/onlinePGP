@@ -27,7 +27,7 @@
     <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/asset/styles.css?v=20261212d" integrity="sha384-/kWkaJ3Ia1yIOiialr/dH4sPHLNcIZSoUWM+XgNnPBYQpWZFJUKUftRL1VHVevzL" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -500,8 +500,37 @@
 
         <div class="ad-slot" aria-label="Advertisement"></div>
 
+        <aside class="checklist-card" id="free-checklist" aria-labelledby="checklist-card-title">
+            <div class="checklist-card-head">
+                <svg class="checklist-card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <div>
+                    <p class="checklist-kicker">Free PDF</p>
+                    <h2 class="checklist-title" id="checklist-card-title">24 privacy actions on one page</h2>
+                </div>
+            </div>
+            <p class="checklist-lead">Get the Privacy Quick Checklist by email. Tick one box a day. <a href="/guide/">About the Traceless guide</a></p>
+            <form class="checklist-form" action="/api/checklist/subscribe.php" method="post">
+                <div class="checklist-fields">
+                    <div class="checklist-row">
+                        <label for="cl-email-home" class="sr-only">Email address</label>
+                        <input type="email" id="cl-email-home" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                        <button type="submit">Send it to me</button>
+                    </div>
+                    <label class="checklist-consent" for="cl-consent-home"><input type="checkbox" id="cl-consent-home" name="consent" value="1" required><span>Email me the checklist, then occasional emails about the guide and privacy tips. Unsubscribe anytime. See our <a href="/privacy/#checklist">privacy policy</a>.</span></label>
+                    <div class="checklist-hp" aria-hidden="true"><label for="cl-website-home">Leave this field empty</label><input type="text" id="cl-website-home" name="website" tabindex="-1" autocomplete="off"></div>
+                    <input type="hidden" name="ts" value="">
+                </div>
+                <p class="checklist-status" role="status" aria-live="polite"></p>
+            </form>
+        </aside>
+
+        <aside class="guide-tip" aria-label="Traceless privacy guides">
+            <p><strong>Want a step by step plan for your accounts, phone and passwords?</strong> The <a href="/guide/">Traceless privacy guide</a> gives clear actions in priority order. If you already know the basics, <a href="/guide/advanced/">Traceless Advanced</a> goes further with real commands and verification steps.</p>
+        </aside>
+
+<details class="fold"><summary class="fold-summary"><h2>How does OnlinePGP work?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
         <section>
-            <h2>How does OnlinePGP work?</h2>
+            
             <p>OnlinePGP runs OpenPGP.js in your browser so you can generate a key pair, encrypt or decrypt a message, and sign or verify text without sending keys or message contents to our server.</p>
             <div class="steps-grid">
                 <div class="step-card">
@@ -527,36 +556,15 @@
                 <p style="font-size:0.88rem;color:var(--text-secondary);text-align:center;margin-top:0.5rem;">This is an animation: use the tool above to encrypt for real.</p>
             </div>
         </section>
+</div></details>
 
-        <section class="card learn-quick" aria-labelledby="learn-quick-heading"><p class="learn-quick-title">New to PGP? Start here</p><h2 id="learn-quick-heading">PGP in 30 seconds</h2><ul class="learn-badges"><li>Beginner friendly</li><li>100% in your browser</li><li>Free, no account</li><li>Open source</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>PGP is a free, open standard to encrypt and sign messages. Each person has two keys: a public key to share and a private key to keep secret.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>It keeps messages private end to end, even when they travel over email or chat services you do not control, and it proves who wrote them. Journalists, developers and security teams use it every day.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Nothing but this page. Create a key pair in the Generate Keys tab above, share your public key, and you are ready to receive encrypted messages.</dd></div></dl></section>
-        <section class="card learn-guide" aria-labelledby="learn-guide-heading"><h2 id="learn-guide-heading">How PGP works, explained simply</h2><p>Think of your <strong>public key</strong> as an open padlock that you give to everyone, and your <strong>private key</strong> as the only key that opens it. Anyone can lock a message with your padlock. Only you can open it.</p><ol class="learn-flow" aria-label="How PGP encryption works"><li><strong>Your message</strong>readable text</li><li><strong>Recipient public key</strong>locks it, like a padlock anyone can close</li><li><strong>Encrypted block</strong>safe on email, chat or any channel</li><li class="is-secret"><strong>Recipient private key</strong>plus passphrase: the only key that opens it</li><li><strong>Readable again</strong>only on the recipient's side</li></ol><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you want to do</th><th scope="col" role="columnheader">Key you need</th><th scope="col" role="columnheader">Whose key</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="/encrypt/">Encrypt</a> a message</th><td data-label="Key you need" role="cell">Public key</td><td data-label="Whose key" role="cell">The recipient's</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/decrypt/">Decrypt</a> a message</th><td data-label="Key you need" role="cell">Private key and its passphrase</td><td data-label="Whose key" role="cell">Yours (you are the recipient)</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/sign/">Sign</a> a message</th><td data-label="Key you need" role="cell">Private key and its passphrase</td><td data-label="Whose key" role="cell">Yours (you are the author)</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/verify/">Verify</a> a signature</th><td data-label="Key you need" role="cell">Public key</td><td data-label="Whose key" role="cell">The author's</td></tr></tbody></table></div><h2 id="home-which-tool">Which OnlinePGP tool do I need?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">I want to</th><th scope="col" role="columnheader">Use this tool</th><th scope="col" role="columnheader">What you need</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Get my own PGP keys</th><td data-label="Use this tool" role="cell"><a href="/pgp-key-generator/">PGP Key Generator</a></td><td data-label="What you need" role="cell">A name, an email and a strong passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Send a secret message</th><td data-label="Use this tool" role="cell"><a href="/encrypt/">PGP Encrypt</a></td><td data-label="What you need" role="cell">The recipient's public key.</td></tr><tr role="row"><th scope="row" role="rowheader">Read a message sent to me</th><td data-label="Use this tool" role="cell"><a href="/decrypt/">PGP Decrypt</a></td><td data-label="What you need" role="cell">My private key and passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Prove I wrote a message</th><td data-label="Use this tool" role="cell"><a href="/sign/">PGP Sign</a></td><td data-label="What you need" role="cell">My private key and passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Check who wrote a message</th><td data-label="Use this tool" role="cell"><a href="/verify/">PGP Verify</a></td><td data-label="What you need" role="cell">The author's public key.</td></tr><tr role="row"><th scope="row" role="rowheader">Encrypt or decrypt a file (.gpg, .pgp)</th><td data-label="Use this tool" role="cell"><a href="/tools/pgp-file-encryption/">PGP File Encryption</a></td><td data-label="What you need" role="cell">A public key or a password.</td></tr><tr role="row"><th scope="row" role="rowheader">Check a key before trusting it</th><td data-label="Use this tool" role="cell"><a href="/tools/pgp-key-viewer/">PGP Key Reader</a></td><td data-label="What you need" role="cell">The public key block.</td></tr><tr role="row"><th scope="row" role="rowheader">Check a download is genuine</th><td data-label="Use this tool" role="cell"><a href="/tools/verify-signature/">Signature Verifier</a> or <a href="/tools/hash-generator/">Hash Generator</a></td><td data-label="What you need" role="cell">The file and its signature or checksum.</td></tr><tr role="row"><th scope="row" role="rowheader">Create a strong passphrase</th><td data-label="Use this tool" role="cell"><a href="/tools/password-generator/">Password Generator</a></td><td data-label="What you need" role="cell">Nothing.</td></tr></tbody></table></div><h2 id="home-first-steps">Your first steps with PGP</h2><ul class="learn-checklist"><li><strong>Generate your key pair</strong> with a strong passphrase, then download and back up both keys.</li><li><strong>Publish your public key</strong> on keys.openpgp.org (see the steps below) and on your website or profile.</li><li><strong>Exchange keys with a contact</strong> and compare fingerprints with them by voice or in person.</li><li><strong>Send your first encrypted message</strong>, and ask them to reply encrypted to your public key.</li><li><strong>Prepare a revocation certificate</strong> with the <a href="/tools/pgp-key-revocation-certificate/">revocation tool</a>, in case your key is ever lost or stolen.</li></ul><aside class="callout callout--warn"><p class="callout-title">The three rules that keep you safe</p><ul><li>Never share your <strong>private key</strong> or passphrase.</li><li>Always confirm a new contact's <strong>fingerprint</strong> before trusting their key.</li><li>Keep a <strong>backup</strong> of your private key: without it, encrypted messages are lost forever.</li></ul></aside><h2 id="home-glossary">PGP glossary for beginners</h2><dl class="glossary"><div><dt>Public key</dt><dd>The half of a key pair you share freely. Others use it to encrypt to you and to check your signatures.</dd></div><div><dt>Private key</dt><dd>The secret half. It decrypts messages sent to you and creates your signatures. Never share it.</dd></div><div><dt>Passphrase</dt><dd>The password that protects your private key file, so a stolen copy is useless without it.</dd></div><div><dt>Plaintext / ciphertext</dt><dd>The readable message before encryption, and the scrambled result after.</dd></div><div><dt>ASCII armor</dt><dd>The text form of PGP data, between BEGIN and END lines, so it can be pasted anywhere.</dd></div><div><dt>Fingerprint</dt><dd>The unique ID of a key. Compare it with the owner to be sure a key is really theirs.</dd></div><div><dt>OpenPGP</dt><dd>The open standard behind PGP. GnuPG, Proton Mail, Thunderbird and OnlinePGP all speak it.</dd></div><div><dt>Encryption</dt><dd>Locking a message so only the owner of the right private key can read it.</dd></div><div><dt>Digital signature</dt><dd>A proof, made with a private key, that a message comes from its author and was not changed.</dd></div><div><dt>Keyserver</dt><dd>A public directory of keys, such as keys.openpgp.org.</dd></div><div><dt>GnuPG (GPG)</dt><dd>The free desktop program that implements OpenPGP. Keys and messages from OnlinePGP work with it.</dd></div></dl><h2 id="home-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: architecture and trust model</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Architecture</dt><dd>A static website. There is no application server, database or API that receives your keys or messages.</dd></div><div><dt>Cryptography</dt><dd>OpenPGP.js 6.3.3 for all PGP operations, and the browser's Web Crypto API for randomness and hashing.</dd></div><div><dt>Keys</dt><dd>OpenPGP v4, RSA 2048-bit primary key and encryption subkey, private key protected with AES-256 and iterated and salted S2K.</dd></div><div><dt>Messages</dt><dd>Encryption uses SEIPD v1 with AES-256 (AEAD disabled for compatibility with older GnuPG and plugins). Signatures use the cleartext framework, with SHA-512 for keys made here.</dd></div><div><dt>Code integrity</dt><dd>Every script and stylesheet is loaded with Subresource Integrity (SHA-384). The hashes are published on <a href="/verify-this-site/">Verify this site</a>, and the code is open source on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener">GitHub</a>.</dd></div><div><dt>Offline use</dt><dd>Installable as an app (PWA). After one visit, the tools work without a network connection.</dd></div><div><dt>Threat model</dt><dd>Good for everyday privacy and learning. For high-risk use, prefer an offline computer with GnuPG, since any website depends on the browser and device it runs on.</dd></div></dl></div></details></section>
-        <aside class="checklist-card" aria-labelledby="checklist-card-title">
-            <div class="checklist-card-head">
-                <svg class="checklist-card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-                <div>
-                    <p class="checklist-kicker">Free PDF</p>
-                    <h2 class="checklist-title" id="checklist-card-title">24 privacy actions on one page</h2>
-                </div>
-            </div>
-            <p class="checklist-lead">Get the Privacy Quick Checklist by email. Tick one box a day. <a href="/guide/">About the Traceless guide</a></p>
-            <form class="checklist-form" action="/api/checklist/subscribe.php" method="post">
-                <div class="checklist-fields">
-                    <div class="checklist-row">
-                        <label for="cl-email-home" class="sr-only">Email address</label>
-                        <input type="email" id="cl-email-home" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
-                        <button type="submit">Send it to me</button>
-                    </div>
-                    <label class="checklist-consent" for="cl-consent-home"><input type="checkbox" id="cl-consent-home" name="consent" value="1" required><span>Email me the checklist, then occasional emails about the guide and privacy tips. Unsubscribe anytime. See our <a href="/privacy/#checklist">privacy policy</a>.</span></label>
-                    <div class="checklist-hp" aria-hidden="true"><label for="cl-website-home">Leave this field empty</label><input type="text" id="cl-website-home" name="website" tabindex="-1" autocomplete="off"></div>
-                    <input type="hidden" name="ts" value="">
-                </div>
-                <p class="checklist-status" role="status" aria-live="polite"></p>
-            </form>
-        </aside>
+        <details class="fold"><summary class="fold-summary"><h2 id="learn-quick-heading">PGP in 30 seconds</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body"><section class="card learn-quick" aria-labelledby="learn-quick-heading"><p class="learn-quick-title">New to PGP? Start here</p><ul class="learn-badges"><li>Beginner friendly</li><li>100% in your browser</li><li>Free, no account</li><li>Open source</li></ul><dl class="learn-facts"><div class="learn-fact"><dt>What it is</dt><dd>PGP is a free, open standard to encrypt and sign messages. Each person has two keys: a public key to share and a private key to keep secret.</dd></div><div class="learn-fact"><dt>Why it matters</dt><dd>It keeps messages private end to end, even when they travel over email or chat services you do not control, and it proves who wrote them. Journalists, developers and security teams use it every day.</dd></div><div class="learn-fact"><dt>What you need</dt><dd>Nothing but this page. Create a key pair in the Generate Keys tab above, share your public key, and you are ready to receive encrypted messages.</dd></div></dl></section></div></details>
+        <details class="fold"><summary class="fold-summary"><h2 id="learn-guide-heading">How PGP works, explained simply</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body"><section class="card learn-guide" aria-labelledby="learn-guide-heading"><p>Think of your <strong>public key</strong> as an open padlock that you give to everyone, and your <strong>private key</strong> as the only key that opens it. Anyone can lock a message with your padlock. Only you can open it.</p><ol class="learn-flow" aria-label="How PGP encryption works"><li><strong>Your message</strong>readable text</li><li><strong>Recipient public key</strong>locks it, like a padlock anyone can close</li><li><strong>Encrypted block</strong>safe on email, chat or any channel</li><li class="is-secret"><strong>Recipient private key</strong>plus passphrase: the only key that opens it</li><li><strong>Readable again</strong>only on the recipient's side</li></ol><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you want to do</th><th scope="col" role="columnheader">Key you need</th><th scope="col" role="columnheader">Whose key</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="/encrypt/">Encrypt</a> a message</th><td data-label="Key you need" role="cell">Public key</td><td data-label="Whose key" role="cell">The recipient's</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/decrypt/">Decrypt</a> a message</th><td data-label="Key you need" role="cell">Private key and its passphrase</td><td data-label="Whose key" role="cell">Yours (you are the recipient)</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/sign/">Sign</a> a message</th><td data-label="Key you need" role="cell">Private key and its passphrase</td><td data-label="Whose key" role="cell">Yours (you are the author)</td></tr><tr role="row"><th scope="row" role="rowheader"><a href="/verify/">Verify</a> a signature</th><td data-label="Key you need" role="cell">Public key</td><td data-label="Whose key" role="cell">The author's</td></tr></tbody></table></div><h2 id="home-which-tool">Which OnlinePGP tool do I need?</h2><div class="table-wrap"><table class="compare-table compare-table--stack" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">I want to</th><th scope="col" role="columnheader">Use this tool</th><th scope="col" role="columnheader">What you need</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Get my own PGP keys</th><td data-label="Use this tool" role="cell"><a href="/pgp-key-generator/">PGP Key Generator</a></td><td data-label="What you need" role="cell">A name, an email and a strong passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Send a secret message</th><td data-label="Use this tool" role="cell"><a href="/encrypt/">PGP Encrypt</a></td><td data-label="What you need" role="cell">The recipient's public key.</td></tr><tr role="row"><th scope="row" role="rowheader">Read a message sent to me</th><td data-label="Use this tool" role="cell"><a href="/decrypt/">PGP Decrypt</a></td><td data-label="What you need" role="cell">My private key and passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Prove I wrote a message</th><td data-label="Use this tool" role="cell"><a href="/sign/">PGP Sign</a></td><td data-label="What you need" role="cell">My private key and passphrase.</td></tr><tr role="row"><th scope="row" role="rowheader">Check who wrote a message</th><td data-label="Use this tool" role="cell"><a href="/verify/">PGP Verify</a></td><td data-label="What you need" role="cell">The author's public key.</td></tr><tr role="row"><th scope="row" role="rowheader">Encrypt or decrypt a file (.gpg, .pgp)</th><td data-label="Use this tool" role="cell"><a href="/tools/pgp-file-encryption/">PGP File Encryption</a></td><td data-label="What you need" role="cell">A public key or a password.</td></tr><tr role="row"><th scope="row" role="rowheader">Check a key before trusting it</th><td data-label="Use this tool" role="cell"><a href="/tools/pgp-key-viewer/">PGP Key Reader</a></td><td data-label="What you need" role="cell">The public key block.</td></tr><tr role="row"><th scope="row" role="rowheader">Check a download is genuine</th><td data-label="Use this tool" role="cell"><a href="/tools/verify-signature/">Signature Verifier</a> or <a href="/tools/hash-generator/">Hash Generator</a></td><td data-label="What you need" role="cell">The file and its signature or checksum.</td></tr><tr role="row"><th scope="row" role="rowheader">Create a strong passphrase</th><td data-label="Use this tool" role="cell"><a href="/tools/password-generator/">Password Generator</a></td><td data-label="What you need" role="cell">Nothing.</td></tr></tbody></table></div><h2 id="home-first-steps">Your first steps with PGP</h2><ul class="learn-checklist"><li><strong>Generate your key pair</strong> with a strong passphrase, then download and back up both keys.</li><li><strong>Publish your public key</strong> on keys.openpgp.org (see the steps below) and on your website or profile.</li><li><strong>Exchange keys with a contact</strong> and compare fingerprints with them by voice or in person.</li><li><strong>Send your first encrypted message</strong>, and ask them to reply encrypted to your public key.</li><li><strong>Prepare a revocation certificate</strong> with the <a href="/tools/pgp-key-revocation-certificate/">revocation tool</a>, in case your key is ever lost or stolen.</li></ul><aside class="callout callout--warn"><p class="callout-title">The three rules that keep you safe</p><ul><li>Never share your <strong>private key</strong> or passphrase.</li><li>Always confirm a new contact's <strong>fingerprint</strong> before trusting their key.</li><li>Keep a <strong>backup</strong> of your private key: without it, encrypted messages are lost forever.</li></ul></aside><h2 id="home-glossary">PGP glossary for beginners</h2><dl class="glossary"><div><dt>Public key</dt><dd>The half of a key pair you share freely. Others use it to encrypt to you and to check your signatures.</dd></div><div><dt>Private key</dt><dd>The secret half. It decrypts messages sent to you and creates your signatures. Never share it.</dd></div><div><dt>Passphrase</dt><dd>The password that protects your private key file, so a stolen copy is useless without it.</dd></div><div><dt>Plaintext / ciphertext</dt><dd>The readable message before encryption, and the scrambled result after.</dd></div><div><dt>ASCII armor</dt><dd>The text form of PGP data, between BEGIN and END lines, so it can be pasted anywhere.</dd></div><div><dt>Fingerprint</dt><dd>The unique ID of a key. Compare it with the owner to be sure a key is really theirs.</dd></div><div><dt>OpenPGP</dt><dd>The open standard behind PGP. GnuPG, Proton Mail, Thunderbird and OnlinePGP all speak it.</dd></div><div><dt>Encryption</dt><dd>Locking a message so only the owner of the right private key can read it.</dd></div><div><dt>Digital signature</dt><dd>A proof, made with a private key, that a message comes from its author and was not changed.</dd></div><div><dt>Keyserver</dt><dd>A public directory of keys, such as keys.openpgp.org.</dd></div><div><dt>GnuPG (GPG)</dt><dd>The free desktop program that implements OpenPGP. Keys and messages from OnlinePGP work with it.</dd></div></dl><h2 id="home-under-the-hood">Under the hood, for experts</h2><details class="learn-hood"><summary>Technical details: architecture and trust model</summary><div class="learn-hood-body"><dl class="hood-list"><div><dt>Architecture</dt><dd>A static website. There is no application server, database or API that receives your keys or messages.</dd></div><div><dt>Cryptography</dt><dd>OpenPGP.js 6.3.3 for all PGP operations, and the browser's Web Crypto API for randomness and hashing.</dd></div><div><dt>Keys</dt><dd>OpenPGP v4, RSA 2048-bit primary key and encryption subkey, private key protected with AES-256 and iterated and salted S2K.</dd></div><div><dt>Messages</dt><dd>Encryption uses SEIPD v1 with AES-256 (AEAD disabled for compatibility with older GnuPG and plugins). Signatures use the cleartext framework, with SHA-512 for keys made here.</dd></div><div><dt>Code integrity</dt><dd>Every script and stylesheet is loaded with Subresource Integrity (SHA-384). The hashes are published on <a href="/verify-this-site/">Verify this site</a>, and the code is open source on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener">GitHub</a>.</dd></div><div><dt>Offline use</dt><dd>Installable as an app (PWA). After one visit, the tools work without a network connection.</dd></div><div><dt>Threat model</dt><dd>Good for everyday privacy and learning. For high-risk use, prefer an offline computer with GnuPG, since any website depends on the browser and device it runs on.</dd></div></dl></div></details></section></div></details>
 
 
-        <section class="card" id="publish-key" aria-labelledby="publish-key-heading">
-            <h2 id="publish-key-heading">How do I publish my public key?</h2>
+        <details class="fold"><summary class="fold-summary"><h2 id="publish-key-heading">How do I publish my public key?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="card" id="publish-key" aria-labelledby="publish-key-heading">
+            
             <p>A public key is only useful if other people can find it and check that it belongs to you. Publishing it on <a href="https://keys.openpgp.org/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a> lets contacts look it up with just your email address, then encrypt messages to you or verify your signatures. The keyserver publishes an identity only after you confirm the verification email, which keeps the directory cleaner than older keyservers.</p>
             <ol class="howto-steps" data-cols="5">
                 <li class="howto-step">
@@ -602,14 +610,16 @@
             </aside>
             <p style="margin-top:1rem;">For more on sharing keys safely, read <a href="/blog/how-to-share-public-key-verify-fingerprints/">How to Share Your Public Key and Verify Fingerprints</a>.</p>
         </section>
+</div></details>
 
-        <aside class="card verify-key" id="verify-onlinepgp" aria-labelledby="verify-onlinepgp-heading">
+        <details class="fold"><summary class="fold-summary"><h2 id="verify-onlinepgp-heading">How can I verify OnlinePGP?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<aside class="card verify-key" id="verify-onlinepgp" aria-labelledby="verify-onlinepgp-heading">
             <div class="verify-key-header">
                 <div class="verify-key-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.7 7.9 7 9 4.3-1.1 7-4.8 7-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
                 </div>
                 <div>
-                    <h2 id="verify-onlinepgp-heading">How can I verify OnlinePGP?</h2>
+                    
                     <p>Our official signing key is <strong>OnlinePGP &lt;contact@onlinepgp.com&gt;</strong>. Compare this full fingerprint before you trust a signature or a key that claims to be ours.</p>
                 </div>
             </div>
@@ -619,14 +629,18 @@
                 <a href="https://github.com/Seka35/onlinePGP/blob/main/keys/onlinepgp-pubkey.asc" target="_blank" rel="noopener noreferrer">Download the public key on GitHub</a>
             </p>
         </aside>
+</div></details>
 
-        <section class="card">
-            <h2>Is OnlinePGP private and client-side?</h2>
+        <details class="fold"><summary class="fold-summary"><h2>Is OnlinePGP private and client-side?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="card">
+            
             <p>All cryptographic operations (key generation, encryption, decryption, signing, and verification) run locally in your browser via OpenPGP.js. Your keys, passphrases, and messages are never transmitted to or stored on our server. You can inspect the open-source code on <a href="https://github.com/Seka35/onlinePGP" target="_blank" rel="noopener noreferrer">GitHub</a>. This website uses cookies and third-party services (Google Analytics and Google AdSense) for traffic analysis and advertising. Read our <a href="/privacy/">Privacy Policy</a> for full details.</p>
         </section>
+</div></details>
 
-        <section class="card">
-            <h2>What other security tools are available?</h2>
+        <details class="fold"><summary class="fold-summary"><h2>What other security tools are available?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="card">
+            
             <p>Need to <a href="/encrypt/">encrypt a message</a>, <a href="/decrypt/">decrypt a PGP message</a>, inspect a key, or encrypt a file? Explore our <a href="/tools/">free client-side security tools</a>:</p>
             <div class="tool-chip-list">
                 <a href="/encrypt/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-encrypt.webp" alt="" width="32" height="32" loading="lazy">PGP Encrypt</a>
@@ -645,6 +659,7 @@
                 <a href="/tools/pgp-qr-code/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-qr-code.webp" alt="" width="32" height="32" loading="lazy">PGP QR Code Generator</a>
             </div>
         </section>
+</div></details>
 
         <!-- VEILLE_HOME_CARD_START -->
         <article class="veille-feature" id="latest-cyber-watch" hidden>
@@ -660,8 +675,9 @@
         </article>
         <!-- VEILLE_HOME_CARD_END -->
 
-        <section>
-            <h2>Where can I learn PGP and encryption best practices?</h2>
+        <details class="fold"><summary class="fold-summary"><h2>Where can I learn PGP and encryption best practices?</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section>
+            
             <p>OnlinePGP publishes free English guides on how PGP works, how to generate a key, how to encrypt and decrypt a message, and how to use PGP with email. Start with a guide below, then come back to the tool. The step-by-step tutorial is <a href="/blog/how-to-encrypt-decrypt-pgp/">How to Encrypt and Decrypt a Message with PGP</a>.</p>
             <div class="blog-grid home-guides-grid">
                 <article class="blog-card">
@@ -761,6 +777,7 @@
                 <a href="/blog/" class="btn">View all guides &rarr;</a>
             </div>
         </section>
+</div></details>
 
         <aside class="proton-affiliate-card proton-affiliate-inline" data-proton-placement="content" aria-label="Proton Mail affiliate offer">
             <div class="proton-affiliate-icon" aria-hidden="true">
@@ -775,8 +792,9 @@
                 <span class="affiliate-label">Affiliate link</span>
             </div>
         </aside>
-        <section class="card faq-section" id="faq" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <details class="fold"><summary class="fold-summary"><h2 id="faq-heading">Frequently Asked Questions</h2><span class="fold-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary><div class="fold-body">
+<section class="card faq-section" id="faq" aria-labelledby="faq-heading">
+            
             <div class="faq-list">
                 <details class="faq-item">
                     <summary>What is PGP?<span class="faq-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -873,6 +891,7 @@
                 </details>
             </div>
         </section>
+</div></details>
     </main>
 
     <footer class="site-footer">
