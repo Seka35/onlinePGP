@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>Ledger, DoorDash, WhatsApp: Security Watch - OnlinePGP.com</title>
+    <meta name="description" content="Ledger warns of a signing flaw that can expose private keys. Plus the DoorDash, airline and hotel booking breaches, WhatsApp scam alerts, iPhone spyware and exploited server flaws.">
+    <meta name="keywords" content="Ledger Taproot flaw, Ledger private key, cryptography researchers letter, Anthropic Claude cryptanalysis, quantum bitcoin, DoorDash data breach, Ryanair data breach, APEXX, Travelodge breach, Premier Inn breach, WhatsApp Scam Alert, WhatsApp CVE-2026-23871, Paragon spyware, Citizen Lab Thailand, WalletLink Chrome extension, ExtendThemes Kubio WordPress, ASP.NET NemesIIS CVE-2026-142748, IIS CVE-2026-105519, Exchange Server CVE-2026-145693, weekly security roundup">
+    <link rel="canonical" href="https://onlinepgp.com/veille-cyber/2026-12-13/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ledger, DoorDash, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta property="og:description" content="Ledger warns of a signing flaw that can expose private keys. Plus the DoorDash, airline and hotel booking breaches, WhatsApp scam alerts, iPhone spyware and exploited server flaws.">
+    <meta property="og:url" content="https://onlinepgp.com/veille-cyber/2026-12-13/">
+    <meta property="og:image" content="https://onlinepgp.com/veille-cyber/2026-12-13/cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ledger, DoorDash, WhatsApp: Security Watch - OnlinePGP.com">
+    <meta name="twitter:description" content="Ledger warns of a signing flaw that can expose private keys. Plus the DoorDash, airline and hotel booking breaches, WhatsApp scam alerts, iPhone spyware and exploited server flaws.">
+    <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-12-13/cover.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* Consent Mode v2 defaults. Google's certified CMP (AdSense Privacy & messaging) updates them for EEA/UK/Switzerland visitors. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=20261207b" integrity="sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/newsletter.js?v=20261201a" integrity="sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Security Watch: Ledger, DoorDash, WhatsApp and 9 More",
+        "description": "Ledger warns of a signing flaw that can expose private keys. Plus the DoorDash, airline and hotel booking breaches, WhatsApp scam alerts, iPhone spyware and exploited server flaws.",
+        "keywords": "Ledger Taproot flaw, Ledger private key, cryptography researchers letter, Anthropic Claude cryptanalysis, quantum bitcoin, DoorDash data breach, Ryanair data breach, APEXX, Travelodge breach, Premier Inn breach, WhatsApp Scam Alert, WhatsApp CVE-2026-23871, Paragon spyware, Citizen Lab Thailand, WalletLink Chrome extension, ExtendThemes Kubio WordPress, ASP.NET NemesIIS CVE-2026-142748, IIS CVE-2026-105519, Exchange Server CVE-2026-145693, weekly security roundup",
+        "image": "https://onlinepgp.com/veille-cyber/2026-12-13/cover.webp",
+        "author": {
+            "@type": "Organization",
+            "name": "onlinePGP",
+            "url": "https://onlinepgp.com"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "OnlinePGP.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://onlinepgp.com/static/logo.webp"
+            }
+        },
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "mainEntityOfPage": "https://onlinepgp.com/veille-cyber/2026-12-13/"
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group mega-cat-pgp">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP encryption</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-keys">
+                                <p class="mega-group-title" id="mega-group-keys">PGP keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-passwords">
+                                <p class="mega-group-title" id="mega-group-passwords">Passwords &amp; leaks</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/password-leak-checker/" class="mega-item" role="menuitem"><img src="/static/tools/password-leak-checker.webp" alt="" width="40" height="40"><div><strong>Password Leak Checker</strong><span>Check if a password was leaked, without sending it</span></div></a>
+                                <a href="/tools/data-breach-checker/" class="mega-item" role="menuitem"><img src="/static/tools/data-breach-checker.webp" alt="" width="40" height="40"><div><strong>Data Breach Checker</strong><span>See if your email appears in known data breaches</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-media">
+                                <p class="mega-group-title" id="mega-group-media">Image &amp; video privacy</p>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/video-metadata-remover/" class="mega-item" role="menuitem"><img src="/static/tools/video-metadata-remover.webp" alt="" width="40" height="40"><div><strong>Video Metadata Remover</strong><span>See and remove GPS and device info from MP4 and MOV</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-utils">
+                                <p class="mega-group-title" id="mega-group-utils">Encoding &amp; hashing</p>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/guide/">Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Security Watch</a> &rsaquo; Week of Dec 13, 2026</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box veille-toc" open>
+                    <summary>Contents</summary>
+                    <ul>
+                        <li><a href="#ledger"><span class="toc-name">Ledger</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#crypto-research"><span class="toc-name">Encryption research</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#doordash"><span class="toc-name">DoorDash</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#airlines-hotels"><span class="toc-name">Airlines and hotels</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#whatsapp-scam-alert"><span class="toc-name">WhatsApp Scam Alert</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#whatsapp-ip-leak"><span class="toc-name">WhatsApp for Android</span><span class="toc-badge toc-badge-low" title="CVSS 3.5, Low" aria-label="CVSS 3.5, Low">3.5</span></a></li>
+                        <li><a href="#thai-spyware"><span class="toc-name">iPhone spyware</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#chrome-extension-fraud"><span class="toc-name">Chrome extension fraud</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#admins"><span class="toc-name">Server and site flaws</span></a></li>
+                        <li><a href="#wordpress-extendthemes"><span class="toc-name">WordPress plugins</span><span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">N/A</span></a></li>
+                        <li><a href="#aspnet-nemesiis"><span class="toc-name">ASP.NET NemesIIS</span><span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span></a></li>
+                        <li><a href="#iis-emergency"><span class="toc-name">IIS</span><span class="toc-badge toc-badge-high" title="CVSS 8.1, High" aria-label="CVSS 8.1, High">8.1</span></a></li>
+                        <li><a href="#exchange-owa"><span class="toc-name">Exchange Server</span><span class="toc-badge toc-badge-critical" title="CVSS 9.3, Critical" aria-label="CVSS 9.3, Critical">9.3</span></a></li>
+                        <li><a href="#method"><span class="toc-name">How we put this list together</span></a></li>
+                    </ul>
+                </details>
+            </aside>
+                        <article class="card article-content veille-article">
+                <h1>Security Watch: Ledger, DoorDash, WhatsApp and 9 More</h1>
+                <div class="article-meta">Published <time datetime="2026-12-13">Dec 13, 2026</time> &bull; Weekly security roundup</div>
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-12-13/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Dec 13, 2026, 6 actively exploited flaws, top CVSS 9.8 (ASP.NET), 12 items covered" width="1200" height="630" loading="lazy">
+                <p>This week is about keys and about personal data. Ledger, the hardware crypto wallet maker, confirmed a signing flaw that can expose private keys, and told affected owners to update first and then move their funds. Meanwhile a string of data breaches hit food delivery, airlines and hotels, and WhatsApp launched an on-device scam warning. We finish with four server flaws that attackers are already using.</p>
+                <p>Every story has a plain “what this means for you” line and one thing to do. Six of the twelve items involve attacks that are already happening: the Ledger flaw, the WhatsApp IP leak, the ExtendThemes WordPress plugins, ASP.NET NemesIIS, IIS and Exchange.</p>
+                <p class="article-meta" style="border-bottom: none;">We looked at the week of Dec 7 to Dec 14, 2026. Every fact in this post comes from an official statement, vendor page, advisory or CISA, and we link a reputable news report too. Anything we could not confirm is labeled as unconfirmed or left out.</p>
+
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Know exactly what your PGP key is made of</h3>
+                    <p>Our free PGP key viewer shows the fingerprint, algorithm, key size, user IDs and subkeys of any public key, right in your browser. The key is never uploaded to our server.</p>
+                    <a href="/tools/pgp-key-viewer/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-viewer.webp" alt="" width="28" height="28" loading="lazy">Open the PGP key viewer</a>
+                </aside>
+
+                <section id="ledger" class="cve-card" data-mail-rank="1">
+                    <h2>Ledger: a signing flaw can reveal private keys, so affected owners must update and then move funds</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE published (Ledger wallet app flaw)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Exploited, fix available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Ledger makes small hardware devices that keep the private keys of a crypto wallet offline. On Dec 11 it confirmed a flaw in the shared code its device apps use to sign transactions. The random numbers used inside some signatures were slightly biased, and with enough signatures from the same key, that small bias can be used to work out the key itself. Those signatures are public on the blockchain, so anyone can collect them.</p>
+                    <p>On Bitcoin, the risk is limited to Taproot accounts, whose addresses start with bc1p, that sent bitcoin with a Ledger Bitcoin app older than version 2.6.0. Ledger says Native SegWit (bc1q), nested SegWit and legacy accounts are not affected, and neither are Taproot accounts that only ever received bitcoin. Seven other Ledger apps had the same bug: Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar. Your 24-word recovery phrase is not affected.</p>
+                    <p>Ledger fixed the Bitcoin app in version 2.6.0, dated Nov 12, before the public warning. Outside analysts report signs of theft: Galaxy Research counted 25 withdrawals matching the pattern, worth 5.67 BTC, and Bitquery counted hundreds of Taproot addresses emptied after a researcher’s public warning. The blockchain cannot show which device signed, so these counts are estimates.</p>
+                    <p><strong>What this means for you:</strong> If you use a Ledger and sent bitcoin from a bc1p address with an older Bitcoin app, someone who collected your past signatures may be able to compute your private key. Updating alone does not fix that, because the old signatures stay public forever.</p>
+                    <p><strong>What to do:</strong> Follow Ledger’s order. First, update the Bitcoin app to 2.6.0 in Ledger Wallet (install a Ledger OS update first if asked). Only then move the Taproot funds, ideally to a new recovery phrase created on the updated device, or at least to a different account or a bc1q address. Always check the destination address on the device screen. For the seven other apps, update, then move funds from any address that signed many transactions to a new account created after the update. Install updates only through Ledger Wallet: Ledger says it will never send you a direct message or an update link, or ask for your recovery phrase.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot" target="_blank" rel="noopener noreferrer">Ledger support: security update, Bitcoin Taproot</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a> &bull; <a class="cve-source-link" href="https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november" target="_blank" rel="noopener noreferrer">Cointelegraph report</a></p>
+                </section>
+                <section id="crypto-research" class="cve-card" data-mail-rank="2">
+                    <h2>Encryption research: cryptographers ask AI labs to reopen access, and bitcoin moves to safer addresses</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography news)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Last week we covered the news that AI models from Anthropic and OpenAI had found weaknesses in some of the cryptography that protects the internet, without naming which algorithms. This week brought two follow-ups.</p>
+                    <p>On Dec 8, Anthropic changed its usage policy to ban using Claude “to develop novel or improved methods to break widely used cryptography”. It says the ban does not cover adding encryption to an app or finding flaws in how encryption is implemented. On Dec 11, more than 100 cryptography researchers signed an open letter asking Anthropic and OpenAI to give the cryptography community access to their most powerful models “under narrow safeguards against misuse”. Their argument: defenders need to find weaknesses before attackers do, and attackers can use other models anyway.</p>
+                    <p>Separately, the blockchain analysis firm Chainalysis reported on Dec 11 that more than $30 billion in bitcoin moved out of addresses that a future quantum computer could theoretically crack, in about a week after the NSA’s Dec 2 warning. That cut the share of bitcoin held in such addresses from 35.9 percent to 33 percent, across more than 610,000 transactions.</p>
+                    <p><strong>What this means for you:</strong> Nothing has been shown broken, and no lab has named an algorithm. The debate is now about who gets to look for weaknesses, which is how encryption gets stronger over time.</p>
+                    <p><strong>What to do:</strong> No rush and no panic. Check which algorithm your PGP key uses with our <a href="/tools/pgp-key-viewer/">PGP key viewer</a>, keep your software updated, and read our explainer <a href="/blog/is-rsa-2048-broken/">Is RSA-2048 Broken?</a> for the background.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://cryptography-letter.ai/" target="_blank" rel="noopener noreferrer">Statement from cryptography researchers</a> &bull; <a class="cve-source-link" href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic usage policy update</a> &bull; <a class="cve-source-link" href="https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/" target="_blank" rel="noopener noreferrer">Chainalysis report</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="doordash" class="cve-card" data-mail-rank="3">
+                    <h2>DoorDash: data linked to its breach holds 274 million email addresses</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (data breach)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Data breach</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>DoorDash, the food delivery company, said in November that it had been hit by an “AI-assisted” cyberattack and that customer details were accessed. On Dec 7, Have I Been Pwned added a data set linked to that breach containing 273.9 million unique email addresses. DoorDash has not confirmed that number, and a count of email addresses is not the same as a count of people.</p>
+                    <p>In its own FAQ, DoorDash said most of the exposed information was contact data: names, email addresses, phone numbers and delivery addresses. For a small number of delivery drivers, it may also include delivery counts, first delivery dates and some referral bonus amounts. The company said full bank account details, payment card information and passwords were not accessed. A group calling itself The Cabal claimed responsibility.</p>
+                    <p><strong>What this means for you:</strong> With your name, phone number and home address, a scammer can write a message that looks like it really comes from DoorDash, your bank or a courier.</p>
+                    <p><strong>What to do:</strong> If you have used DoorDash, be suspicious of unexpected emails, texts or calls about an order, a refund or your account. Do not share passwords or sign-in codes. Open the app or type the website address yourself instead of clicking links. You can check whether your email appears in known breaches with our <a href="/tools/data-breach-checker/">data breach checker</a>.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://haveibeenpwned.com/Breach/DoorDash2026" target="_blank" rel="noopener noreferrer">Have I Been Pwned: DoorDash (2026)</a> &bull; <a class="cve-source-link" href="https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992" target="_blank" rel="noopener noreferrer">The Register report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+                <section id="airlines-hotels" class="cve-card" data-mail-rank="4">
+                    <h2>Airlines and hotels: booking details stolen from Ryanair, Jet2, Travelodge and Premier Inn</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (data breaches)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Data breaches</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Several travel companies told customers this week that booking data had been exposed. Ryanair said a breach at its payment provider APEXX, on or around Dec 3, exposed the names, contact details and booking references of about 500,000 passengers. Jet2 was hit through the same provider, and the Financial Times put the two airlines together at about 575,000 customers. Ryanair says its own systems were not compromised and that no payment information was taken. It has blocked some online changes to affected bookings, so those passengers must contact customer service to change names, dates or routes. Wizz Air reported a separate breach of customer accounts.</p>
+                    <p>In the UK, Premier Inn and then Travelodge disclosed unauthorized access to their booking systems. Travelodge says guests’ names, phone numbers, postal addresses, emails and booking details, including hotel locations and stay dates, may have been taken. It says there is no indication that payment card details were accessed, and it has turned off online cancellations and changes for now.</p>
+                    <p><strong>What this means for you:</strong> A real booking reference and real travel dates make a fake “problem with your booking” message very convincing. Travel dates can also tell a criminal when you are away from home.</p>
+                    <p><strong>What to do:</strong> If you booked with one of these companies, treat messages about your booking with care, especially any that ask for payment or personal details. Travelodge says it does not contact guests on WhatsApp and never asks you to verify a booking or pay through email, phone or messaging apps. Ryanair says it will never ask for your full card number or security code. Go to the official app or website yourself to check a booking.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" target="_blank" rel="noopener noreferrer">BleepingComputer on the Ryanair breach</a> &bull; <a class="cve-source-link" href="https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565" target="_blank" rel="noopener noreferrer">Financial Times on Ryanair, Jet2 and Wizz Air</a> &bull; <a class="cve-source-link" href="https://www.theregister.com/cyber-crime/2026/12/14/travelodge-checks-in-with-customers-after-booking-system-breach/5316320" target="_blank" rel="noopener noreferrer">The Register on Travelodge and Premier Inn</a></p>
+                </section>
+                <section id="whatsapp-scam-alert" class="cve-card" data-mail-rank="5">
+                    <h2>WhatsApp Scam Alert: your phone can warn you when a stranger’s message looks like a scam</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (new security feature)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">New feature</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>WhatsApp has started rolling out Scam Alert, an optional feature that “warns you when a message from someone you don’t know might be a scam”. When it spots one, it pauses the chat and shows extra information, such as where the sender is messaging from and any groups you have in common. You then choose to block and report the chat, or to continue.</p>
+                    <p>WhatsApp says the check runs entirely on your device, so your messages stay protected by end-to-end encryption. Nothing is automatically reported to WhatsApp or Meta. The feature is off by default and is arriving first in countries where English is widely spoken, with more languages next year. WhatsApp notes that it may sometimes flag a chat that turns out to be fine.</p>
+                    <p><strong>What this means for you:</strong> It is an extra pair of eyes on messages from unknown numbers, which is where many scams start. It does not replace your own judgment.</p>
+                    <p><strong>What to do:</strong> To turn it on, open WhatsApp, go to Settings, then Account, then Scam Alert. If you do not see it yet, it has not reached your account.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.whatsapp.com/scam-alert-your-new-scam-spotting-sidekick" target="_blank" rel="noopener noreferrer">WhatsApp blog: Scam Alert</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="whatsapp-ip-leak" class="cve-card">
+                    <h2>WhatsApp for Android: a crafted ad reply could reveal your IP address</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-23871</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-low" title="CVSS 3.5, Low" aria-label="CVSS 3.5, Low">3.5</span>
+                                    <span class="cve-meta-source">(Meta, via NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>An IP address is the number that identifies your internet connection, and it can reveal roughly where you are. WhatsApp for Android and WhatsApp Business for Android before version 2.26.17.4 did not fully check the links inside “Click to WhatsApp” ad replies, the messages you get after tapping an ad. If an attacker sent media loaded from a server they controlled inside such a message, your phone could contact that server and reveal your IP address when the message was displayed.</p>
+                    <p>Meta says the issue “may have been abused in conjunction with specific spam messages”. CISA added it to its list of actively exploited flaws on Dec 9. The score is low, 3.5, because it leaks limited information and needs the victim to open the chat.</p>
+                    <p><strong>What this means for you:</strong> Only Android users on an old version were exposed, and the leak was your IP address, not your messages.</p>
+                    <p><strong>What to do:</strong> Update WhatsApp from the Google Play Store. You want version 2.26.17.4 or newer. Be careful with messages that follow ads from unknown businesses.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-23871</a> &bull; <a class="cve-source-link" href="https://www.whatsapp.com/security/advisories/2026" target="_blank" rel="noopener noreferrer">WhatsApp security advisories</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a></p>
+                </section>
+                <section id="thai-spyware" class="cve-card">
+                    <h2>iPhone spyware: Thailand’s opposition leader hacked at least five times</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (mercenary spyware)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Targeted spyware</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>The Citizen Lab at the University of Toronto reported on Dec 10 that the iPhone of Natthaphong Ruengpanyawut, leader of Thailand’s opposition People’s Party, was infected with spyware made by Paragon. It found infections on or around Feb 4 and Feb 9, 2026, around the election in which he ran for prime minister, and three more exploitations in March, May and June. The lab says the spyware was set up to keep working across restarts and iOS updates, and could upload call history and messages from apps such as Signal and WhatsApp. It does not name who ordered the attacks.</p>
+                    <p>The lab assesses that the first access came through an Apple service, and that later changes by Apple reduce those entry points. Apple sends threat notifications to people it believes are targeted by mercenary spyware, which is how the case first became public in November.</p>
+                    <p><strong>What this means for you:</strong> This kind of spyware targets specific people, such as politicians, journalists and activists. For most people the risk is low, but the lesson is the same: keep your phone updated.</p>
+                    <p><strong>What to do:</strong> Keep iOS up to date (Settings, General, Software Update). If you are at higher risk, turn on Lockdown Mode (Settings, Privacy &amp; Security), and take any Apple threat notification seriously.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/" target="_blank" rel="noopener noreferrer">Citizen Lab report</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="chrome-extension-fraud" class="cve-card">
+                    <h2>Chrome extension fraud: malware that changes where your bank transfer goes</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (malicious browser extension)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Fraud campaign</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>The Milan fraud prevention company Cleafy described a malicious Chrome extension it calls WalletLink. Once installed on a Windows computer, it can read and change what you see on your bank’s real website. When you make a transfer, it can swap the recipient for an account controlled by the attacker, sometimes raise the amount, and then rewrite the next screens so you still see your own details. It can also block the bank’s receipts, so the proof of the fraud is never saved. Cleafy says it targets customers of 14 banking apps in Italy and Germany so far.</p>
+                    <p>The extension does not come from the Chrome Web Store. It arrives through fake invoice emails with an attachment that looks like a PDF but is really a script, and it is installed using Chrome’s company policy settings so it looks approved by an IT department.</p>
+                    <p><strong>What this means for you:</strong> Your screen can lie. What the bank shows after you confirm may not be what the bank actually received.</p>
+                    <p><strong>What to do:</strong> Do not open attachments in unexpected invoice emails. Check your extensions in Chrome and remove any you do not recognize, especially names starting with “Cloud” followed by random characters. When you can, confirm large payments through your bank’s app or a second channel. If you find such an extension, Cleafy says removing it is not enough: the safest fix is to wipe the computer and reset banking passwords from a clean device.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.cleafy.com/cleafy-labs/walletlink-a-malicious-browser-extension-adapted-for-fraud-operations" target="_blank" rel="noopener noreferrer">Cleafy Labs report</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="admins" class="cve-card">
+                    <h2>For admins, site owners and developers: flaws already used in attacks</h2>
+                    <p>The next four are for people who run websites, company software or servers. If that is not you, you can skip to the end. If it is, attackers are using these right now.</p>
+                </section>
+                <section id="wordpress-extendthemes" class="cve-card">
+                    <h2>WordPress: poisoned plugin notifications plant hidden admin accounts</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE listed (supply chain attack)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Eight WordPress plugins from ExtendThemes show promotional notices in the WordPress dashboard, loaded from the vendor’s own servers. Attackers took over those notification feeds and used them to send a notice containing malicious JavaScript. When a logged-in administrator opened the dashboard, the script could create rogue administrator accounts, install a fake plugin and hide one of the accounts, then send the new login details to the attackers. The plugin code on WordPress.org itself was not modified.</p>
+                    <p>The affected plugins are Kubio AI Page Builder, Colibri Page Builder, Mesmerize Companion, One Page Express Companion, Materialis Companion, SiteLeads, iConvert Email Marketer and iConvert Promoter. The first confirmed compromise was reported on Dec 6, and the WordPress Plugins Team temporarily disabled downloads for six of them.</p>
+                    <p><strong>What this means for you:</strong> If you run a WordPress site with one of these plugins, someone may have added themselves as an administrator without you noticing.</p>
+                    <p><strong>What to do:</strong> Update the plugins to their fixed versions (Kubio 2.9.5.1 or newer). Check the Users list for administrators you do not recognize, look in <code>wp-content/mu-plugins/</code> for unknown files, and change passwords and secret keys if anything looks wrong.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://blog.ostorlab.co/kubio-extendthemes-admin-takeover.html" target="_blank" rel="noopener noreferrer">Ostorlab analysis</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="aspnet-nemesiis" class="cve-card">
+                    <h2>ASP.NET “NemesIIS”: one web request can make an IIS server run the attacker’s code</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-142748</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.8, Critical" aria-label="CVSS 9.8, Critical">9.8</span>
+                                    <span class="cve-meta-source">(Microsoft, via NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Classic ASP.NET is Microsoft’s older web framework, used by many Windows web servers running IIS. The flaw, nicknamed NemesIIS, lets someone with no account send a single specially crafted request whose address slips code into what the server builds and runs while answering. The code then runs with the permissions of the website. It affects .NET Framework 3.5 and 4.6.2 through 4.8.1 on Windows Server 2016 through 2025 and several Windows 10 and 11 releases. ASP.NET Core and .NET 5 or later are not affected.</p>
+                    <p>Microsoft fixed it in the December updates on Dec 8. Attacks started within days. Huntress counted at least 3,374 affected servers by Dec 11, and attackers have dropped ransomware, credential stealers and backdoors. On Dec 14, the Ethereum explorer Etherscan said it found traces of exploitation of this flaw and of IIS2Bleed on some of its servers. Microsoft warned that attackers hunt for the ASP.NET machine keys stored on compromised servers, which can let them get back in even after patching.</p>
+                    <p><strong>What this means for you:</strong> If you host a site on Windows with classic ASP.NET, an unpatched server can be taken over remotely, with no login.</p>
+                    <p><strong>Affected products / versions:</strong> Microsoft .NET Framework 3.5 and 4.6.2 through 4.8.1 with classic ASP.NET on IIS. Fixed in the December 2026 .NET Framework security updates.</p>
+                    <p><strong>What to do:</strong> Install the latest .NET Framework security update and restart. If a server may already have been compromised, look for signs of intrusion and rotate the ASP.NET machine keys, as Microsoft recommends.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener noreferrer">Microsoft advisory</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-142748</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">The Hacker News on Etherscan</a></p>
+                </section>
+                <section id="iis-emergency" class="cve-card">
+                    <h2>IIS: an emergency Microsoft patch for a second exploited flaw</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-105519</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 8.1, High" aria-label="CVSS 8.1, High">8.1</span>
+                                    <span class="cve-meta-source">(Microsoft, via NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Two days after Patch Tuesday, on Dec 11, Microsoft released an emergency update for another IIS flaw that was already being exploited. It comes from the way IIS matches different spellings of the same path. An attacker with no account can send a crafted request that bypasses access restrictions, exposes sensitive information, reaches protected features or, depending on the settings, runs code.</p>
+                    <p>Not every IIS server is exposed: Microsoft says exploitation needs an application that uses ASP.NET Forms authentication and configuration-based access restrictions on a protected page. Those are settings chosen by the administrator.</p>
+                    <p><strong>What this means for you:</strong> If you run IIS with Forms authentication, check your settings and patch quickly.</p>
+                    <p><strong>Affected products / versions:</strong> Microsoft Internet Information Services (IIS) on supported Windows and Windows Server versions, when the application uses ASP.NET Forms authentication with configuration-based access restrictions.</p>
+                    <p><strong>What to do:</strong> Install the out-of-band update, restart, and check that it was installed. Put internet-facing servers first. If you suspect an intrusion on a server running classic ASP.NET, Microsoft says to check whether machine keys were exposed and rotate them if so.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519" target="_blank" rel="noopener noreferrer">Microsoft advisory</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-105519</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+                <section id="exchange-owa" class="cve-card">
+                    <h2>Exchange Server: a crafted email can run script in Outlook on the web</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <code>CVE-2026-145693</code>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 9.3, Critical" aria-label="CVSS 9.3, Critical">9.3</span>
+                                    <span class="cve-meta-source">(Microsoft, via NVD)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Outlook on the web is the browser version of Outlook that comes with Microsoft Exchange Server, the email server many companies run themselves. In this flaw, an attacker with no account sends a specially crafted email. When the recipient opens it in Outlook on the web, the attacker’s script runs inside that person’s session, so the attacker can read or send mail as them. It is a cross-site scripting bug, meaning the page runs code that came from someone else.</p>
+                    <p>Microsoft confirmed exploitation, and CISA added the flaw to its exploited list on Dec 7. The fix is the same emergency mitigation Microsoft released earlier for CVE-2026-42897. Microsoft says this mitigation is not a permanent update, and it does not protect sessions opened in Internet Explorer or in Edge’s Internet Explorer mode.</p>
+                    <p><strong>What this means for you:</strong> If your organization runs its own Exchange Server, a single email can hand over a mailbox.</p>
+                    <p><strong>Affected products / versions:</strong> Microsoft Exchange Server, Outlook on the web.</p>
+                    <p><strong>What to do:</strong> Apply Microsoft’s mitigation for CVE-2026-145693 and CVE-2026-42897, keep Exchange updated, and review mailboxes for suspicious rules or sent messages.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener noreferrer">Microsoft advisory</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-145693</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" target="_blank" rel="noopener noreferrer">The Hacker News report</a></p>
+                </section>
+
+                <section id="method" class="cve-card">
+                    <h2>How we put this list together</h2>
+                    <p>We start with the stories people are asking about (this week: crypto wallets, data breaches, WhatsApp, iPhone spyware and encryption research), using official statements, vendor pages and reputable news. For server bugs we use CISA’s catalog of bugs that are already being exploited, NVD records, the security feeds of The Hacker News, BleepingComputer and CERT-FR, and a list of security researchers and news accounts we follow. A social media post is never enough on its own: we check each fact against an official source and a news report, drop anything we could not confirm, and write the summary ourselves. Scores can change as NVD finishes its analysis, so glance at the linked advisory before you start patching.</p>
+                    <p>To keep this page readable, we trimmed some items this week. You may still want to check the news on an unpatched iPhone flaw called hotd0g that a researcher published on Dec 11 (Apple has not confirmed it, so we left it out), India’s order for WhatsApp, Telegram and Signal to tie accounts to the SIM card from Jan 1, 2027, the GitHub update on customer data exposed in its May breach, Fortinet FortiManager and FortiAnalyzer (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577" target="_blank" rel="noopener noreferrer">CVE-2026-147577</a>, exploited), Apache HTTP Server 2.4.72 (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137827" target="_blank" rel="noopener noreferrer">CVE-2026-137827</a>), the exploited Vite development server flaw (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097" target="_blank" rel="noopener noreferrer">CVE-2026-140097</a>) and the exploited Cisco Secure Email Gateway flaw (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" target="_blank" rel="noopener noreferrer">CVE-2026-131530</a>).</p>
+                    <p>That is it for this week. If one of these touches your wallet, your accounts or your servers, update first and read the details second, not the other way around.</p>
+                </section>
+
+                <aside class="newsletter-box" aria-labelledby="nl-title-article">
+                    <p class="newsletter-kicker">Free weekly email</p>
+                    <h3 class="newsletter-title" id="nl-title-article">Get the Security Watch in your inbox</h3>
+                    <p class="newsletter-lead">One short email per week: actively exploited flaws, critical CVEs and what to patch first, in plain English.</p>
+                    <form class="newsletter-form" action="/api/newsletter/subscribe.php" method="post">
+                        <div class="newsletter-fields">
+                            <div class="newsletter-row">
+                                <label for="nl-email-article" class="sr-only">Email address</label>
+                                <input type="email" id="nl-email-article" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                                <button type="submit">Subscribe</button>
+                            </div>
+                            <label class="newsletter-consent" for="nl-consent-article"><input type="checkbox" id="nl-consent-article" name="consent" value="1" required><span>Weekly Security Watch recap. Unsubscribe anytime. See our <a href="/privacy/#newsletter">privacy policy</a>.</span></label>
+                            <div class="newsletter-hp" aria-hidden="true"><label for="nl-website-article">Leave this field empty</label><input type="text" id="nl-website-article" name="website" tabindex="-1" autocomplete="off"></div>
+                            <input type="hidden" name="ts" value="">
+                            <noscript><p class="newsletter-noscript">Please enable JavaScript to subscribe.</p></noscript>
+                        </div>
+                        <p class="newsletter-status" role="status" aria-live="polite"></p>
+                    </form>
+                </aside>
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/tools/data-breach-checker/"><img class="tool-link-icon" src="/static/tools/thumbs/data-breach-checker.webp" alt="" width="32" height="32" loading="lazy">Data breach checker</a>
+                        <a href="/tools/password-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="32" height="32" loading="lazy">Password and passphrase generator</a>
+                        <a href="/pgp-key-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="32" height="32" loading="lazy">PGP key generator</a>
+                    </div>
+                </aside>
+
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/guide/">Guide</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+        <a href="/guide/" aria-label="Guide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            <span class="sr-only">Guide</span>
+        </a>
+    </nav>
+</body>
+</html>
