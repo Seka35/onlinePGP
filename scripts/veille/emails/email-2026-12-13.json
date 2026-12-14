@@ -1,0 +1,27 @@
+{
+  "subject": "Security Watch, Dec 13, 2026: Ledger, Encryption research, DoorDash and more",
+  "preheader": "5 stories to know, including Ledger and Encryption research. Full details on the site.",
+  "from": "OnlinePGP Security Watch <contact@onlinepgp.com>",
+  "replyTo": "contact@onlinepgp.com",
+  "segmentId": "59b5b070-e3db-4a56-a79d-f86ab375d9f8",
+  "items": 5,
+  "itemsTotal": 12,
+  "proton": {
+    "product": "mail",
+    "label": "Proton Mail",
+    "overridden": false,
+    "scores": {
+      "pass": 8,
+      "vpn": 0,
+      "mail": 23
+    },
+    "url": "https://go.getproton.me/aff_c?offer_id=76&aff_id=22558&url_id=1714&source=onlinepgp"
+  },
+  "selected": [
+    "ledger",
+    "crypto-research",
+    "doordash",
+    "airlines-hotels",
+    "whatsapp-scam-alert"
+  ]
+}
