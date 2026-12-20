@@ -1,0 +1,27 @@
+{
+  "subject": "Security Watch, Dec 20, 2026: Apple iOS 27.3 and macOS 27.3, 1Password breach postmortem, WeChat Android spyware and more",
+  "preheader": "5 stories to know, including Apple iOS 27.3 and macOS 27.3 and 1Password breach postmortem. Full details on the site.",
+  "from": "OnlinePGP Security Watch <contact@onlinepgp.com>",
+  "replyTo": "contact@onlinepgp.com",
+  "segmentId": "59b5b070-e3db-4a56-a79d-f86ab375d9f8",
+  "items": 5,
+  "itemsTotal": 11,
+  "proton": {
+    "product": "pass",
+    "label": "Proton Pass",
+    "overridden": false,
+    "scores": {
+      "pass": 37,
+      "vpn": 24,
+      "mail": 6
+    },
+    "url": "https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp"
+  },
+  "selected": [
+    "apple-ios",
+    "1password",
+    "wechat-badfriend",
+    "govee",
+    "cisco-asa"
+  ]
+}
