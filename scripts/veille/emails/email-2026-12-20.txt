@@ -1,0 +1,34 @@
+OnlinePGP Security Watch, Dec 20, 2026
+
+The week's key stories
+
+A short look at the 5 stories that matter most this week, in plain language.
+
+1. Apple iOS 27.3 and macOS 27.3, Patch available
+   137 security fixes, while WhatsApp starts locking out outdated iPhones. Update now.
+   https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20#apple-ios
+
+2. 1Password breach postmortem, Breach confirmed
+   A fake LinkedIn job interview led to stolen customer details, though encrypted vaults stayed safe. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20#1password
+
+3. WeChat Android spyware, Actively exploited
+   Zero-click spyware triggered by a friend request you never accept. Update now.
+   https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20#wechat-badfriend
+
+4. Govee 37M smart devices (CVSS 9.1 Critical), Fixed server-side, update app
+   A hardcoded key left 37 million smart home devices open to takeover. See the article for what to do.
+   https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20#govee
+
+5. Cisco ASA and FTD VPN RCE (CVSS 10.0 Critical), Actively exploited
+   CVSS 10.0 VPN flaw actively exploited with no workaround. Update now.
+   https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20#cisco-asa
+
+Full roundup: https://onlinepgp.com/veille-cyber/2026-12-20/?utm_source=newsletter&utm_medium=email&utm_campaign=security-watch-2026-12-20
+
+Keep credentials in an encrypted vault
+This week includes login bypasses, credential theft or a password manager incident. Proton Pass keeps passwords in an end-to-end encrypted vault. A free plan is available.
+Try Proton Pass (affiliate link): https://go.getproton.me/aff_c?offer_id=38&aff_id=22558&url_id=1416&source=onlinepgp
+
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
+Privacy policy: https://onlinepgp.com/privacy/#newsletter

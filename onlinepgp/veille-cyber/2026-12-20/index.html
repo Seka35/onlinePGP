@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="color-scheme" content="dark">
+    <script>
+        (function () {
+            try {
+                ['theme', 'color-scheme', 'preferred-theme', 'theme-preference', 'colorScheme'].forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-7594412359714045">
+    <title>iOS 27.3, 1Password, WeChat: Security Watch - OnlinePGP.com</title>
+    <meta name="description" content="Apple patches 137 iOS flaws, 1Password explains its breach, WeChat zero-click spyware, 37M Govee devices, Booking.com IDs and Cisco CVSS 10.0.">
+    <meta name="keywords" content="iOS 27.3 update, macOS Golden Gate 27.3, WhatsApp iPhone update, 1Password data breach, WeChat BADFRIEND spyware, Citizen Lab Candiru, Govee CVE-2026-127225, Booking.com passport breach, elliptic curve cryptography Codex, Windows HTTP.sys CVE-2026-145705, Cisco ASA CVE-2026-131524, Fortinet FortiWeb CVE-2026-142383, Node.js CVE-2026-143945, PHP security update, weekly security roundup">
+    <link rel="canonical" href="https://onlinepgp.com/veille-cyber/2026-12-20/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="iOS 27.3, 1Password, WeChat: Security Watch - OnlinePGP.com">
+    <meta property="og:description" content="Apple patches 137 iOS flaws, 1Password explains its breach, WeChat zero-click spyware, 37M Govee devices, Booking.com IDs and Cisco CVSS 10.0.">
+    <meta property="og:url" content="https://onlinepgp.com/veille-cyber/2026-12-20/">
+    <meta property="og:image" content="https://onlinepgp.com/veille-cyber/2026-12-20/cover.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="iOS 27.3, 1Password, WeChat: Security Watch - OnlinePGP.com">
+    <meta name="twitter:description" content="Apple patches 137 iOS flaws, 1Password explains its breach, WeChat zero-click spyware, 37M Govee devices, Booking.com IDs and Cisco CVSS 10.0.">
+    <meta name="twitter:image" content="https://onlinepgp.com/veille-cyber/2026-12-20/cover.webp">
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/asset/styles.css?v=20261212e" integrity="sha384-NOzlieJfKzWhEEN8rgK1Vv37D7Z/oLWw/SXdpOdhR/NSS4YPWxw9fQ1lSCn9oK4c" crossorigin="anonymous">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        /* Consent Mode v2 defaults. Google's certified CMP (AdSense Privacy & messaging) updates them for EEA/UK/Switzerland visitors. */
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
+    <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
+    <script src="/asset/script.js?v=20261207b" integrity="sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko" crossorigin="anonymous" defer></script>
+    <script src="/asset/file-dropzone.js?v=20261201a" integrity="sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF" crossorigin="anonymous" defer></script>
+    <script src="/asset/pwa.js?v=20261201a" integrity="sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0" crossorigin="anonymous" defer></script>
+    <script src="/asset/newsletter.js?v=20261201a" integrity="sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3" crossorigin="anonymous" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Security Watch: iOS 27.3, 1Password, WeChat and 8 More",
+        "description": "Apple patches 137 iOS flaws, 1Password explains its breach, WeChat zero-click spyware, 37M Govee devices, Booking.com IDs and Cisco CVSS 10.0.",
+        "keywords": "iOS 27.3 update, macOS Golden Gate 27.3, WhatsApp iPhone update, 1Password data breach, WeChat BADFRIEND spyware, Citizen Lab Candiru, Govee CVE-2026-127225, Booking.com passport breach, elliptic curve cryptography Codex, Windows HTTP.sys CVE-2026-145705, Cisco ASA CVE-2026-131524, Fortinet FortiWeb CVE-2026-142383, Node.js CVE-2026-143945, PHP security update, weekly security roundup",
+        "image": "https://onlinepgp.com/veille-cyber/2026-12-20/cover.webp",
+        "author": {
+            "@type": "Organization",
+            "name": "onlinePGP",
+            "url": "https://onlinepgp.com"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "OnlinePGP.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://onlinepgp.com/static/logo.webp"
+            }
+        },
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "mainEntityOfPage": "https://onlinepgp.com/veille-cyber/2026-12-20/"
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand"><img src="/static/logo.webp" alt="OnlinePGP Logo" width="34" height="34"><span>OnlinePGP</span></a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/tools/">Tools</a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="tools-mega-menu" aria-label="Toggle Tools menu">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div id="tools-mega-menu" class="mega-menu" role="menu">
+                            <div class="mega-group mega-cat-pgp">
+                                <p class="mega-group-title" id="mega-group-pgp">PGP encryption</p>
+                                <a href="/pgp-key-generator/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-generator.webp" alt="" width="40" height="40"><div><strong>PGP Key Generator</strong><span>Create a PGP public and private key pair in the browser</span></div></a>
+                                <a href="/encrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-encrypt.webp" alt="" width="40" height="40"><div><strong>PGP Encrypt</strong><span>PGP encryption tool for messages with a public key</span></div></a>
+                                <a href="/decrypt/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-decrypt.webp" alt="" width="40" height="40"><div><strong>PGP Decrypt</strong><span>Decrypt a PGP or GPG message with your private key</span></div></a>
+                                <a href="/sign/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-sign.webp" alt="" width="40" height="40"><div><strong>PGP Sign</strong><span>Sign a clear-signed PGP message with your private key</span></div></a>
+                                <a href="/verify/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-verify.webp" alt="" width="40" height="40"><div><strong>PGP Verify</strong><span>Verify a signed PGP message with a public key</span></div></a>
+                                <a href="/tools/pgp-file-encryption/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-file-encryption.webp" alt="" width="40" height="40"><div><strong>PGP File Encryption</strong><span>Encrypt or decrypt files locally with a key or password</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-keys">
+                                <p class="mega-group-title" id="mega-group-keys">PGP keys &amp; signatures</p>
+                                <a href="/tools/pgp-key-viewer/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-viewer.webp" alt="" width="40" height="40"><div><strong>PGP Key Viewer</strong><span>Inspect fingerprint, algorithm, user IDs and subkeys</span></div></a>
+                                <a href="/tools/verify-signature/" class="mega-item" role="menuitem"><img src="/static/tools/verify-signature.webp" alt="" width="40" height="40"><div><strong>PGP Signature Verifier</strong><span>Verify clear-signed text and detached signatures</span></div></a>
+                                <a href="/tools/pgp-key-revocation-certificate/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-key-revocation-certificate.webp" alt="" width="40" height="40"><div><strong>PGP Revocation Certificate</strong><span>Create a revocation certificate for your PGP key in the browser</span></div></a>
+                                <a href="/tools/pgp-qr-code/" class="mega-item" role="menuitem"><img src="/static/tools/pgp-qr-code.webp" alt="" width="40" height="40"><div><strong>PGP QR Code Generator</strong><span>Turn a fingerprint or public key into a scannable QR code</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-passwords">
+                                <p class="mega-group-title" id="mega-group-passwords">Passwords &amp; leaks</p>
+                                <a href="/tools/password-generator/" class="mega-item" role="menuitem"><img src="/static/tools/password-generator.webp" alt="" width="40" height="40"><div><strong>Password &amp; Passphrase Generator</strong><span>High-entropy random passwords and passphrases</span></div></a>
+                                <a href="/tools/password-leak-checker/" class="mega-item" role="menuitem"><img src="/static/tools/password-leak-checker.webp" alt="" width="40" height="40"><div><strong>Password Leak Checker</strong><span>Check if a password was leaked, without sending it</span></div></a>
+                                <a href="/tools/data-breach-checker/" class="mega-item" role="menuitem"><img src="/static/tools/data-breach-checker.webp" alt="" width="40" height="40"><div><strong>Data Breach Checker</strong><span>See if your email appears in known data breaches</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-media">
+                                <p class="mega-group-title" id="mega-group-media">Image &amp; video privacy</p>
+                                <a href="/tools/exif-remover/" class="mega-item" role="menuitem"><img src="/static/tools/exif-remover.webp" alt="" width="40" height="40"><div><strong>Metadata Remover</strong><span>EXIF viewer: see and remove photo metadata and GPS</span></div></a>
+                                <a href="/tools/image-steganography/" class="mega-item" role="menuitem"><img src="/static/tools/image-steganography.webp" alt="" width="40" height="40"><div><strong>Image Steganography</strong><span>Hide an encrypted message or file inside a picture</span></div></a>
+                                <a href="/tools/video-metadata-remover/" class="mega-item" role="menuitem"><img src="/static/tools/video-metadata-remover.webp" alt="" width="40" height="40"><div><strong>Video Metadata Remover</strong><span>See and remove GPS and device info from MP4 and MOV</span></div></a>
+                            </div>
+                            <div class="mega-group mega-cat-utils">
+                                <p class="mega-group-title" id="mega-group-utils">Encoding &amp; hashing</p>
+                                <a href="/tools/hash-generator/" class="mega-item" role="menuitem"><img src="/static/tools/hash-generator.webp" alt="" width="40" height="40"><div><strong>Hash &amp; Checksum Verifier</strong><span>SHA-2, SHA-1 and MD5 for text or files</span></div></a>
+                                <a href="/tools/base64/" class="mega-item" role="menuitem"><img src="/static/tools/base64.webp" alt="" width="40" height="40"><div><strong>Base64 Encoder / Decoder</strong><span>UTF-8 and file Base64, with URL-safe mode</span></div></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/guide/">Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="margin-top: 2rem;">
+        <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/veille-cyber/">Security Watch</a> &rsaquo; Week of Dec 20, 2026</div>
+        <div class="article-layout">
+            <aside>
+                <details class="toc-box veille-toc" open>
+                    <summary>Contents</summary>
+                    <ul>
+                        <li><a href="#apple-ios"><span class="toc-name">Apple iOS 27.3 and macOS 27.3</span> <span class="toc-badge toc-badge-na">137 fixes</span></a></li>
+                        <li><a href="#1password"><span class="toc-name">1Password breach postmortem</span> <span class="toc-badge toc-badge-na">Breach</span></a></li>
+                        <li><a href="#wechat-badfriend"><span class="toc-name">WeChat Android spyware</span> <span class="toc-badge toc-badge-critical">Exploited</span></a></li>
+                        <li><a href="#govee"><span class="toc-name">Govee 37M smart devices</span> <span class="toc-badge toc-badge-critical">9.1</span></a></li>
+                        <li><a href="#booking-com"><span class="toc-name">Booking.com passport breach</span> <span class="toc-badge toc-badge-na">Breach</span></a></li>
+                        <li><a href="#crypto-ecc"><span class="toc-name">AI math attack on elliptic curves</span> <span class="toc-badge toc-badge-na">Crypto</span></a></li>
+                        <li><a href="#windows-httpsys"><span class="toc-name">Windows HTTP.sys memory leak</span> <span class="toc-badge toc-badge-high">7.5</span></a></li>
+                        <li><a href="#cisco-asa"><span class="toc-name">Cisco ASA and FTD VPN RCE</span> <span class="toc-badge toc-badge-critical">10.0</span></a></li>
+                        <li><a href="#fortiweb"><span class="toc-name">Fortinet FortiWeb auth bypass</span> <span class="toc-badge toc-badge-critical">9.8</span></a></li>
+                        <li><a href="#nodejs-json"><span class="toc-name">Node.js 26 JSON.parse() RCE</span> <span class="toc-badge toc-badge-critical">Critical</span></a></li>
+                        <li><a href="#php-december"><span class="toc-name">PHP 15 security fixes</span> <span class="toc-badge toc-badge-critical">Critical</span></a></li>
+                        <li><a href="#sources-method">Sources and method</a></li>
+                    </ul>
+                </details>
+            </aside>
+            <article class="card article-content veille-article">
+                <h1>Security Watch: iOS 27.3, 1Password, WeChat and 8 More</h1>
+                <p class="article-meta">Published Dec 20, 2026 &bull; 11 items &bull; 4 actively exploited &bull; Top CVSS 10.0 (Cisco ASA)</p>
+                <img class="article-hero-img veille-cover-img" src="/veille-cyber/2026-12-20/cover.webp" alt="OnlinePGP Security Watch cover: Weekly Vulnerability Roundup, week of Dec 20, 2026, 4 actively exploited flaws, top CVSS 10.0 (Cisco ASA), 11 items covered" width="1200" height="630">
+
+                <p>This week touches almost every screen in your life: your phone, your password manager, your smart lights, your travel bookings, and the math behind modern encryption. Apple shipped a massive update fixing 137 flaws across iPhones, iPads and Macs, right as WhatsApp began locking out outdated iPhones to shield them from web-based hacking kits. Meanwhile 1Password revealed how a fake LinkedIn job interview led to stolen customer records, researchers uncovered zero-click spyware targeting WeChat on Android, and a hardcoded password inside the Govee app could have unlocked 37 million smart home devices.</p>
+                <p>Every story below explains how the flaw works in plain English, followed by one clear "what this means for you" line and what to do next. Four of the eleven items are already being exploited in real attacks: the WeChat Android spyware chain, Windows HTTP.sys, Cisco Secure Firewall ASA/FTD and Fortinet FortiWeb.</p>
+                <p class="article-meta" style="border-bottom: none;">We covered the week of Dec 13 to Dec 20, 2026. Every fact below is verified against an official vendor advisory, NVD, CISA or research report alongside reputable news coverage.</p>
+
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Check if your email appeared in a data breach</h3>
+                    <p>With 1Password and Booking.com customer details exposed this week, it takes ten seconds to check whether your email address has shown up in known leaks. Everything runs privately in your browser.</p>
+                    <a href="/tools/data-breach-checker/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/data-breach-checker.webp" alt="" width="28" height="28" loading="lazy">Open the Data Breach Checker</a>
+                </aside>
+
+                <section id="apple-ios" class="cve-card" data-mail-rank="1">
+                    <h2>Apple iOS 27.3 and macOS 27.3: 137 security fixes, while WhatsApp starts locking out outdated iPhones</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">137 CVEs patched (e.g. CVE-2026-113919, CVE-2026-145419)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="Bundle of 137 fixes" aria-label="Bundle of 137 fixes">Bundle (137 CVEs)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>On Dec 14, Apple released a major wave of updates across almost its entire lineup: iOS 27.3 and iPadOS 27.3 (for iPhone 11 and later), iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Tahoe 26.7.4, macOS Sequoia 15.8.4, Safari 27.3, watchOS 27.3, tvOS 27.3 and visionOS 27.3. The iOS 27.3 update alone closes 137 separate security holes across Accessibility, WebKit (the engine that powers Safari and iPhone browsers), system frameworks and core components.</p>
+                    <p>Even if none of those 137 new bugs were flagged as exploited yet, staying behind on iPhone updates has become risky enough that WhatsApp started signing users out on older, unpatched iOS versions. Attackers have been using poisoned websites and malicious ads carrying iOS exploit kits to hijack outdated phones simply by loading a page, so WhatsApp is now nudging people to update before letting them back in.</p>
+                    <p><strong>What this means for you:</strong> Leaving your iPhone, iPad or Mac on an older version exposes you to drive-by web attacks and could even get you temporarily signed out of WhatsApp.</p>
+                    <p><strong>What to do:</strong> Update today. On iPhone or iPad, open Settings, General, Software Update and install iOS 27.3 or iPadOS 27.3 (or 26.7.4 on older iPads). On Mac, open System Settings, General, Software Update and install macOS 27.3, Tahoe 26.7.4 or Sequoia 15.8.4 plus Safari 27.3.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://support.apple.com/en-us/150141" target="_blank" rel="noopener noreferrer">Apple Support: iOS 27.3 and iPadOS 27.3</a> &bull; <a class="cve-source-link" href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener noreferrer">Apple Security Releases</a> &bull; <a class="cve-source-link" href="https://www.malwarebytes.com/blog/mobile/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios" target="_blank" rel="noopener noreferrer">Malwarebytes on WhatsApp iPhone lockouts</a></p>
+                </section>
+
+                <section id="1password" class="cve-card" data-mail-rank="2">
+                    <h2>1Password breach: a fake LinkedIn job interview led to stolen customer details, though encrypted vaults stayed safe</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (developer compromise)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Breach confirmed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>1Password published the full breakdown of its November security incident this week, and the entry point is a textbook social engineering trap. A fake recruiter contacted a 1Password developer on LinkedIn about a job at a European fintech firm and sent a "live coding challenge" laced with malware. Once the developer ran it on a personal computer on Nov 14, the attacker piggybacked on an existing remote connection (SSH) to hop onto a corporate Linux laptop that lacked the company's full security tools.</p>
+                    <p>From there, the intruder stole a GitHub token, downloaded private source code on Nov 17, and slipped malicious code into a production deployment on Nov 19 by exploiting a gap in release tagging. The rogue code ran for 24 minutes before 1Password rolled it back, enough time to grab names, email addresses, account metadata and some recovery or invitation tokens for a subset of US-hosted customers (EU and Canadian accounts live on separate infrastructure). The good news: 1Password says encrypted password vaults were never accessed, and recovery still requires a separate email confirmation code (now strengthened from 6 digits to 10 alphanumeric characters). 1Password is retiring corporate Linux laptops and brought in CrowdStrike to verify its fixes.</p>
+                    <p><strong>What this means for you:</strong> Your saved passwords inside 1Password remain encrypted and safe, but if you have a US 1Password account, scammers may now have your name and email for convincing phishing messages.</p>
+                    <p><strong>What to do:</strong> Be extra skeptical of any email claiming to be from 1Password asking you to verify, recover or log in to your account; always go to 1password.com directly. Never run code or "interview tests" from strangers on a computer you use for real accounts. If you need to back up sensitive recovery codes outside a cloud vault, you can <a href="/encrypt/">encrypt them locally with PGP</a> before storing them.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662" target="_blank" rel="noopener noreferrer">The Register report</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/" target="_blank" rel="noopener noreferrer">SecurityWeek report</a></p>
+                </section>
+
+                <section id="wechat-badfriend" class="cve-card" data-mail-rank="3">
+                    <h2>WeChat for Android "BADFRIEND": zero-click spyware triggered by a friend request you never accept</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE published (6-flaw chain)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Researchers at the University of Toronto's Citizen Lab published Report 197 on Dec 17 detailing "BADFRIEND", a zero-click spyware attack against WeChat on Android attributed to Israeli mercenary spyware vendor Candiru. "Zero-click" means the target does not have to tap a link, open a file or even accept a friend request. Simply opening WeChat on an Android phone was enough to trigger the attack.</p>
+                    <p>The exploit chained six separate flaws together: two bugs on WeChat's own servers (URL validation and XML injection) and four bugs inside the Android app, including SQL injection flaws in how WeChat handled friend requests and its encrypted database library (SQLCipher), plus a file-path bug in downloads. Together they let the attacker run arbitrary code with all of WeChat's permissions, giving access to chats, contacts and files. Citizen Lab found logs on a Candiru server showing the exploit had been fired at phone numbers in Israel, Finland, China and Yemen.</p>
+                    <p><strong>What this means for you:</strong> Mercenary spyware usually targets journalists, activists and officials rather than the average person, but zero-click flaws in huge messaging apps show how dangerous outdated apps can be.</p>
+                    <p><strong>What to do:</strong> Update WeChat immediately via Google Play (or your phone's official app store) and keep Android system updates turned on. In WeChat Settings, Privacy, turn off unnecessary ways for strangers to find or add you by phone number or WeChat ID.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/" target="_blank" rel="noopener noreferrer">The Citizen Lab Report 197: BADFRIEND</a> &bull; <a class="cve-source-link" href="https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501" target="_blank" rel="noopener noreferrer">The Register coverage</a></p>
+                </section>
+
+                <section id="govee" class="cve-card" data-mail-rank="4">
+                    <h2>Govee smart lights and plugs: a hardcoded key left 37 million smart home devices open to takeover</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <a class="cve-id-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-127225" target="_blank" rel="noopener noreferrer">CVE-2026-127225</a>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 3.1 Base Score 9.1 Critical" aria-label="CVSS 9.1 Critical">9.1 Critical</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Fixed server-side, update app</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>If you own Govee LED strips, garden lights, smart plugs or electric kettles, this one is wild. Security researcher Sammy Azdoufal discovered that the Govee Home Android app (through version 7.6.21) shipped with a hardcoded signing secret baked straight into the app code. Because Govee's cloud servers accepted login tokens signed with that shared secret, anyone who extracted it could forge a valid login session for any of roughly 15 million customer accounts and 37 million connected devices worldwide.</p>
+                    <p>To prove the point safely with permission, the researcher remotely spelled "I See You" on a journalist's garden lights from another country. Beyond toggling lights and kettles, the flaws could also expose sensitive account data including precise home locations, and separate password-reset weaknesses allowed full account takeovers. Govee fixed the authentication flaws on its cloud servers, paid a $26,900 bug bounty, and says it found no signs of malicious abuse.</p>
+                    <p><strong>What this means for you:</strong> Cheap smart home gadgets often rely on cloud accounts that know when you are home and where you live, so weak app security can turn a light bulb into a privacy risk.</p>
+                    <p><strong>What to do:</strong> Update the Govee Home app on Android or iOS to the latest version, check your device sharing list inside the app to make sure no unknown users are linked, and change your Govee password to a unique one (you can make one with our <a href="/tools/password-generator/">password generator</a>).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-127225" target="_blank" rel="noopener noreferrer">NVD: CVE-2026-127225</a> &bull; <a class="cve-source-link" href="https://www.forbes.com/sites/paullamkin/2026/12/18/govee-fixes-major-flaws-that-exposed-37-million-smart-home-devices/" target="_blank" rel="noopener noreferrer">Forbes report</a> &bull; <a class="cve-source-link" href="https://www.macrumors.com/2026/12/18/govee-security-flaws/" target="_blank" rel="noopener noreferrer">MacRumors coverage</a></p>
+                </section>
+
+                <section id="booking-com" class="cve-card">
+                    <h2>Booking.com third-party breach: travelers warned that passport and ID card uploads may be exposed</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (third-party data breach)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Breach confirmed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Around Dec 16, Booking.com began emailing affected travelers about a security incident at an outside identity verification vendor it uses. While Booking.com stresses that its own servers were not breached, an unauthorized party may have accessed the documents customers submitted to prove their identity: personal details from passports and national ID cards, the photos uploaded during verification, and the verification results.</p>
+                    <p>Stolen passport and ID details are gold for scammers. They cannot be "changed" like a password, and attackers routinely use Booking.com-related leaks to send hyper-realistic emails or WhatsApp messages pretending to be your hotel asking you to re-enter your credit card or confirm your booking.</p>
+                    <p><strong>What this means for you:</strong> If you ever uploaded a passport or ID card through Booking.com, watch out for targeted travel scams and identity theft attempts over the coming months.</p>
+                    <p><strong>What to do:</strong> Check your inbox (and spam folder) for a notice from Booking.com. Never click payment or "re-verification" links in emails or messages claiming to be from a hotel; always open the Booking.com app directly to check your reservations, and keep an eye on your bank statements and credit reports.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.malwarebytes.com/blog/data-breaches/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk" target="_blank" rel="noopener noreferrer">Malwarebytes report</a> &bull; <a class="cve-source-link" href="https://cybernews.com/security/booking-com-alerts-travelers-passport-id-breach/" target="_blank" rel="noopener noreferrer">Cybernews report</a></p>
+                </section>
+
+                <section id="crypto-ecc" class="cve-card">
+                    <h2>Cryptography watch: AI helped draft a new math attack on Bitcoin and Ethereum curves, but your keys are still safe</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">No CVE (cryptography research)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-na" title="No CVSS score" aria-label="No CVSS score">Not applicable</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Heads-up</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Scary headlines made the rounds this week claiming an AI broke the encryption behind Bitcoin and Ethereum without needing a quantum computer. Here is what actually happened: on Dec 16, Tsinghua University postdoctoral researcher Kaiyi Zhang published a math paper, developed heavily with OpenAI's Codex and partially verified using the proof-checking software Lean 4, proposing a new classical algorithm for the elliptic curve discrete logarithm problem (ECDLP). That is the math puzzle protecting Bitcoin, Ethereum, HTTPS connections and modern elliptic-curve PGP keys.</p>
+                    <p>In theory, a "subexponential" algorithm means the effort to crack a key grows more slowly as key sizes get larger than experts assumed. In practice, top cryptographers including Tim Ruffing and Wei Dai quickly clarified that this is NOT a practical break: for the 256-bit curves used by Bitcoin and modern encryption tools, older classical methods are still faster, and cracking a real wallet or PGP key remains completely out of reach today. Still, seeing AI models help researchers push core cryptography math forward is a clear sign that migrating toward stronger, post-quantum standards over the next few years matters.</p>
+                    <p><strong>What this means for you:</strong> You do not need to panic about your crypto wallets, HTTPS traffic or PGP keys today, because the new method cannot crack real 256-bit keys.</p>
+                    <p><strong>What to do:</strong> Keep using modern encryption (such as ECC Curve25519 or 4096-bit RSA for PGP) and stay up to date as browsers, wallets and OpenPGP tools roll out post-quantum upgrades.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792" target="_blank" rel="noopener noreferrer">The Block analysis</a> &bull; <a class="cve-source-link" href="https://unchainedcrypto.com/codex-built-math-proof-chips-at-elliptic-curve-security-but-not-at-bitcoins-key-size/" target="_blank" rel="noopener noreferrer">Unchained Crypto breakdown</a></p>
+                </section>
+
+                <aside class="veille-cta" aria-label="Recommended tool">
+                    <h3>Generate strong PGP keys right in your browser</h3>
+                    <p>Whether you prefer modern elliptic-curve keys (ECC Curve25519) or classic 4096-bit RSA, you can create your own OpenPGP key pair locally on your device. Nothing ever leaves your browser.</p>
+                    <a href="/pgp-key-generator/" class="btn"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="28" height="28" loading="lazy">Open the PGP Key Generator</a>
+                </aside>
+
+                <section id="windows-httpsys" class="cve-card">
+                    <h2>Microsoft Windows HTTP.sys "IIS2Bleed": attackers are actively leaking server memory over the network</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <a class="cve-id-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener noreferrer">CVE-2026-145705</a>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-high" title="CVSS 3.1 Base Score 7.5 High" aria-label="CVSS 7.5 High">7.5 High</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Now for the server and operating system flaws that attackers are actively using right now. The first hits Windows itself: CVE-2026-145705 (nicknamed "IIS2Bleed") is an out-of-bounds read bug in HTTP.sys, the built-in Windows driver that handles incoming web traffic for IIS web servers and other Windows services. By sending specially crafted HTTP requests over the network without logging in, an attacker can trick Windows into returning small chunks of its own live memory, which can hold passwords, session tokens or private keys.</p>
+                    <p>US cyber agency CISA added CVE-2026-145705 to its Known Exploited Vulnerabilities (KEV) catalog just eight days after Microsoft disclosed it, confirming real-world attacks are already underway.</p>
+                    <p><strong>What this means for you:</strong> Home Windows PCs rarely expose HTTP.sys to the open internet, but any Windows server or PC running IIS or web services is directly at risk of leaking secrets from memory.</p>
+                    <p><strong>What to do:</strong> Install the December 2026 Microsoft Windows security updates immediately via Settings, Windows Update (and prioritize internet-facing Windows servers first).</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">Microsoft MSRC: CVE-2026-145705</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener noreferrer">NVD record</a></p>
+                </section>
+
+                <section id="cisco-asa" class="cve-card" data-mail-rank="5">
+                    <h2>Cisco Secure Firewall ASA and FTD: CVSS 10.0 VPN flaw actively exploited with no workaround</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <a class="cve-id-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener noreferrer">CVE-2026-131524</a>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 3.1 Base Score 10.0 Critical" aria-label="CVSS 10.0 Critical">10.0 Critical</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>This week's highest-severity bug scores a perfect 10.0 out of 10. On Dec 16, Cisco warned of a heap-based buffer overflow (CWE-122) in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) software. In plain terms, an attacker anywhere on the internet can send crafted HTTP requests to the firewall's VPN portal, overflow its internal memory, and either crash the box or run arbitrary commands as root (the highest administrator level) without needing a password.</p>
+                    <p>Cisco confirmed there are no workarounds and that attackers are already exploiting this flaw in the wild. Both CISA (KEV) and France's CERT-FR (CERTFR-2026-ALE-023) issued urgent alerts.</p>
+                    <p><strong>What this means for you:</strong> If your company or office uses a Cisco ASA or FTD firewall for remote VPN access, hackers can take over the gateway that guards the whole internal network.</p>
+                    <p><strong>What to do:</strong> Network administrators must apply Cisco's fixed software releases right away and inspect ASA/FTD logs for signs of unauthorized access or unexpected reboots.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-asaftd-vpn-rce-r4rHZ4QV.html" target="_blank" rel="noopener noreferrer">Cisco Security Advisory</a> &bull; <a class="cve-source-link" href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/" target="_blank" rel="noopener noreferrer">CERT-FR Alert</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a></p>
+                </section>
+
+                <section id="fortiweb" class="cve-card">
+                    <h2>Fortinet FortiWeb: actively exploited path traversal lets attackers bypass login</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <a class="cve-id-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener noreferrer">CVE-2026-142383</a>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="CVSS 3.1 Base Score 9.8 Critical" aria-label="CVSS 9.8 Critical">9.8 Critical</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-exploited">Actively exploited</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Fortinet's web application firewall FortiWeb has a critical path traversal bug (FG-IR-26-280) affecting versions 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13 and 7.2.12. Path traversal means an attacker can craft a web address that slips outside the allowed folder structure of the management interface, letting an unauthenticated outsider bypass authentication completely.</p>
+                    <p>CISA added CVE-2026-142383 to its Known Exploited Vulnerabilities list after real attacks were spotted in the wild. Interestingly, Fortinet noted the bug was originally found internally with the help of an AI model, yet attackers still moved quickly to weaponize it once patches appeared.</p>
+                    <p><strong>What this means for you:</strong> Organizations that place FortiWeb in front of their websites risk having the very firewall meant to protect their sites taken over.</p>
+                    <p><strong>What to do:</strong> Upgrade to FortiWeb 8.0.6, 7.6.10, 7.4.14 or 7.2.13 (or newer). Until you can patch, disable HTTP and HTTPS management access on internet-facing interfaces so the admin panel is only reachable internally.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer">FortiGuard PSIRT: FG-IR-26-280</a> &bull; <a class="cve-source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383" target="_blank" rel="noopener noreferrer">CISA KEV catalog</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener noreferrer">NVD record</a></p>
+                </section>
+
+                <section id="nodejs-json" class="cve-card">
+                    <h2>Node.js 26: a single malformed JSON message can crash or hijack servers via JSON.parse()</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <a class="cve-id-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945" target="_blank" rel="noopener noreferrer">CVE-2026-143945</a>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="Critical severity (NVD CVSS pending)" aria-label="Critical severity">Critical (NVD pending)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Node.js powers a huge chunk of modern websites and APIs, and almost every Node.js app calls <code>JSON.parse()</code> to read data sent by visitors. On Dec 17, the Node.js team warned that every release in the Node.js 26 branch from 26.0.0 to 26.15.0 ships a memory corruption bug (a "use-after-free") inside the bundled V8 JavaScript engine's JSON parser. When an attacker sends a deeply nested, intentionally broken JSON payload, the parser can corrupt memory, crash the app, or even execute arbitrary code on the server without logging in.</p>
+                    <p>The Node.js security team confirmed that remote code execution was reproduced on a test application. Good news for older deployments: Node.js 24.x and 22.x use older V8 versions and are not affected.</p>
+                    <p><strong>What this means for you:</strong> If you run a website, API or backend service on Node.js 26, any visitor able to send JSON to your app could crash or compromise the server.</p>
+                    <p><strong>What to do:</strong> Upgrade any Node.js 26 installation immediately to Node.js 26.15.1 or later. If you are on Node.js 24.x or 22.x, no action is required for this bug.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer">Node.js official security notice</a> &bull; <a class="cve-source-link" href="https://github.com/advisories/GHSA-X786-6GW9-P85P" target="_blank" rel="noopener noreferrer">GitHub Advisory GHSA-X786-6GW9-P85P</a> &bull; <a class="cve-source-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945" target="_blank" rel="noopener noreferrer">NVD record</a></p>
+                </section>
+
+                <section id="php-december" class="cve-card">
+                    <h2>PHP December security release: 15 flaws fixed, including 5 critical bugs in Apache mod_php and injection paths</h2>
+                    <div class="cve-meta-grid">
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVE</span>
+                            <div class="cve-meta-value cve-meta-ids">
+                                <span class="cve-meta-note">CVE-2026-151113, CVE-2026-150630 (15 CVEs total)</span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">CVSS</span>
+                            <div class="cve-meta-value">
+                                <span class="cve-cvss-item">
+                                    <span class="toc-badge toc-badge-critical" title="5 critical flaws" aria-label="Critical severity">Critical (5 of 15)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cve-meta-cell">
+                            <span class="cve-meta-label">Status</span>
+                            <div class="cve-meta-value">
+                                <span class="status-badge status-badge-other">Patch available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>On Dec 17, the PHP development team released security updates across every supported branch (PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1) fixing 15 vulnerabilities, five of them rated critical. Two of the most eye-catching bugs (CVE-2026-151113 and CVE-2026-150630) live in Apache's <code>mod_php</code> integration and have quietly existed for over 20 years; under specific setups like PHP-backed error pages or server-side includes, malformed requests can corrupt memory and allow remote code execution. Other critical fixes address shell-escaping and MySQL native driver injection bugs on servers using legacy East Asian character sets such as GBK or Big5.</p>
+                    <p>The PHP team emphasized a helpful bit of context: exploiting the five critical flaws requires non-default or uncommon server configurations, so not every WordPress or PHP site is immediately in the line of fire. Still, attackers often study PHP patches within days to hunt for exposed servers.</p>
+                    <p><strong>What this means for you:</strong> If you own a WordPress blog, online shop or custom PHP website, your host or server needs this update, especially if you run Apache with mod_php.</p>
+                    <p><strong>What to do:</strong> Update PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 (or check that your managed web host has rolled out the Dec 17 PHP security patches). Also note PHP 8.2 is nearing end of life, so plan an upgrade to 8.3 or 8.4.</p>
+                    <p><strong>Sources:</strong> <a class="cve-source-link" href="https://github.com/php/php-src/security/advisories" target="_blank" rel="noopener noreferrer">PHP official GitHub Security Advisories</a> &bull; <a class="cve-source-link" href="https://www.csoonline.com/article/4263185/php-patches-15-more-flaws-but-not-every-server-is-in-the-line-of-fire.html" target="_blank" rel="noopener noreferrer">CSO Online analysis</a> &bull; <a class="cve-source-link" href="https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/" target="_blank" rel="noopener noreferrer">SecurityWeek coverage</a></p>
+                </section>
+
+                <section id="sources-method">
+                    <h2>Sources and method</h2>
+                    <p>We start with the stories everyday people actually hear about (this week: iPhones and Macs, 1Password, WeChat spyware, smart home lights, travel ID breaches and encryption research), checking official vendor advisories, research reports and reputable news outlets. For server and network flaws we monitor CISA's Known Exploited Vulnerabilities catalog, NVD, The Hacker News, BleepingComputer, CERT-FR and curated security researcher feeds. A social media post is never used on its own: every claim is verified against a primary source and a news report before we include it.</p>
+                    <p>To keep this roundup readable, we left out several smaller or enterprise-only items this week, including Keychron's warning about fake copies of its keyboard utilities served briefly between Dec 5 and Dec 9, Deloitte's US payroll breach, Quest Diagnostics' health data breach, and CISA KEV additions for Acronis Backup (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener noreferrer">CVE-2026-152070</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener noreferrer">CVE-2026-152079</a>) and ONLYOFFICE Workspace (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119" target="_blank" rel="noopener noreferrer">CVE-2026-142119</a>).</p>
+                    <p>That is it for this week. Update your phone and apps first, stay sharp on phishing emails from brands you recognize, and patch any internet-facing firewalls or web servers right away.</p>
+                </section>
+
+                <aside class="newsletter-box" aria-labelledby="nl-title-article">
+                    <p class="newsletter-kicker">Free weekly email</p>
+                    <h3 class="newsletter-title" id="nl-title-article">Get the Security Watch in your inbox</h3>
+                    <p class="newsletter-lead">One short email per week: actively exploited flaws, critical CVEs and what to patch first, in plain English.</p>
+                    <form class="newsletter-form" action="/api/newsletter/subscribe.php" method="post">
+                        <div class="newsletter-fields">
+                            <div class="newsletter-row">
+                                <label for="nl-email-article" class="sr-only">Email address</label>
+                                <input type="email" id="nl-email-article" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                                <button type="submit">Subscribe</button>
+                            </div>
+                            <label class="newsletter-consent" for="nl-consent-article"><input type="checkbox" id="nl-consent-article" name="consent" value="1" required><span>Weekly Security Watch recap. Unsubscribe anytime. See our <a href="/privacy/#newsletter">privacy policy</a>.</span></label>
+                            <div class="newsletter-hp" aria-hidden="true"><label for="nl-website-article">Leave this field empty</label><input type="text" id="nl-website-article" name="website" tabindex="-1" autocomplete="off"></div>
+                            <input type="hidden" name="ts" value="">
+                            <noscript><p class="newsletter-noscript">Please enable JavaScript to subscribe.</p></noscript>
+                        </div>
+                        <p class="newsletter-status" role="status" aria-live="polite"></p>
+                    </form>
+                </aside>
+
+                <aside class="veille-cta-footer" aria-label="Free tools">
+                    <h3>Free tools to protect yourself</h3>
+                    <p>These all run locally in your browser. Your keys, passphrases, and messages are never uploaded to our server.</p>
+                    <div class="veille-cta-links">
+                        <a href="/tools/data-breach-checker/"><img class="tool-link-icon" src="/static/tools/thumbs/data-breach-checker.webp" alt="" width="32" height="32" loading="lazy">Data breach checker</a>
+                        <a href="/tools/password-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/password-generator.webp" alt="" width="32" height="32" loading="lazy">Password and passphrase generator</a>
+                        <a href="/pgp-key-generator/"><img class="tool-link-icon" src="/static/tools/thumbs/pgp-key-generator.webp" alt="" width="32" height="32" loading="lazy">PGP key generator</a>
+                    </div>
+                </aside>
+
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 OnlinePGP.com, a client-side OpenPGP tool.</p>
+            <ul class="footer-links">
+                <li><a href="/pgp-key-generator/">Key generator</a></li>
+                <li><a href="/encrypt/">Encrypt</a></li>
+                <li><a href="/decrypt/">Decrypt</a></li>
+                <li><a href="/sign/">Sign</a></li>
+                <li><a href="/verify/">Verify</a></li>
+                <li><a href="/tools/">Tools</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/guide/">Guide</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/terms/">Terms</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/contact/">Contact</a></li>
+                <li><a href="/verify-this-site/">Verify this site</a></li>
+            </ul>
+            <div class="footer-support">
+                <p>OnlinePGP is free, open source and self-funded.</p>
+                <div class="footer-support-links">
+                    <a href="https://buymeacoffee.com/onlinepgp" class="footer-support-link footer-coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>Buy me a coffee</a>
+                    <a href="https://www.producthunt.com/posts/onlinepgp" class="footer-support-link footer-ph" target="_blank" rel="noopener"><svg viewBox="0 0 31 31" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="15.5" cy="15.5" r="15.5" fill="#ff6154"/><path fill="#fff" d="M17.43 15.96h-4.34v-4.65h4.34a2.32 2.32 0 0 1 0 4.65m0-7.75h-7.4v15.5h3.06v-4.65h4.34a5.42 5.42 0 0 0 0-10.85"/></svg>Upvote us on Product Hunt</a>
+                </div>
+                <p class="footer-affiliate">Need a VPN for public Wi-Fi? <a href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22558&amp;url_id=397&amp;source=onlinepgp" target="_blank" rel="sponsored noopener">Try Proton VPN</a> <span class="affiliate-label">Affiliate link</span>. A free plan is available.</p>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <a href="/" aria-label="Tool">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="sr-only">Tool</span>
+        </a>
+        <a href="/tools/" aria-label="Tools">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sr-only">Tools</span>
+        </a>
+        <a href="/blog/" aria-label="Blog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="sr-only">Blog</span>
+        </a>
+        <a href="/guide/" aria-label="Guide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            <span class="sr-only">Guide</span>
+        </a>
+    </nav>
+</body>
+</html>
