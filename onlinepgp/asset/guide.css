@@ -810,3 +810,48 @@ html.guide-lightbox-open, html.guide-lightbox-open body { overflow: hidden; }
 .guide-tier-more a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
 .guide-tier-more a:hover { color: var(--accent-bright); }
 .guide-tiers-trio .guide-tier-more[aria-hidden="true"] { visibility: hidden; }
+
+/* Offer selector: small cover thumbnails between the radio and the title */
+.guide-offer-option { grid-template-columns: auto 84px minmax(0, 1fr) auto; gap: 0.75rem; }
+.guide-offer-thumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 84px;
+}
+.guide-offer-thumb {
+    display: block;
+    flex: none;
+    width: 42px;
+    height: auto;
+    border-radius: 3px;
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.guide-offer-thumbs-duo .guide-offer-thumb { width: 35px; }
+.guide-offer-plus { flex: none; font-size: 0.95rem; font-weight: 700; line-height: 1; color: var(--accent-bright); }
+@media (max-width: 520px) {
+    .guide-offer-option {
+        grid-template-columns: auto 68px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "radio thumbs name name"
+            "radio thumbs desc price";
+        column-gap: 0.6rem;
+        row-gap: 0.15rem;
+        padding: 0.85rem 0.75rem;
+    }
+    .guide-offer-body { display: contents; }
+    .guide-offer-radio { grid-area: radio; }
+    .guide-offer-thumbs { grid-area: thumbs; width: 68px; gap: 2px; }
+    .guide-offer-name { grid-area: name; align-self: end; }
+    .guide-offer-desc { grid-area: desc; align-self: start; }
+    .guide-offer-price { grid-area: price; align-self: start; }
+    .guide-offer-option-popular .guide-offer-name { padding-top: 0.3rem; }
+    .guide-offer-thumb { width: 36px; }
+    .guide-offer-thumbs-duo .guide-offer-thumb { width: 28px; }
+    .guide-offer-plus { font-size: 0.85rem; }
+    .guide-offer-name { font-size: 0.95rem; }
+    .guide-offer-desc { font-size: 0.8rem; }
+    .guide-offer-now { font-size: 1.3rem; }
+}
