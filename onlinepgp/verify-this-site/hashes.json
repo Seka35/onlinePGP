@@ -21,6 +21,12 @@
       "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
     },
     {
+      "path": "/asset/guide-buybox.js",
+      "bytes": 1764,
+      "sha256": "6800d433c5b9f4b216f897d831bd1bd2c5c1805856e9e8854067c944c16b2c65",
+      "sri": "sha384-pg/dNyv7llwtppTqk91/MMg9Z7zEyyd64jRuJFlOQhOCa9ZBq57Np4eazNLNOXUa"
+    },
+    {
       "path": "/asset/guide-gallery.js",
       "bytes": 9579,
       "sha256": "e7232c2c9ca241fbcb9b546296445a2bcb589cbb46e608c019a2c25ed8a130f0",
@@ -28,9 +34,9 @@
     },
     {
       "path": "/asset/guide.css",
-      "bytes": 24264,
-      "sha256": "dfbcedca67918365e62de0bc5f5c4c24abfeb51ca819b1da6d3eccc586f54e08",
-      "sri": "sha384-KXuJ7yNmKMEm93v0oT3V78u9kdgZh1QUALFB/H5WjcrLyvWFX8t8wLvw11gvnfVt"
+      "bytes": 34651,
+      "sha256": "a58328bcaa1c180731761493b9ae37b2d4fa3703dd9d34935a7fd152c6e261b2",
+      "sri": "sha384-VkijIN+rle02GYXjvXJ+O6JcdbEdNV7fHVrFB86UUcrza8k2e2BIISUxKNNS8kzr"
     },
     {
       "path": "/asset/learn.css",
