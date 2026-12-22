@@ -626,8 +626,8 @@ html.guide-lightbox-open, html.guide-lightbox-open body { overflow: hidden; }
 
 /* What's included */
 .guide-included {
-    margin: 1.2rem 0 0;
-    padding: 0.95rem 1rem 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1rem 1rem;
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
     background: rgba(13, 21, 30, 0.5);
@@ -786,3 +786,27 @@ html.guide-lightbox-open, html.guide-lightbox-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .guide-offer-option, .guide-offer-radio, .guide-series-link { transition: none; }
 }
+
+/* What's included, moved up between the lead and the offer selector */
+.guide-lead { margin-bottom: 1.1rem; }
+.guide-included-list li span { min-width: 0; }
+@media (min-width: 860px) {
+    .guide-included-list li { font-size: 0.88rem; }
+}
+@media (max-width: 420px) {
+    .guide-included { padding: 0.85rem 0.9rem 0.9rem; }
+    .guide-included-list li { font-size: 0.87rem; }
+}
+
+/* Pricing: three options side by side on desktop, bundle highlighted in the middle */
+@media (min-width: 900px) {
+    .guide-tiers.guide-tiers-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.1rem; }
+    .guide-tiers-trio .guide-tier { padding: 1.4rem 1.1rem 1.1rem; }
+}
+.guide-tiers-trio .guide-tier-cover { width: 96px; }
+.guide-tiers-trio .guide-tier-covers .guide-tier-cover { width: 88px; }
+.guide-tier-badge-muted { background: rgba(148, 163, 184, 0.1); border-color: var(--border-subtle); color: var(--text-secondary); }
+.guide-tier-more { margin: 0.7rem 0 0; text-align: center; font-size: 0.85rem; }
+.guide-tier-more a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.guide-tier-more a:hover { color: var(--accent-bright); }
+.guide-tiers-trio .guide-tier-more[aria-hidden="true"] { visibility: hidden; }
