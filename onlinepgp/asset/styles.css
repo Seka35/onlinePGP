@@ -2320,6 +2320,25 @@ pre.gpg-cmd code {
 }
 .tools-group .tools-list { margin: 0; }
 
+/* Tools hub: two columns of tool rows on desktop, one column on mobile */
+@media (min-width: 768px) {
+    .tools-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: stretch;
+    }
+    .tools-list > li { display: flex; min-width: 0; }
+    .tools-list .tool-row { flex: 1 1 auto; width: 100%; padding: 1rem 1.15rem; gap: 1rem; }
+    .tools-list .tool-row-icon { width: 76px; height: 76px; }
+    .tools-list .tool-row-icon img { width: 66px; height: 66px; }
+    .tools-list .tool-row-arrow { display: none; }
+}
+
+/* Traceless house ad card placed under a tool, before the folded sections */
+main .checklist-card + .guide-tip.guide-ad,
+main .tools-group + .guide-tip.guide-ad { margin-top: 1.5rem; }
+
 /* Shared test-tool chrome */
 .tool-disclaimer {
     margin: 0 0 1.15rem;
