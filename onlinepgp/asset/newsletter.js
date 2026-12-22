@@ -49,6 +49,7 @@
                 return res.json().catch(function () { return { ok: false }; });
             }).then(function (data) {
                 if (data && data.ok) {
+                    try { form.dispatchEvent(new CustomEvent('onlinepgp:newsletter-success', { bubbles: true })); } catch (e) { /* analytics only */ }
                     form.classList.add('is-done');
                     setStatus(form, data.message || 'Almost done. Check your inbox and click the link to confirm your subscription.', 'success');
                     var fields = form.querySelector('.newsletter-fields');

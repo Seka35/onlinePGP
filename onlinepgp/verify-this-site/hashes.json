@@ -3,10 +3,16 @@
   "source": "https://github.com/Seka35/onlinePGP",
   "files": [
     {
+      "path": "/asset/analytics-events.js",
+      "bytes": 7024,
+      "sha256": "958a06457fb0eb1ad20f2d86d0325130d751a28314288bcf55055cfc9c6f3a53",
+      "sri": "sha384-dMEi4RIPezUWcJvyyU3gkcfAt34Xkjxmx5qLHLpdPKz6qgIUqZCbDPQTj8GwgdVX"
+    },
+    {
       "path": "/asset/checklist.js",
-      "bytes": 4275,
-      "sha256": "8af4e3e6e4b222c3d9173ce15ffa2d40cbae6b14713f75ffa8e9e5322ecc419c",
-      "sri": "sha384-B6Sz1AH4fDofHy15mvGfdBVhqhobz04rbzOzAZ10LxE5DeC9tzXRFVRfT2uPfS8O"
+      "bytes": 4613,
+      "sha256": "cf8a6c1b77b73ed0750303ff46962f0ebd9b367aebbdd95ffe8d0be26a6a0c9d",
+      "sri": "sha384-eK4ShiDsy2bj1m6j3bJj6LQtK6WbwRi5k8hSZp7prho5f47xiPKcxpgx2pdTueoZ"
     },
     {
       "path": "/asset/file-dropzone.js",
@@ -28,9 +34,9 @@
     },
     {
       "path": "/asset/newsletter.js",
-      "bytes": 3313,
-      "sha256": "1ce50d62b3c3bd9203472493deff0c8fbb73a1de1eeb29bcdca572ebb8d6d0cd",
-      "sri": "sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3"
+      "bytes": 3464,
+      "sha256": "651840b2ce1eb9187e87c3083253cb43922d49c91d2b6f56345eac673d6f2fb0",
+      "sri": "sha384-RS5sfXbiZN0i8RpQlHfAxmrXYW2lc5wcb+il605nb6JBJ/6NW8JIXfSNcexUtup5"
     },
     {
       "path": "/asset/openpgp.min.js",
@@ -52,9 +58,9 @@
     },
     {
       "path": "/asset/styles.css",
-      "bytes": 112894,
-      "sha256": "9632ee5b6f1a6bed1a7ee84d47473132fdeb2cd9486ac236fb566784389f0fdd",
-      "sri": "sha384-epnMpXVuBxEQsfbCSgM4Q+8578caPE71eHTTc0njnGv9V/b99GVNxO7c02sIIh9A"
+      "bytes": 112130,
+      "sha256": "0c54977acf7565b18e6576906800f552182311c6ac94df48555ebd3c8ae07b6a",
+      "sri": "sha384-sHKIAcnHIjwh8OPgwX9pkKBlzCvVklGIMcCQIV0raZSj7Fan6n5/FEbhCSOaxqcf"
     },
     {
       "path": "/asset/tools/base64.js",
@@ -160,9 +166,9 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 7665,
-      "sha256": "230049ba99af85a5406c31f57ed595b652713015aadad06ed836d05c1a0a8372",
-      "sri": "sha384-GaoE/jbscaEhtYyB7u2g2AfAai55PHrrzAOBtbAwTNr4EIYa9Ki1Z4FTPYrTdjxj"
+      "bytes": 7711,
+      "sha256": "e08efd6ccf1ffca4c4f8facfe3bc5f32438221a897df3bede01521501abbd2ff",
+      "sri": "sha384-/O2jljIXufqnPiF8GH4QLt1GIHKBrt9vKNea2hyMLzZIDTsvQP2mPsthHUPz//So"
     },
     {
       "path": "/manifest.webmanifest",

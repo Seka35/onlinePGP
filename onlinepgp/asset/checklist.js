@@ -53,6 +53,12 @@
                 return res.json().catch(function () { return { ok: false }; });
             }).then(function (data) {
                 if (data && data.ok) {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'checklist_submit', {
+                            form_location: window.location.pathname === '/' ? 'home' : 'guide',
+                            page_path: window.location.pathname
+                        });
+                    }
                     form.classList.add('is-done');
                     setStatus(form, data.message || 'Almost done. Check your inbox and click the link to get your checklist.', 'success');
                     var fields = form.querySelector('.checklist-fields');

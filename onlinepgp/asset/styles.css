@@ -547,24 +547,6 @@ pre.command-block {
     }
 }
 
-/* Consent Banner */
-.consent-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--bg-elevated);
-    border-top: 1px solid var(--border-subtle);
-    padding: 1rem 1.25rem;
-    z-index: 9999;
-    display: none;
-}
-.consent-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.consent-inner p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); flex: 1 1 380px; }
-.consent-actions { display: flex; gap: 0.75rem; }
-.consent-actions button { width: auto; margin: 0; padding: 0.5rem 1.1rem; font-size: 0.9rem; }
-.consent-reject { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); }
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
