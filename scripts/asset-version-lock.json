@@ -11,13 +11,17 @@
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
   },
+  "/asset/guide-buybox.js": {
+    "version": "20261222a",
+    "sri": "sha384-pg/dNyv7llwtppTqk91/MMg9Z7zEyyd64jRuJFlOQhOCa9ZBq57Np4eazNLNOXUa"
+  },
   "/asset/guide-gallery.js": {
     "version": "20261222a",
     "sri": "sha384-srBabmMBrjk7hFuTFinwfkap3CAwC7q9TYJuGlyzndhtcUIqNFMri6pFa2Obs9/P"
   },
   "/asset/guide.css": {
-    "version": "20261222e",
-    "sri": "sha384-KXuJ7yNmKMEm93v0oT3V78u9kdgZh1QUALFB/H5WjcrLyvWFX8t8wLvw11gvnfVt"
+    "version": "20261222f",
+    "sri": "sha384-VkijIN+rle02GYXjvXJ+O6JcdbEdNV7fHVrFB86UUcrza8k2e2BIISUxKNNS8kzr"
   },
   "/asset/learn.css": {
     "version": "20261209a",

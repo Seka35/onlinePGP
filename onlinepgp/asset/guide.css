@@ -494,3 +494,295 @@ html.guide-lightbox-open, html.guide-lightbox-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .guide-gallery-thumb, .guide-lightbox, .guide-lightbox-btn { transition: none; }
 }
+
+/* Shopify style buy box on the guide sales pages: offer selector, single CTA,
+   reassurance line, "What's included" block, secondary offers and series cards. */
+.guide-hero-text .guide-badges { margin-bottom: 1.25rem; }
+
+/* Offer selector */
+.guide-offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    min-width: 0;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    border: 0;
+}
+.guide-offer-legend {
+    padding: 0;
+    margin: 0 0 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.guide-offer-option {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: rgba(13, 21, 30, 0.65);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.guide-offer-option:hover { border-color: var(--border-accent); }
+.guide-offer-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.guide-offer-radio {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    background: transparent;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.guide-offer-option:has(.guide-offer-input:checked) {
+    border-color: var(--accent-bright);
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 0 1px var(--accent-bright), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.guide-offer-option:has(.guide-offer-input:checked) .guide-offer-radio {
+    border-color: var(--accent-bright);
+    box-shadow: inset 0 0 0 4px var(--bg-card);
+    background: var(--accent-bright);
+}
+.guide-offer-option:has(.guide-offer-input:focus-visible) { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.guide-offer-body { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.guide-offer-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; line-height: 1.3; }
+.guide-offer-desc { color: var(--text-secondary); font-size: 0.84rem; line-height: 1.4; }
+.guide-offer-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; white-space: nowrap; }
+.guide-offer-now { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
+.guide-offer-was { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.15rem; }
+.guide-offer-was s { text-decoration-thickness: 2px; text-decoration-color: var(--danger); }
+.guide-offer-option-popular { margin-top: 0.35rem; }
+.guide-offer-badge {
+    position: absolute;
+    top: 0;
+    right: 0.9rem;
+    transform: translateY(-50%);
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    background: var(--accent-bright);
+    color: #052218;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* Single main CTA */
+.guide-buybox-actions { display: block; margin: 0; }
+.guide-buybox-actions .btn,
+.guide-actions.guide-buybox-actions .btn {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    min-height: 54px;
+    border-radius: 8px;
+    font-size: 1.06rem;
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22);
+}
+
+/* Reassurance under the CTA */
+.guide-reassure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    margin: 0.8rem 0 0;
+}
+.guide-reassure-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+.guide-reassure-line svg { color: var(--accent-bright); flex: none; }
+.guide-reassure .guide-pay { margin: 0; gap: 0.35rem 0.5rem; }
+.guide-hero-text .guide-micro { text-align: left; }
+.guide-free-link { margin: 0.7rem 0 0; font-size: 0.88rem; color: var(--text-muted); text-align: center; }
+.guide-free-link a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.guide-free-link a:hover { color: var(--accent-bright); }
+
+/* What's included */
+.guide-included {
+    margin: 1.2rem 0 0;
+    padding: 0.95rem 1rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: rgba(13, 21, 30, 0.5);
+}
+.guide-included-title {
+    margin: 0 0 0.6rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.guide-included-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+}
+.guide-included-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.35;
+    min-width: 0;
+}
+.guide-included-list li::before { content: none; }
+.guide-included-list svg { flex: none; color: var(--accent-bright); }
+@media (min-width: 480px) { .guide-included-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Pricing: two main choices side by side */
+@media (min-width: 760px) {
+    .guide-tiers.guide-tiers-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-left: auto; margin-right: auto; gap: 1.25rem; }
+}
+.guide-tiers-duo .guide-tier { align-items: stretch; }
+.guide-tier-cover {
+    display: block;
+    width: 104px;
+    height: auto;
+    margin: 0.2rem auto 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.guide-tier-covers { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.2rem 0 1rem; }
+.guide-tier-covers .guide-tier-cover { margin: 0; }
+.guide-tier-plus { font-size: 1.5rem; font-weight: 700; color: var(--accent-bright); }
+.guide-tier-price s { color: var(--text-muted); text-decoration-color: var(--danger); text-decoration-thickness: 2px; }
+
+/* Secondary offers */
+.guide-extras {
+    margin: 1.75rem auto 0;
+    max-width: 860px;
+    padding: 1.1rem 1.1rem 0.3rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: rgba(13, 21, 30, 0.45);
+}
+.guide-extras-title {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.guide-extra {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.6rem 0.9rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--border-subtle);
+}
+.guide-extras-title + .guide-extra { border-top: 0; }
+.guide-extra-cover {
+    display: block;
+    width: 48px;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+}
+.guide-extra-cover-wide { width: 48px; aspect-ratio: 16 / 10; object-fit: cover; }
+.guide-extra-body { min-width: 0; }
+.guide-extra-body h3 { margin: 0 0 0.15rem; font-size: 1rem; color: var(--text-primary); }
+.guide-extra-body p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; }
+.guide-extra-action {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+}
+.guide-extra-price { margin: 0; display: flex; align-items: baseline; gap: 0.4rem; }
+.guide-extra-price strong { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); }
+.guide-extra-price span { color: var(--text-muted); font-size: 0.82rem; }
+.guide-extra-btn { width: auto; margin: 0; padding: 0.55rem 0.95rem; min-height: 40px; border-radius: 8px; font-size: 0.9rem; }
+@media (min-width: 760px) {
+    .guide-extra { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 1.1rem; }
+    .guide-extra-cover, .guide-extra-cover-wide { width: 56px; }
+    .guide-extra-action { grid-column: auto; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+}
+
+/* Also in the Traceless Series */
+.guide-series-intro { margin: 0 0 1.1rem; color: var(--text-secondary); }
+.guide-series-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+.guide-series-card { margin: 0; padding: 0; min-width: 0; }
+.guide-series-card::before { content: none; }
+.guide-series-link {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.guide-series-link:hover, .guide-series-link:focus-visible { border-color: var(--border-accent); text-decoration: none; }
+.guide-series-cover { display: block; line-height: 0; }
+.guide-series-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.guide-series-body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.guide-series-meta { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.guide-series-name { font-size: 1.12rem; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+.guide-series-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+.guide-series-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 0.8rem; margin-top: 0.35rem; }
+.guide-series-price { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); }
+.guide-series-cta { color: var(--accent-bright); font-weight: 700; font-size: 0.9rem; }
+@media (min-width: 760px) {
+    .guide-series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .guide-series-link { grid-template-columns: 120px minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .guide-offer-option, .guide-offer-radio, .guide-series-link { transition: none; }
+}
