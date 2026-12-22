@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261212e-1c43e07427';
+const CACHE_VERSION = '20261222c-85ea731e1e';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -42,7 +42,7 @@ const PRECACHE_URLS = [
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",
-    "/asset/styles.css?v=20261212e",
+    "/asset/styles.css?v=20261222c",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/data-breach-checker.js?v=20261209a",
     "/asset/tools/exif-remover.js?v=20261209b",
@@ -71,6 +71,7 @@ const PRECACHE_URLS = [
     "/static/blog/pgp-for-email-hero.webp",
     "/static/blog/what-is-pgp-hero.webp",
     "/static/favicon.png",
+    "/static/guide/traceless-cover-480.webp",
     "/static/icons/icon-192.png",
     "/static/icons/icon-512.png",
     "/static/icons/maskable-192.png",
