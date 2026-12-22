@@ -11,9 +11,13 @@
     "version": "20261201a",
     "sri": "sha384-YZZ6eaKKwr79ccKWwuw1fvnVxRBJYOopetNg0qNZyStCbd2uqhSbYvOmGHKQjjnF"
   },
+  "/asset/guide-gallery.js": {
+    "version": "20261222a",
+    "sri": "sha384-srBabmMBrjk7hFuTFinwfkap3CAwC7q9TYJuGlyzndhtcUIqNFMri6pFa2Obs9/P"
+  },
   "/asset/guide.css": {
-    "version": "20261212a",
-    "sri": "sha384-X16kIKyOPXO8rsCbRH9CAWmF5VYMvFnM03S3TAHJfUE0OeiXlwUtXNcb9LfncM+h"
+    "version": "20261222e",
+    "sri": "sha384-KXuJ7yNmKMEm93v0oT3V78u9kdgZh1QUALFB/H5WjcrLyvWFX8t8wLvw11gvnfVt"
   },
   "/asset/learn.css": {
     "version": "20261209a",
