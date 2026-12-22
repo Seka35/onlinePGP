@@ -28,15 +28,15 @@
     },
     {
       "path": "/asset/guide-gallery.js",
-      "bytes": 9579,
-      "sha256": "e7232c2c9ca241fbcb9b546296445a2bcb589cbb46e608c019a2c25ed8a130f0",
-      "sri": "sha384-srBabmMBrjk7hFuTFinwfkap3CAwC7q9TYJuGlyzndhtcUIqNFMri6pFa2Obs9/P"
+      "bytes": 9968,
+      "sha256": "afaf2548614d0dadc40948515eb9dbf020e75e378e6922038288b22fd1d5e083",
+      "sri": "sha384-Tl/L06DFS4CGXa68QpQEvlSo0V7PvnzJ95hOUbuBxMtY6kU5k1gZrag0/WJtkWol"
     },
     {
       "path": "/asset/guide.css",
-      "bytes": 37631,
-      "sha256": "855b523e24036d592d86e7cb2708623afcf5e281ba47dea0f2a776847e52a1e3",
-      "sri": "sha384-qIHr0wCCmNbngYhW4APvkCq+nrcy4YrJ5B9+xPSfq9Lit/tUwnOzhaOzOZ4fn5DO"
+      "bytes": 38391,
+      "sha256": "7e38f79508aec60cfd17c2e152f0ac591e18fafd266aeeb7dc0af897db8b8e58",
+      "sri": "sha384-VDp0yYtKJWdJbZMASBkxfYMIH4Slp5KuyHr7H6Z0Xh3VfnXKUOJUKxYVIVlchvrK"
     },
     {
       "path": "/asset/learn.css",

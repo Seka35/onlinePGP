@@ -165,6 +165,12 @@
                 if (i === index) t.setAttribute('aria-current', 'true');
                 else t.removeAttribute('aria-current');
             });
+            // On mobile the strip scrolls sideways: keep the selected thumbnail visible.
+            var active = thumbs[index];
+            if (active && active.scrollIntoView) {
+                try { active.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); }
+                catch (err) { active.scrollIntoView(false); }
+            }
         }
 
         thumbs.forEach(function (t, i) {

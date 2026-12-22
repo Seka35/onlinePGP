@@ -486,6 +486,28 @@ html.guide-lightbox-open, html.guide-lightbox-open body { overflow: hidden; }
     .guide-lightbox-caption { padding: 0 3.4rem; min-height: 44px; display: flex; align-items: center; justify-content: center; }
     .guide-lightbox-img { max-height: calc(100% - 3.2rem); }
 }
+/* Mobile and tablet (hero in one column): the preview thumbnails become one horizontal swipeable strip, like a product page */
+@media (max-width: 859px) {
+    .guide-gallery-thumbs {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        padding: 3px 2px 4px;
+    }
+    .guide-gallery-thumbs::-webkit-scrollbar { display: none; }
+    .guide-gallery-thumbs li { flex: 0 0 62px; scroll-snap-align: start; }
+}
+
 @media (min-width: 860px) {
     .guide-gallery-main { width: 100%; max-width: 340px; }
     .guide-gallery-thumbs { width: 100%; max-width: 340px; gap: 0.55rem; }
