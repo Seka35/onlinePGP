@@ -50,7 +50,7 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Two PDF editions of the same 121 page manual: a dark edition for reading on a screen and a light edition made for printing. Both are A4 and come as an instant download after checkout."}}, {"@type": "Question", "name": "Do I need to read Traceless first?", "acceptedAnswer": {"@type": "Answer", "text": "No, but it helps. Traceless Advanced assumes you already use a password manager, two factor authentication and a VPN, and that you are comfortable in a terminal. If you are starting from zero, begin with the Traceless guide and come back to this manual in a few weeks."}}, {"@type": "Question", "name": "Who is it written for?", "acceptedAnswer": {"@type": "Answer", "text": "Sysadmins, developers, security people and journalists who want to go beyond the basics. It is written from a defensive angle: protecting your own systems, accounts and sources, within the law."}}, {"@type": "Question", "name": "Does it contain real commands and configs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each topic gives you the threat it addresses, the exact commands and configuration to apply, a verification step to prove that it works, and the pitfalls to avoid. Appendix A gathers the command cheat sheets."}}, {"@type": "Question", "name": "Which systems does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "The hardening chapters are written for Linux, with Debian, Ubuntu and Fedora examples. Other chapters cover Tails, Whonix, Qubes OS, Tor, WireGuard, PGP with a YubiKey and OpenPGP cards, and mobile hardening with GrapheneOS, with notes for iPhone users."}}, {"@type": "Question", "name": "Is this a hacking course?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not teach attacks against other people. It explains attacks only to the level needed to defend against them, and it is educational, not legal advice."}}, {"@type": "Question", "name": "How current is it?", "acceptedAnswer": {"@type": "Answer", "text": "This is the 2027 Edition. The commands and versions were checked in December 2026, and chapter 0 lists the versions used. Always read the release notes of a tool before you upgrade it."}}, {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Payment and refunds are handled by our sales platform, so the platform terms apply. If something is wrong with your files, contact us through the support chat on your order page."}}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://onlinepgp.com/"}, {"@type": "ListItem", "position": 2, "name": "Traceless privacy guide", "item": "https://onlinepgp.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "Traceless Advanced", "item": "https://onlinepgp.com/guide/advanced/"}]}</script>
     <link rel="stylesheet" href="/asset/learn.css?v=20261209a" integrity="sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV" crossorigin="anonymous">
-    <link rel="stylesheet" href="/asset/guide.css?v=20261222f" integrity="sha384-VkijIN+rle02GYXjvXJ+O6JcdbEdNV7fHVrFB86UUcrza8k2e2BIISUxKNNS8kzr" crossorigin="anonymous">
+    <link rel="stylesheet" href="/asset/guide.css?v=20261222i" integrity="sha384-a21G18wyjY394E25oNomKDR3arHIdX1uJDH676OWGwZ4YQQatM513d3qAmOlRJi9" crossorigin="anonymous">
 </head>
 <body>
     <header class="site-header">
@@ -130,9 +130,15 @@
                 <p class="guide-eyebrow">PDF manual &middot; 2027 edition &middot; by Seka Tbisla</p>
                 <h1 id="guide-title">Traceless Advanced: The Expert Privacy &amp; OPSEC Field Manual</h1>
                 <p class="guide-lead">121 illustrated pages for people who already know the basics. Hardened Linux, Tails, Whonix and Qubes, Tor done right, leak proof tunnels, radio and hardware threats, fingerprinting, file forensics and offline PGP keys. Real commands, real configs, and a way to verify every step.</p>
-                <ul class="learn-badges guide-badges">
-                    <li>16 chapters</li><li>Verification steps</li><li>30 day expert plan</li><li>Dark and printable PDFs</li>
-                </ul>
+                <div class="guide-included">
+                    <p class="guide-included-title">What's included</p>
+                    <ul class="guide-included-list">
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>16 chapters, commands &amp; configs</span></li>
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>A verification step for every protection</span></li>
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg><span>30-day expert plan</span></li>
+                        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Dark &amp; printable PDFs, 121 pages</span></li>
+                    </ul>
+                </div>
                 <div class="guide-price" aria-label="Price">
                     <span class="guide-price-now">$29</span>
                     <span class="guide-price-tag">One time, instant download</span>
@@ -153,16 +159,7 @@
                         </ul>
                     </div>
                 </div>
-                <p class="guide-micro">Instant PDF download after checkout. Payment is handled by our sales platform. Refunds: see the platform terms.</p>
-                <div class="guide-included">
-                    <p class="guide-included-title">What's included</p>
-                    <ul class="guide-included-list">
-                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Dark &amp; Printable PDFs</span></li>
-                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>16 chapters, commands &amp; configs</span></li>
-                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>A verification step for every protection</span></li>
-                    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Instant download</span></li>
-                    </ul>
-                </div>
+                <p class="guide-micro">Payment is handled by our sales platform. Refunds: see the platform terms.</p>
             </div>
         </section>
 
