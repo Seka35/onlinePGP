@@ -3503,3 +3503,18 @@ details.fold > .fold-body > aside { margin-bottom: 0; }
     details.fold .fold-chevron { display: none; }
     details.fold > .fold-body { padding: 0.25rem 1.25rem 1.25rem; }
 }
+
+/* Tools mega menu: three independent columns on wide screens.
+   Markup: .mega-menu > .mega-col (PGP encryption) + .mega-col (keys and signatures, then encoding and hashing)
+   + .mega-col (passwords and leaks, then image and video privacy). Each column stacks its cards with the
+   same gap, so no card is pushed down by the height of a card in another column.
+   Below 1100px the wrappers disappear (display: contents) and the previous layouts are kept unchanged. */
+.mega-col { display: contents; }
+@media (min-width: 1100px) {
+    .mega-menu > .mega-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        min-width: 0;
+    }
+}

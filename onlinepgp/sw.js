@@ -11,7 +11,7 @@
  * scripts/build-integrity.mjs. Do not edit the generated block by hand.
  */
 // PRECACHE:START
-const CACHE_VERSION = '20261222e-3ded2c5302';
+const CACHE_VERSION = '20261222f-6de1402379';
 const PRECACHE_URLS = [
     "/",
     "/encrypt/",
@@ -43,7 +43,7 @@ const PRECACHE_URLS = [
     "/asset/openpgp.min.js?v=6.3.3",
     "/asset/pwa.js?v=20261201a",
     "/asset/script.js?v=20261207b",
-    "/asset/styles.css?v=20261222e",
+    "/asset/styles.css?v=20261222f",
     "/asset/tools/base64.js?v=20261129c",
     "/asset/tools/data-breach-checker.js?v=20261209a",
     "/asset/tools/exif-remover.js?v=20261209b",
