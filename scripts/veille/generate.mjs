@@ -16,9 +16,9 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261222c';
+const STYLE_ASSET_VERSION = '20261222d';
 const SCRIPT_ASSET_VERSION = '20261207b';
-const NEWSLETTER_ASSET_VERSION = '20261201a';
+const NEWSLETTER_ASSET_VERSION = '20261222b';
 
 const TOOL_ICONS = {
     '/': '/static/tools/thumbs/pgp-tool.webp',
@@ -774,14 +774,10 @@ function buildArticleHtml(dateStr, entries) {
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('consent', 'default', {
-            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
-            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
-        });
-        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-697PK9P2V4"></script>
     <script>gtag('js', new Date()); gtag('config', 'G-697PK9P2V4');</script>
+    <script src="/asset/analytics-events.js?v=20261222a" defer></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7594412359714045" crossorigin="anonymous"></script>
     <script src="/asset/script.js?v=${SCRIPT_ASSET_VERSION}" defer></script>
     <script src="/asset/file-dropzone.js?v=${STYLE_ASSET_VERSION}" defer></script>

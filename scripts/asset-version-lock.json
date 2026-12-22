@@ -1,7 +1,11 @@
 {
+  "/asset/analytics-events.js": {
+    "version": "20261222a",
+    "sri": "sha384-dMEi4RIPezUWcJvyyU3gkcfAt34Xkjxmx5qLHLpdPKz6qgIUqZCbDPQTj8GwgdVX"
+  },
   "/asset/checklist.js": {
-    "version": "20261211a",
-    "sri": "sha384-B6Sz1AH4fDofHy15mvGfdBVhqhobz04rbzOzAZ10LxE5DeC9tzXRFVRfT2uPfS8O"
+    "version": "20261222a",
+    "sri": "sha384-eK4ShiDsy2bj1m6j3bJj6LQtK6WbwRi5k8hSZp7prho5f47xiPKcxpgx2pdTueoZ"
   },
   "/asset/file-dropzone.js": {
     "version": "20261201a",
@@ -16,8 +20,8 @@
     "sri": "sha384-qbJWJFAmxDHoR0E8Gmia0as294T3xhwd22q+wUMsNNsqLKXo1OV0gyv+vtSh3fxV"
   },
   "/asset/newsletter.js": {
-    "version": "20261201a",
-    "sri": "sha384-NbIii69WgVf/ytqbEbcFV3nRtWlMEUl5oxJrjRRFNri+k3l3eURto5USpPW/YgI3"
+    "version": "20261222b",
+    "sri": "sha384-RS5sfXbiZN0i8RpQlHfAxmrXYW2lc5wcb+il605nb6JBJ/6NW8JIXfSNcexUtup5"
   },
   "/asset/openpgp.min.js": {
     "version": "6.3.3",
@@ -32,8 +36,8 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261222c",
-    "sri": "sha384-epnMpXVuBxEQsfbCSgM4Q+8578caPE71eHTTc0njnGv9V/b99GVNxO7c02sIIh9A"
+    "version": "20261222d",
+    "sri": "sha384-sHKIAcnHIjwh8OPgwX9pkKBlzCvVklGIMcCQIV0raZSj7Fan6n5/FEbhCSOaxqcf"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
