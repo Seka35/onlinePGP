@@ -23,7 +23,7 @@
                 'Metadata, browsing, 2FA and PGP explained step by step',
                 'A 30 day plan and printable checklists'
             ],
-            cta: 'Get the Traceless Guide ($9)'
+            cta: 'Get the Traceless Guide'
         },
         advanced: {
             href: '/guide/advanced/',
@@ -36,7 +36,7 @@
                 'Hardened Linux, Tails, Whonix and Qubes, Tor in depth',
                 'A verification step for every protection'
             ],
-            cta: 'Get Traceless Advanced ($29)'
+            cta: 'Get Traceless Advanced'
         }
     };
 
