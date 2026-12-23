@@ -3518,3 +3518,143 @@ details.fold > .fold-body > aside { margin-bottom: 0; }
         min-width: 0;
     }
 }
+
+/* Post-action guide card: shown once per visitor, only after a successful tool action */
+.post-action-popup {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 190;
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 40px));
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-areas: "cover body" "actions actions";
+    gap: 0.9rem 1.1rem;
+    padding: 1.15rem 1.2rem 1.15rem;
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(16, 185, 129, 0.08);
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.post-action-popup.is-open { opacity: 1; transform: none; }
+.post-action-close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+}
+.post-action-close:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); filter: none; }
+.post-action-close:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
+.post-action-cover {
+    grid-area: cover;
+    display: block;
+    align-self: center;
+    width: 118px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    transform: rotate(-2deg);
+}
+.post-action-cover img { display: block; width: 100%; height: auto; }
+.post-action-body { grid-area: body; min-width: 0; padding-right: 1.4rem; }
+.post-action-thanks {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.55rem;
+    color: var(--accent-bright);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.post-action-eyebrow {
+    margin: 0 0 0.3rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+.post-action-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.post-action-bullets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+.post-action-bullets li { position: relative; padding-left: 0.95rem; margin: 0 0 0.25rem; }
+.post-action-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+}
+.post-action-actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 0.6rem;
+}
+.post-action-popup .post-action-actions .btn {
+    width: auto;
+    margin: 0;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.post-action-popup .post-action-coffee {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.post-action-popup .post-action-coffee:hover { border-color: var(--accent-bright); color: var(--accent-bright); filter: none; }
+@media (max-width: 767px) {
+    .post-action-popup {
+        left: 10px;
+        right: 10px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        width: auto;
+        grid-template-columns: 84px minmax(0, 1fr);
+        gap: 0.7rem 0.9rem;
+        padding: 0.95rem 0.95rem 1rem;
+        max-height: calc(100vh - 170px);
+        overflow: auto;
+    }
+    .post-action-cover { width: 84px; }
+    .post-action-title { font-size: 1rem; }
+    .post-action-bullets { font-size: 0.8rem; }
+    .post-action-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .post-action-popup .post-action-actions .btn { font-size: 0.84rem; padding: 0.55rem 0.5rem; }
+}
+@media (max-width: 380px) {
+    .post-action-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .post-action-popup { transition: none; }
+}
