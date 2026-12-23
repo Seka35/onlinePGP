@@ -140,32 +140,40 @@ const CL_SMALL = 'margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0;fo
 const CL_LINK = 'margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;font-size:12px;line-height:18px;color:#64748b;word-break:break-all;';
 const CL_BOX = 'background-color:#0d151e;border:1px solid #223040;border-radius:12px;';
 
-/** Email 1: confirm the address. Clicking the button unlocks the checklist. */
+/** Email 1: confirm the address. Plain, transactional layout (light, no card, no button)
+ *  so Gmail is less likely to file it under Promotions. Clicking the link unlocks the checklist. */
 function cl_confirmation_email(string $email, string $url): array
 {
     $safe = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
-    $body = '<h1 style="' . CL_H1 . '">Confirm your email to get the checklist</h1>'
-        . '<p style="' . CL_P . '">Someone (hopefully you) asked for the free <strong style="color:#f1f5f9;">Privacy Quick Checklist</strong> from OnlinePGP.com at this address. Click the button and we will send you the PDF right away.</p>'
-        . cl_button($url, 'Confirm and get my checklist')
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d151e" style="' . CL_BOX . '"><tr><td style="padding-top:16px;padding-right:18px;padding-bottom:16px;padding-left:18px;">'
-        . '<p style="margin-top:0;margin-right:0;margin-bottom:6px;margin-left:0;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#34d399;">What you will get</p>'
-        . '<p style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;font-size:14px;line-height:21px;color:#94a3b8;">The one page checklist with 24 high impact privacy actions, then an occasional email about the Traceless privacy guide and practical tips. Every email has a one click unsubscribe link.</p>'
-        . '</td></tr></table>'
-        . '<p style="margin-top:18px;' . substr(CL_SMALL, strlen('margin-top:0;')) . '">This link expires in 48 hours. If you did not ask for this, ignore this email: nothing is stored and you will not hear from us again.</p>'
-        . '<p style="' . CL_LINK . '">Button not working? Copy this link into your browser:<br><a href="' . $safe . '" style="color:#34d399;text-decoration:none;">' . $safe . '</a></p>';
-    $footer = 'OnlinePGP &middot; Client-side PGP tools in your browser &middot; <a href="https://onlinepgp.com/privacy/#checklist" style="color:#94a3b8;">Privacy policy</a>';
-    $text = "OnlinePGP free Privacy Quick Checklist\n\n"
-        . "Someone (hopefully you) asked for the free Privacy Quick Checklist from OnlinePGP.com at this address.\n\n"
-        . "Confirm your email and get the PDF:\n{$url}\n\n"
-        . "You will also get an occasional email about the Traceless privacy guide and practical tips. Every email has an unsubscribe link.\n\n"
-        . "This link expires in 48 hours. If you did not ask for this, ignore this email: nothing is stored and you will not hear from us again.\n\n"
-        . "Privacy policy: https://onlinepgp.com/privacy/#checklist\n";
+    $html = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm your email for OnlinePGP</title>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;color:#222222;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;">
+<div style="max-width:600px;padding-top:20px;padding-right:16px;padding-bottom:20px;padding-left:16px;">
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;">Hello,</p>
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;">Please confirm your email address to receive your OnlinePGP Privacy Quick Checklist:</p>
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;"><a href="{$safe}" style="color:#1a56db;text-decoration:underline;">Confirm my email address</a></p>
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;font-size:13px;line-height:20px;color:#555555;word-break:break-all;">If the link does not work, copy this address into your browser:<br>{$safe}</p>
+<p style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0;font-size:13px;line-height:20px;color:#555555;">This link expires in 48 hours. If you did not request this, you can ignore this email.</p>
+</div>
+</body>
+</html>
+HTML;
+    $text = "Hello,\n\n"
+        . "Please confirm your email address to receive your OnlinePGP Privacy Quick Checklist:\n"
+        . "{$url}\n\n"
+        . "This link expires in 48 hours. If you did not request this, you can ignore this email.\n";
     return [
         'from' => CL_FROM,
         'to' => [$email],
         'reply_to' => NL_REPLY_TO,
-        'subject' => 'Confirm your email to get the free Privacy Quick Checklist',
-        'html' => cl_email_html('Confirm your email', 'One click and the checklist is yours.', $body, $footer),
+        'subject' => 'Confirm your email for OnlinePGP',
+        'html' => $html,
         'text' => $text,
         'tags' => [['name' => 'category', 'value' => 'checklist_confirm']],
     ];
@@ -201,7 +209,7 @@ function cl_delivery_email(string $email): array
         'from' => CL_FROM,
         'to' => [$email],
         'reply_to' => NL_REPLY_TO,
-        'subject' => 'Your free Privacy Quick Checklist (PDF)',
+        'subject' => 'Your OnlinePGP Privacy Quick Checklist (PDF)',
         'html' => cl_email_html('Your Privacy Quick Checklist', 'Your one page, 24 action privacy checklist is inside.', $body, $footer),
         'text' => $text,
         'headers' => [
