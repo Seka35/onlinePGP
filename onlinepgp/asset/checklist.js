@@ -60,7 +60,7 @@
                         });
                     }
                     form.classList.add('is-done');
-                    setStatus(form, data.message || 'Almost done. Check your inbox and click the link to get your checklist.', 'success');
+                    setStatus(form, data.message || 'Almost done. Check your inbox and click the link to get your checklist. Don\'t see it? Check your Promotions or Spam folder.', 'success');
                     var fields = form.querySelector('.checklist-fields');
                     if (fields) fields.hidden = true;
                     var status = form.querySelector('.checklist-status');

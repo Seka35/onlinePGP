@@ -36,7 +36,7 @@ if (empty($in) && stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !=
 
 $success = function () use ($json): void {
     if ($json) {
-        nl_json(200, ['ok' => true, 'message' => 'Almost done. Check your inbox and click the link to get your checklist.']);
+        nl_json(200, ['ok' => true, 'message' => 'Almost done. Check your inbox and click the link to get your checklist. Don\'t see it? Check your Promotions or Spam folder.']);
     }
     cl_redirect('/guide/checklist/sent/');
 };
