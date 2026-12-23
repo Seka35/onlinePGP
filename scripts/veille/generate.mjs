@@ -16,7 +16,7 @@ const SITE_DIR = path.join(ROOT_DIR, 'onlinepgp');
 const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
-const STYLE_ASSET_VERSION = '20261222f';
+const STYLE_ASSET_VERSION = '20261223b';
 const SCRIPT_ASSET_VERSION = '20261207b';
 const NEWSLETTER_ASSET_VERSION = '20261222b';
 

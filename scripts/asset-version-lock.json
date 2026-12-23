@@ -35,6 +35,10 @@
     "version": "6.3.3",
     "sri": "sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f"
   },
+  "/asset/post-action.js": {
+    "version": "20261223f",
+    "sri": "sha384-R7B6BbaYjupBjwlEB58Bw908DbX87ptTj5liQiy/TY78RcsnkGalIkqtoeS/55fu"
+  },
   "/asset/pwa.js": {
     "version": "20261201a",
     "sri": "sha384-XHC6o1nCjBdOfrqv6OunqEooBor3i7VLYKDyYPJMA9uFMt8O009ZK6yvI8suBFO0"
@@ -44,8 +48,8 @@
     "sri": "sha384-UFa/+cUUz/9zCiYuOlTT9BTnMnqLU4ICStXhSgeR43oRBl3sXFtoQzAn296dXwko"
   },
   "/asset/styles.css": {
-    "version": "20261222f",
-    "sri": "sha384-MOa7goocky3Vy6tkN4A9P2c5Oc3nHPaV7bLOtxCJNF1IJPLRyGYXspUNfpJcgkgD"
+    "version": "20261223b",
+    "sri": "sha384-qWuwa3TxmqyMPrJk19tDeHS7nczwaav23yAwG4uhWZE3JO9RgPWjTgwcoEBrYPkC"
   },
   "/asset/tools/base64.js": {
     "version": "20261129c",
