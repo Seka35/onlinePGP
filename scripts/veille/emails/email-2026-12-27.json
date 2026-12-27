@@ -1,0 +1,27 @@
+{
+  "subject": "Security Watch, Dec 27, 2026: iPhone zero-day, iOS 27.3.1, AirDrop zero-tap file open, DarkSword on news sites and more",
+  "preheader": "5 stories to know, including iPhone zero-day, iOS 27.3.1 and AirDrop zero-tap file open. Full details on the site.",
+  "from": "OnlinePGP Security Watch <contact@onlinepgp.com>",
+  "replyTo": "contact@onlinepgp.com",
+  "segmentId": "59b5b070-e3db-4a56-a79d-f86ab375d9f8",
+  "items": 5,
+  "itemsTotal": 11,
+  "proton": {
+    "product": "vpn",
+    "label": "Proton VPN",
+    "overridden": false,
+    "scores": {
+      "pass": 16,
+      "vpn": 25,
+      "mail": 6
+    },
+    "url": "https://go.getproton.me/aff_c?offer_id=26&aff_id=22558&url_id=397&source=onlinepgp"
+  },
+  "selected": [
+    "apple-zero-day",
+    "airdrop",
+    "darksword-news",
+    "whatsapp-sync",
+    "kfc-japan"
+  ]
+}
