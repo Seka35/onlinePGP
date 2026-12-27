@@ -58,9 +58,9 @@
     },
     {
       "path": "/asset/post-action.js",
-      "bytes": 15407,
-      "sha256": "1db89717a1d486df5ddb2f6108a74d037f6f35ae37c90efca8c84a9a9dcc7e14",
-      "sri": "sha384-QQfC7A008QYFet1lwV9ojfNM96vdpSUEof2b6TWLYNbyc83+q50C6cJqSkJjoTTf"
+      "bytes": 15406,
+      "sha256": "fbd1a43c2d0b96945e20154835b22c3fa82942473b93a042b106d0b7878caa34",
+      "sri": "sha384-jiWrPuWHu6VXsROi9CCeq0PIQ0H5XL4UY8aWBd0tq1XYEc5n1qDiW0T2Du4KOxG3"
     },
     {
       "path": "/asset/pwa.js",
@@ -185,8 +185,8 @@
     {
       "path": "/sw.js",
       "bytes": 7752,
-      "sha256": "cd08eec41bb25e943585960d89a32e9a886e83f90f09902c84468cce52b59b47",
-      "sri": "sha384-oSuxETHN+Wg8/Jx4wqgZRnyzLrltKxVpAje7mTnTisuiTIRTKsm4BavB5U0bUOvt"
+      "sha256": "86bc356b8aed97aae6f0a1ecc92714ab466aa40e9c72293bfb16d013d31df38b",
+      "sri": "sha384-tB6juzBLzWM7owJv7bIroPPADzuqteSdysIg99ox9JU8szk+nPULw5WQiLdDJ9JR"
     },
     {
       "path": "/manifest.webmanifest",
