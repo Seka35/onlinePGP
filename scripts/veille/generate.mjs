@@ -17,7 +17,7 @@ const VEILLE_DIR = path.join(SITE_DIR, 'veille-cyber');
 const SITEMAP_PATH = path.join(SITE_DIR, 'sitemap.xml');
 
 const STYLE_ASSET_VERSION = '20261223b';
-const SCRIPT_ASSET_VERSION = '20261207b';
+const SCRIPT_ASSET_VERSION = '20261227b';
 const NEWSLETTER_ASSET_VERSION = '20261222b';
 
 const TOOL_ICONS = {
@@ -767,7 +767,12 @@ function buildArticleHtml(dateStr, entries) {
     <meta property="og:title" content="${escapeHtml(plainTitle)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${pageUrl}">
-    <meta property="og:image" content="https://onlinepgp.com/static/logo.webp">
+    <meta property="og:image" content="https://onlinepgp.com/static/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://onlinepgp.com/static/og-image.jpg">
     <link rel="icon" href="/static/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="/asset/styles.css?v=${STYLE_ASSET_VERSION}">

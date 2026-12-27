@@ -383,7 +383,7 @@ function importKey(elementId) {
 }
 
 // Feature flag: set to true to show "Security Watch" in the menu
-const ENABLE_VEILLE_NAV = true;
+const ENABLE_VEILLE_NAV = false;
 
 function createVeilleSvg(size) {
     const svgNS = 'http://www.w3.org/2000/svg';
