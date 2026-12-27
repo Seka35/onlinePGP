@@ -148,7 +148,7 @@
         node.classList.remove('is-open');
         setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 220);
         document.removeEventListener('keydown', onKey);
-        if (reason) send('post_action_popup_click', { button: reason, tool_name: tool, guide_variant: variant });
+        if (reason) send('post_action_popup_dismiss', { method: reason, tool_name: tool, guide_variant: variant });
     }
 
     var onKey = function () {};
@@ -215,7 +215,7 @@
         document.body.appendChild(card);
         popupEl = card;
 
-        close.addEventListener('click', function () { closePopup('dismiss', tool, variant); });
+        close.addEventListener('click', function () { closePopup('close', tool, variant); });
         guide.addEventListener('click', function () {
             send('post_action_popup_click', { button: 'guide', tool_name: tool, guide_variant: variant });
             setTimeout(function () { closePopup(null); }, 300);
@@ -223,7 +223,7 @@
         coffee.addEventListener('click', function () {
             send('post_action_popup_click', { button: 'coffee', tool_name: tool, guide_variant: variant });
         });
-        onKey = function (e) { if (e.key === 'Escape') closePopup('dismiss', tool, variant); };
+        onKey = function (e) { if (e.key === 'Escape') closePopup('escape', tool, variant); };
         document.addEventListener('keydown', onKey);
 
         requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add('is-open'); }); });
